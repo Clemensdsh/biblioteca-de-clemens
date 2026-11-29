@@ -1,0 +1,5 @@
+{
+  "_comment": "Hand-made entries merged into zh/fixes.json by repair-zh-pairing.mjs ({ blockId: { row: { hkdlc, wanyou } } }). 11/24 martyrs' hymn: both versions emptied so the OCR of 《每日颂祷》 is used.",
+  "8f7091f38f648033": { "1": { "hkdlc": null, "wanyou": null } },
+  "87af426b2d6ce779": { "1": { "hkdlc": null, "wanyou": null } }
+}

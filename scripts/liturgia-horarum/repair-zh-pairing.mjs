@@ -134,6 +134,14 @@ for (const r of rows) {
   else
     stats.otherChanged++
 }
+// hand-made fixes (scripts/liturgia-horarum/zh-hand-fixes.json) win over the computed ones
+const hand = JSON.parse(readFileSync('scripts/liturgia-horarum/zh-hand-fixes.json', 'utf8'))
+for (const [id, byRow] of Object.entries(hand)) {
+  if (id.startsWith('_'))
+    continue
+  for (const [i, out] of Object.entries(byRow))
+    (fixes[id] ??= {})[i] = out
+}
 writeFileSync(join(ROOT, 'zh/fixes.json'), JSON.stringify(fixes))
 console.log(`wrongly paired psalm rows: ${stats.psalmRows}, given the right Chinese: ${stats.psalmFixed}`)
 console.log(`other rows in those blocks whose Chinese also changes (antiphons etc.): ${stats.otherChanged}`)

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue'
 import { formatZh } from '../../features/liturgiaHorarum/zhFormat'
+import { type RowRubrics, rubricsZh } from '../../features/liturgiaHorarum/rubricsZh'
 import { nameSaint } from '../../features/liturgiaHorarum/nameSlots'
 import { type AlignedGroup, alignPsalm, PSALM_KEY, splitZhPsalm } from '../../features/liturgiaHorarum/align'
 import { checkManual, latinUnits, manualGroups } from '../../features/liturgiaHorarum/manualAlign'
@@ -102,6 +103,16 @@ function zhContinues(lines: string[], i: number) {
   return i > 0 && /[※†*＋]\s*$/.test(lines[i - 1])
 }
 
+/** the Chinese of the Latin row's rubrics (rubricsZh.ts): a row of rubrics only when it has no Chinese of its own, else the rubric beside its text */
+function rubricOf(row: ZhRow): RowRubrics | null {
+  const rubrics = rubricsZh(row.la)
+  if (!rubrics)
+    return null
+  if (rubrics.alone)
+    return row.zh ? null : rubrics
+  return row.zh && row.zh[0] !== 'm' ? rubrics : null
+}
+
 function note(zh: ZhText | null) {
   if (!zh) return ''
   if (zh[0] === 'm') return '中文本此处所配为另一篇圣咏，不予显示'
@@ -139,7 +150,7 @@ function noteBefore(block: string, n: number) {
         </select>
       </label>
       <div v-if="display === 'latin'" class="lh-text" v-html="latinHtml(part, index)" />
-      <template v-else-if="texts(blockId(part)).some(row => row.zh)">
+      <template v-else-if="texts(blockId(part)).some(row => row.zh || rubricOf(row))">
         <template v-for="(row, n) in texts(blockId(part))" :key="n">
           <template v-if="hiddenRow(part, index, n)" />
           <!-- a psalm paired verse by verse: one grid row per verse (stacked on a phone) -->
@@ -148,23 +159,30 @@ function noteBefore(block: string, n: number) {
               <div class="lh-text" lang="la" v-html="group.la" />
               <div class="lh-zh-column">
                 <p v-if="g === 0 && noteBefore(blockId(part), n)" class="lh-zh-note">〔{{ noteBefore(blockId(part), n) }}〕</p>
+                <p v-for="(text, k) in (g === 0 ? rubricOf(row)?.before : [])" :key="`rb${k}`" class="lh-zh-rubric">{{ text }}</p>
                 <template v-if="group.kind === 'head' || group.kind === 'section'">
                   <p v-for="(line, lineNo) in formatZh(row.key!, group.zh.join('\n'), group.la)" :key="lineNo" :class="`lh-zh-${line.cls === 'label' ? 'body' : line.cls}`">{{ line.text }}</p>
                 </template>
                 <template v-else>
                   <p v-for="(line, lineNo) in group.zh" :key="lineNo" class="lh-zh-body" :class="{ 'lh-zh-cont': zhContinues(group.zh, lineNo) }">{{ line }}</p>
                 </template>
+                <p v-for="(text, k) in (g === aligned(row)!.length - 1 ? rubricOf(row)?.after : [])" :key="`ra${k}`" class="lh-zh-rubric">{{ text }}</p>
               </div>
             </div>
           </template>
-          <div v-else-if="display === 'parallel' || row.zh || row.key === '@title'" :class="[display === 'parallel' ? 'lh-parallel' : '', { 'lh-title-row': row.key === '@title' }]">
+          <div v-else-if="display === 'parallel' || row.zh || row.key === '@title' || rubricOf(row)" :class="[display === 'parallel' ? 'lh-parallel' : '', { 'lh-title-row': row.key === '@title' }]">
             <div v-if="display === 'parallel'" class="lh-text" lang="la" v-html="row.la" />
             <div class="lh-zh-column">
               <p v-if="row.key === '@title' && 'title' in part" class="lh-zh-title">{{ chineseTitle(part.title, blockId(part)) }}</p>
               <p v-else-if="row.zh && row.zh[0] === 'm'" class="lh-zh-note">〔{{ note(row.zh) }}〕</p>
+              <template v-else-if="!row.zh && rubricOf(row)">
+                <p v-for="(text, k) in rubricOf(row)!.before" :key="k" class="lh-zh-rubric">{{ text }}</p>
+              </template>
               <div v-else-if="row.zh" class="lh-zh-item" :class="{ 'lh-zh-bio': isBioRow(row.la) }">
                 <p v-if="noteBefore(blockId(part), n)" class="lh-zh-note">〔{{ noteBefore(blockId(part), n) }}〕</p>
+                <p v-for="(text, k) in rubricOf(row)?.before" :key="`rb${k}`" class="lh-zh-rubric">{{ text }}</p>
                 <p v-for="(line, lineNo) in formatZh(row.key ?? '', named(row.zh[1], row.la), row.la)" :key="lineNo" :class="line.cls === 'label' ? 'lh-zh-body' : `lh-zh-${line.cls}`"><template v-if="line.cls === 'label'"><span class="lh-zh-label">{{ line.text }}</span><span>{{ line.content }}</span></template><template v-else>{{ line.text }}</template></p>
+                <p v-for="(text, k) in rubricOf(row)?.after" :key="`ra${k}`" class="lh-zh-rubric">{{ text }}</p>
               </div>
             </div>
           </div>
