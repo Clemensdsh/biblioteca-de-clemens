@@ -84,8 +84,10 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：hymn-stanza
 - 拉丁文：Iam lucis orto sídere, / Deum precémur súpplices, / Ut in diúrnis áctibus / Nos servet a nocéntibus.
-- 中文：晨光已升起时，虔诚向主祈求
-在此白日行事，护我免受邪害
+- 中文：光明之星已经升起，
+我们谦恭地向天主祈求，
+愿他在白日的一切行动中
+保护我们，远离一切伤害。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -99,8 +101,10 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：hymn-stanza
 - 拉丁文：Linguam refrénans témperet, / Ne litis horror ínsonet: / Visum fovéndo cóntegat, / Ne vanitátes háuriat.
-- 中文：求主节制我舌，勿使争讼声起
-慈爱遮护双目，莫让虚妄入心
+- 中文：愿他约束并节制我们的舌头，
+免得争吵的喧嚣响起；
+愿他护卫并遮蔽我们的眼目，
+免得它们吸取虚幻之物。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -114,8 +118,10 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：hymn-stanza
 - 拉丁文：Sint pura cordis íntima, / Absístat et vecórdia; / Carnis terat supérbiam / Potus cibíque párcitas.
-- 中文：使我内心洁净，愚妄迷情远离
-节制饮食诸欲，克胜肉身骄傲
+- 中文：愿我们的内心深处纯洁，
+愚妄也远远离去；
+愿肉身的骄傲被磨灭，
+靠饮与食上的节制。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -129,8 +135,10 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：hymn-stanza
 - 拉丁文：Ut, cum dies abscésserit, / Noctémque sors redúxerit, / Mundi per abstinéntiam / Ipsi canámus glóriam.
-- 中文：白日终将消逝，黑夜复又归来
-因克己而自制，向主歌唱光荣
+- 中文：好使白昼逝去，
+夜晚按定律再度来临时，
+我们因克制世俗的贪欲，
+向他歌唱光荣。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -144,9 +152,11 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：hymn-stanza
 - 拉丁文：Deo Patri sit glória, / Eiúsque soli Fílio, / Cum Spíritu Paráclito, / Nunc et per omne sǽculum. / Amen.
-- 中文：愿光荣归圣父，及其唯一圣子
-并归护慰之神，自今直到永远
-阿们
+- 中文：光荣归于天主圣父，
+也归于他的独生圣子，
+与护慰者圣神一起，
+现在，直到万世。
+阿们。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -160,7 +170,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Quicúmque vult salvus esse, * ante ómnia opus est, ut téneat cathólicam fidem:
-- 中文：不拘谁愿意得救，必须首先坚持公教会的信仰；
+- 中文：不拘谁愿意得救， * 必须首先坚信公教会的信仰：
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -174,7 +184,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Quam nisi quisque íntegram inviolatámque serváverit, * absque dúbio in ætérnum períbit.
-- 中文：除非谁完整地及不错误地坚信此信仰，无疑地永远丧亡。
+- 中文：这信仰，除非完整地及不错误地坚信， * 无疑地永远沦亡。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -188,7 +198,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Fides autem cathólica hæc est: * ut unum Deum in Trinitáte, et Trinitátem in unitáte venerémur.
-- 中文：公教的信仰如下：我们在三位内恭敬一个天主，及在一体内恭敬三位；
+- 中文：公教的信仰如下： * 我们在三位内恭敬一个天主，及在一体内恭敬三位；
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -202,7 +212,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Neque confundéntes persónas, * neque substántiam separántes.
-- 中文：三个位格既不混淆，在实体上也不分离；
+- 中文：三个位格既不混淆， * 在实体上也不分离：
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -216,7 +226,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Alia est enim persóna Patris, ália Fílii, * ália Spíritus Sancti:
-- 中文：父是一个位格，子是另一个位格，圣神是另一个位格；
+- 中文：父是一个位格，子是另一个位格， * 圣神是另一个位格；
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -230,7 +240,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Sed Patris, et Fílii, et Spíritus Sancti una est divínitas, * æquális glória, coætérna majéstas.
-- 中文：但父、子及圣神是一个天主，同等的光荣，永远同存的尊威。
+- 中文：但父及子及圣神是一个天主， * 同等的光荣，永远同存的尊威。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -244,7 +254,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Qualis Pater, talis Fílius, * talis Spíritus Sanctus.
-- 中文：父如何，子就如何，圣神也如何。
+- 中文：父如何，子就如何， * 圣神也如何；
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -258,7 +268,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Increátus Pater, increátus Fílius, * increátus Spíritus Sanctus.
-- 中文：父是非受造的，子是非受造的，圣神是非受造的。
+- 中文：父是非受造的，子是非受造的， * 圣神是非受造的；
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -272,7 +282,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Imménsus Pater, imménsus Fílius, * imménsus Spíritus Sanctus.
-- 中文：父是无限的，子是无限的，圣神是无限的。
+- 中文：父是无限的，子是无限的， * 圣神是无限的；
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -286,7 +296,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Ætérnus Pater, ætérnus Fílius, * ætérnus Spíritus Sanctus.
-- 中文：父是永远的，子是永远的，圣神是永远的。
+- 中文：父是永远的，子是永远的， * 圣神是永远的；
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -300,7 +310,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Et tamen non tres ætérni, * sed unus ætérnus.
-- 中文：但不是三个永远者，而是一个永远者。
+- 中文：但不是三个永远者， * 而是一个永远者；
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -314,7 +324,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Sicut non tres increáti, nec tres imménsi, * sed unus increátus, et unus imménsus.
-- 中文：正如不是三个非受造者，也不是三个无限者，而是一个非受造者及一个无限者。
+- 中文：正如不是三个非受造者，也不是三个无限者， * 而是一个非受造者及一个无限者。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -328,7 +338,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Simíliter omnípotens Pater, omnípotens Fílius, * omnípotens Spíritus Sanctus.
-- 中文：相似地，父是全能的，子是全能的，圣神是全能的；
+- 中文：相似地，父是全能的，子是全能的， * 圣神是全能的；
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -342,7 +352,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Et tamen non tres omnipoténtes, * sed unus omnípotens.
-- 中文：但不是三个全能者，而是一个全能者。
+- 中文：但不是三个全能者， * 而是一个全能者。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -356,7 +366,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Ita Deus Pater, Deus Fílius, * Deus Spíritus Sanctus.
-- 中文：如此，父是天主，子是天主，圣神是天主；
+- 中文：如此，父是天主，子是天主， * 圣神是天主；
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -370,7 +380,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Et tamen non tres Dii, * sed unus est Deus.
-- 中文：但不是三个天主，而是一个天主。
+- 中文：但不是三个天主， * 而是一个天主。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -384,7 +394,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Ita Dóminus Pater, Dóminus Fílius, * Dóminus Spíritus Sanctus.
-- 中文：如此，父是主，子是主，圣神是主；
+- 中文：如此，父是主，子是主， * 圣神是主；
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -398,7 +408,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Et tamen non tres Dómini, * sed unus est Dóminus.
-- 中文：但不是三个主，而是一个主。
+- 中文：但不是三个主， * 而是一个主：
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -412,7 +422,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Quia, sicut singillátim unamquámque persónam Deum ac Dóminum confitéri christiána veritáte compéllimur: * ita tres Deos aut Dóminos dícere cathólica religióne prohibémur.
-- 中文：因为，正如基督徒真理命令我们信，从独特性而言，每一位是天主及主；如此，公教会禁止我们说有三个天主，或三个主。
+- 中文：因为，正如基督徒的道理命令我们信，就每一位单独而言，都是天主及主； * 如此，公教会禁止我们说三个天主，或三个主。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -426,7 +436,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Pater a nullo est factus: * nec creátus, nec génitus.
-- 中文：父不是由别的存有物造成的、受造的、或被生的；
+- 中文：父不是由别的存有物造成的， * 也不是受造的或被生的；
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -440,7 +450,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Fílius a Patre solo est: * non factus, nec creátus, sed génitus.
-- 中文：子只是由父而存在的，不是由别的存有物造成的或受造的，而是受生的；
+- 中文：子只是由父而存在的， * 不是由别的存有物造成的或受造的，而是受生的；
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -454,7 +464,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Spíritus Sanctus a Patre et Fílio: * non factus, nec creátus, nec génitus, sed procédens.
-- 中文：圣神不是由别的存有物造成的或受造的，也不是受生的，而是由父及子而发的。
+- 中文：圣神是由父及子而来的， * 不是由别的存有物造成的或受造的，也不是受生的，而是发出的。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -468,7 +478,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Unus ergo Pater, non tres Patres: unus Fílius, non tres Fílii: * unus Spíritus Sanctus, non tres Spíritus Sancti.
-- 中文：所以，一个父，不是三个父；一个子，不是三个子；一个圣神，不是三个圣神。
+- 中文：所以，一个父，不是三个父；一个子，不是三个子； * 一个圣神，不是三个圣神。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -482,7 +492,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Et in hac Trinitáte nihil prius aut postérius, nihil majus aut minus: * sed totæ tres persónæ coætérnæ sibi sunt et coæquáles.
-- 中文：而且，在这圣三内，无先无后，无大无小；反而三位彼此永远同存及同等。
+- 中文：而且，在这圣三内，无先无后，无大无小， * 反而三个位格在彼此之间永远同存同等。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -496,7 +506,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Ita ut per ómnia, sicut iam supra dictum est, * et únitas in Trinitáte, et Trínitas in unitáte veneránda sit.
-- 中文：如此，在一切中，一如上述的，应当尊敬在三位中的一体及在一体中的三位。
+- 中文：如此，在一切中，一如上述的， * 应当尊敬在三位中的一体及在一体中的三位。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -510,7 +520,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Qui vult ergo salvus esse, * ita de Trinitáte séntiat.
-- 中文：所以谁愿意得救，应该认同此圣三的教义。
+- 中文：所以谁愿得救， * 应当这样认同圣三的教义。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -524,7 +534,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Sed necessárium est ad ætérnam salútem, * ut Incarnatiónem quoque Dómini nostri Iesu Christi fidéliter credat.
-- 中文：不过，为了永远的救恩，一定也要忠信地信我们的主耶稣基督的降生。
+- 中文：不过为了永远的救恩， * 一定也要忠信地信我们的主耶稣基督的降生。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -538,7 +548,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Est ergo fides recta ut credámus et confiteámur, * quia Dóminus noster Iesus Christus, Dei Fílius, Deus et homo est.
-- 中文：真正的信仰要我们信及承认：我们的主耶稣基督、天主子，是天主，同样又是人；
+- 中文：真正的信仰要我们信及承认： * 我们的主耶稣基督，天主子，是天主，同样又是人。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -552,7 +562,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Deus est ex substántia Patris ante sǽcula génitus: * et homo est ex substántia matris in sǽculo natus.
-- 中文：祂是天主，在万世之前由父的实体所生；祂又是人，在时间内由母亲的实体所生；
+- 中文：他是天主，在万世之前由父的实体所生； * 他又是人，在时间中由母亲的实体所生；
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -566,7 +576,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Perféctus Deus, perféctus homo: * ex ánima rationáli et humána carne subsístens.
-- 中文：祂是完全的天主、完全的人，藉着理性的灵魂及人的血肉而存在；
+- 中文：他是完全的天主，完全的人， * 藉着理性的灵魂及人的血肉而存在；
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -580,7 +590,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Æquális Patri secúndum divinitátem: * minor Patre secúndum humanitátem.
-- 中文：按天主性而言，祂与父同等；按人性而言，祂比父小。
+- 中文：按天主性而言，他与父同等； * 按人性而言，他比父小。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -594,7 +604,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Qui licet Deus sit et homo, * non duo tamen, sed unus est Christus.
-- 中文：虽然祂是天主又是人，但不是两个，而是一个基督；
+- 中文：虽然他是天主又是人， * 但不是两个，而是一个基督；
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -608,7 +618,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Unus autem non conversióne divinitátis in carnem, * sed assumptióne humanitátis in Deum.
-- 中文：不过，祂是一个，不是因为祂的天主性变成血肉，而是因为祂将人性取到天主内；
+- 中文：不过，他是一个，不是因为他的天主性变成血肉， * 而是因为他将人性取到天主内；
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -622,7 +632,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Unus omníno, non confusióne substántiæ, * sed unitáte persónæ.
-- 中文：祂是完全的一个，不是因为实体混淆，而是因为位格的统一。
+- 中文：他是完全的一个， * 不是因为实体混淆，而是因为位格的统一。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -636,7 +646,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Nam sicut ánima rationális et caro unus est homo: * ita Deus et homo unus est Christus.
-- 中文：正如理性的灵魂与血肉是一个人，如此，天主与人是一个基督。
+- 中文：正如理性的灵魂与血肉是一个人， * 如此，天主与人是一个基督。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -650,7 +660,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Qui passus est pro salúte nostra: descéndit ad ínferos: * tértia die resurréxit a mórtuis.
-- 中文：祂为了我们的救恩受难，下降冥府，第三日从死者中复活；
+- 中文：他为了我们的救恩受难，降到阴府， * 第三天从死者中复活；
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -664,7 +674,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Ascéndit ad cælos, sedet ad déxteram Dei Patris omnipoténtis: * inde ventúrus est iudicáre vivos et mórtuos.
-- 中文：祂升了天，坐在全能天主父的右边，将从那里来临审判生者及死者。
+- 中文：他升了天，坐在全能天主父的右边， * 将来他要来审判生者及死者。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -678,7 +688,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Ad cujus advéntum omnes hómines resúrgere habent cum corpóribus suis; * et redditúri sunt de factis própriis ratiónem.
-- 中文：在祂来临时，众人该在自己的身体内复活，且对自己的行为要交账；
+- 中文：在他来临时，众人该在自己的身体内复活， * 且对自己的行为要交账；
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -692,7 +702,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Et qui bona egérunt, ibunt in vitam ætérnam: * qui vero mala, in ignem ætérnum.
-- 中文：那些行过善的人将入永生，那些行过恶的人则将入永火。
+- 中文：那些行过善的人将入永生， * 那些行过恶的人将入永火。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -706,7 +716,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：psalm-verse
 - 拉丁文：Hæc est fides cathólica, * quam nisi quisque fidéliter firmitérque credíderit, salvus esse non póterit.
-- 中文：这是公教会的信仰：除非人忠信地并坚强地相信，否则将不能得救。
+- 中文：这是公教会的信仰： * 除非人忠信地坚强地相信，否则将不能得救。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -734,7 +744,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：response
 - 拉丁文：℟. Christe, Fili Dei vivi, * miserére nobis.
-- 中文：基督，永生天主之子，求你垂怜我们。
+- 中文：基督，永生天主之子， * 求你垂怜我们。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -748,7 +758,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：response
 - 拉丁文：℟. Christe, Fili Dei vivi, * miserére nobis.
-- 中文：基督，永生天主之子，求你垂怜我们。
+- 中文：基督，永生天主之子， * 求你垂怜我们。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -762,7 +772,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：verse
 - 拉丁文：℣. Qui sedes ad déxteram Patris.
-- 中文：坐在圣父之右者。
+- 中文：你坐在圣父右边，
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -776,7 +786,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：response
 - 拉丁文：℟. Miserére nobis.
-- 中文：垂怜我们。
+- 中文：求你垂怜我们。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -804,7 +814,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：response
 - 拉丁文：℟. Christe, Fili Dei vivi, * miserére nobis.
-- 中文：基督，永生天主之子，求你垂怜我们。
+- 中文：基督，永生天主之子， * 求你垂怜我们。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -818,7 +828,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：response
 - 拉丁文：℟. Christe, Fili Dei vivi, miserére nobis.
-- 中文：基督，永生天主之子，求你垂怜我们。
+- 中文：基督，永生天主之子， * 求你垂怜我们。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -832,7 +842,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：response
 - 拉丁文：℟. Christe, Fili Dei vivi, miserére nobis.
-- 中文：基督，永生天主之子，求你垂怜我们。
+- 中文：基督，永生天主之子， * 求你垂怜我们。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -846,7 +856,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：verse
 - 拉丁文：℣. Qui sedes ad déxteram Patris.
-- 中文：坐在圣父之右者。
+- 中文：你坐在圣父右边，
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -860,7 +870,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：response
 - 拉丁文：℟. Christe, Fili Dei vivi, miserére nobis.
-- 中文：基督，永生天主之子，求你垂怜我们。
+- 中文：基督，永生天主之子， * 求你垂怜我们。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -874,7 +884,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：response
 - 拉丁文：℟. Christe, Fili Dei vivi, miserére nobis, allelúia, allelúia.
-- 中文：基督，永生天主之子，求你垂怜我们，阿肋路亚，阿肋路亚。
+- 中文：基督，永生天主之子，求你垂怜我们， * 阿肋路亚，阿肋路亚。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -888,7 +898,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：response
 - 拉丁文：℟. Christe, Fili Dei vivi, miserére nobis, allelúia, allelúia.
-- 中文：基督，永生天主之子，求你垂怜我们，阿肋路亚，阿肋路亚。
+- 中文：基督，永生天主之子，求你垂怜我们， * 阿肋路亚，阿肋路亚。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -902,7 +912,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：verse
 - 拉丁文：℣. Qui surrexísti a mórtuis, allelúia.
-- 中文：从死者中复活者，阿肋路亚。
+- 中文：你从死者中复活，
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -916,7 +926,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：response
 - 拉丁文：℟. Miserére nobis, allelúia, allelúia.
-- 中文：垂怜我们，阿肋路亚，阿肋路亚。
+- 中文：求你垂怜我们， * 阿肋路亚，阿肋路亚。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -944,7 +954,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：response
 - 拉丁文：℟. Christe, Fili Dei vivi, miserére nobis, allelúia, allelúia.
-- 中文：基督，永生天主之子，求你垂怜我们，阿肋路亚，阿肋路亚。
+- 中文：基督，永生天主之子，求你垂怜我们， * 阿肋路亚，阿肋路亚。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -986,7 +996,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：verse
 - 拉丁文：℣. Qui sedes ad déxteram Patris.
-- 中文：坐在圣父之右者。
+- 中文：你坐在圣父右边，
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -1000,7 +1010,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：verse
 - 拉丁文：℣. Qui ventúrus es in mundum.
-- 中文：即将来临于世者。
+- 中文：你将要来到世上，
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -1014,7 +1024,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：verse
 - 拉丁文：℣. Qui natus es de María Vírgine.
-- 中文：由童贞玛利亚所生者。
+- 中文：你由童贞玛利亚所生，
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -1028,7 +1038,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：verse
 - 拉丁文：℣. Qui apparuísti hódie.
-- 中文：今日显现者。
+- 中文：你今日显现，
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -1042,7 +1052,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：verse
 - 拉丁文：℣. Qui surrexísti a mórtuis.
-- 中文：从死者中复活者。
+- 中文：你从死者中复活，
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -1056,7 +1066,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：verse
 - 拉丁文：℣. Qui scandis super sídera.
-- 中文：升于星辰之上者。
+- 中文：你升到星辰之上，
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -1070,7 +1080,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：verse
 - 拉丁文：℣. Qui sedes ad déxteram Patris.
-- 中文：坐在圣父之右者。
+- 中文：你坐在圣父右边，
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -1084,7 +1094,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：verse
 - 拉丁文：℣. Qui natus est de María Vírgine.
-- 中文：由童贞玛利亚所生者。
+- 中文：他由童贞玛利亚所生，
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -1098,7 +1108,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：verse
 - 拉丁文：℣. Qui corde fundis grátiam.
-- 中文：从圣心倾注恩宠者。
+- 中文：你从圣心倾注恩宠，
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -1322,7 +1332,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：response
 - 拉丁文：℟. Et sit splendor Dómini Dei nostri super nos, et ópera mánuum nostrárum dírige super nos, et opus mánuum nostrárum dírige.
-- 中文：愿上主、我们的天主，以他的光辉照临我们；求你促使我们双手所作的工作顺利成功，求你促使我们双手所作的工作顺利成功。
+- 中文：愿上主、我们的天主的荣光临于我们；求你使我们手中的工作在我们身上成功，求你使我们手中的事业成功。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -1364,7 +1374,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：prayer
 - 拉丁文：Dirígere et sanctificáre, régere et gubernáre dignáre, Dómine Deus, Rex cæli et terræ, hódie corda et córpora nostra, sensus, sermónes et actus nostros in lege tua, et in opéribus mandatórum tuórum: ut hic et in ætérnum, te auxiliánte, salvi et líberi esse mereámur, Salvátor mundi: qui vivis et regnas in sǽcula sæculórum. Amen.
-- 中文：上主天主、天地的君王、世界的救主，求你垂允，今天引导并圣化、统御并治理我们的心灵和身体、感官、言语和行为，使这一切遵循你的法律，实行你的诫命；赖你的助佑，使我们今世及永世堪当得救，获享自由。你永生永王，世世无穷。阿们。
+- 中文：上主天主，天地的君王，世界的救主，求你垂允，今天引导并圣化、统御并治理我们的心灵和身体、感官、言语和行为，使这一切遵循你的法律，实行你的诫命；愿我们在今世与永世，蒙你的助佑，堪当得救，获享自由。你永生永王，世世无穷。阿们。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -1434,7 +1444,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：response
 - 拉丁文：℟. Qui fecit cælum et terram.
-- 中文：因他创造了天地。
+- 中文：他创造了天地。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -1448,7 +1458,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：verse
 - 拉丁文：℣. Benedicite.
-- 中文：请［降福我们］。
+- 中文：请降福我们。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -1462,7 +1472,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：response
 - 拉丁文：℟. Deus.
-- 中文：［愿］天主［降福我们］。
+- 中文：愿天主降福我们。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data
@@ -1476,7 +1486,7 @@ The martyrology body itself continues to use the existing project translation in
 
 - 类型：prayer
 - 拉丁文：Dóminus nos benedícat, et ab omni malo deféndat, et ad vitam perdúcat ætérnam.
-- 中文：愿上主降福我们，保护我们免于一切凶恶，引领我们到达永生。阿们。
+- 中文：愿上主降福我们，保护我们免于一切凶恶，引领我们到达永生。
 - 状态：暂译
 - 使用位置：/martyrology/ Prima mode
 - 拉丁文来源：Divinum Officium Latin Prima/Psalterium data

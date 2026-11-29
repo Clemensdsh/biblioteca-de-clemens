@@ -72,7 +72,7 @@
   {
     "id": "hymn.iam-lucis.stanza-1",
     "latin": "Iam lucis orto sídere,\nDeum precémur súpplices,\nUt in diúrnis áctibus\nNos servet a nocéntibus.",
-    "chinese": "晨光已升起时，虔诚向主祈求\n在此白日行事，护我免受邪害",
+    "chinese": "光明之星已经升起，\n我们谦恭地向天主祈求，\n愿他在白日的一切行动中\n保护我们，远离一切伤害。",
     "type": "hymn-stanza",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -86,7 +86,7 @@
   {
     "id": "hymn.iam-lucis.stanza-2",
     "latin": "Linguam refrénans témperet,\nNe litis horror ínsonet:\nVisum fovéndo cóntegat,\nNe vanitátes háuriat.",
-    "chinese": "求主节制我舌，勿使争讼声起\n慈爱遮护双目，莫让虚妄入心",
+    "chinese": "愿他约束并节制我们的舌头，\n免得争吵的喧嚣响起；\n愿他护卫并遮蔽我们的眼目，\n免得它们吸取虚幻之物。",
     "type": "hymn-stanza",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -100,7 +100,7 @@
   {
     "id": "hymn.iam-lucis.stanza-3",
     "latin": "Sint pura cordis íntima,\nAbsístat et vecórdia;\nCarnis terat supérbiam\nPotus cibíque párcitas.",
-    "chinese": "使我内心洁净，愚妄迷情远离\n节制饮食诸欲，克胜肉身骄傲",
+    "chinese": "愿我们的内心深处纯洁，\n愚妄也远远离去；\n愿肉身的骄傲被磨灭，\n靠饮与食上的节制。",
     "type": "hymn-stanza",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -114,7 +114,7 @@
   {
     "id": "hymn.iam-lucis.stanza-4",
     "latin": "Ut, cum dies abscésserit,\nNoctémque sors redúxerit,\nMundi per abstinéntiam\nIpsi canámus glóriam.",
-    "chinese": "白日终将消逝，黑夜复又归来\n因克己而自制，向主歌唱光荣",
+    "chinese": "好使白昼逝去，\n夜晚按定律再度来临时，\n我们因克制世俗的贪欲，\n向他歌唱光荣。",
     "type": "hymn-stanza",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -128,7 +128,7 @@
   {
     "id": "hymn.iam-lucis.doxology",
     "latin": "Deo Patri sit glória,\nEiúsque soli Fílio,\nCum Spíritu Paráclito,\nNunc et per omne sǽculum.\nAmen.",
-    "chinese": "愿光荣归圣父，及其唯一圣子\n并归护慰之神，自今直到永远\n阿们",
+    "chinese": "光荣归于天主圣父，\n也归于他的独生圣子，\n与护慰者圣神一起，\n现在，直到万世。\n阿们。",
     "type": "hymn-stanza",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -142,7 +142,7 @@
   {
     "id": "quicumque.1",
     "latin": "Quicúmque vult salvus esse, * ante ómnia opus est, ut téneat cathólicam fidem:",
-    "chinese": "不拘谁愿意得救，必须首先坚持公教会的信仰；",
+    "chinese": "不拘谁愿意得救， * 必须首先坚信公教会的信仰：",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -156,7 +156,7 @@
   {
     "id": "quicumque.2",
     "latin": "Quam nisi quisque íntegram inviolatámque serváverit, * absque dúbio in ætérnum períbit.",
-    "chinese": "除非谁完整地及不错误地坚信此信仰，无疑地永远丧亡。",
+    "chinese": "这信仰，除非完整地及不错误地坚信， * 无疑地永远沦亡。",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -170,7 +170,7 @@
   {
     "id": "quicumque.3",
     "latin": "Fides autem cathólica hæc est: * ut unum Deum in Trinitáte, et Trinitátem in unitáte venerémur.",
-    "chinese": "公教的信仰如下：我们在三位内恭敬一个天主，及在一体内恭敬三位；",
+    "chinese": "公教的信仰如下： * 我们在三位内恭敬一个天主，及在一体内恭敬三位；",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -184,7 +184,7 @@
   {
     "id": "quicumque.4",
     "latin": "Neque confundéntes persónas, * neque substántiam separántes.",
-    "chinese": "三个位格既不混淆，在实体上也不分离；",
+    "chinese": "三个位格既不混淆， * 在实体上也不分离：",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -198,7 +198,7 @@
   {
     "id": "quicumque.5",
     "latin": "Alia est enim persóna Patris, ália Fílii, * ália Spíritus Sancti:",
-    "chinese": "父是一个位格，子是另一个位格，圣神是另一个位格；",
+    "chinese": "父是一个位格，子是另一个位格， * 圣神是另一个位格；",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -212,7 +212,7 @@
   {
     "id": "quicumque.6",
     "latin": "Sed Patris, et Fílii, et Spíritus Sancti una est divínitas, * æquális glória, coætérna majéstas.",
-    "chinese": "但父、子及圣神是一个天主，同等的光荣，永远同存的尊威。",
+    "chinese": "但父及子及圣神是一个天主， * 同等的光荣，永远同存的尊威。",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -226,7 +226,7 @@
   {
     "id": "quicumque.7",
     "latin": "Qualis Pater, talis Fílius, * talis Spíritus Sanctus.",
-    "chinese": "父如何，子就如何，圣神也如何。",
+    "chinese": "父如何，子就如何， * 圣神也如何；",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -240,7 +240,7 @@
   {
     "id": "quicumque.8",
     "latin": "Increátus Pater, increátus Fílius, * increátus Spíritus Sanctus.",
-    "chinese": "父是非受造的，子是非受造的，圣神是非受造的。",
+    "chinese": "父是非受造的，子是非受造的， * 圣神是非受造的；",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -254,7 +254,7 @@
   {
     "id": "quicumque.9",
     "latin": "Imménsus Pater, imménsus Fílius, * imménsus Spíritus Sanctus.",
-    "chinese": "父是无限的，子是无限的，圣神是无限的。",
+    "chinese": "父是无限的，子是无限的， * 圣神是无限的；",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -268,7 +268,7 @@
   {
     "id": "quicumque.10",
     "latin": "Ætérnus Pater, ætérnus Fílius, * ætérnus Spíritus Sanctus.",
-    "chinese": "父是永远的，子是永远的，圣神是永远的。",
+    "chinese": "父是永远的，子是永远的， * 圣神是永远的；",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -282,7 +282,7 @@
   {
     "id": "quicumque.11",
     "latin": "Et tamen non tres ætérni, * sed unus ætérnus.",
-    "chinese": "但不是三个永远者，而是一个永远者。",
+    "chinese": "但不是三个永远者， * 而是一个永远者；",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -296,7 +296,7 @@
   {
     "id": "quicumque.12",
     "latin": "Sicut non tres increáti, nec tres imménsi, * sed unus increátus, et unus imménsus.",
-    "chinese": "正如不是三个非受造者，也不是三个无限者，而是一个非受造者及一个无限者。",
+    "chinese": "正如不是三个非受造者，也不是三个无限者， * 而是一个非受造者及一个无限者。",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -310,7 +310,7 @@
   {
     "id": "quicumque.13",
     "latin": "Simíliter omnípotens Pater, omnípotens Fílius, * omnípotens Spíritus Sanctus.",
-    "chinese": "相似地，父是全能的，子是全能的，圣神是全能的；",
+    "chinese": "相似地，父是全能的，子是全能的， * 圣神是全能的；",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -324,7 +324,7 @@
   {
     "id": "quicumque.14",
     "latin": "Et tamen non tres omnipoténtes, * sed unus omnípotens.",
-    "chinese": "但不是三个全能者，而是一个全能者。",
+    "chinese": "但不是三个全能者， * 而是一个全能者。",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -338,7 +338,7 @@
   {
     "id": "quicumque.15",
     "latin": "Ita Deus Pater, Deus Fílius, * Deus Spíritus Sanctus.",
-    "chinese": "如此，父是天主，子是天主，圣神是天主；",
+    "chinese": "如此，父是天主，子是天主， * 圣神是天主；",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -352,7 +352,7 @@
   {
     "id": "quicumque.16",
     "latin": "Et tamen non tres Dii, * sed unus est Deus.",
-    "chinese": "但不是三个天主，而是一个天主。",
+    "chinese": "但不是三个天主， * 而是一个天主。",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -366,7 +366,7 @@
   {
     "id": "quicumque.17",
     "latin": "Ita Dóminus Pater, Dóminus Fílius, * Dóminus Spíritus Sanctus.",
-    "chinese": "如此，父是主，子是主，圣神是主；",
+    "chinese": "如此，父是主，子是主， * 圣神是主；",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -380,7 +380,7 @@
   {
     "id": "quicumque.18",
     "latin": "Et tamen non tres Dómini, * sed unus est Dóminus.",
-    "chinese": "但不是三个主，而是一个主。",
+    "chinese": "但不是三个主， * 而是一个主：",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -394,7 +394,7 @@
   {
     "id": "quicumque.19",
     "latin": "Quia, sicut singillátim unamquámque persónam Deum ac Dóminum confitéri christiána veritáte compéllimur: * ita tres Deos aut Dóminos dícere cathólica religióne prohibémur.",
-    "chinese": "因为，正如基督徒真理命令我们信，从独特性而言，每一位是天主及主；如此，公教会禁止我们说有三个天主，或三个主。",
+    "chinese": "因为，正如基督徒的道理命令我们信，就每一位单独而言，都是天主及主； * 如此，公教会禁止我们说三个天主，或三个主。",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -408,7 +408,7 @@
   {
     "id": "quicumque.20",
     "latin": "Pater a nullo est factus: * nec creátus, nec génitus.",
-    "chinese": "父不是由别的存有物造成的、受造的、或被生的；",
+    "chinese": "父不是由别的存有物造成的， * 也不是受造的或被生的；",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -422,7 +422,7 @@
   {
     "id": "quicumque.21",
     "latin": "Fílius a Patre solo est: * non factus, nec creátus, sed génitus.",
-    "chinese": "子只是由父而存在的，不是由别的存有物造成的或受造的，而是受生的；",
+    "chinese": "子只是由父而存在的， * 不是由别的存有物造成的或受造的，而是受生的；",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -436,7 +436,7 @@
   {
     "id": "quicumque.22",
     "latin": "Spíritus Sanctus a Patre et Fílio: * non factus, nec creátus, nec génitus, sed procédens.",
-    "chinese": "圣神不是由别的存有物造成的或受造的，也不是受生的，而是由父及子而发的。",
+    "chinese": "圣神是由父及子而来的， * 不是由别的存有物造成的或受造的，也不是受生的，而是发出的。",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -450,7 +450,7 @@
   {
     "id": "quicumque.23",
     "latin": "Unus ergo Pater, non tres Patres: unus Fílius, non tres Fílii: * unus Spíritus Sanctus, non tres Spíritus Sancti.",
-    "chinese": "所以，一个父，不是三个父；一个子，不是三个子；一个圣神，不是三个圣神。",
+    "chinese": "所以，一个父，不是三个父；一个子，不是三个子； * 一个圣神，不是三个圣神。",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -464,7 +464,7 @@
   {
     "id": "quicumque.24",
     "latin": "Et in hac Trinitáte nihil prius aut postérius, nihil majus aut minus: * sed totæ tres persónæ coætérnæ sibi sunt et coæquáles.",
-    "chinese": "而且，在这圣三内，无先无后，无大无小；反而三位彼此永远同存及同等。",
+    "chinese": "而且，在这圣三内，无先无后，无大无小， * 反而三个位格在彼此之间永远同存同等。",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -478,7 +478,7 @@
   {
     "id": "quicumque.25",
     "latin": "Ita ut per ómnia, sicut iam supra dictum est, * et únitas in Trinitáte, et Trínitas in unitáte veneránda sit.",
-    "chinese": "如此，在一切中，一如上述的，应当尊敬在三位中的一体及在一体中的三位。",
+    "chinese": "如此，在一切中，一如上述的， * 应当尊敬在三位中的一体及在一体中的三位。",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -492,7 +492,7 @@
   {
     "id": "quicumque.26",
     "latin": "Qui vult ergo salvus esse, * ita de Trinitáte séntiat.",
-    "chinese": "所以谁愿意得救，应该认同此圣三的教义。",
+    "chinese": "所以谁愿得救， * 应当这样认同圣三的教义。",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -506,7 +506,7 @@
   {
     "id": "quicumque.27",
     "latin": "Sed necessárium est ad ætérnam salútem, * ut Incarnatiónem quoque Dómini nostri Iesu Christi fidéliter credat.",
-    "chinese": "不过，为了永远的救恩，一定也要忠信地信我们的主耶稣基督的降生。",
+    "chinese": "不过为了永远的救恩， * 一定也要忠信地信我们的主耶稣基督的降生。",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -520,7 +520,7 @@
   {
     "id": "quicumque.28",
     "latin": "Est ergo fides recta ut credámus et confiteámur, * quia Dóminus noster Iesus Christus, Dei Fílius, Deus et homo est.",
-    "chinese": "真正的信仰要我们信及承认：我们的主耶稣基督、天主子，是天主，同样又是人；",
+    "chinese": "真正的信仰要我们信及承认： * 我们的主耶稣基督，天主子，是天主，同样又是人。",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -534,7 +534,7 @@
   {
     "id": "quicumque.29",
     "latin": "Deus est ex substántia Patris ante sǽcula génitus: * et homo est ex substántia matris in sǽculo natus.",
-    "chinese": "祂是天主，在万世之前由父的实体所生；祂又是人，在时间内由母亲的实体所生；",
+    "chinese": "他是天主，在万世之前由父的实体所生； * 他又是人，在时间中由母亲的实体所生；",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -548,7 +548,7 @@
   {
     "id": "quicumque.30",
     "latin": "Perféctus Deus, perféctus homo: * ex ánima rationáli et humána carne subsístens.",
-    "chinese": "祂是完全的天主、完全的人，藉着理性的灵魂及人的血肉而存在；",
+    "chinese": "他是完全的天主，完全的人， * 藉着理性的灵魂及人的血肉而存在；",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -562,7 +562,7 @@
   {
     "id": "quicumque.31",
     "latin": "Æquális Patri secúndum divinitátem: * minor Patre secúndum humanitátem.",
-    "chinese": "按天主性而言，祂与父同等；按人性而言，祂比父小。",
+    "chinese": "按天主性而言，他与父同等； * 按人性而言，他比父小。",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -576,7 +576,7 @@
   {
     "id": "quicumque.32",
     "latin": "Qui licet Deus sit et homo, * non duo tamen, sed unus est Christus.",
-    "chinese": "虽然祂是天主又是人，但不是两个，而是一个基督；",
+    "chinese": "虽然他是天主又是人， * 但不是两个，而是一个基督；",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -590,7 +590,7 @@
   {
     "id": "quicumque.33",
     "latin": "Unus autem non conversióne divinitátis in carnem, * sed assumptióne humanitátis in Deum.",
-    "chinese": "不过，祂是一个，不是因为祂的天主性变成血肉，而是因为祂将人性取到天主内；",
+    "chinese": "不过，他是一个，不是因为他的天主性变成血肉， * 而是因为他将人性取到天主内；",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -604,7 +604,7 @@
   {
     "id": "quicumque.34",
     "latin": "Unus omníno, non confusióne substántiæ, * sed unitáte persónæ.",
-    "chinese": "祂是完全的一个，不是因为实体混淆，而是因为位格的统一。",
+    "chinese": "他是完全的一个， * 不是因为实体混淆，而是因为位格的统一。",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -618,7 +618,7 @@
   {
     "id": "quicumque.35",
     "latin": "Nam sicut ánima rationális et caro unus est homo: * ita Deus et homo unus est Christus.",
-    "chinese": "正如理性的灵魂与血肉是一个人，如此，天主与人是一个基督。",
+    "chinese": "正如理性的灵魂与血肉是一个人， * 如此，天主与人是一个基督。",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -632,7 +632,7 @@
   {
     "id": "quicumque.36",
     "latin": "Qui passus est pro salúte nostra: descéndit ad ínferos: * tértia die resurréxit a mórtuis.",
-    "chinese": "祂为了我们的救恩受难，下降冥府，第三日从死者中复活；",
+    "chinese": "他为了我们的救恩受难，降到阴府， * 第三天从死者中复活；",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -646,7 +646,7 @@
   {
     "id": "quicumque.37",
     "latin": "Ascéndit ad cælos, sedet ad déxteram Dei Patris omnipoténtis: * inde ventúrus est iudicáre vivos et mórtuos.",
-    "chinese": "祂升了天，坐在全能天主父的右边，将从那里来临审判生者及死者。",
+    "chinese": "他升了天，坐在全能天主父的右边， * 将来他要来审判生者及死者。",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -660,7 +660,7 @@
   {
     "id": "quicumque.38",
     "latin": "Ad cujus advéntum omnes hómines resúrgere habent cum corpóribus suis; * et redditúri sunt de factis própriis ratiónem.",
-    "chinese": "在祂来临时，众人该在自己的身体内复活，且对自己的行为要交账；",
+    "chinese": "在他来临时，众人该在自己的身体内复活， * 且对自己的行为要交账；",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -674,7 +674,7 @@
   {
     "id": "quicumque.39",
     "latin": "Et qui bona egérunt, ibunt in vitam ætérnam: * qui vero mala, in ignem ætérnum.",
-    "chinese": "那些行过善的人将入永生，那些行过恶的人则将入永火。",
+    "chinese": "那些行过善的人将入永生， * 那些行过恶的人将入永火。",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -688,7 +688,7 @@
   {
     "id": "quicumque.40",
     "latin": "Hæc est fides cathólica, * quam nisi quisque fidéliter firmitérque credíderit, salvus esse non póterit.",
-    "chinese": "这是公教会的信仰：除非人忠信地并坚强地相信，否则将不能得救。",
+    "chinese": "这是公教会的信仰： * 除非人忠信地坚强地相信，否则将不能得救。",
     "type": "psalm-verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -716,7 +716,7 @@
   {
     "id": "responsory.ordinary.1",
     "latin": "℟. Christe, Fili Dei vivi, * miserére nobis.",
-    "chinese": "基督，永生天主之子，求你垂怜我们。",
+    "chinese": "基督，永生天主之子， * 求你垂怜我们。",
     "type": "response",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -730,7 +730,7 @@
   {
     "id": "responsory.ordinary.1.repeat-initial",
     "latin": "℟. Christe, Fili Dei vivi, * miserére nobis.",
-    "chinese": "基督，永生天主之子，求你垂怜我们。",
+    "chinese": "基督，永生天主之子， * 求你垂怜我们。",
     "type": "response",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -744,7 +744,7 @@
   {
     "id": "responsory.ordinary.2",
     "latin": "℣. Qui sedes ad déxteram Patris.",
-    "chinese": "坐在圣父之右者。",
+    "chinese": "你坐在圣父右边，",
     "type": "verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -758,7 +758,7 @@
   {
     "id": "responsory.ordinary.3",
     "latin": "℟. Miserére nobis.",
-    "chinese": "垂怜我们。",
+    "chinese": "求你垂怜我们。",
     "type": "response",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -786,7 +786,7 @@
   {
     "id": "responsory.ordinary.5",
     "latin": "℟. Christe, Fili Dei vivi, * miserére nobis.",
-    "chinese": "基督，永生天主之子，求你垂怜我们。",
+    "chinese": "基督，永生天主之子， * 求你垂怜我们。",
     "type": "response",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -800,7 +800,7 @@
   {
     "id": "responsory.christe",
     "latin": "℟. Christe, Fili Dei vivi, miserére nobis.",
-    "chinese": "基督，永生天主之子，求你垂怜我们。",
+    "chinese": "基督，永生天主之子， * 求你垂怜我们。",
     "type": "response",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -814,7 +814,7 @@
   {
     "id": "responsory.christe.repeat-initial",
     "latin": "℟. Christe, Fili Dei vivi, miserére nobis.",
-    "chinese": "基督，永生天主之子，求你垂怜我们。",
+    "chinese": "基督，永生天主之子， * 求你垂怜我们。",
     "type": "response",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -828,7 +828,7 @@
   {
     "id": "responsory.qui-sedes",
     "latin": "℣. Qui sedes ad déxteram Patris.",
-    "chinese": "坐在圣父之右者。",
+    "chinese": "你坐在圣父右边，",
     "type": "verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -842,7 +842,7 @@
   {
     "id": "responsory.christe.repeat",
     "latin": "℟. Christe, Fili Dei vivi, miserére nobis.",
-    "chinese": "基督，永生天主之子，求你垂怜我们。",
+    "chinese": "基督，永生天主之子， * 求你垂怜我们。",
     "type": "response",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -856,7 +856,7 @@
   {
     "id": "responsory.paschal.1",
     "latin": "℟. Christe, Fili Dei vivi, miserére nobis, allelúia, allelúia.",
-    "chinese": "基督，永生天主之子，求你垂怜我们，阿肋路亚，阿肋路亚。",
+    "chinese": "基督，永生天主之子，求你垂怜我们， * 阿肋路亚，阿肋路亚。",
     "type": "response",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -870,7 +870,7 @@
   {
     "id": "responsory.paschal.1.repeat-initial",
     "latin": "℟. Christe, Fili Dei vivi, miserére nobis, allelúia, allelúia.",
-    "chinese": "基督，永生天主之子，求你垂怜我们，阿肋路亚，阿肋路亚。",
+    "chinese": "基督，永生天主之子，求你垂怜我们， * 阿肋路亚，阿肋路亚。",
     "type": "response",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -884,7 +884,7 @@
   {
     "id": "responsory.qui-surrexisti",
     "latin": "℣. Qui surrexísti a mórtuis, allelúia.",
-    "chinese": "从死者中复活者，阿肋路亚。",
+    "chinese": "你从死者中复活，",
     "type": "verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -898,7 +898,7 @@
   {
     "id": "responsory.paschal.2",
     "latin": "℟. Miserére nobis, allelúia, allelúia.",
-    "chinese": "垂怜我们，阿肋路亚，阿肋路亚。",
+    "chinese": "求你垂怜我们， * 阿肋路亚，阿肋路亚。",
     "type": "response",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -926,7 +926,7 @@
   {
     "id": "responsory.paschal.3",
     "latin": "℟. Christe, Fili Dei vivi, miserére nobis, allelúia, allelúia.",
-    "chinese": "基督，永生天主之子，求你垂怜我们，阿肋路亚，阿肋路亚。",
+    "chinese": "基督，永生天主之子，求你垂怜我们， * 阿肋路亚，阿肋路亚。",
     "type": "response",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -968,7 +968,7 @@
   {
     "id": "responsory.proper.ordinary",
     "latin": "℣. Qui sedes ad déxteram Patris.",
-    "chinese": "坐在圣父之右者。",
+    "chinese": "你坐在圣父右边，",
     "type": "verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -982,7 +982,7 @@
   {
     "id": "responsory.proper.adv",
     "latin": "℣. Qui ventúrus es in mundum.",
-    "chinese": "即将来临于世者。",
+    "chinese": "你将要来到世上，",
     "type": "verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -996,7 +996,7 @@
   {
     "id": "responsory.proper.nat",
     "latin": "℣. Qui natus es de María Vírgine.",
-    "chinese": "由童贞玛利亚所生者。",
+    "chinese": "你由童贞玛利亚所生，",
     "type": "verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -1010,7 +1010,7 @@
   {
     "id": "responsory.proper.epi",
     "latin": "℣. Qui apparuísti hódie.",
-    "chinese": "今日显现者。",
+    "chinese": "你今日显现，",
     "type": "verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -1024,7 +1024,7 @@
   {
     "id": "responsory.proper.pasch",
     "latin": "℣. Qui surrexísti a mórtuis.",
-    "chinese": "从死者中复活者。",
+    "chinese": "你从死者中复活，",
     "type": "verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -1038,7 +1038,7 @@
   {
     "id": "responsory.proper.asc",
     "latin": "℣. Qui scandis super sídera.",
-    "chinese": "升于星辰之上者。",
+    "chinese": "你升到星辰之上，",
     "type": "verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -1052,7 +1052,7 @@
   {
     "id": "responsory.proper.pent",
     "latin": "℣. Qui sedes ad déxteram Patris.",
-    "chinese": "坐在圣父之右者。",
+    "chinese": "你坐在圣父右边，",
     "type": "verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -1066,7 +1066,7 @@
   {
     "id": "responsory.proper.corp",
     "latin": "℣. Qui natus est de María Vírgine.",
-    "chinese": "由童贞玛利亚所生者。",
+    "chinese": "他由童贞玛利亚所生，",
     "type": "verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -1080,7 +1080,7 @@
   {
     "id": "responsory.proper.heart",
     "latin": "℣. Qui corde fundis grátiam.",
-    "chinese": "从圣心倾注恩宠者。",
+    "chinese": "你从圣心倾注恩宠，",
     "type": "verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -1122,7 +1122,7 @@
   {
     "id": "martyrology.pretiosa.response",
     "latin": "℟. Mors Sanctórum eius.",
-    "chinese": "是祂圣徒们的死亡。",
+    "chinese": "是他圣徒们的死亡。",
     "type": "response",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -1332,7 +1332,7 @@
   {
     "id": "chapter.respice.response",
     "latin": "℟. Et sit splendor Dómini Dei nostri super nos, et ópera mánuum nostrárum dírige super nos, et opus mánuum nostrárum dírige.",
-    "chinese": "愿上主、我们的天主，以他的光辉照临我们；求你促使我们双手所作的工作顺利成功，求你促使我们双手所作的工作顺利成功。",
+    "chinese": "愿上主、我们的天主的荣光临于我们；求你使我们手中的工作在我们身上成功，求你使我们手中的事业成功。",
     "type": "response",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -1374,7 +1374,7 @@
   {
     "id": "chapter.dirigere",
     "latin": "Dirígere et sanctificáre, régere et gubernáre dignáre, Dómine Deus, Rex cæli et terræ, hódie corda et córpora nostra, sensus, sermónes et actus nostros in lege tua, et in opéribus mandatórum tuórum: ut hic et in ætérnum, te auxiliánte, salvi et líberi esse mereámur, Salvátor mundi: qui vivis et regnas in sǽcula sæculórum. Amen.",
-    "chinese": "上主天主、天地的君王、世界的救主，求你垂允，今天引导并圣化、统御并治理我们的心灵和身体、感官、言语和行为，使这一切遵循你的法律，实行你的诫命；赖你的助佑，使我们今世及永世堪当得救，获享自由。你永生永王，世世无穷。阿们。",
+    "chinese": "上主天主，天地的君王，世界的救主，求你垂允，今天引导并圣化、统御并治理我们的心灵和身体、感官、言语和行为，使这一切遵循你的法律，实行你的诫命；愿我们在今世与永世，蒙你的助佑，堪当得救，获享自由。你永生永王，世世无穷。阿们。",
     "type": "prayer",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -1458,7 +1458,7 @@
   {
     "id": "ending.qui-fecit",
     "latin": "℟. Qui fecit cælum et terram.",
-    "chinese": "因他创造了天地。",
+    "chinese": "他创造了天地。",
     "type": "response",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -1472,7 +1472,7 @@
   {
     "id": "ending.benedicite",
     "latin": "℣. Benedicite.",
-    "chinese": "请［降福我们］。",
+    "chinese": "请降福我们。",
     "type": "verse",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -1486,7 +1486,7 @@
   {
     "id": "ending.deus",
     "latin": "℟. Deus.",
-    "chinese": "［愿］天主［降福我们］。",
+    "chinese": "愿天主降福我们。",
     "type": "response",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",
@@ -1500,7 +1500,7 @@
   {
     "id": "ending.dominus-nos",
     "latin": "Dóminus nos benedícat, et ab omni malo deféndat, et ad vitam perdúcat ætérnam.",
-    "chinese": "愿上主降福我们，保护我们免于一切凶恶，引领我们到达永生。阿们。",
+    "chinese": "愿上主降福我们，保护我们免于一切凶恶，引领我们到达永生。",
     "type": "prayer",
     "usage": "/martyrology/ Prima mode",
     "latinSourceFile": "Divinum Officium Latin Prima/Psalterium data",

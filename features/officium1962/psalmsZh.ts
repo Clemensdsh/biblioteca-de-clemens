@@ -105,14 +105,20 @@ export function lookupCanticleLine(data: PsalmsZhData | undefined, line: string)
 export interface ZhSegment {
   text: string
   changed: boolean
+  /** 礼仪提示（对应拉丁行里的红色斜体，如“（捶胸）”）；中文里写作 `{（捶胸）}` */
+  rubric?: boolean
 }
 
-/** 把含 `**粗体**` 的中文切成片段，供模板逐段渲染（不使用 v-html）。 */
+/** 把含 `**粗体**` 与 `{礼仪提示}` 的中文切成片段，供模板逐段渲染（不使用 v-html）。 */
 export function splitZhSegments(text: string): ZhSegment[] {
   const out: ZhSegment[] = []
   text.split('**').forEach((part, index) => {
-    if (part)
-      out.push({ text: part, changed: index % 2 === 1 })
+    if (!part)
+      return
+    part.split(/\{([^}]*)\}/).forEach((piece, i) => {
+      if (piece)
+        out.push(i % 2 === 1 ? { text: piece, changed: false, rubric: true } : { text: piece, changed: index % 2 === 1 })
+    })
   })
   return out
 }

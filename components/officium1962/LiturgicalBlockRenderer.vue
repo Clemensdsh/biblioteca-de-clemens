@@ -155,9 +155,10 @@ const props = defineProps<{
             <template v-else>{{ segment.text }}</template>
           </template>
         </p>
-        <p v-if="zhFor(item.raw)" class="officium1962-zh" lang="zh-CN">
+        <p v-if="zhFor(item.raw)" class="officium1962-zh" :class="{ 'is-rubric': item.rubric || isRubricBlock() }" lang="zh-CN">
           <template v-for="(segment, segmentIndex) in zhFor(item.raw)!.segments" :key="segmentIndex">
-            <strong v-if="segment.changed" class="officium1962-zh-changed">{{ segment.text }}</strong>
+            <span v-if="segment.rubric" v-show="showRubrics" class="officium1962-inline-rubric">{{ segment.text }}</span>
+            <strong v-else-if="segment.changed" class="officium1962-zh-changed">{{ segment.text }}</strong>
             <template v-else>{{ segment.text }}</template>
           </template>
           <template v-for="n in zhFor(item.raw)!.notes" :key="n"><sup class="officium1962-zh-mark"><a :href="`#${block.id}-zhnote-${zhFor(item.raw)!.psalm}-${n}`" :aria-label="`注${shownNo(zhFor(item.raw)!.psalm, n)}：${noteText(zhFor(item.raw)!.psalm, n)}`">注{{ shownNo(zhFor(item.raw)!.psalm, n) }}</a></sup><span class="officium1962-zh-tip" role="tooltip">{{ noteText(zhFor(item.raw)!.psalm, n) }}</span></template>

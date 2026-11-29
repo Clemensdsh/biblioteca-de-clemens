@@ -5,6 +5,7 @@
 //   --draft：把未校订的也写入（仅本地预览，不要提交）
 import fs from 'node:fs'
 import path from 'node:path'
+import { ALL_FIXED_ZH, PRIMA_ENDING_ZH } from '../../features/officium1962/fixedPhrasesZh.mjs'
 import { fixedLineKey, latinLetters, psalmLineKey } from '../../features/officium1962/psalmKey.mjs'
 import { CANTICLES } from './canticles-zh.mjs'
 import { OT_CANTICLES, OT_CANTICLES_B } from './canticles-ot-zh.mjs'
@@ -39,8 +40,7 @@ const FIXED = [
   ['℣. Benedicámus Dómino.', '请赞美上主。'],
   ['℟. Deo grátias.', '感谢天主。'],
   ['℟. Amen.', '阿们。'],
-  ['Benedictio. Noctem quiétam et finem perféctum concédat nobis Dóminus omnípotens.', '愿全能的上主使我们圆满地结束这一天，恩赐我们一夜平安。'],
-  ['Misereátur nostri omnípotens Deus, et dimíssis peccátis nostris, perdúcat nos ad vitam ætérnam. Amen.', '愿全能的天主垂怜我们，赦免我们的罪，使我们得到永生。阿们。'],
+  // Noctem quiétam、Misereátur 已移到 features/officium1962/fixedPhrasesZh.mjs（与第一时辰经组件共用）
   // 圣咏 101:2（思高，站内已校订）；1962 以它作「Dómine, exáudi」对话
   ['℣. Dómine, exáudi oratiónem meam.', '上主，求你允我的祈求，'],
   ['℟. Et clamor meus ad te véniat.', '愿我的呼声上达于你。'],
@@ -61,7 +61,7 @@ const FIXED = [
     '因你的圣子、我们的主耶稣基督，他和你及圣神，是唯一天主，永生永王。'],
   // 晨经结语：时辰礼仪「愿全能的天主降福我们…」＋用户指定的 Fidélium ánimæ 译文
   ['Benedictio. Dóminus nos benedícat, ✠ et ab omni malo deféndat, et ad vitam perdúcat ætérnam. Et fidélium ánimæ per misericórdiam Dei requiéscant in pace.',
-    '愿全能的天主降福我们，保护我们免于灾祸，引领我们到达永生。凡诸信者灵魂，赖天主仁慈，息止安所。'],
+    PRIMA_ENDING_ZH.dominusNos + PRIMA_ENDING_ZH.fidelium],
   // 圣母经《Salve, Regína》：时辰礼仪译文按拉丁行拆开（行序与原译文略有调整）
   ['Salve, Regína, mater misericórdiæ;', '母后万福！仁慈的母亲；'],
   ['vita, dulcédo et spes nóstra, salve.', '我们的生命，我们的甘饴，我们的希望。'],
@@ -279,6 +279,14 @@ for (let n = 1; n <= 150; n++) {
 
 const fixed = {}
 for (const [la, zh] of FIXED) fixed[fixedLineKey(la)] = zh
+// 与第一时辰经组件共用的固定小句与祝福词（features/officium1962/fixedPhrasesZh.mjs）：无注释者按固定句，有注释者按颂歌行（显示「注N」）
+const extraCanticles = []
+for (const [la, zh, note] of ALL_FIXED_ZH) {
+  const k = fixedLineKey(la)
+  if (note) extraCanticles.push([la, zh, note])
+  else if (fixed[k] && fixed[k] !== zh) errors.push('固定句键重复且中文不同：' + la)
+  else fixed[k] = zh
+}
 
 // 赞美天主/赞主曲/谢主曲/西默盎：逐行中文，改动处带注释（注释存 canticleNotes，与圣咏注释同样显示）
 const canticles = {}
@@ -333,6 +341,12 @@ let readingCount = 0
   }
 }
 console.log(`圣经读经中文 ${readingCount} 行`)
+// 共用固定句里带注释的条目放在最后并入，避免打乱已有注释编号
+for (const [la, zh, note] of extraCanticles) {
+  const k = fixedLineKey(la)
+  if (canticles[k]) { if (canticles[k].z !== zh) errors.push('颂歌行键重复且中文不同：' + la); continue }
+  canticles[k] = { z: zh, n: [].concat(note).map((x) => canticleNotes.push(x)) }
+}
 
 const corpus = readCorpusPsalmLines()
 let covered = 0

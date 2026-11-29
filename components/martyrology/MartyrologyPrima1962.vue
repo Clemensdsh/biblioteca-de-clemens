@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import type { MartyrologyDay } from '../../features/martyrology/parser'
+import { fixedZh } from '../../features/officium1962/fixedPhrasesZh.mjs'
 import type { BilingualLiturgicalBlock as BilingualLiturgicalBlockData, Prima1962Resolution } from '../../features/prima1962/types'
 import BilingualLiturgicalBlock from './BilingualLiturgicalBlock.vue'
 import BilingualPsalm from './BilingualPsalm.vue'
@@ -92,9 +93,7 @@ const triduumOratioBlocks = computed(() => {
   const christusLatin = isHolyThursday
     ? '℣. Christus factus est pro nobis obédiens usque ad mortem.'
     : '℣. Christus factus est pro nobis obédiens usque ad mortem, mortem autem crucis.'
-  const christusChinese = isHolyThursday
-    ? '领：基督为了我们，服从至死。'
-    : '领：基督为了我们，服从至死，且死在十字架上。'
+  const christusChinese = '领：' + (fixedZh(christusLatin.replace('℣. ', '')) || '')
   return [
     block('triduum.christus-factus', 'verse', christusLatin, christusChinese),
     block('triduum.pater-rubric', 'notice', 'Pater noster dicitur secreto.', '天主经默念。'),
@@ -235,7 +234,7 @@ const triduumOratioBlocks = computed(() => {
         :omitted="omitted || resolution.martyrologyOmitted"
         :target-key="targetKey"
       />
-      <BilingualLiturgicalBlock :block="block('martyrology.et-alibi', 'verse', '℣. Et álibi aliórum plurimórum sanctórum Mártyrum et Confessórum, atque sanctárum Vírginum.', '在其他地方，还有许多圣殉道者、精修者及圣童贞女。')" :bilingual="bilingual" />
+      <BilingualLiturgicalBlock :block="block('martyrology.et-alibi', 'verse', '℣. Et álibi aliórum plurimórum sanctórum Mártyrum et Confessórum, atque sanctárum Vírginum.', fixedZh('℣. Et álibi aliórum plurimórum sanctórum Mártyrum et Confessórum, atque sanctárum Vírginum.') || '')" :bilingual="bilingual" />
       <BilingualLiturgicalBlock :block="block('martyrology.deo-gratias', 'response', '℟. Deo grátias.', '感谢天主。')" :bilingual="bilingual" />
       <span id="pretiosa" class="hidden-anchor" />
       <BilingualLiturgicalBlock
@@ -284,13 +283,13 @@ const triduumOratioBlocks = computed(() => {
       </label>
       <BilingualLiturgicalBlock
         :block="hasPriestPresiding
-          ? block('lectio.iube-domne', 'verse', 'Iube, domne, benedícere.', '请神父祝福。')
-          : block('lectio.iube-domine', 'verse', 'Iube, Dómine, benedícere.', '上主，求你降福。')"
+          ? block('lectio.iube-domne', 'verse', 'Iube, domne, benedícere.', fixedZh('℣. Jube, domne, benedícere.') || '')
+          : block('lectio.iube-domine', 'verse', 'Iube, Dómine, benedícere.', fixedZh('℣. Jube, Dómine, benedícere.') || '')"
         :bilingual="bilingual"
       />
 
       <h3>降福 / Benedictio</h3>
-      <BilingualLiturgicalBlock :block="block('lectio.benedictio', 'prayer', 'Dies et actus nostros in sua pace dispónat Dóminus omnípotens. Amen.', '愿全能的上主安排我们的时日和行为，使之安处于他的平安中。阿们。')" :bilingual="bilingual" />
+      <BilingualLiturgicalBlock :block="block('lectio.benedictio', 'prayer', 'Dies et actus nostros in sua pace dispónat Dóminus omnípotens. Amen.', fixedZh('Benedictio. Dies et actus nostros in sua pace dispónat Dóminus omnípotens.') + '阿们。')" :bilingual="bilingual" />
 
       <p class="inline-help">2 Thess 3:5</p>
       <BilingualLiturgicalBlock :block="resolution.lectioBrevis" :bilingual="bilingual" />
