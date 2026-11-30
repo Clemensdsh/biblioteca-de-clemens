@@ -16,7 +16,7 @@ const ZH: Record<string, string> = {
   'Deinde dicitur una ex sequentibus antiphonis finalibus ad B. Mariam Virginem.': '随后念下列圣母终祷对经之一。',
   // Office of Readings
   'In celebratione protracta vigiliæ dominicalis et sollemnitatum, ante hymnum Te Deum dicuntur cantica et legitur Evangelium, sicut in Appendice indicatur.': '在延长举行的主日及节日守夜祷中，于《赞主诗》之前，按附录所示，念诵圣歌并宣读福音。',
-  'Si Officium lectionis dicitur immediate ante aliam Horam, tunc initio prædicti Officii præponi potest hymnus huic Horæ congruus; in fine vero omittuntur oratio et acclamatio, atque initio sequentis Horæ omittitur versus introductorius cum Gloria Patri etc.': '若诵读日课紧接在另一时辰之前举行，可在该日课开始时先唱与那一时辰相合的赞美诗；结尾则省略祷词和欢呼词，而下一时辰开始时省略起首句及《光荣经》等。',
+  'Si Officium lectionis dicitur immediate ante aliam Horam, tunc initio prædicti Officii præponi potest hymnus huic Horæ congruus; in fine vero omittuntur oratio et acclamatio, atque initio sequentis Horæ omittitur versus introductorius cum Gloria Patri etc.': '若诵读日课紧接在另一时辰之前举行，可在该日课开始时先唱与那一时辰相合的赞美诗；结尾则省略祷词和欢呼词，而下一时辰开始时省略起首句及圣三光荣颂等。',
   'Hoc Officium absolute incipit a lectionibus.': '此日课径直从读经开始。',
   'Hæc ultima pars hymni ad libitum omitti potest.': '这篇赞美诗的最后部分可随意省略。',
   // Invitatory
@@ -28,7 +28,7 @@ const ZH: Record<string, string> = {
   'Quando sequens psalmus adhibitus est ad Invitatorium, loco eius dicitur psalmus 94 (95).': '若下面的圣咏已用于序经，则改念圣咏94（95）。',
   'Psalmum de psalterio uti (psalmum 23 [24], 66 [67], vel 99 [100]).': '用圣咏集中的圣咏（圣咏23〔24〕、66〔67〕或99〔100〕）。',
   // psalmody and canticles
-  'In fine huius cantici non dicitur Glória Patri.': '此圣歌结尾不念《光荣经》。',
+  'In fine huius cantici non dicitur Glória Patri.': '此圣歌结尾不念圣三光荣颂。',
   'Sequens canticum dicitur cum Allelúia, prouti hic notatur, quando cum cantu profertur; in recitatione vero sufficit ut Allelúia dicatur in initio et fine uniuscuiusque strophæ.': '下面的圣歌若配乐歌唱，则按此处所示加唱「阿肋路亚」；若是诵念，则只需在每一节的开头和结尾念「阿肋路亚」。',
   '¶ Hæc ultima pars psalmi ad libitum dici potest.': '¶ 这篇圣咏的最后部分可随意念诵。',
   'Loco responsorii dicitur:': '代替答唱，念：',

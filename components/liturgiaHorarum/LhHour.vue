@@ -24,6 +24,17 @@ function named(text: string, latin: string) {
   return nameSaint(text, props.saintName, latin)
 }
 
+const PASCHAL_TAIL = /[。.]?\s*[（(]复[：:]\s*阿肋路亚[。.]?[）)]/g
+
+/** the Chinese text of a row as shown: no 主祭/信友/全体 speaker labels in the penitential act (taken from the Mass text); the "（复：阿肋路亚）" tail of an antiphon becomes "，阿肋路亚。" where the Latin of this version of the hour has its allelúia (Eastertide), and is dropped elsewhere */
+function zhBody(row: ZhRow) {
+  let text = named(row.zh![1], row.la)
+  if (row.zh![2]?.startsWith('弥撒忏悔词'))
+    text = text.split('\n').map(line => line.replace(/^(?:主祭|信友|全体|众|会众)[：:]\s*/, '')).join('\n')
+  const alleluias = (row.la.normalize('NFD').replace(/[̀-ͯ]/g, '').match(/allelu?ia/gi) ?? []).length
+  const tail = alleluias ? `，${Array(Math.min(alleluias, 3)).fill('阿肋路亚').join('，')}。` : '。'
+  return text.replace(PASCHAL_TAIL, tail).replace(/[ \t]+$/gm, '')
+}
 const version = ref(0)
 const picked = reactive<Record<string, number>>({})
 const parts = computed(() => props.hour.versions[version.value].parts)
@@ -181,7 +192,7 @@ function noteBefore(block: string, n: number) {
               <div v-else-if="row.zh" class="lh-zh-item" :class="{ 'lh-zh-bio': isBioRow(row.la) }">
                 <p v-if="noteBefore(blockId(part), n)" class="lh-zh-note">〔{{ noteBefore(blockId(part), n) }}〕</p>
                 <p v-for="(text, k) in rubricOf(row)?.before" :key="`rb${k}`" class="lh-zh-rubric">{{ text }}</p>
-                <p v-for="(line, lineNo) in formatZh(row.key ?? '', named(row.zh[1], row.la), row.la)" :key="lineNo" :class="line.cls === 'label' ? 'lh-zh-body' : `lh-zh-${line.cls}`"><template v-if="line.cls === 'label'"><span class="lh-zh-label">{{ line.text }}</span><span>{{ line.content }}</span></template><template v-else>{{ line.text }}</template></p>
+                <p v-for="(line, lineNo) in formatZh(row.key ?? '', zhBody(row), row.la)" :key="lineNo" :class="line.cls === 'label' ? 'lh-zh-body' : `lh-zh-${line.cls}`"><template v-if="line.cls === 'label'"><span class="lh-zh-label">{{ line.text }}</span><span>{{ line.content }}</span></template><template v-else>{{ line.text }}</template></p>
                 <p v-for="(text, k) in rubricOf(row)?.after" :key="`ra${k}`" class="lh-zh-rubric">{{ text }}</p>
               </div>
             </div>
@@ -344,6 +355,8 @@ function noteBefore(block: string, n: number) {
 
 .lh-text :deep(.red),
 .lh-text :deep(.redsmall),
+.lh-text :deep(.rubric),
+.lh-text :deep(.rubric-always-display),
 .lh-text :deep(.section-title),
 .lh-text :deep(.psalm-name),
 .lh-text :deep(.bibleref),
@@ -355,14 +368,23 @@ function noteBefore(block: string, n: number) {
 }
 
 .lh-text :deep(.redsmall),
+.lh-text :deep(.rubric),
+.lh-text :deep(.rubric-always-display),
 .lh-text :deep(.small),
 .lh-text :deep(.note) {
   font-size: 0.85em;
 }
 
 .lh-text :deep(.redsmall),
+.lh-text :deep(.rubric),
+.lh-text :deep(.rubric-always-display),
 .lh-text :deep(.red) {
   font-style: italic;
+}
+
+.lh-text :deep(.rubric .normal),
+.lh-text :deep(.rubric-always-display .normal) {
+  font-style: normal;
 }
 
 .lh-text :deep(.note) {

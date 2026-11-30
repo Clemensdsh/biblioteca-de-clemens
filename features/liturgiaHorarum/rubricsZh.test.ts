@@ -16,7 +16,7 @@ describe('rubricsZh', () => {
     expect(before?.after).toEqual([])
     const after = rubricsZh('<div class="psalm"><p class="verse">Benedíctus&nbsp;*</p><p class="rubric">In fine huius cantici non dicitur <span class="normal">Glória</span> Patri.</p></div>')
     expect(after?.before).toEqual([])
-    expect(after?.after).toEqual(['此圣歌结尾不念《光荣经》。'])
+    expect(after?.after).toEqual(['此圣歌结尾不念圣三光荣颂。'])
   })
 
   it('leaves a row without a listed rubric alone', () => {

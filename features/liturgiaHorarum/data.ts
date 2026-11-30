@@ -46,7 +46,8 @@ export interface Celebration {
     code: string
     name_la: string
     name_zh: string
-    versions: Array<{ label: string, parts: Part[] }>
+    /** tag: what the version is, from its label (scripts/liturgia-horarum/version-tags.mjs): default, feria:all|hymn|reading|preces|gospel-ant|inv-ant (a memorial's parts from the weekday instead of the common), alt:<kind> (unrelated alternatives) */
+    versions: Array<{ label: string, tag?: string, parts: Part[] }>
   }>
 }
 
