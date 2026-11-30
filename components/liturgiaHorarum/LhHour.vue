@@ -135,6 +135,11 @@ function rubricOf(row: ZhRow): RowRubrics | null {
   return row.zh && row.zh[0] !== 'm' ? rubrics : null
 }
 
+/** a hymn whose Chinese did not correspond to this Latin hymn was removed from the data (scripts/liturgia-horarum/repair-hymns.mjs) */
+function hymnWithoutChinese(row: ZhRow) {
+  return !row.zh && row.la.includes('<div class="hymn"')
+}
+
 function note(zh: ZhText | null) {
   if (!zh) return ''
   if (zh[0] === 'm') return '中文本此处所配为另一篇圣咏，不予显示'
@@ -202,11 +207,12 @@ function noteBefore(block: string, n: number) {
               </div>
             </div>
           </template>
-          <div v-else-if="display === 'parallel' || row.zh || row.key === '@title' || rubricOf(row)" :class="[display === 'parallel' ? 'lh-parallel' : '', { 'lh-title-row': row.key === '@title' }]">
+          <div v-else-if="display === 'parallel' || row.zh || row.key === '@title' || rubricOf(row) || hymnWithoutChinese(row)" :class="[display === 'parallel' ? 'lh-parallel' : '', { 'lh-title-row': row.key === '@title' }]">
             <div v-if="display === 'parallel'" class="lh-text" lang="la" v-html="row.la" />
             <div class="lh-zh-column">
               <p v-if="row.key === '@title' && 'title' in part" class="lh-zh-title">{{ chineseTitle(part.title, blockId(part)) }}</p>
               <p v-else-if="row.zh && row.zh[0] === 'm'" class="lh-zh-note">〔{{ note(row.zh) }}〕</p>
+              <p v-else-if="hymnWithoutChinese(row)" class="lh-zh-note">〔此处暂无与拉丁文对应的中文赞美诗〕</p>
               <template v-else-if="!row.zh && rubricOf(row)">
                 <p v-for="(text, k) in rubricOf(row)!.before" :key="k" class="lh-zh-rubric">{{ text }}</p>
               </template>
