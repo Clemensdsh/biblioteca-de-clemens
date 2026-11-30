@@ -435,6 +435,11 @@ function noteBefore(block: string, n: number) {
   color: var(--va-c-text-light);
 }
 
+/* the engine's internal assembly warning (装配状态：needs_review …) sits in a few blocks; not for the reader */
+.lh-text :deep(.warn) {
+  display: none;
+}
+
 .lh-text :deep(.section-title) {
   margin: 1.8rem 0 0.5rem;
   color: var(--lh-heading);
