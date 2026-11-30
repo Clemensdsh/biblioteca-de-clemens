@@ -10,9 +10,10 @@
 //   3. one Chinese hymn paired with several different Latin hymns of a common (the Chinese book has fewer
 //      hymns than the Latin): at most one of them is its translation.
 // Repair: (1) cut after the hymn's Amen; (2) take the segment that belongs to this Latin hymn (SEGMENT);
-// (3) of the Latin hymns sharing one Chinese text keep it only for those in KEEP (checked by hand against
-// the Latin: see progress.md); the rest get null, so 《每日颂祷》 OCR text (ocr-commons) fills in where it has
-// one, and the page says there is no Chinese hymn otherwise.
+// (3) of the Latin hymns sharing one Chinese text, those in KEEP (checked by hand against the Latin: see
+// progress.md) keep it as a translation (kind 't'); for the rest it is the Chinese book's own hymn at that place,
+// so it is marked kind 's' and the page shows it with the note 文本不对应 (DECISIONS.md 2026-11-04 of the zh
+// project: Latin and Chinese each keep their own text; nothing is hidden).
 //
 // Rows with a hand fix (zh-hand-fixes.json) are left alone. Writes artifacts/scratch/hymn-nulled.tsv (the rows
 // that lost their Chinese) for review.
@@ -109,7 +110,7 @@ for (const ver of VERSIONS) {
   }
   // one Chinese text under several Latin hymns
   const groups = new Map()
-  const keyOf = item => item.text.split('\n').slice(0, 4).join('')
+  const keyOf = item => item.text.split('\n').slice(0, 4).join('').replace(/[^\u3400-\u9fff]/g, '')
   for (const item of items) {
     if (!groups.has(keyOf(item)))
       groups.set(keyOf(item), new Set())
@@ -118,7 +119,8 @@ for (const ver of VERSIONS) {
   for (const item of items) {
     const shared = groups.get(keyOf(item)).size > 1
     if (shared && !KEEP.has(item.inc)) {
-      ;((fixes[item.id] ??= {})[item.i] ??= {})[ver] = null
+      // the Chinese book's own hymn at this place: shown beside the Latin with the note 文本不对应 (kind 's')
+      ;((fixes[item.id] ??= {})[item.i] ??= {})[ver] = [item.z[0] === 't' ? 's' : item.z[0], item.text, ...item.z.slice(2)]
       stats.nulled++
       report.push(`${ver}\t${item.id.slice(0, 8)}:${item.i}\t${item.inc}\t${item.title}\t${item.text.split('\n').slice(0, 2).join('')}`)
       continue
