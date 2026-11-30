@@ -34,7 +34,7 @@ const KEEP = new Set([
   'te saeculorum principem', 'antra deserti teneris', 'hic est dies',
 ])
 /** which of the Chinese segments (alternative hymns) is the translation of this Latin hymn; default 0 */
-const SEGMENT = { 'laetare caelum desuper': 1 }
+const SEGMENT = { 'laetare caelum desuper': 1, 'o sempiternae curiae': 1 }
 
 const words = la => la.replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/g, ' ').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
   .replace(/[æǽ]/g, 'ae').replace(/œ/g, 'oe').replace(/[^a-z ]+/g, ' ').trim().split(/\s+/)

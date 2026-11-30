@@ -1,29 +1,5 @@
 {
-  "_comment": "Hand-made entries merged into zh/fixes.json by repair-zh-pairing.mjs ({ blockId: { row: { hkdlc, wanyou } } }). 11/24 martyrs' hymn: both versions emptied so the OCR of 《每日颂祷》 is used. 0d494ef6c1b3f1f6 row 1 (apostles common, Office of Readings hymn O sempitérnæ cúriæ): the books print a Matthew hymn plus an adapted alternative joined by \"或\"; replaced by a literal translation of the Latin (both versions).",
-  "8f7091f38f648033": {
-    "1": {
-      "hkdlc": null,
-      "wanyou": null
-    }
-  },
-  "87af426b2d6ce779": {
-    "1": {
-      "hkdlc": null,
-      "wanyou": null
-    }
-  },
-  "0d494ef6c1b3f1f6": {
-    "1": {
-      "hkdlc": [
-        "t",
-        "啊，永恒朝廷的\n至高君王的诸位君侯，\n耶稣亲自教导了你们，\n并把你们作为宗徒赐给世界。\n天上的耶路撒冷，\n以羔羊为其明灯，\n拥有你们这些闪耀的宝石，\n这些光辉的根基。\n基督的净配教会\n如今也欢欣地颂扬你们，\n是你们的言语唤醒了她，\n是你们的鲜血祝圣了她。\n当世代终结，\n救赎者坐下审判时，\n你们将以何等荣耀同坐，\n你们是崇高荣光的议席！\n愿你们的祈求不断地\n扶助并坚固我们，\n使你们所撒下的种子，\n在天上开花结出谷粒。\n荣耀永归于基督，\n是他使你们成为圣父的使者，\n并以圣神的慈爱威能\n充满了你们。阿们。",
-        "本站据拉丁文直译"
-      ],
-      "wanyou": [
-        "t",
-        "啊，永恒朝廷的\n至高君王的诸位君侯，\n耶稣亲自教导了你们，\n并把你们作为宗徒赐给世界。\n天上的耶路撒冷，\n以羔羊为其明灯，\n拥有你们这些闪耀的宝石，\n这些光辉的根基。\n基督的净配教会\n如今也欢欣地颂扬你们，\n是你们的言语唤醒了她，\n是你们的鲜血祝圣了她。\n当世代终结，\n救赎者坐下审判时，\n你们将以何等荣耀同坐，\n你们是崇高荣光的议席！\n愿你们的祈求不断地\n扶助并坚固我们，\n使你们所撒下的种子，\n在天上开花结出谷粒。\n荣耀永归于基督，\n是他使你们成为圣父的使者，\n并以圣神的慈爱威能\n充满了你们。阿们。",
-        "本站据拉丁文直译"
-      ]
-    }
-  }
+  "_comment": "Hand-made entries merged into zh/fixes.json by repair-zh-pairing.mjs ({ blockId: { row: { hkdlc, wanyou } } }). 11/24 martyrs' hymn: both versions emptied so the OCR of 《每日颂祷》 is used.",
+  "8f7091f38f648033": { "1": { "hkdlc": null, "wanyou": null } },
+  "87af426b2d6ce779": { "1": { "hkdlc": null, "wanyou": null } }
 }
