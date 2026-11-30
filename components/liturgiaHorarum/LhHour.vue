@@ -36,6 +36,17 @@ function zhBody(row: ZhRow) {
   return text.replace(PASCHAL_TAIL, tail).replace(/[ \t]+$/gm, '')
 }
 const version = ref(0)
+
+// A memorial's hour: its own parts with the common (the default) or with the weekday's (tags: version-tags.mjs),
+// told apart from the other alternatives (another invitatory psalm, hymn, …).
+const defaultIndex = computed(() => Math.max(0, props.hour.versions.findIndex(item => item.tag === 'default')))
+const feriaAll = computed(() => props.hour.versions.findIndex(item => item.tag === 'feria:all'))
+const feriaParts = computed(() => props.hour.versions.flatMap((item, index) => item.tag?.startsWith('feria:') && item.tag !== 'feria:all' ? [{ label: item.label.replace(/^纪念日：/, ''), index }] : []))
+const hasSource = computed(() => feriaAll.value >= 0)
+const alternatives = computed(() => props.hour.versions.flatMap((item, index) => hasSource.value ? (item.tag?.startsWith('alt:') ? [{ label: item.label, index }] : []) : [{ label: item.label, index }]))
+const showSelect = computed(() => hasSource.value ? alternatives.value.length > 0 : props.hour.versions.length > 1)
+const feriaPartValue = computed(() => feriaParts.value.some(p => p.index === version.value) ? version.value : -1)
+const alternativeValue = computed(() => alternatives.value.some(p => p.index === version.value) ? version.value : defaultIndex.value)
 const picked = reactive<Record<string, number>>({})
 const parts = computed(() => props.hour.versions[version.value].parts)
 const postures = computed(() => postureMarks(props.hour.code, parts.value))
@@ -145,10 +156,20 @@ function noteBefore(block: string, n: number) {
 
 <template>
   <div class="lh-hour" :class="`is-${display}`" :lang="display === 'latin' ? 'la' : 'zh-Hans'">
-    <label v-if="hour.versions.length > 1" class="lh-choice no-print" lang="zh-CN">
-      <span>本时辰可选</span>
-      <select v-model.number="version">
-        <option v-for="(item, index) in hour.versions" :key="index" :value="index">{{ item.label }}</option>
+    <div v-if="hasSource" class="lh-choice no-print" lang="zh-CN">
+      <span>可选部分取自</span>
+      <button type="button" class="lh-source" :class="{ 'is-on': version === defaultIndex }" @click="version = defaultIndex">通用部分</button>
+      <button type="button" class="lh-source" :class="{ 'is-on': version === feriaAll }" @click="version = feriaAll">平日部分</button>
+      <select v-if="feriaParts.length" :value="feriaPartValue" @change="version = Number(($event.target as HTMLSelectElement).value) >= 0 ? Number(($event.target as HTMLSelectElement).value) : defaultIndex">
+        <option :value="-1">仅个别部分取自平日…</option>
+        <option v-for="item in feriaParts" :key="item.index" :value="item.index">{{ item.label }}</option>
+      </select>
+    </div>
+    <label v-if="showSelect" class="lh-choice no-print" lang="zh-CN">
+      <span>{{ hasSource ? '其他可选' : '本时辰可选' }}</span>
+      <select :value="hasSource ? alternativeValue : version" @change="version = Number(($event.target as HTMLSelectElement).value)">
+        <option v-if="hasSource" :value="defaultIndex">不改用</option>
+        <option v-for="item in alternatives" :key="item.index" :value="item.index">{{ item.label }}</option>
       </select>
     </label>
 
@@ -246,6 +267,23 @@ function noteBefore(block: string, n: number) {
   background: var(--va-c-bg);
   color: var(--va-c-text);
   font: inherit;
+}
+
+.lh-source {
+  min-height: 2.1rem;
+  padding: 0 0.8rem;
+  border: 1px solid var(--va-c-divider);
+  border-radius: 4px;
+  background: var(--va-c-bg);
+  color: var(--va-c-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.lh-source.is-on {
+  border-color: var(--lh-red);
+  background: color-mix(in srgb, var(--lh-red) 12%, var(--va-c-bg));
+  color: var(--lh-red);
 }
 
 .lh-text {
