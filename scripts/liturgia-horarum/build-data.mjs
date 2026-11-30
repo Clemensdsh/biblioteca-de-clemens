@@ -19,6 +19,7 @@ import { createHash } from 'node:crypto'
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { chunkCommon, orderByUse } from './common-chunks.mjs'
+import { tagCelebration } from './version-tags.mjs'
 
 const COMMON_TITLES = 3
 const OUT = 'public/data/liturgia-horarum'
@@ -134,7 +135,7 @@ const zhBlocks = new Map(zhVersions.map(([name, texts]) => [name, new Map([...ro
 
 for (const [key, entry] of titles) {
   for (const [celId, cel] of entry.cels)
-    write(`cels/${celId}.json`, cel)
+    write(`cels/${celId}.json`, tagCelebration(cel))
   write(`titles/${key}.json`, {
     title: entry.title,
     blocks: Object.fromEntries([...entry.blocks].filter(id => !common.has(id)).map(id => [id, blocks.get(id)])),

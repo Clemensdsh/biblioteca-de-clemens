@@ -10,8 +10,7 @@
 //                                  preces, gospel-ant, inv-ant); the other parts stay as in 'default'
 //      'alt:<kind>'                an unrelated alternative (inv-psalm, inv-ant, hymn, pater, litany-short, litany-alt,
 //                                  closing, daytime-psalter, sunday-compline, psalter, responsory)
-// Keep this file the single source of the label → tag table (build-data.mjs regenerates the cels without tags;
-// run this after it).
+// This file is the single source of the label → tag table; build-data.mjs tags the cels it writes (the file name,\n// a hash of the untagged celebration, does not change by tagging).
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -42,6 +41,22 @@ const RULES = [
 
 export function versionTag(label) {
   return RULES.find(([re]) => re.test(label))?.[1] ?? null
+}
+
+/** the celebration with a 	ag on each version; throws on a label that has none */
+export function tagCelebration(cel) {
+  return {
+    ...cel,
+    hours: cel.hours.map(hour => ({
+      ...hour,
+      versions: hour.versions.map(({ label, parts, ...rest }) => {
+        const tag = versionTag(label)
+        if (!tag)
+          throw new Error(`no tag for the version label: ${label}`)
+        return { label, parts, ...rest, tag }
+      }),
+    })),
+  }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
