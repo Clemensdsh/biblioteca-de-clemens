@@ -41,6 +41,8 @@ let sequence = 0
 let chineseSequence = 0
 
 const hourIndex = computed(() => HOURS.findIndex(item => item.slug === hour.value))
+const prevHour = computed(() => HOURS[hourIndex.value - 1])
+const nextHour = computed(() => HOURS[hourIndex.value + 1])
 const atFirst = computed(() => !manifest.value || date.value <= manifest.value.from)
 const atLast = computed(() => !manifest.value || date.value >= manifest.value.to)
 const current = computed(() => day.value?.celebrations[celebration.value])
@@ -341,6 +343,33 @@ function selectCelebration(event: Event) {
       <LhHour :key="`${day.date}-${celebration}-${hour}`" :hour="currentHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :show-posture="showPosture" :saint-name="saintName" :show-bio="bioHours.has(currentHour.code)" />
     </article>
 
+    <nav v-if="day && current && currentHour && !loading" class="lh-bottom-nav no-print" aria-label="底部时辰切换">
+      <button
+        class="lh-bottom-btn is-prev"
+        type="button"
+        :disabled="!prevHour || loading"
+        @click="moveHour(-1)"
+      >
+        <span class="i-ri-arrow-left-line" aria-hidden="true" />
+        <span class="lh-bottom-btn-text">
+          <small>上一时辰</small>
+          <strong>{{ prevHour ? `${prevHour.la}${display !== 'latin' ? ` · ${prevHour.zh}` : ''}` : '已是首个时辰' }}</strong>
+        </span>
+      </button>
+      <button
+        class="lh-bottom-btn is-next"
+        type="button"
+        :disabled="!nextHour || loading"
+        @click="moveHour(1)"
+      >
+        <span class="lh-bottom-btn-text">
+          <small>下一时辰</small>
+          <strong>{{ nextHour ? `${nextHour.la}${display !== 'latin' ? ` · ${nextHour.zh}` : ''}` : '已是末个时辰' }}</strong>
+        </span>
+        <span class="i-ri-arrow-right-line" aria-hidden="true" />
+      </button>
+    </nav>
+
     <aside class="lh-notes no-print" aria-labelledby="lh-help-title">
       <details>
         <summary id="lh-help-title">来源与页面说明</summary>
@@ -398,6 +427,69 @@ function selectCelebration(event: Event) {
   border-block: 1px solid var(--va-c-divider);
   font-family: var(--va-font-sans, system-ui, sans-serif);
   font-size: 0.82rem;
+}
+
+.lh-bottom-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 2rem 0 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--va-c-divider);
+  font-family: var(--va-font-sans, system-ui, sans-serif);
+}
+
+.lh-bottom-btn {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.7rem 0.95rem;
+  border: 1px solid var(--va-c-divider);
+  border-radius: 6px;
+  background: var(--va-c-bg);
+  color: var(--va-c-text);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.lh-bottom-btn.is-next {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.lh-bottom-btn:hover:not(:disabled) {
+  border-color: var(--lh-red);
+  background: color-mix(in srgb, var(--lh-red) 5%, var(--va-c-bg));
+}
+
+.lh-bottom-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.lh-bottom-btn-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.lh-bottom-btn-text small {
+  color: var(--va-c-text-light);
+  font-size: 0.74rem;
+}
+
+.lh-bottom-btn-text strong {
+  font-size: 0.88rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 34rem) {
+  .lh-bottom-nav {
+    grid-template-columns: 1fr;
+  }
 }
 
 .lh-row {

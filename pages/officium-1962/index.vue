@@ -75,6 +75,8 @@ const maximumDate = computed(() => selectedYearManifest.value?.dateRange.to || `
 const atFirstDate = computed(() => !selectedDate.value || selectedDate.value <= minimumDate.value)
 const atLastDate = computed(() => !selectedDate.value || selectedDate.value >= maximumDate.value)
 const hourIndex = computed(() => office1962HourNames.indexOf(selectedHour.value))
+const prevHour = computed<OfficeHourName | undefined>(() => office1962HourNames[hourIndex.value - 1])
+const nextHour = computed<OfficeHourName | undefined>(() => office1962HourNames[hourIndex.value + 1])
 const userMessage = computed(() => parameterError.value || (error.value ? errorMessageZh(error.value) : ''))
 const warningList = computed(() => [
   ...(loaded.value?.day.warnings || []),
@@ -249,15 +251,18 @@ function goToday() {
   navigate(localCivilDate(), selectedHour.value)
 }
 
-function selectHour(hour: OfficeHourName) {
-  if (selectedDate.value)
+function selectHour(hour: OfficeHourName, scrollTop = false) {
+  if (selectedDate.value) {
     navigate(selectedDate.value, hour)
+    if (scrollTop)
+      window.scrollTo({ top: 0 })
+  }
 }
 
-function moveHour(amount: number) {
+function moveHour(amount: number, scrollTop = false) {
   const next = hourIndex.value + amount
   if (next >= 0 && next < office1962HourNames.length)
-    selectHour(office1962HourNames[next])
+    selectHour(office1962HourNames[next], scrollTop)
 }
 
 function readPreferences() {
@@ -371,6 +376,33 @@ function persistPreference(key: string, value: string) {
         :eve-day="eveDay"
       />
 
+      <nav v-if="loaded" class="officium1962-bottom-nav no-print" aria-label="底部时辰切换">
+        <button
+          class="officium1962-bottom-btn is-prev"
+          type="button"
+          :disabled="!prevHour || loading"
+          @click="moveHour(-1, true)"
+        >
+          <span class="i-ri-arrow-left-line" aria-hidden="true" />
+          <span class="officium1962-bottom-btn-text">
+            <small>上一时辰</small>
+            <strong>{{ prevHour ? `${hourLabels[prevHour]}${showZh ? ` · ${zhCore?.hourNames?.[prevHour] ?? hourNamesZh[prevHour]}` : ''}` : '已是首个时辰' }}</strong>
+          </span>
+        </button>
+        <button
+          class="officium1962-bottom-btn is-next"
+          type="button"
+          :disabled="!nextHour || loading"
+          @click="moveHour(1, true)"
+        >
+          <span class="officium1962-bottom-btn-text">
+            <small>下一时辰</small>
+            <strong>{{ nextHour ? `${hourLabels[nextHour]}${showZh ? ` · ${zhCore?.hourNames?.[nextHour] ?? hourNamesZh[nextHour]}` : ''}` : '已是末个时辰' }}</strong>
+          </span>
+          <span class="i-ri-arrow-right-line" aria-hidden="true" />
+        </button>
+      </nav>
+
       <aside class="officium1962-notes no-print" aria-labelledby="officium-help-title">
         <details>
           <summary id="officium-help-title">来源、许可与页面说明</summary>
@@ -433,6 +465,69 @@ function persistPreference(key: string, value: string) {
   border-block: 1px solid var(--va-c-divider);
   font-family: var(--va-font-sans, system-ui, sans-serif);
   font-size: 0.82rem;
+}
+
+.officium1962-bottom-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 2rem 0 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--va-c-divider);
+  font-family: var(--va-font-sans, system-ui, sans-serif);
+}
+
+.officium1962-bottom-btn {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.7rem 0.95rem;
+  border: 1px solid var(--va-c-divider);
+  border-radius: 6px;
+  background: var(--va-c-bg);
+  color: var(--va-c-text);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.officium1962-bottom-btn.is-next {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.officium1962-bottom-btn:hover:not(:disabled) {
+  border-color: var(--officium1962-rubric);
+  background: color-mix(in srgb, var(--officium1962-rubric) 5%, var(--va-c-bg));
+}
+
+.officium1962-bottom-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.officium1962-bottom-btn-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.officium1962-bottom-btn-text small {
+  color: var(--va-c-text-light);
+  font-size: 0.74rem;
+}
+
+.officium1962-bottom-btn-text strong {
+  font-size: 0.88rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 34rem) {
+  .officium1962-bottom-nav {
+    grid-template-columns: 1fr;
+  }
 }
 
 .officium1962-date-tools,
