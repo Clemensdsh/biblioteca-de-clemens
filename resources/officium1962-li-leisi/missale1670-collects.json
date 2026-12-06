@@ -1,0 +1,632 @@
+{
+  "_doc": "从康熙九年（1670）利类思译刻《彌撒經典》（missale_1670_master_v2.json）逐条核对拉丁文义并补齐省文结句（「為爾子云云」等据同书常典原文补全）后接入 1962 罗马大日课的集祷经（Oratio / 祝文）映射表。仅补充《司鐸課典》未收的拉丁块，不覆盖原有条目。",
+  "sourceBook": "《彌撒經典》（1670）",
+  "endings": {
+    "PER_DOMINUM": "為我等主耶穌契利斯督爾子者，其偕爾、偕斯彼利多三多，為一天主，乃生乃王，世世。亞孟。",
+    "PER_EUNDEM": "為是我等主耶穌契利斯督爾子者，其偕爾、偕斯彼利多三多，為一天主，乃生乃王，世世。亞孟。",
+    "QUI_TECUM": "其偕爾、偕斯彼利多三多，為一天主，乃生乃王，世世。亞孟。",
+    "QUI_VIVIS": "爾偕天主罷德肋、偕斯彼利多三多，為一天主，乃生乃王，世世。亞孟。",
+    "PER_EUNDEM_SPIRITU": "為我等主耶穌契利斯督爾子者，其偕爾、偕是斯彼利多三多，為一天主，乃生乃王，世世。亞孟。"
+  },
+  "collects": [
+    {
+      "coreKey": "excitaqusumusdminepotntiamtuametveniutabimminntibuspeccatrum",
+      "sectionId": "adventus-dom-1",
+      "source": "《彌撒經典》（1670）·卷二·聖誕前第四主日（將臨期第一主日）",
+      "endingKey": "QUI_VIVIS",
+      "completed": false,
+      "body": "懇祈天主，迅奮爾能而來；賴爾庇蔭，得脫將來危險；賴爾救贖，得享全安。"
+    },
+    {
+      "coreKey": "excitadminecordanostraadprparndasunignitituiviasutperejusadvntum",
+      "sectionId": "adventus-dom-2",
+      "source": "《彌撒經典》（1670）·卷二·聖誕前第三主日（將臨期第二主日）",
+      "endingKey": "QUI_TECUM",
+      "completed": false,
+      "body": "望主振舉吾心，以治爾惟一子之途；賴伊降世，俾吾靈清潔奉事爾。"
+    },
+    {
+      "coreKey": "auremtuamqusumusdmineprcibusnostrisaccmmodaetmentisnostrtnebras",
+      "sectionId": "adventus-dom-3",
+      "source": "《彌撒經典》（1670）·卷二·聖誕前第二主日（將臨期第三主日）",
+      "endingKey": "QUI_VIVIS",
+      "completed": false,
+      "body": "懇求天主，俯聽吾禱，以爾降臨之寵，明照吾心之暗。"
+    },
+    {
+      "coreKey": "excitaqusumusdminepotntiamtuametvenietmagnanobisvirttesuccrre",
+      "sectionId": "adventus-dom-4",
+      "source": "《彌撒經典》（1670）·卷二·聖誕前第一主日（將臨期第四主日）",
+      "endingKey": "QUI_VIVIS",
+      "completed": true,
+      "body": "懇祈天主，迅奮爾能降臨，用大能救我等；因吾罪阻，賴爾寵祐，幸爾寬仁速施。"
+    },
+    {
+      "coreKey": "concdequsumusomnpotensdeusutnosunignitituinovapercarnemnatvitas",
+      "sectionId": "nativitas-missa-3",
+      "source": "《彌撒經典》（1670）·卷二·主聖誕·日間第三彌撒",
+      "endingKey": "PER_EUNDEM",
+      "completed": true,
+      "body": "懇祈全能天主，吾儕久在罪軛，賴爾惟一子肉身新誕，幸救脫亦。"
+    },
+    {
+      "coreKey": "danobisqusumusdmineimitriquodclimusutdiscmusetinimcosdilgere",
+      "sectionId": "nativitas-stephanus",
+      "source": "《彌撒經典》（1670）·卷二·聖斯德望首先致命者瞻禮",
+      "endingKey": "QUI_TECUM",
+      "completed": true,
+      "body": "望祈天主，俾吾攸敬即師法也，庶幾克愛吾仇；因斯誕日，敬彼為仇求主者。"
+    },
+    {
+      "coreKey": "ecclsiamtuamdminebengnusillstrautbetijonnisapstolituietevangelst",
+      "sectionId": "nativitas-ioannes",
+      "source": "《彌撒經典》（1670）·卷二·聖若望宗徒兼聖史瞻禮",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "望主慈照爾會，因受光于聖若望宗徒兼聖史之訓，迄于永遠恩錫。"
+    },
+    {
+      "coreKey": "deuscujushodirnadieprcniuminnocntesmrtyresnonloqundosedmorindo",
+      "sectionId": "nativitas-innocentes",
+      "source": "《彌撒經典》（1670）·卷二·諸聖嬰孩致命瞻禮",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "天主，今日諸嬰孩致命者，不以言而以死顯爾名；懇求爾克我等罪愆，俾不僅以言、併以行，得證爾教。"
+    },
+    {
+      "coreKey": "omnpotenssempitrnedeusdrigeactusnostrosinbeneplcitotuoutinnmine",
+      "sectionId": "nativitas-dominica-infra",
+      "source": "《彌撒經典》（1670）·卷二·聖誕後主日",
+      "endingKey": "QUI_TECUM",
+      "completed": true,
+      "body": "無始無終全能天主，指引吾行得合爾旨；賴爾惟一愛子之名，得廣于善行。"
+    },
+    {
+      "coreKey": "votaqusumusdminesupplicntisppuliclstipietteprosquereute",
+      "sectionId": "epiphania-dom-1",
+      "source": "《彌撒經典》（1670）·卷二·三王來朝後第一主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "望天主慨然應爾民伏求之願，俾知宜行之事，而所知者力行。"
+    },
+    {
+      "coreKey": "omnpotenssempitrnedeusquiclstiasimuletterrnamoderrissupplicatines",
+      "sectionId": "epiphania-dom-2",
+      "source": "《彌撒經典》（1670）·卷二·三王來朝後第二主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "無始無終、宰制乾坤天主，慨然聽受爾民伏禱，于吾時日賜爾和平。"
+    },
+    {
+      "coreKey": "omnpotenssempitrnedeusinfirmittemnostramproptius rspiceatquead",
+      "coreKeyAlt": "omnpotenssempitrnedeusinfirmittemnostramproptiusrspiceatquead",
+      "sectionId": "epiphania-dom-3",
+      "source": "《彌撒經典》（1670）·卷二·三王來朝後第三主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "無始無終全能天主，憐視吾劣弱而護祐之，望爾申德能之右手，以援吾等。"
+    },
+    {
+      "coreKey": "famliamtuamqusumusdminecontnuapiettecustdiutquinsolaspegrti",
+      "sectionId": "epiphania-dom-5",
+      "source": "《彌撒經典》（1670）·卷二·三王來朝後第五主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "望祈天主，以爾仁慈時衛爾下民，惟賴聖寵，常宥爾庇。"
+    },
+    {
+      "coreKey": "prstaqusumusomnpotensdeusutsemperrationabliameditntesqu",
+      "sectionId": "epiphania-dom-6",
+      "source": "《彌撒經典》（1670）·卷二·三王來朝後第六主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "全能天主，懇祈爾，吾儕時想合宜之事，以言以行，凡愜爾意者是行。"
+    },
+    {
+      "coreKey": "precesppulituiqusumusdmineclemnterexudiutquijustepropecc",
+      "sectionId": "septuagesima",
+      "source": "《彌撒經典》（1670）·卷二·封齋前第三主日（七旬主日）",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "望主惠然聽爾民之禱，予等為罪受苦，幸因爾名之榮，惻然救援。"
+    },
+    {
+      "coreKey": "deusquicnspicisquiaexnullanostraactineconfdimusconcdeproptius",
+      "sectionId": "sexagesima",
+      "source": "《彌撒經典》（1670）·卷二·封齋前第二主日（六旬主日）",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "天主，爾知吾行一無倚賴，憫憐我等，克拒諸逆，幸以異教者之師衛護。"
+    },
+    {
+      "coreKey": "precesnostrasqusumusdmineclemnterexudiatqueapeccatrumvnculis",
+      "sectionId": "quinquagesima",
+      "source": "《彌撒經典》（1670）·卷二·封齋前第一主日（五旬主日）",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "望主慈聽吾禱，諸罪之桎梏悉解，衛我等于諸逆。"
+    },
+    {
+      "coreKey": "deusquiecclsiamtuamnnuaquadragesimliobservatinepurficasprsta",
+      "sectionId": "quadragesima-dominica-1",
+      "source": "《彌撒經典》（1670）·卷二·封齋後第一主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "天主，周年四旬齋期精煉爾教會；祈賜爾下民，凡以節減飲食受爾錫，因善圖功行。"
+    },
+    {
+      "coreKey": "deusquicnspicisomninosvirttedesttuiintriusexterisquecustdi",
+      "sectionId": "quadragesima-dominica-2",
+      "source": "《彌撒經典》（1670）·卷二·封齋後第二主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "天主，爾視吾輩德劣，望爾內外護持，在形衛于諸逆境，在神潔于諸惡願。"
+    },
+    {
+      "coreKey": "qusumusomnpotensdeusvotahumliumrspiceatqueaddefensinemnostram",
+      "sectionId": "quadragesima-dominica-3",
+      "source": "《彌撒經典》（1670）·卷二·封齋後第三主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "全能天主，垂視微小者之願，而衛我等，伸爾威嚴之右手。"
+    },
+    {
+      "coreKey": "qusumusomnpotensdeusfamliamtuamproptiusrspiceuttelargintereg",
+      "sectionId": "dominica-passionis",
+      "source": "《彌撒經典》（1670）·卷二·受難主日（苦難主日）",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "懇祈全能天主，霽威盼視爾民；賴爾恩賜，宰制我形；賴爾保存，啟引我神。"
+    },
+    {
+      "coreKey": "prstaqusumusomnpotensdeusutquipaschliafestapergimushcta",
+      "sectionId": "pascha-dom-1",
+      "source": "《彌撒經典》（1670）·卷三·復活後第一主日（卸白衣主日）",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "懇祈全能天主，吾等已行巴斯卦瞻禮，賴爾恩賜，以美德實行是存。"
+    },
+    {
+      "coreKey": "deusquiinfliituihumilittejacntemmundumerexstifidlibustuis",
+      "sectionId": "pascha-dom-2",
+      "source": "《彌撒經典》（1670）·卷三·復活後第二主日",
+      "endingKey": "PER_EUNDEM",
+      "completed": true,
+      "body": "天主，爾因爾子之謙，援起世僵；望凡信爾者，使之永樂，以永死多險拯救伊等，俾享永遠欣樂亦。"
+    },
+    {
+      "coreKey": "deusquierrntibusutinviampossintredrejusttiverittistulumen",
+      "sectionId": "pascha-dom-3",
+      "source": "《彌撒經典》（1670）·卷三·復活後第三主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "天主，示爾真實之光，使失迷者得歸義路；望爾俾奉契利斯督聖教者，凡逆其名者是棄，凡與之相宜者是從。"
+    },
+    {
+      "coreKey": "deusquifidliummentesunusfficisvolunttisdappulistuisidamre",
+      "sectionId": "pascha-dom-4",
+      "source": "《彌撒經典》（1670）·卷三·復活後第四主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "天主，使諸信者合于一心；懇賜爾民，凡爾攸令即愛慕，攸許即願欲；居此恒變之世，有真樂之所，即定吾心于彼。"
+    },
+    {
+      "coreKey": "deusaquobonacunctaprocduntlargresupplcibustuisutcogitmuste",
+      "sectionId": "pascha-dom-5",
+      "source": "《彌撒經典》（1670）·卷三·復活後第五主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "萬善之原天主，懇賜伏乞爾者：爾默啟，凡義者思；爾治理，凡義者宜行。"
+    },
+    {
+      "coreKey": "deusintesperntiumfortitdoadstoproptiusinvocatinibusnostriset",
+      "sectionId": "pentecoste-dom-1",
+      "source": "《彌撒經典》（1670）·卷三·聖神降臨後第一主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "天主，凡望爾者之勇，惠然俯聽吾號；無爾，人類劣弱無所能；懇賜我等聖寵之祐，遵守爾令，厥心厥行，適爾聖意。"
+    },
+    {
+      "coreKey": "sanctinministuidminetimrempriteretamremfacnoshabreperptuum",
+      "sectionId": "pentecoste-dom-2",
+      "source": "《彌撒經典》（1670）·卷三·聖神降臨後第二主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "望主使我等時畏爾、愛爾聖名；凡以爾愛德之堅訓誨者，未嘗棄置而不制御。"
+    },
+    {
+      "coreKey": "protctorintesperntiumdeussinequonihilestvlidumnihilsanctum",
+      "sectionId": "pentecoste-dom-3",
+      "source": "《彌撒經典》（1670）·卷三·聖神降臨後第三主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "望爾者之護庇、無爾無聖、無爾無德者天主，加爾仁慈于吾等；賴爾開引宰治，經過于世物，不致失永遠美好。"
+    },
+    {
+      "coreKey": "danobisqusumusdmineutetmundicursuspacfice nobis",
+      "coreKeyAlt": "danobisqusumusdmineutetmundicursuspacficenobistuordinedirig",
+      "sectionId": "pentecoste-dom-4",
+      "source": "《彌撒經典》（1670）·卷三·聖神降臨後第四主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "懇祈天主，賴爾次序，世事平和，並爾聖教會安靖，敬心欣樂。"
+    },
+    {
+      "coreKey": "deusquidiligntibustebonainvisibliaprparstiinfndecrdibusnostris",
+      "sectionId": "pentecoste-dom-5",
+      "source": "《彌撒經典》（1670）·卷三·聖神降臨後第五主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "為愛爾者備不可見之美好天主，以愛爾之情賦于予心，愛爾于萬物與萬物之上，使攸見許超越諸願者獲領。"
+    },
+    {
+      "coreKey": "deusvirttumcujusesttotumquodestptimumnserepectribusnostris",
+      "sectionId": "pentecoste-dom-6",
+      "source": "《彌撒經典》（1670）·卷三·聖神降臨後第六主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "天主全備、無所不至美者，爾名之愛賜種于吾心，加于吾摯誠之德；凡善者即養育，已養育惠然保存。"
+    },
+    {
+      "coreKey": "deuscujusprovidntiainsuidispositinenonflliturtespplicesexor",
+      "sectionId": "pentecoste-dom-7",
+      "source": "《彌撒經典》（1670）·卷三·聖神降臨後第七主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "天主，爾預圖秩序無錯，伏乞爾，凡致害者疎遠于我等，而致利者賜畀。"
+    },
+    {
+      "coreKey": "largrenobisqusumusdminesemperspritumcogitndiqurectasuntproptius",
+      "sectionId": "pentecoste-dom-8",
+      "source": "《彌撒經典》（1670）·卷三·聖神降臨後第八主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "懇祈天主，惠然使我等凡為義者常憶而行；吾等無爾不能為有，使依爾旨行。"
+    },
+    {
+      "coreKey": "pteantauresmisericrditudmineprcibussupplicntiumetutpetntibus",
+      "sectionId": "pentecoste-dom-9",
+      "source": "《彌撒經典》（1670）·卷三·聖神降臨後第九主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "望主傾爾仁慈之耳，以聽伏爾者諸禱；以允祈禱者之願，俾翕愜爾意者是求。"
+    },
+    {
+      "coreKey": "deusquiomnipotntiamtuamparcndomximeetmiserndomanifstasmultplica",
+      "sectionId": "pentecoste-dom-10",
+      "source": "《彌撒經典》（1670）·卷三·聖神降臨後第十主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "赦免且哀憐、盛揚爾全能者天主，加爾慈于我等；吾神馳于爾攸許者，使通享天上美好。"
+    },
+    {
+      "coreKey": "omnpotenssempitrnedeusquiabundntiapiettistuetmritasplicumexcd",
+      "coreKeyAlt": "omnpotenssempitrnedeusquiabundntiapiettistuetmritaspplicumexcd",
+      "sectionId": "pentecoste-dom-11",
+      "source": "《彌撒經典》（1670）·卷三·聖神降臨後第十一主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "無始無終全能天主，爾仁慈越伏禱者之功與願；乞爾洋溢仁慈于我等，凡心懷畏懼者宥免，凡祈禱逡巡者賜與。"
+    },
+    {
+      "coreKey": "omnpotensetmisricorsdeusdecujusmnerevenituttibiafidlibustuis",
+      "sectionId": "pentecoste-dom-12",
+      "source": "《彌撒經典》（1670）·卷三·聖神降臨後第十二主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "全能仁慈天主，凡信爾者能以心虔誠事爾，由爾恩賜使然；懇祈爾惠然使我等無阻馳往爾見許者。"
+    },
+    {
+      "coreKey": "omnpotenssempitrnedeusdanobisfdeispeietcarittisaugmntumetut",
+      "sectionId": "pentecoste-dom-13",
+      "source": "《彌撒經典》（1670）·卷三·聖神降臨後第十三主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "無始無終全能天主，懇與吾等信望愛之增益，以得爾攸許，使攸令者即愛。"
+    },
+    {
+      "coreKey": "custdidminequsumusecclsiamtuampropitiatineperptuaetquiasinete",
+      "sectionId": "pentecoste-dom-14",
+      "source": "《彌撒經典》（1670）·卷三·聖神降臨後第十四主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "伏望天主慨然時護爾教會；若無爾，屬死之人顛仆矣；賴爾扶祐，害即避，善即趨。"
+    },
+    {
+      "coreKey": "ecclsiamtuamdminemisertiocontinutamundetetmniatetquiasinetenon",
+      "sectionId": "pentecoste-dom-15",
+      "source": "《彌撒經典》（1670）·卷三·聖神降臨後第十五主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "望主爾慈惻，常鍊潔護衛爾教會；若無爾，不克自如；賴爾恩賜，得以常治。"
+    },
+    {
+      "coreKey": "tuanosqusumusdminegrtiasemperetprvniatetsequturacbonisopribus",
+      "sectionId": "pentecoste-dom-16",
+      "source": "《彌撒經典》（1670）·卷三·聖神降臨後第十六主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "伏祈天主，爾聖寵即先即隨我等，使常專務善功。"
+    },
+    {
+      "coreKey": "daqusumusdmineppulotuodiablicavitrecontgiaettesolumdeumpura",
+      "sectionId": "pentecoste-dom-17",
+      "source": "《彌撒經典》（1670）·卷三·聖神降臨後第十七主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "伏望天主，與爾民避邪魔之染，清心服役爾惟一天主。"
+    },
+    {
+      "coreKey": "drigatcordanostraqusumusdminetumiseratinisopertioquiatibisinete",
+      "sectionId": "pentecoste-dom-18",
+      "source": "《彌撒經典》（1670）·卷三·聖神降臨後第十八主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "伏望天主，爾慈施為引導吾心；無爾扶祐，吾等弗克悅爾。"
+    },
+    {
+      "coreKey": "omnpotensetmisricorsdeusunivrsanobisadversntiapropititusexclde",
+      "sectionId": "pentecoste-dom-19",
+      "source": "《彌撒經典》（1670）·卷三·聖神降臨後第十九主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "全能仁慈天主，凡逆吾諸事，望憫然除脫，神形阻碍迸絕，凡係爾事，自如遵行。"
+    },
+    {
+      "coreKey": "largrequsumusdminefidlibustuisindulgntiamplactusetpacemutpriter",
+      "sectionId": "pentecoste-dom-20",
+      "source": "《彌撒經典》（1670）·卷三·聖神降臨後第二十主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "伏祈天主霽威，賜赦免與和平于信爾者，得潔于諸罪，安然奉事于爾。"
+    },
+    {
+      "coreKey": "famliamtuamqusumusdminecontnuapiettecustdiutacunctisadversittibus",
+      "sectionId": "pentecoste-dom-21",
+      "source": "《彌撒經典》（1670）·卷三·聖神降臨後第二十一主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "懇祈天主，惻然護庇居爾帡幪之下，賴爾護祐脫于諸逆境，而因善功虔恭爾名。"
+    },
+    {
+      "coreKey": "deusrefgiumnostrumetvirtusadstopiisecclsituprcibusauctoripse",
+      "sectionId": "pentecoste-dom-22",
+      "source": "《彌撒經典》（1670）·卷三·聖神降臨後第二十二主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "吾托、吾能、仁慈之原天主，俯聽爾教會虔誠祈禱，使以信實攸求必得。"
+    },
+    {
+      "coreKey": "abslvequsumusdmineturumdelctapopulrumutapeccatrumnxibusqupro",
+      "sectionId": "pentecoste-dom-23",
+      "source": "《彌撒經典》（1670）·卷三·聖神降臨後第二十三主日",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "伏望天主，解救爾民之罪；凡因吾劣弱、為罪縲絏所囚繫者，憫然解之。"
+    },
+    {
+      "coreKey": "excitaqusumusdmineturumfidliumvolunttesutdivniperisfructum",
+      "sectionId": "pentecoste-dom-24",
+      "source": "《彌撒經典》（1670）·卷三·聖神降臨後第二十四主日（末主日）",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "懇祈天主，振奮信爾者之心，孜孜于聖工，愈得爾仁慈拯救。"
+    },
+    {
+      "coreKey": "concdenosfmulostuosqusumusdminedeusperptuamentisetcrporissanitte",
+      "coreKeyAlt": "concdenosfmulostuosqusumusdminedeusperptuamentisetcrporis",
+      "sectionId": "votiva-bmv-post-purif",
+      "source": "《彌撒經典》（1670）·卷五·特敬聖母彌撒",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "懇祈主吾天主，使爾僕享神形永安；賴聖且榮卒世童貞瑪利亞轉達，脫于現在憂危，並享永遠歡樂。"
+    },
+    {
+      "coreKey": "deusquidebetmarvrginisteroverbumtuumangelonuntintecarnemsusc",
+      "sectionId": "sanct-0325-annuntiatio",
+      "source": "《彌撒經典》（1670）·卷四·聖母領報瞻禮",
+      "endingKey": "PER_EUNDEM",
+      "completed": true,
+      "body": "天主，爾昔因天神之報，俾爾子于童女聖瑪利亞胎取肉軀；我等伏求爾，吾信其為天主真母，賴其轉達，幸得厥扶祐亦。"
+    },
+    {
+      "coreKey": "omnpotenssempitrnedeusmajesttemtuamspplicesexormusutsicutunignitus",
+      "sectionId": "sanct-0202-purificatio",
+      "source": "《彌撒經典》（1670）·卷四·聖母獻耶穌於主堂瞻禮",
+      "endingKey": "PER_EUNDEM",
+      "completed": true,
+      "body": "無始無終全能天主，吾等伏求爾巍巍臺前：今日爾惟一子衣吾形體，見獻于聖殿，懇使吾精煉見獻于爾亦。"
+    },
+    {
+      "coreKey": "fmulistuisqusumusdmineclstisgrtimunusimpertreutquibusbetvrginis",
+      "sectionId": "sanct-0908-nativitas-bmv",
+      "source": "《彌撒經典》（1670）·卷四·聖母聖誕瞻禮",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "望主賜爾僕天寵之恩：聖母之產為伊等蒙真福之原始，其聖誕瞻禮，幸為和平之益。"
+    },
+    {
+      "coreKey": "majesttemtuamdminesupplciterexormusutsicutecclsitubetusandras",
+      "sectionId": "sanct-1130-andreas",
+      "source": "《彌撒經典》（1670）·卷四·聖安德肋宗徒瞻禮",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "巍巍天主，吾等伏乞爾：聖安德肋宗徒為爾教會維師維主，幸為我等在爾臺前時時轉達。"
+    },
+    {
+      "coreKey": "deusquiindirumgentesbetifrancsciprdicatineetmirculisecclsitu",
+      "sectionId": "sanct-1203-franciscus-xaverius",
+      "source": "《彌撒經典》（1670）·卷四·聖方濟各沙勿略瞻禮",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "天主，爾因聖方濟各演教及靈異，使印度等國人歸爾聖教會；惠然賜吾敬崇其功績，師其遺德。"
+    },
+    {
+      "coreKey": "deusquippulotuotrnsaltisbetumambrsiumminstrumtribustiprstaqusumus",
+      "sectionId": "sanct-1207-ambrosius",
+      "source": "《彌撒經典》（1670）·卷四·聖盎博羅削主教聖師瞻禮",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "天主，使聖盎博羅削為民永福之司；懇祈爾，伊在世既為吾教師，在天幸為吾保主。"
+    },
+    {
+      "coreKey": "danobisqusumusdminebetiapstolituithomsolemnittibusgloririutejus",
+      "coreKeyAlt": "danobisqusumusdminebetiapstolituithomsolemnittibusglori",
+      "sectionId": "sanct-1221-thomas",
+      "source": "《彌撒經典》（1670）·卷四·聖多默宗徒瞻禮",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "祈望天主，使吾取榮于爾宗徒聖多默之瞻禮，賴其祐時時舉拔，以敬心之宜隨從信德。"
+    },
+    {
+      "coreKey": "deusquibetummatthamapostolrumturumcollgiosocistitrbuequsumusut",
+      "sectionId": "sanct-0224-matthias",
+      "source": "《彌撒經典》（1670）·卷四·聖瑪第亞宗徒瞻禮",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "天主，爾賜聖瑪第亞入爾宗徒之會；懇祈爾，賴其轉達，使吾時時覺悟爾仁慈之心。"
+    },
+    {
+      "coreKey": "sanctssimgenetrcistusponsiqusumusdminemritisadjuvmurutquod",
+      "sectionId": "sanct-0319-ioseph",
+      "source": "《彌撒經典》（1670）·卷四·聖若瑟瞻禮",
+      "endingKey": "QUI_VIVIS",
+      "completed": true,
+      "body": "伏望吾主，荷蒙至聖母淨配之功績翼衛我等；吾力所弗克，賴其轉達即允獲。"
+    },
+    {
+      "coreKey": "deusquinosnnuaapostolrumturumphilppietjacbisolemnitteltficas",
+      "sectionId": "sanct-0501-philippus-iacobus",
+      "source": "《彌撒經典》（1670）·卷四·聖斐理伯、聖雅各伯兩位宗徒瞻禮",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "天主，爾使吾等于聖斐理伯及雅各伯兩位宗徒每年瞻禮欣樂；懇祈爾，吾悅其功行，並師其遺則。"
+    },
+    {
+      "coreKey": "deusquiprsntemdiemhonorbilemnobisinbetijonnisnativittefecsti",
+      "sectionId": "sanct-0624-ioannes-baptista",
+      "source": "《彌撒經典》（1670）·卷四·聖若翰保第斯大誕日瞻禮",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "天主，爾使吾聖若翰保第斯大誕日為顯榮之日；懇祈爾與爾民神樂之恩，及使諸信者之靈引于榮福正道。"
+    },
+    {
+      "coreKey": "deusquihodirnamdiemapostolrumturumpetrietpaulimartyrioconsecr",
+      "coreKeyAlt": "deusquihodirnamdiemapostolrumturumpetrietpaulimartrioconsecr",
+      "sectionId": "sanct-0629-petrus-paulus",
+      "source": "《彌撒經典》（1670）·卷四·聖伯多羅、聖葆錄二位宗徒瞻禮",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "天主，視爾宗徒伯多羅、葆錄致命寶死，使今日為聖日；懇祈爾教會，因彼始興，幸于凡事遵守厥戒諭。"
+    },
+    {
+      "coreKey": "deusquibetanngrtiamconfrredigntusesutgenetrcisunignitifliitui",
+      "sectionId": "sanct-0726-anna",
+      "source": "《彌撒經典》（1670）·卷四·聖婦亞納瞻禮",
+      "endingKey": "PER_EUNDEM",
+      "completed": true,
+      "body": "天主，爾賜聖亞納為爾惟一子母者之母；惠然賜我等慶賀其瞻禮，蒙其護翼亦。"
+    },
+    {
+      "coreKey": "deusquiadmajremtuinminisglriampropagndamnovoperbetumigntium",
+      "sectionId": "sanct-0731-ignatius",
+      "source": "《彌撒經典》（1670）·卷四·聖依納爵瞻禮",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "天主，宣揚爾榮名，因聖依納爵建新藩、固聖教戰會；祈賴厥翼遺型，吾茲世力戰，偕伊蒙榮冕于天。"
+    },
+    {
+      "coreKey": "deusquiecclsiamtuambetidomniciconfessristuiilluminredigntuses",
+      "sectionId": "sanct-0804-dominicus",
+      "source": "《彌撒經典》（1670）·卷四·聖多明我瞻禮",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "天主，以聖多明我精修功勣及懿訓輝耀爾聖會；賜允賴其轉達，凡屬形之資不乏，係靈之事日進。"
+    },
+    {
+      "coreKey": "danobisqusumusomnpotensdeusvitirumnostrrumflammasexstnguerequi",
+      "sectionId": "sanct-0810-laurentius",
+      "source": "《彌撒經典》（1670）·卷四·聖老楞佐致命者瞻禮",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "全能天主，昔爾使聖老楞佐克受火床酷刑，懇祈賜撲滅罪惡之火。"
+    },
+    {
+      "coreKey": "omnpotenssempitrnedeusquihujusdiivenerndamsanctmqueltitiamin",
+      "coreKeyAlt": "omnpotenssempitrnedeusquihujusdivenerndamsanctmqueltitiamin",
+      "sectionId": "sanct-0824-bartholomaeus",
+      "source": "《彌撒經典》（1670）·卷四·聖巴爾多祿茂宗徒瞻禮",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "無始無終全能天主，爾定今日慶賀聖巴爾多祿茂宗徒瞻禮；懇祈爾教會攸信即愛，攸誨即傳。"
+    },
+    {
+      "coreKey": "deusquibetumhermtemmrtyremtuumvirttconstntiainpassineroborsti",
+      "coreKeyAlt": "deusquibetumhermtemmrtyremtuumvirtteconstntiinpassineroborsti",
+      "sectionId": "sanct-0828-augustinus",
+      "source": "《彌撒經典》（1670）·卷四·聖奧吾斯定瞻禮（附聖厄爾默德憶文）",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "天主，爾以毅勇之德堅定聖厄爾默德致命者；吾師其行，賜我等為愛爾能輕世福而不懼諸逆境。"
+    },
+    {
+      "coreKey": "betiapstolietevangelstmatthidmineprcibusadjuvmurutquodpossib",
+      "sectionId": "sanct-0921-matthaeus",
+      "source": "《彌撒經典》（1670）·卷四·聖瑪竇宗徒兼聖史瞻禮",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "望主，吾托聖瑪竇宗徒兼聖史祈禱，幸蒙扶祐；凡本力之弗克，賴其轉達允獲。"
+    },
+    {
+      "coreKey": "deusquimirordineangelrumministriahominmquedispnsasconcdeproptius",
+      "sectionId": "sanct-0929-michael",
+      "source": "《彌撒經典》（1670）·卷四·建聖彌格爾大天神殿瞻禮",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "天主，爾以異秩分列諸天神及諸人職事；懇祈爾，在天恒侍爾之神，護衛地上之人。"
+    },
+    {
+      "coreKey": "deusquiecclsituinexponndissacrisscriptrisbetumhiernymumconfessrem",
+      "sectionId": "sanct-0930-hieronymus",
+      "source": "《彌撒經典》（1670）·卷四·聖熱樂尼莫聖師瞻禮",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "天主，于爾教會解明諸經，設聖熱樂尼莫大聖師；懇爾賴厥德義、言行法則，祈爾扶祐，庶克踐行。"
+    },
+    {
+      "coreKey": "deusquinosperbetosapstolostuossimnemetjudamadagnitinemtuinminis",
+      "sectionId": "sanct-1028-simon-iudas",
+      "source": "《彌撒經典》（1670）·卷四·聖西滿、聖達陡二位宗徒瞻禮",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "天主，爾因西滿、達陡二位爾聖徒，使吾得識爾名；望爾我等慶賀伊永福，使我前進于道德。"
+    },
+    {
+      "coreKey": "prstaqusumusomnpotensdeusutquibetihadrianimrtyristuinataltia",
+      "coreKeyAlt": "prstaqusumusomnpotensdeusutquibetihadrinimrtyristuinataltia",
+      "sectionId": "sanct-0908-nativitas-bmv",
+      "source": "《彌撒經典》（1670）·卷四·聖母聖誕瞻禮（附聖亞第亞諾憶文）",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "懇祈全能天主，吾慶賀聖亞第亞諾爾致命誕日，賴其轉達，吾心堅于愛爾之德。"
+    },
+    {
+      "coreKey": "estodmineplebitusanctifictoretcustosutapstolituijacbimuntapr",
+      "coreKeyAlt": "estodmineplebitusanctifictoretcustosutapstolituijacbimuntaprsdiis",
+      "sectionId": "sanct-0725-iacobus",
+      "source": "《彌撒經典》（1670）·卷四·聖雅各伯宗徒瞻禮",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "望主聖爾民、護爾民，賴爾宗徒聖雅各伯衛翼，以善行悅爾，以定心奉事爾。"
+    },
+    {
+      "coreKey": "deusquiecclsiamtuambetifrancscimritisfetunovprolisamplficas",
+      "coreKeyAlt": "deusquiecclsiamtuambetifrancscimritisfetunoveprolisamplficas",
+      "sectionId": "sanct-1004-franciscus-assisi",
+      "source": "《彌撒經典》（1670）·卷四·聖方濟各瞻禮",
+      "endingKey": "PER_DOMINUM",
+      "completed": true,
+      "body": "天主，因聖方濟各功績，以新眾子廣爾教會；祈俾吾師其行者，輕世物而獲天上之恩賜恒樂。"
+    }
+  ]
+}

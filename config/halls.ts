@@ -35,7 +35,7 @@ export const halls: Hall[] = [
     links: [
       { name: '罗马大日课', url: '/officium-1962/', icon: 'i-ri-book-open-line', color: '#9A3F35' },
       { name: '时辰礼仪', url: '/liturgia-horarum/', icon: 'i-ri-book-open-line', color: '#9A3F35' },
-      { name: '罗马弥撒经书', url: '/missale-romanum/', icon: 'i-ri-book-open-line', color: '#9A3F35' },
+      { name: '弥撒礼仪', url: '/missale-romanum/', icon: 'i-ri-book-open-line', color: '#9A3F35' },
       { name: '哥特日课', url: '/breviarium-gothicum/', icon: 'i-ri-book-open-line', color: '#8C5A2B' },
       { name: '星期六纪念圣母', url: '/posts/saturday-memorial-of-our-lady-office/', icon: 'i-ri-book-open-line', color: '#9A3F35' },
     ],
@@ -63,6 +63,7 @@ export const halls: Hall[] = [
     intro: '汉语天主教古经与文言译本：《周年瞻礼经》、公经日诵、教会文献与译名研究。',
     links: [
       { name: '周年瞻礼经', url: '/annual-feasts/', icon: 'i-ri-file-text-line', color: '#E8913A' },
+      { name: '弥撒经典', url: '/missale-1670/', icon: 'i-ri-book-open-line', color: '#E8913A' },
     ],
     sections: ['周年瞻礼经', '公经与日诵', '教会文献', '译名研究'],
   },

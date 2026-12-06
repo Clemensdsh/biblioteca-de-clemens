@@ -31,6 +31,8 @@ function isClientOnlyRoute(route: string) {
     '/liturgia-horarum/',
     '/breviarium-gothicum',
     '/breviarium-gothicum/',
+    '/missale-1670',
+    '/missale-1670/',
     '/posts/saturday-memorial-of-our-lady-office',
     '/posts/saturday-memorial-of-our-lady-office/',
     '/posts/office-of-the-dead-1962',

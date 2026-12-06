@@ -4,7 +4,7 @@
 //   node scripts/officium1962/li-leisi/build.mjs --check      同上，但有可疑项时退出码非 0
 //   node scripts/officium1962/li-leisi/build.mjs              写 public/data/officium1962/li-leisi.json
 // 译文一律原样保留（繁体、异体字、「云云」省略都不改）；配不上拉丁块的单元只进报告，不入库。
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { INVITATORY_PSALM_KEY, blockContentKey, invitatoryAntKey } from '../../../features/officium1962/psalmKey.mjs'
 import { dataRoot, loadHourBlocks } from './do-data.mjs'
@@ -167,6 +167,7 @@ function mergeVariants(list) {
 
 export function build() {
   const grouped = {}
+  const blockByKey = {}
   const reports = []
   for (const segment of config.segments) {
     const { blocks, pairs } = alignSegment(segment)
@@ -189,12 +190,16 @@ export function build() {
         if (p.some(x => x.k === 'psalm')) {
           const src = LIB.find(x => x.line === 1355)
           const plain = src.text.split('\n').filter(l => !/^[(（]/.test(l.trim())).join('\n')
-          ;(grouped[INVITATORY_PSALM_KEY] ??= []).push({ s: '聖三·夜課請經聖詠（各日通用）', r: '', l: 1355, p: [{ k: 'psalm', t: stripTrailingGloria(plain) }] })
+          ;(grouped[INVITATORY_PSALM_KEY] ??= []).push({ s: '聖三·夜課請經聖詠（各日通用）', r: '', l: 1355, p: [{ k: 'psalm', t: formatLiPartText('psalm', stripTrailingGloria(plain), block) }] })
         }
         continue
       }
       const key = blockContentKey(block.text)
-      const entry = { s: segment.label, r: `${segment.ref.date}/${segment.ref.hour}`, l: line, p }
+      blockByKey[key] ??= block
+      const formattedP = p.map(part => (part.k === 'hymn' || part.k === 'psalm' || part.k === 'tedeum')
+        ? { ...part, t: formatLiPartText(part.k, part.t, block) }
+        : part)
+      const entry = { s: segment.label, r: `${segment.ref.date}/${segment.ref.hour}`, l: line, p: formattedP }
       ;(grouped[key] ??= []).push(entry)
     }
     reports.push({ segment, blocks, pairs })
@@ -213,14 +218,182 @@ export function build() {
           return []
         }
         const { e: _e, ...rest } = x
-        return [{ ...rest, t: r.text, c: 1 }]
+        const text = (x.k === 'hymn' || x.k === 'psalm' || x.k === 'tedeum')
+          ? formatLiPartText(x.k, r.text, blockByKey[key])
+          : r.text
+        return [{ ...rest, t: text, c: 1 }]
       })
     }
     entries[key] = list.filter(e => e.p.length)
     if (!entries[key].length)
       delete entries[key]
   }
-  return { entries, reports, late }
+  const m1670Stats = mergeMissale1670Collects(entries)
+  return { entries, reports, late, m1670Stats }
+}
+
+function splitZhSentencesForAlign(text) {
+  const raw = text.replace(/\r?\n/g, ' ').replace(/\s+/g, ' ').trim()
+  if (!raw) return []
+  const parts = raw.split(/(?<=[。！？])/).map(s => s.trim()).filter(Boolean)
+  const out = []
+  for (const s of parts) {
+    // 独立的「亞孟。」并回前一句，不单独占一节
+    if (out.length && /^亞孟[。！]?$/.test(s)) {
+      out[out.length - 1] = `${out[out.length - 1]}${s}`
+    }
+    else {
+      out.push(s)
+    }
+  }
+  return out
+}
+
+function countLatinHymnStanzas(lines) {
+  const stanzas = []
+  let cur = []
+  for (const raw of lines || []) {
+    const t = raw.trim()
+    if (!t || t === '_') {
+      if (cur.length) { stanzas.push(cur); cur = [] }
+      continue
+    }
+    if (/^Amen\.?$/i.test(t) || /^\{/.test(t)) continue
+    cur.push(t)
+  }
+  if (cur.length) stanzas.push(cur)
+  return stanzas.length
+}
+
+function partitionProportional(items, k) {
+  if (k <= 1 || items.length <= 1) return [items]
+  if (items.length <= k) return items.map(x => [x])
+  if (items.length % k === 0) {
+    const step = items.length / k
+    const out = []
+    for (let i = 0; i < k; i++) out.push(items.slice(i * step, (i + 1) * step))
+    return out
+  }
+  const lens = items.map(x => x.length)
+  const total = lens.reduce((a, b) => a + b, 0)
+  const out = []
+  let start = 0
+  let acc = 0
+  for (let g = 1; g < k; g++) {
+    const target = (total * g) / k
+    let bestIdx = start + 1
+    let bestDiff = Infinity
+    let run = acc
+    for (let i = start; i < items.length - (k - g); i++) {
+      run += lens[i]
+      const diff = Math.abs(run - target)
+      if (diff <= bestDiff) { bestDiff = diff; bestIdx = i + 1 }
+    }
+    out.push(items.slice(start, bestIdx))
+    for (let i = start; i < bestIdx; i++) acc += lens[i]
+    start = bestIdx
+  }
+  out.push(items.slice(start))
+  return out
+}
+
+/** 利类思赞美诗与圣咏分行：赞美诗按拉丁诗节数分节（\n\n）并在节内断行；圣咏按句（。！？）逐节断行（\n） */
+function formatLiPartText(kind, text, block) {
+  if (!text || /云云/.test(text)) return text
+  const sents = splitZhSentencesForAlign(text)
+  if (sents.length <= 1) return text
+  if (kind === 'hymn') {
+    const k = countLatinHymnStanzas(block?.text)
+    if (k >= 2 && sents.length >= k) {
+      const groups = partitionProportional(sents, k)
+      return groups.map((g) => {
+        if (g.length > 1) return g.join('\n')
+        // 单句四言四句（如「救世耶穌，啟明之先，上父攸生，與已均榮。」）在中间逗号处折成两行
+        const s = g[0]
+        const commas = [...s.matchAll(/[，；]/g)]
+        if (commas.length >= 2) {
+          const mid = commas[Math.floor((commas.length - 1) / 2)]
+          const pos = mid.index + 1
+          return `${s.slice(0, pos)}\n${s.slice(pos).trim()}`
+        }
+        return s
+      }).join('\n\n')
+    }
+    return sents.join('\n')
+  }
+  if (kind === 'psalm' || kind === 'tedeum') {
+    return sents.join('\n')
+  }
+  return text
+}
+
+/** 从拉丁祷词块中提取 Orémus 后的正文并归一为纯小写 ASCII 字母（用于匹配 missale1670-collects.json 的 coreKey） */
+function extractLatinCollectNorm(latinText) {
+  const ls = latinText.split(/\r?\n/).map(x => x.trim()).filter(Boolean)
+  let body = ''
+  for (let i = 0; i < ls.length; i++) {
+    if (/^Or[ée]mus\.?$/i.test(ls[i])) {
+      const rest = ls.slice(i + 1).filter(x => !/^[℟R]\./.test(x))
+      if (rest[0]) body = rest[0]
+      break
+    }
+  }
+  if (!body)
+    body = ls.find(x => !/^(Oratio|[℣℟VR]\.|Ant\.)/.test(x)) || ls[0] || ''
+  return body.toLowerCase().replace(/[^a-z]/g, '')
+}
+
+/** 将逐条核对过的 1670《彌撒經典》祝文合入 li-leisi.json（仅补充《司鐸課典》未覆盖的拉丁块，绝不覆盖已有条目） */
+function mergeMissale1670Collects(entries) {
+  const mapPath = join(dir, 'missale1670-collects.json')
+  if (!existsSync(mapPath))
+    return { matchedCores: 0, addedBlocks: 0, addedOcc: 0, unmatchedCores: [] }
+  const cfg = JSON.parse(readFileSync(mapPath, 'utf8'))
+  const endings = cfg.endings || {}
+  const collects = cfg.collects || []
+  const hitCount = new Map(collects.map(c => [c.sectionId + ':' + c.coreKey, 0]))
+  const latinDir = join(dir, '../officium1962-latin/by-type')
+  let addedBlocks = 0
+  let addedOcc = 0
+
+  for (const fname of ['prayer.jsonl', 'commemoration.jsonl']) {
+    const fpath = join(latinDir, fname)
+    if (!existsSync(fpath)) continue
+    for (const ln of readFileSync(fpath, 'utf8').split(/\r?\n/)) {
+      if (!ln.trim()) continue
+      const r = JSON.parse(ln)
+      const norm = extractLatinCollectNorm(r.latin || '')
+      if (!norm) continue
+      const matched = collects.find((c) => {
+        const k1 = (c.coreKey || '').replace(/[^a-z]/g, '')
+        const k2 = (c.coreKeyAlt || '').replace(/[^a-z]/g, '')
+        const len1 = Math.min(k1.length, 52)
+        const len2 = Math.min(k2.length, 52)
+        return (len1 >= 28 && norm.startsWith(k1.slice(0, len1)))
+          || (len2 >= 28 && norm.startsWith(k2.slice(0, len2)))
+      })
+      if (!matched) continue
+      const idKey = matched.sectionId + ':' + matched.coreKey
+      hitCount.set(idKey, (hitCount.get(idKey) || 0) + 1)
+
+      const key = blockContentKey((r.latin || '').split(/\r?\n/))
+      if (entries[key]) continue // 绝不覆盖《司鐸課典》原有条目
+      const endZh = endings[matched.endingKey] || ''
+      const fullText = `${matched.body}${endZh}`
+      const ctx = r.contexts?.[0]
+      entries[key] = [{
+        s: matched.source,
+        r: ctx ? `${ctx.date}/${ctx.hour}` : '',
+        l: 0,
+        p: [{ k: 'collect', t: fullText, ...(matched.completed ? { c: 1 } : {}) }],
+      }]
+      addedBlocks++
+      addedOcc += r.occurrenceCount || 0
+    }
+  }
+  const unmatchedCores = [...hitCount.entries()].filter(([, n]) => n === 0).map(([k]) => k)
+  const matchedCores = collects.length - unmatchedCores.length
+  return { matchedCores, totalCores: collects.length, addedBlocks, addedOcc, unmatchedCores }
 }
 function printReport(reports) {
   let bad = 0
@@ -244,19 +417,23 @@ function printReport(reports) {
 }
 
 if (import.meta.url === `file://${(process.argv[1] ?? '').replace(/\\/g, '/')}` || process.argv[1]?.endsWith('build.mjs')) {
-  const { entries, reports, late } = build()
+  const { entries, reports, late, m1670Stats } = build()
   const args = process.argv.slice(2)
   if (args.includes('--report') || args.includes('--check')) {
     let bad = printReport(reports)
     for (const x of late) { bad++; console.log('  L' + x.line + ' 仅首句且全书无全文：' + x.text.slice(0, 30)) }
-    console.log(`\n${Object.keys(entries).length} 个块有译文；${bad} 个单元未配到`)
+    console.log(`\n${Object.keys(entries).length} 个块有译文（含《彌撒經典》补入 ${m1670Stats.addedBlocks} 块 / ${m1670Stats.addedOcc} 次全年出现，命中 ${m1670Stats.matchedCores}/${m1670Stats.totalCores} 条祝文）；${bad} 个单元未配到`)
+    if (m1670Stats.unmatchedCores.length)
+      console.log('  《彌撒經典》未命中 coreKey:', m1670Stats.unmatchedCores.join(', '))
     if (args.includes('--check') && bad)
       process.exitCode = 1
   }
   else {
-    const out = { schemaVersion: SCHEMA, source: config.source, blocks: entries }
+    const out = { schemaVersion: SCHEMA, source: `${config.source}；並補錄康熙九年（1670）利類思譯《彌撒經典》祝文`, blocks: entries }
     writeFileSync(join(dataRoot, 'li-leisi.json'), `${JSON.stringify(out)}\n`)
-    console.log(`wrote li-leisi.json: ${Object.keys(entries).length} blocks`)
+    console.log(`wrote li-leisi.json: ${Object.keys(entries).length} blocks (Missale 1670 added +${m1670Stats.addedBlocks} blocks / +${m1670Stats.addedOcc} occurrences; matched ${m1670Stats.matchedCores}/${m1670Stats.totalCores})`)
+    if (m1670Stats.unmatchedCores.length)
+      console.log('  unmatched coreKeys:', m1670Stats.unmatchedCores)
   }
 }
 

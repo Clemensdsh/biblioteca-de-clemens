@@ -86,6 +86,103 @@ const liDoxologyText = computed(() => liEntries.value?.length && (props.block.ty
 
 type LineItem = Extract<DisplayItem, { kind: 'line' }>
 
+interface LiAlignedRow {
+  items: LineItem[]
+  zh: string
+  isDoxology?: boolean
+}
+
+function splitIntoChunks<T>(arr: T[], k: number): T[][] {
+  if (k <= 1 || arr.length <= 1)
+    return [arr]
+  if (arr.length <= k)
+    return arr.map(x => [x])
+  const out: T[][] = []
+  for (let i = 0; i < k; i++) {
+    const start = Math.floor((i * arr.length) / k)
+    const end = Math.floor(((i + 1) * arr.length) / k)
+    out.push(arr.slice(start, end))
+  }
+  return out
+}
+
+function liSourceLabel(s: string | undefined): string {
+  if (!s)
+    return '利類思譯《司鐸課典》'
+  return s.startsWith('《') ? `利類思譯${s}` : `利類思譯《司鐸課典》 · ${s}`
+}
+
+/** 赞美诗按诗节（\n\n）、圣咏/圣歌按节或分块（\n）与左栏拉丁文逐行/逐块对齐。 */
+const liAlignedRows = computed<LiAlignedRow[] | undefined>(() => {
+  const entry = liEntries.value?.[0]
+  if (!entry || entry.p.length !== 1)
+    return undefined
+  const part = entry.p[0]
+  const btype = props.block.type
+
+  if (btype === 'hymn' && part.k === 'hymn') {
+    const laStanzas: LineItem[][] = []
+    let cur: LineItem[] = []
+    for (const item of prepared.value.items) {
+      if (item.kind === 'gap') {
+        if (cur.length) {
+          laStanzas.push(cur)
+          cur = []
+        }
+      }
+      else {
+        cur.push(item)
+      }
+    }
+    if (cur.length)
+      laStanzas.push(cur)
+    const zhStanzas = part.t.split(/\n{2,}/).map(s => s.trim()).filter(Boolean)
+    if (laStanzas.length >= 2 && zhStanzas.length === laStanzas.length) {
+      return laStanzas.map((items, i) => ({ items, zh: zhStanzas[i] }))
+    }
+    return undefined
+  }
+
+  if ((btype === 'psalm' || btype === 'canticle') && part.k === 'psalm') {
+    const bodyItems: LineItem[] = []
+    const doxItems: LineItem[] = []
+    let inDox = false
+    for (const item of prepared.value.items) {
+      if (item.kind === 'gap')
+        continue
+      if (!inDox && /^℣\.\s*(Glória Patri|Réquiem ætérnam)/.test(item.raw.trim()))
+        inDox = true
+      if (inDox)
+        doxItems.push(item)
+      else
+        bodyItems.push(item)
+    }
+    const zhLines = part.t.split(/\n+/).map(s => s.trim()).filter(Boolean)
+    if (bodyItems.length < 2 || zhLines.length < 2)
+      return undefined
+
+    let rows: LiAlignedRow[]
+    if (bodyItems.length === zhLines.length) {
+      rows = bodyItems.map((it, i) => ({ items: [it], zh: zhLines[i] }))
+    }
+    else {
+      const diff = Math.abs(bodyItems.length - zhLines.length)
+      const g = (diff <= 2 && bodyItems.length <= 12)
+        ? Math.min(bodyItems.length, zhLines.length)
+        : Math.max(2, Math.min(bodyItems.length, zhLines.length, Math.round(bodyItems.length / 3)))
+      const laChunks = splitIntoChunks(bodyItems, g)
+      const zhChunks = splitIntoChunks(zhLines, g)
+      rows = laChunks.map((items, i) => ({ items, zh: zhChunks[i].join('\n') }))
+    }
+    if (doxItems.length && liDoxologyText.value) {
+      rows.push({ items: doxItems, zh: liDoxologyText.value, isDoxology: true })
+    }
+    return rows
+  }
+
+  return undefined
+})
+
 function lineClass(item: LineItem) {
   return {
     'is-dialogue': item.dialogue,
@@ -133,8 +230,63 @@ const props = defineProps<{
       本篇中文对照校订中，暂只显示拉丁文。
     </p>
 
-    <!-- 利类思译本打开且本块有译文：整块左拉丁、右利类思（窄屏上下叠放）；否则按白话中文逐行并排 -->
-    <div :class="liEntries?.length ? 'officium1962-li-grid' : undefined">
+    <!-- 利类思译本：赞美诗按诗节、圣咏按节/块逐行对齐；其余块整块左拉丁、右利类思 -->
+    <template v-if="liAlignedRows?.length && liEntries?.length">
+      <div class="officium1962-li-aligned" :class="`is-${block.type}`">
+        <div
+          v-for="(row, rowIndex) in liAlignedRows"
+          :key="`${block.id}-lirow-${rowIndex}`"
+          class="officium1962-li-row"
+          :class="{ 'is-doxology': row.isDoxology }"
+        >
+          <div class="officium1962-li-latin">
+            <p
+              v-for="(item, itemIndex) in row.items"
+              v-show="showRubrics || !item.rubric"
+              :key="`${block.id}-lirow-${rowIndex}-${itemIndex}`"
+              class="officium1962-line"
+              :class="lineClass(item)"
+              :aria-label="lineLabel(item)"
+            >
+              <span v-if="item.ref" class="officium1962-ref">{{ item.ref }}</span>
+              <template v-for="(segment, segmentIndex) in item.segments" :key="segmentIndex">
+                <span v-if="segment.kind === 'rubric'" v-show="showRubrics" class="officium1962-inline-rubric">{{ segment.text }}</span>
+                <template v-else>{{ segment.text }}</template>
+              </template>
+            </p>
+          </div>
+          <p class="officium1962-li-part officium1962-li-cell" lang="zh-Hant">
+            <span v-if="rowIndex === 0 && LI_PART_LABEL[liEntries[0].p[0].k]" class="officium1962-li-tag">{{ LI_PART_LABEL[liEntries[0].p[0].k] }}</span>{{ row.zh }}<template v-if="rowIndex === liAlignedRows.length - 1"><span v-if="liEntries[0].p[0].c" class="officium1962-li-meta" title="原書此處只載首句（云云），已按書中他處全文補全">＊</span><span v-if="liEntries[0].p[0].n" class="officium1962-li-meta">（{{ liEntries[0].p[0].n }}）</span></template>
+          </p>
+        </div>
+      </div>
+
+      <p
+        v-for="(line, index) in prepared.rubricLines"
+        v-show="showRubrics"
+        :key="`${block.id}-rubric-${index}`"
+        class="officium1962-line is-rubric"
+        :aria-label="`礼仪指示：${line}`"
+      >
+        {{ line }}
+      </p>
+
+      <p v-if="block.metadata?.gloriaPatriOmitted" class="officium1962-note">
+        Gloria Patri omitted by the upstream office for this structure.
+      </p>
+
+      <div class="officium1962-li-footer" lang="zh-Hant">
+        <small class="officium1962-li-source">{{ liSourceLabel(liEntries[0].s) }}</small>
+        <template v-for="(alt, altIndex) in liEntries.slice(1)" :key="altIndex">
+          <p v-for="(part, index) in alt.p" :key="index" class="officium1962-li-part officium1962-li-alt">
+            <span class="officium1962-li-tag">另一處同文</span>{{ part.t }}
+          </p>
+          <small class="officium1962-li-source">{{ alt.s }}</small>
+        </template>
+      </div>
+    </template>
+
+    <div v-else :class="liEntries?.length ? 'officium1962-li-grid' : undefined">
     <div :class="liEntries?.length ? 'officium1962-li-latin' : undefined">
     <!-- 有中文的圣咏行：拉丁文在左、中文在右（窄屏上下叠放）；其余行只有拉丁文 -->
     <template v-for="(item, index) in prepared.items" :key="`${block.id}-${index}`">
@@ -186,7 +338,7 @@ const props = defineProps<{
         <span v-if="LI_PART_LABEL[part.k]" class="officium1962-li-tag">{{ LI_PART_LABEL[part.k] }}</span>{{ part.t }}<span v-if="part.c" class="officium1962-li-meta" title="原書此處只載首句（云云），已按書中他處全文補全">＊</span><span v-if="part.n" class="officium1962-li-meta">（{{ part.n }}）</span>
       </p>
       <p v-if="liDoxologyText" class="officium1962-li-part">{{ liDoxologyText }}</p>
-      <small class="officium1962-li-source">利類思譯《司鐸課典》<template v-if="liEntries[0].s"> · {{ liEntries[0].s }}</template></small>
+      <small class="officium1962-li-source">{{ liSourceLabel(liEntries[0].s) }}</small>
       <template v-for="(alt, altIndex) in liEntries.slice(1)" :key="altIndex">
         <p v-for="(part, index) in alt.p" :key="index" class="officium1962-li-part officium1962-li-alt">
           <span class="officium1962-li-tag">另一處同文</span>{{ part.t }}
@@ -372,6 +524,40 @@ const props = defineProps<{
   align-items: start;
 }
 
+.officium1962-li-aligned {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.officium1962-li-aligned.is-hymn {
+  gap: 0.85rem;
+}
+
+.officium1962-li-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 1.5rem;
+  align-items: start;
+}
+
+.officium1962-li-row.is-doxology {
+  margin-top: 0.25rem;
+  padding-top: 0.35rem;
+  border-top: 1px dashed color-mix(in srgb, var(--va-c-divider) 65%, transparent);
+}
+
+.officium1962-li-cell {
+  margin: 0.1rem 0;
+  font-family: var(--va-font-sans, system-ui, 'Noto Serif TC', 'Noto Sans TC', sans-serif);
+  font-size: 0.95em;
+}
+
+.officium1962-li-footer {
+  margin-top: 0.4rem;
+  text-align: right;
+}
+
 /* 右栏：利类思译本，替代白话中文 */
 .officium1962-li {
   margin: 0.2rem 0;
@@ -380,14 +566,20 @@ const props = defineProps<{
 }
 
 @media (max-width: 42rem) {
-  .officium1962-li-grid {
+  .officium1962-li-grid,
+  .officium1962-li-row {
     grid-template-columns: 1fr;
-    row-gap: 0.4rem;
+    row-gap: 0.35rem;
   }
 
-  .officium1962-li {
+  .officium1962-li,
+  .officium1962-li-cell {
     padding-left: 1rem;
     color: var(--va-c-text-light);
+  }
+
+  .officium1962-li-footer {
+    text-align: left;
   }
 }
 

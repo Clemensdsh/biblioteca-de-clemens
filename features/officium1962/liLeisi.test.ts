@@ -71,4 +71,35 @@ describe('利类思译本（司铎课典）', () => {
     expect(lookup('2026-12-25', 'completorium', 1)).toBeUndefined()
     expect(lookupLiLeisi(undefined, block('2026-12-25', 'laudes', 2))).toBeUndefined()
   })
+
+  it('从 1670《彌撒經典》补入的祝文：将临、常年期主日与圣人瞻礼准确命中，已补全结句且标明出处', () => {
+    const adv1 = lookup('2026-11-29', 'laudes', 24)
+    expect(adv1?.[0].s).toContain('《彌撒經典》（1670）')
+    expect(adv1?.[0].p[0].t).toContain('懇祈天主，迅奮爾能而來')
+    expect(adv1?.[0].p[0].t).toContain('爾偕天主罷德肋')
+    expect(adv1?.[0].p[0].t).not.toContain('云云')
+
+    const pent21 = lookup('2026-10-18', 'vesperae', 24)
+    expect(pent21?.[0].s).toContain('聖神降臨後第二十一主日')
+    expect(pent21?.[0].p[0].t).toContain('居爾帡幪之下')
+    expect(pent21?.[0].p[0].t).toContain('為我等主耶穌契利斯督爾子者')
+    expect(pent21?.[0].p[0].c).toBe(1)
+
+    const xavier = lookup('2026-12-03', 'laudes', 24)
+    expect(xavier?.[0].s).toContain('聖方濟各沙勿略')
+    expect(xavier?.[0].p[0].t).toContain('使印度等國人歸爾聖教會')
+    expect(xavier?.[0].p[0].t).not.toContain('云云')
+  })
+
+  it('利类思赞美诗按拉丁诗节分节（\\n\\n）、圣咏按句分行（\\n）', () => {
+    const hymn = lookup('2026-12-24', 'vesperae', 18)
+    const stanzas = hymn?.[0].p[0].t.split('\n\n') ?? []
+    expect(stanzas.length).toBe(7)
+    expect(stanzas[0]).toContain('救世耶穌')
+
+    const ps110 = lookup('2026-12-24', 'vesperae', 6)
+    const lines = ps110?.[0].p[0].t.split('\n') ?? []
+    expect(lines.length).toBe(10)
+    expect(lines[0]).toContain('主，予以全心將讚美主')
+  })
 })
