@@ -17,6 +17,14 @@ const props = defineProps<{
   showBio: boolean
   /** the day's saint ("圣克莱孟一世", traditional in the 香港本 view), put where the book's hymns print 聖○○ */
   saintName?: string | null
+  /** 只显示这些部分（title 或选择名；晨祷等的第一块引言用 '@lead'）；日课与弥撒、诵读日课与晨祷合并时用 */
+  only?: string[]
+  /** 不显示这些部分 */
+  omit?: string[]
+  /** 不显示本时辰的版本选择（同一时辰分几段显示时，只在第一段显示） */
+  noSelect?: boolean
+  /** 显示时从后往前裁掉块末尾的“Et nunc oratiónem… Pater noster”（晨祷祷词代替弥撒的信友祷词时，天主经只在弥撒里念一次）；只裁显示，不动数据 */
+  noPater?: boolean
 }>()
 
 /** the book prints "聖○○" in a hymn for any martyr, and the sources print one saint's name in other commons' texts (nameSlots.ts); the page names the day's saint there */
@@ -35,7 +43,9 @@ function zhBody(row: ZhRow) {
   const tail = alleluias ? `，${Array(Math.min(alleluias, 3)).fill('阿肋路亚').join('，')}。` : '。'
   return text.replace(PASCHAL_TAIL, tail).replace(/[ \t]+$/gm, '')
 }
-const version = ref(0)
+/** 同一时辰分段显示（合并时）时，各段共用同一个版本与选择 */
+const version = defineModel<number>('version', { default: 0 })
+const picked = defineModel<Record<string, number>>('picked', { default: () => reactive<Record<string, number>>({}) })
 
 // A memorial's hour: its own parts with the common (the default) or with the weekday's (tags: version-tags.mjs),
 // told apart from the other alternatives (another invitatory psalm, hymn, …).
@@ -47,12 +57,15 @@ const alternatives = computed(() => props.hour.versions.flatMap((item, index) =>
 const showSelect = computed(() => hasSource.value ? alternatives.value.length > 0 : props.hour.versions.length > 1)
 const feriaPartValue = computed(() => feriaParts.value.some(p => p.index === version.value) ? version.value : -1)
 const alternativeValue = computed(() => alternatives.value.some(p => p.index === version.value) ? version.value : defaultIndex.value)
-const picked = reactive<Record<string, number>>({})
-const parts = computed(() => props.hour.versions[version.value].parts)
+const partName = (part: Part) => 'choice' in part ? part.choice : (part.title ?? '@lead')
+const parts = computed(() => props.hour.versions[version.value].parts.filter((part) => {
+  const name = partName(part)
+  return (!props.only || props.only.includes(name)) && !(props.omit && props.omit.includes(name))
+}))
 const postures = computed(() => postureMarks(props.hour.code, parts.value))
 
 function chosen(part: Extract<Part, { choice: string }>) {
-  return picked[part.choice] ?? part.default
+  return picked.value[part.choice] ?? part.default
 }
 
 const CHINESE_TITLES: Record<string, string> = {
@@ -80,12 +93,31 @@ function blockId(part: Part) {
   return 'block' in part ? part.block : part.options[chosen(part)].block
 }
 
+const PATER = /Pater noster, qui es/
+/** 从后往前裁：天主经那一行，连同前面的引入语与空行，直到祷词本体（class="preces"）或标题 */
+function rowsWithoutPater(rows: ZhRow[]): ZhRow[] {
+  const k = rows.findLastIndex(row => PATER.test(row.la))
+  if (k < 0)
+    return rows
+  let start = k
+  while (start > 0 && !/class="preces"|section-title/.test(rows[start - 1].la))
+    start--
+  return rows.slice(0, start)
+}
+function htmlWithoutPater(html: string): string {
+  const k = html.lastIndexOf('Pater noster, qui es')
+  const end = k < 0 ? -1 : html.lastIndexOf('</div>', k)
+  return end < 0 ? html : html.slice(0, end + 6)
+}
+
 function texts(block: string) {
-  return props.zhBlocks[block] || []
+  const rows = props.zhBlocks[block] || []
+  return props.noPater ? rowsWithoutPater(rows) : rows
 }
 
 function latinHtml(part: Part, index: number) {
-  const html = props.blocks[blockId(part)] ?? ''
+  const raw = props.blocks[blockId(part)] ?? ''
+  const html = props.noPater ? htmlWithoutPater(raw) : raw
   return index === 0 && !props.showBio ? withoutBio(html) : html
 }
 
@@ -161,7 +193,7 @@ function noteBefore(block: string, n: number) {
 
 <template>
   <div class="lh-hour" :class="`is-${display}`" :lang="display === 'latin' ? 'la' : 'zh-Hans'">
-    <div v-if="hasSource" class="lh-choice no-print" lang="zh-CN">
+    <div v-if="hasSource && !noSelect" class="lh-choice no-print" lang="zh-CN">
       <span>可选部分取自</span>
       <button type="button" class="lh-source" :class="{ 'is-on': version === defaultIndex }" @click="version = defaultIndex">通用部分</button>
       <button type="button" class="lh-source" :class="{ 'is-on': version === feriaAll }" @click="version = feriaAll">平日部分</button>
@@ -170,7 +202,7 @@ function noteBefore(block: string, n: number) {
         <option v-for="item in feriaParts" :key="item.index" :value="item.index">{{ item.label }}</option>
       </select>
     </div>
-    <label v-if="showSelect" class="lh-choice no-print" lang="zh-CN">
+    <label v-if="showSelect && !noSelect" class="lh-choice no-print" lang="zh-CN">
       <span>{{ hasSource ? '其他可选' : '本时辰可选' }}</span>
       <select :value="hasSource ? alternativeValue : version" @change="version = Number(($event.target as HTMLSelectElement).value)">
         <option v-if="hasSource" :value="defaultIndex">不改用</option>
@@ -182,7 +214,7 @@ function noteBefore(block: string, n: number) {
       <p v-if="showPosture && postures[index]" class="lh-posture">{{ postures[index] }}</p>
       <label v-if="'choice' in part" class="lh-choice no-print" lang="zh-CN">
         <span>{{ display !== 'latin' && part.choice === '圣母歌' ? '圣母对经' : part.choice }}</span>
-        <select :value="chosen(part)" @change="picked[part.choice] = ($event.target as HTMLSelectElement).selectedIndex">
+        <select :value="chosen(part)" @change="picked = { ...picked, [part.choice]: ($event.target as HTMLSelectElement).selectedIndex }">
           <option v-for="(option, n) in part.options" :key="n" :value="n">{{ option.label }}</option>
         </select>
       </label>

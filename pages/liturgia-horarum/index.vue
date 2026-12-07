@@ -2,6 +2,10 @@
 import { useHead } from '@unhead/vue'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import LhHour from '../../components/liturgiaHorarum/LhHour.vue'
+import MissaleMass from '../../components/missale/MissaleMass.vue'
+import { seasonDay } from '../../features/missale/calendar'
+import { combinationNotes, LAUDES_AFTER_OL, leadFilter, olFilter, unavailableReason } from '../../features/coniunctio/rules'
+import { defaultHourSlug } from '../../features/liturgiaHorarum/defaultHour'
 import { celebrationNameZh, psalterWeekZh, RANK_ZH, saintNameZh, titleZh } from '../../features/liturgiaHorarum/titleZh'
 import { collectBlocks, type Eve, hasFirstVespersOfNextDay } from '../../features/liturgiaHorarum/eve'
 import { addDays, bioHourCodes, type Day, HOURS, type HourSlug, isDate, LiturgiaHorarumLoader, localDate, type Manifest, type ZhBlocks, type ZhVersion } from '../../features/liturgiaHorarum/data'
@@ -25,7 +29,10 @@ const manifest = ref<Manifest>()
 const day = ref<Day>()
 const eve = ref<Eve | null>(null)
 const date = ref('')
-const hour = ref<HourSlug>('invitatorium')
+/** 序经不单列时辰：并入后面的诵读日课或晨祷，由“含序经”勾选项控制（总则 35 号） */
+const PAGE_HOURS = HOURS.filter(item => item.slug !== 'invitatorium')
+const hour = ref<HourSlug>('laudes')
+const inv = ref(false)
 const celebration = ref(0)
 const loading = ref(false)
 const message = ref('')
@@ -40,13 +47,13 @@ let loader: LiturgiaHorarumLoader | undefined
 let sequence = 0
 let chineseSequence = 0
 
-const hourIndex = computed(() => HOURS.findIndex(item => item.slug === hour.value))
-const prevHour = computed(() => HOURS[hourIndex.value - 1])
-const nextHour = computed(() => HOURS[hourIndex.value + 1])
+const hourIndex = computed(() => PAGE_HOURS.findIndex(item => item.slug === hour.value))
+const prevHour = computed(() => PAGE_HOURS[hourIndex.value - 1])
+const nextHour = computed(() => PAGE_HOURS[hourIndex.value + 1])
 const atFirst = computed(() => !manifest.value || date.value <= manifest.value.from)
 const atLast = computed(() => !manifest.value || date.value >= manifest.value.to)
 const current = computed(() => day.value?.celebrations[celebration.value])
-const currentHour = computed(() => current.value?.hours.find(item => item.code === HOURS[hourIndex.value].code))
+const currentHour = computed(() => current.value?.hours.find(item => item.code === PAGE_HOURS[hourIndex.value].code))
 // a saint's biographical note is shown once, in the first hour of the celebration that has it
 const bioHours = computed(() => current.value && day.value ? bioHourCodes(current.value, day.value.blocks) : new Set<string>())
 // The rank (or, on a weekday, the psalter week) at the end of a title goes on its own line
@@ -79,7 +86,7 @@ const titleZhParts = computed(() => {
   const [, rank] = titleParts.value
   return [chineseName(shownTitle.value, shownDate.value), RANK_ZH[rank] ?? psalterWeekZh(rank) ?? '']
 })
-const hourZh = computed(() => HOURS[hourIndex.value].zh)
+const hourZh = computed(() => PAGE_HOURS[hourIndex.value].zh)
 // the book's hymns "for a martyr" print 聖○○; the day's saint goes there (香港本 view: traditional forms)
 const saintName = computed(() => saintNameZh(mainOf(shownTitle.value), chineseVersion.value === 'hkdlc', true))
 
@@ -146,10 +153,46 @@ watch(chineseVersion, (value) => {
     loadChinese()
 })
 
+// ---- 与别的时辰、弥撒连接（总则 93–99；规则在 features/coniunctio）：诵读日课页可加晨祷、加晨祷和弥撒；晨祷页可加诵读、加弥撒、加诵读和弥撒 ----
+const plus = ref('')
+const comboOptions = computed(() => hour.value === 'officium-lectionis'
+  ? [{ value: 'laudes', label: '加晨祷' }, { value: 'laudes+missa', label: '加晨祷和弥撒' }]
+  : hour.value === 'laudes'
+    ? [{ value: 'ol', label: '加诵读' }, { value: 'missa', label: '加弥撒' }, { value: 'ol+missa', label: '加诵读和弥撒' }]
+    : [])
+const comboBlocked = computed(() => unavailableReason(date.value ? seasonDay(date.value) : undefined))
+const combo = computed(() => {
+  const empty = { ol: false, laudes: false, missa: false }
+  if (!plus.value || comboBlocked.value || !comboOptions.value.some(o => o.value === plus.value))
+    return empty
+  return { ol: hour.value === 'officium-lectionis' || plus.value.includes('ol'), laudes: true, missa: plus.value.includes('missa') }
+})
+const comboNotes = computed(() => combinationNotes(combo.value, inv.value && comboOptions.value.length > 0))
+/** 序经只在诵读日课页、晨祷页提供；它的数据是当天庆典的 mi 时辰 */
+const invHour = computed(() => comboOptions.value.length && inv.value ? current.value?.hours.find(item => item.code === 'mi') : undefined)
+function setInv(on: boolean) {
+  inv.value = on
+  pushUrl()
+}
+const olHour = computed(() => current.value?.hours.find(item => item.code === 'mpc'))
+const laudesHour = computed(() => current.value?.hours.find(item => item.code === 'mrch'))
+function setPlus(value: string, on: boolean) {
+  plus.value = on ? value : ''
+  pushUrl()
+}
 function fromUrl() {
   const params = new URLSearchParams(window.location.search)
   const requested = params.get('hour')
-  hour.value = HOURS.some(item => item.slug === requested) ? requested as HourSlug : 'invitatorium'
+  // 旧网址 hour=invitatorium：改为晨祷并勾上“含序经”；没写 hour 时按用户本机时间选默认时辰
+  if (requested === 'invitatorium') {
+    hour.value = 'laudes'
+    inv.value = true
+  }
+  else {
+    hour.value = PAGE_HOURS.some(item => item.slug === requested) ? requested as HourSlug : defaultHourSlug()
+    inv.value = params.get('inv') === '1'
+  }
+  plus.value = params.get('plus') ?? ''
   const wanted = params.get('date')
   const celebrationParam = params.get('c')
   load(wanted && isDate(wanted) ? wanted : localDate(), celebrationParam === null ? undefined : Number(celebrationParam))
@@ -213,6 +256,10 @@ function pushUrl() {
   const params = new URLSearchParams({ date: date.value, hour: hour.value })
   if (day.value && celebration.value !== day.value.defaultCelebration)
     params.set('c', String(celebration.value))
+  if (plus.value && comboOptions.value.some(o => o.value === plus.value))
+    params.set('plus', plus.value)
+  if (inv.value && comboOptions.value.length)
+    params.set('inv', '1')
   window.history.pushState({}, '', `${window.location.pathname}?${params}`)
 }
 
@@ -223,12 +270,14 @@ async function goDate(next: string) {
 
 function selectHour(slug: HourSlug) {
   hour.value = slug
+  if (!comboOptions.value.some(o => o.value === plus.value))
+    plus.value = ''
   pushUrl()
   window.scrollTo({ top: 0 })
 }
 
 function moveHour(amount: number) {
-  const next = HOURS[hourIndex.value + amount]
+  const next = PAGE_HOURS[hourIndex.value + amount]
   if (next)
     selectHour(next.slug)
 }
@@ -264,7 +313,7 @@ function selectCelebration(event: Event) {
 
       <nav class="lh-hour-tabs" aria-label="选择时辰">
         <button
-          v-for="item in HOURS"
+          v-for="item in PAGE_HOURS"
           :key="item.slug"
           type="button"
           :class="{ 'is-current': hour === item.slug }"
@@ -275,11 +324,24 @@ function selectCelebration(event: Event) {
         </button>
       </nav>
 
+      <div v-if="comboOptions.length" class="lh-row lh-combo no-print" lang="zh-CN">
+        <span class="lh-combo-label">连接</span>
+        <label v-for="option in comboOptions" :key="option.value" class="lh-toggle">
+          <input type="checkbox" :checked="plus === option.value" :disabled="Boolean(comboBlocked)" @change="setPlus(option.value, ($event.target as HTMLInputElement).checked)">
+          <span>{{ option.label }}</span>
+        </label>
+        <label class="lh-toggle" title="序经放在当天第一个祈祷之前（总则 35 号）；勾上后该祈祷的开端词省略">
+          <input type="checkbox" :checked="inv" @change="setInv(($event.target as HTMLInputElement).checked)">
+          <span>含序经</span>
+        </label>
+      </div>
+      <p v-if="comboOptions.length && comboBlocked" class="lh-combo-note no-print" lang="zh-CN">{{ comboBlocked }}</p>
+
       <div class="lh-row">
         <button class="lh-icon-button" type="button" :disabled="hourIndex === 0" aria-label="上一时辰" title="上一时辰" @click="moveHour(-1)">
           <span class="i-ri-arrow-left-line" aria-hidden="true" />
         </button>
-        <button class="lh-icon-button" type="button" :disabled="hourIndex === HOURS.length - 1" aria-label="下一时辰" title="下一时辰" @click="moveHour(1)">
+        <button class="lh-icon-button" type="button" :disabled="hourIndex === PAGE_HOURS.length - 1" aria-label="下一时辰" title="下一时辰" @click="moveHour(1)">
           <span class="i-ri-arrow-right-line" aria-hidden="true" />
         </button>
         <label class="lh-toggle">
@@ -340,7 +402,21 @@ function selectCelebration(event: Event) {
         </p>
         <p class="lh-hour-title" lang="la">{{ currentHour.name_la }}<span v-if="display !== 'latin'" class="lh-hour-zh" lang="zh-CN"> · {{ hourZh }}</span><span v-if="firstVespers" class="lh-eve-note">  ·  {{ eveLabel.la }}<span v-if="display !== 'latin'" lang="zh-CN"> · {{ eveLabel.zh }}</span></span></p>
       </header>
-      <LhHour :key="`${day.date}-${celebration}-${hour}`" :hour="currentHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :show-posture="showPosture" :saint-name="saintName" :show-bio="bioHours.has(currentHour.code)" />
+      <template v-if="invHour && !combo.missa">
+        <h3 class="lh-combo-title" lang="la">{{ invHour.name_la }}<span v-if="display !== 'latin'" lang="zh-CN"> · {{ invHour.name_zh }}</span></h3>
+        <LhHour :key="`${day.date}-${celebration}-inv`" :hour="invHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :show-posture="showPosture" :saint-name="saintName" :show-bio="false" />
+      </template>
+      <template v-if="combo.missa">
+        <MissaleMass :key="`${day.date}-${celebration}-${plus}`" embedded :date="day.date" :cel="celebration" :display="display" :hours="{ ol: combo.ol, laudes: true }" :inv="inv" />
+      </template>
+      <template v-else-if="combo.ol && combo.laudes && olHour && laudesHour">
+        <p v-for="(line, k) in comboNotes" :key="k" class="lh-combo-note no-print" lang="zh-CN">{{ line }}</p>
+        <h3 class="lh-combo-title" lang="la">{{ olHour.name_la }}<span v-if="display !== 'latin'" lang="zh-CN"> · {{ olHour.name_zh }}</span></h3>
+        <LhHour :key="`${day.date}-${celebration}-ol`" :hour="olHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :show-posture="showPosture" :saint-name="saintName" :show-bio="false" :omit="olFilter({ inv: Boolean(invHour), followed: true }).omit" />
+        <h3 class="lh-combo-title" lang="la">{{ laudesHour.name_la }}<span v-if="display !== 'latin'" lang="zh-CN"> · {{ laudesHour.name_zh }}</span></h3>
+        <LhHour :key="`${day.date}-${celebration}-laudes`" :hour="laudesHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :show-posture="showPosture" :saint-name="saintName" :show-bio="bioHours.has('mrch')" :omit="LAUDES_AFTER_OL.omit" />
+      </template>
+      <LhHour v-else :key="`${day.date}-${celebration}-${hour}`" :hour="currentHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :show-posture="showPosture" :saint-name="saintName" :show-bio="bioHours.has(currentHour.code)" :omit="leadFilter(Boolean(invHour) && (currentHour.code === 'mpc' || currentHour.code === 'mrch')).omit" />
     </article>
 
     <nav v-if="day && current && currentHour && !loading" class="lh-bottom-nav no-print" aria-label="底部时辰切换">
@@ -746,6 +822,28 @@ html.dark .lh-page {
   .lh-office {
     font-size: 11pt;
   }
+}
+
+.lh-combo-label {
+  font-weight: 700;
+  color: var(--lh-heading);
+}
+
+.lh-combo-note {
+  margin: 0.4rem 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--lh-red);
+  background: color-mix(in srgb, var(--lh-red) 5%, var(--va-c-bg));
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.lh-combo-title {
+  margin: 2rem 0 0.4rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--va-c-divider);
+  color: var(--lh-heading);
+  font-size: 1.1rem;
 }
 </style>
 
