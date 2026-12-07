@@ -33,16 +33,39 @@ for (const m of META) {
 }
 // 尚未取得官方文本的条目（按用户定：找不到就留空，不自拟）
 const pending = [
-  { md: '02-27', title_la: 'S. Gregorii Narecensis, abbatis et Ecclesiæ doctoris', need: '官方附件 adnexus-decreto-dottori.pdf 是扫描件，待 Marker OCR（含约翰·阿维拉 05-10、希尔德加德 09-17）', url: V + 'adnexus-decreto-dottori.pdf' },
-  { md: '05-10', title_la: 'S. Ioannis de Avila, presbyteri et Ecclesiæ doctoris', need: '同上', url: V + 'adnexus-decreto-dottori.pdf' },
-  { md: '09-17', title_la: 'S. Hildegardis Bingensis, virginis et Ecclesiæ doctoris', need: '同上', url: V + 'adnexus-decreto-dottori.pdf' },
-  { md: '07-29', title_la: 'Ss. Marthæ, Mariæ et Lazari', need: '官方附件（Prot. N. 35/21）未取到；仅有博客转录（含错字，如 qáesumus），不使用', candidates: 'textosparalaliturgia.blogspot.com/2021/03/missale-romanum-ss-marth-mari-et-lazari.html' },
   { md: '09-23', title_la: 'S. Pii de Pietrelcina, presbyteri', need: '官方文本未取到；仅有博客转录', candidates: 'textosparalaliturgia.blogspot.com/2015/06/missale-romanum-s-pii-de-pietrelcina.html' },
   { md: '09-12', title_la: 'Ss. Nominis Beatæ Mariæ Virginis', need: '官方文本未取到；仅有博客转录', candidates: 'textosparalaliturgia.blogspot.com/2014/09/missale-romanum-sanctissimi-nominis-mari.html' },
   { md: '12-09', title_la: 'S. Ioannis Didaci Cuauhtlatoatzin', need: '官方文本未取到；仅有博客转录', candidates: 'textosparalaliturgia.blogspot.com/2015/06/missale-romanum-s-ioannis-didaci.html' },
   { md: '12-12', title_la: 'Beatæ Mariæ Virginis de Guadalupe', need: '官方文本未取到；仅有二手站点', candidates: 'breviarium.info' },
-  { md: '07-22', title_la: 'S. Mariæ Magdalenæ（节日，新增专用颂谢词）', need: '官方拉丁决议 sanctae-m-magdalenae-decretum_la.pdf 是扫描件，待 Marker OCR', url: V + 'sanctae-m-magdalenae-decretum_la.pdf' },
 ]
+// ---- 扫描件官方附件（2026-12-08 本机 PaddleOCR，`post2002-ocr.py`；OCR 误读 quésumus/sáculi 按拉丁正字改为 quǽsumus/sǽculi）----
+const D = V + 'adnexus-decreto-dottori.pdf'
+const dec = '25 ianuarii 2021, Prot. N. 40/21（Adnexus decreto，memoria ad libitum）'
+items.push(
+  { md: '02-27', title_la: 'S. Gregorii Narecensis, abbatis et Ecclesiæ doctoris', rank: 'optional_memorial', common: 'doctorum Ecclesiæ, vel sanctorum: pro abbate',
+    collect: { la: 'Omnípotens sempitérne Deus,\nqui sanctum Gregórium, magístrum et decus Arméni pópuli,\nmýstica doctrína imbúere dignátus es,\nconcéde nobis, ipso docénte,\nartem tecum loquéndi apprehéndere\nvitámque nostram Ecclésiæ sacraméntis constánter fulcíre.', concl: 'Per Dóminum.' },
+    source: { url: D, decree: dec, status: 'official' } },
+  { md: '05-10', title_la: 'S. Ioannis De Avila, presbyteri et Ecclesiæ doctoris', rank: 'optional_memorial', common: 'pastorum: pro uno pastore, vel doctorum Ecclesiæ',
+    collect: { la: 'Deus, qui sanctum Ioánnem De Avila\nclero populóque tuo magístrum præstantíssimum dedísti\nob sanctitátem et sedulitátem vitæ,\npræsta, quǽsumus, ut nostris étiam tempóribus\nEcclésia sanctitáte augéscat\npropter óptimam tuórum ministrórum sedulitátem.', concl: 'Per Dóminum.' },
+    source: { url: D, decree: dec, status: 'official' } },
+  { md: '09-17', title_la: 'S. Hildegardis Bingensis, virginis et Ecclesiæ doctoris', rank: 'optional_memorial', common: 'virginum: pro una virgine, vel sanctorum: pro religiosis',
+    collect: { la: 'Deus, fons vitæ,\nqui sanctam Hildegárdem, vírginem,\nprophético spíritu imbuísti,\nfac nos, quǽsumus, eius exémplo et intercessióne,\nvias tuas scire et in huius sǽculi calígine\nlucis tuæ claritátem cognóscere.', concl: 'Per Dóminum.' },
+    source: { url: D, decree: dec, status: 'official' } },
+  { md: '07-29', title_la: 'Ss. Marthæ, Mariæ et Lazari', rank: 'memorial', common: 'sanctorum mulierum',
+    collect: { la: 'Deus, cuius Fílius\nde sepúlcro ad vitam Lázarum revocávit,\net in domo Marthæ dignátus est hospitári,\nda nobis, quǽsumus,\nut ipsi in frátribus nostris fidéliter ministrántes,\ncum María verbi eius meditatióne pasci mereámur.', concl: 'Qui tecum.' },
+    blocks: [
+      { key: 'introit', ref: 'Cf. Lc 10, 38-39', lines: ['Intrávit Iesus in quoddam castéllum,', 'et múlier quædam Martha nómine excépit illum in domum suam.'] },
+      { key: 'offertory', ref: '', lines: ['In beátis tuis te, Dómine, mirábilem prædicántes,', 'maiestátem tuam supplíciter exorámus', 'ut, sicut eórum tibi gratum éxstitit caritátis obséquium,', 'sic nostræ servitútis accépta reddántur offícia.'], concl: 'Per Christum.' },
+      { key: 'communion', ref: 'Cf. Io 11, 27', lines: ['Dixit Martha ad Iesum:', 'Tu es Christus, Fílius Dei vivi, qui in hunc mundum venísti.'] },
+      { key: 'postcommunion', ref: '', lines: ['Córporis et Sánguinis Unigéniti tui sacra percéptio, Dómine,', 'ab ómnibus nos cadúcis rebus avértat,', 'ut exémplo beatórum Marthæ, Maríæ et Lázari,', 'valeámus et sincéra in terris caritáte profícere,', 'et tui perpétua in cælis visióne gaudére.'], concl: 'Per Christum.' },
+    ],
+    source: { url: 'https://www.liturgie.cz/ke-stazeni/dodatky-k-misalu-a-breviari/a/pamatka-sv-marty-marie-a-lazara', decree: 'Prot. N. 35/21, 26 ianuarii 2021（梵蒂冈官网只有法令正文，附件未取到）', status: 'secondary' },
+    note: '拉丁文取自捷克主教团礼仪委员会（liturgie.cz）“Latinské texty”，是官方附件的转录，非梵蒂冈原件；用户 2026-12-08 同意先用并注明来源。' },
+)
+// 圣玛利亚玛达肋纳（07-22，2016 年升为节日）：弥撒其他经文不变，只新增专用颂谢词（2002 年版缺），存此备用。
+const magdalenaPreface = { md: '07-22', title_la: 'S. Mariæ Magdalenæ（节日，新增专用颂谢词）', name: 'De apostolorum apostola',
+  la: ['Vere dignum et iustum est,', 'æquum et salutáre,', 'nos te, Pater omnípotens,', 'cuius non minor est misericórdia quam potéstas,', 'in ómnibus prædicáre per Christum Dóminum nostrum.', 'Qui in horto maniféstus appáruit Maríæ Magdalénæ,', 'quippe quae eum diléxerat vivéntem,', 'in cruce víderat moriéntem,', 'quæsíerat in sepúlcro iacéntem,', 'ac prima adoráverat a mórtuis resurgéntem,', 'et eam apostolátus offício coram apóstolis honorávit', 'ut bonum novæ vitæ núntium', 'ad mundi fines perveníret.', 'Unde et nos, Dómine, cum Angelis et Sanctis univérsis', 'tibi confitémur, in exsultatióne dicéntes:'],
+  source: { url: V + 'sanctae-m-magdalenae-decretum_la.pdf', decree: 'Prot. N. 257/16, 3 iunii 2016（Adnexum）', status: 'official' }, note: 'PaddleOCR 扫描件；“quippe quae” 原件如此（无 æ），照录。' }
 mkdirSync(join(here, '..', '..', 'resources', 'missale'), { recursive: true })
-writeFileSync(join(here, '..', '..', 'resources', 'missale', 'post2002.json'), JSON.stringify({ about: '2002 年第三版拉丁 PDF 之后新增的纪念日拉丁文（官方页面）；pending 为尚未取得官方文本者，页面留空。', items, pending }, null, 1))
+writeFileSync(join(here, '..', '..', 'resources', 'missale', 'post2002.json'), JSON.stringify({ preface: [magdalenaPreface], about: '2002 年第三版拉丁 PDF 之后新增的纪念日拉丁文（官方页面）；pending 为尚未取得官方文本者，页面留空。', items, pending }, null, 1))
 console.log('官方', items.length, '待补', pending.length)

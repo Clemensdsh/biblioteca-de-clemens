@@ -46,7 +46,7 @@ function post2002(date, titleLa) {
   if (it) {
     // 只有集祷经是官方文本；其余祷词与对经取自共同篇/平日（见 status）。formulary 形状与 missal-la.json 的块一致。
     const form = { page: 0, heading: [it.title_la, it.rank], _post2002: it,
-      blocks: [{ key: 'collect', ref: '', lines: it.collect.la.split('\n'), concl: it.collect.concl }] }
+      blocks: [{ key: 'collect', ref: '', lines: it.collect.la.split('\n'), concl: it.collect.concl }, ...(it.blocks ?? [])] }
     const base = `post2002:${it.md}`; const opts = [{ label: 'proper-collect', form, kind: 'post2002', id: base }]
     for (const r of communeFromText(it.common)) for (const c of r.candidates) opts.push({ label: r.label, form: commune[c], kind: 'commune', index: c, id: `commune:${c}`, base, common: r.label })
     return { source: 'post2002', options: opts }

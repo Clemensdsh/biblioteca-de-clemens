@@ -132,6 +132,14 @@ function nameZh(title: string) {
 }
 // ---- 当日专有经文（拉丁 + 两家中文）----
 const zhVersion = ref<'taiwan' | 'wanyou'>('taiwan')
+const OWN_NAMES: Record<string, string> = { introit: '进堂咏', collect: '集祷经', offertory: '献礼祷词', communion: '领主咏', postcommunion: '领主后经' }
+/** 2002 年版之后新增的纪念日：说明哪几节是专有文本、来源是否为梵蒂冈官方 */
+function post2002Note(n?: { source?: { status?: string }, own?: string[] }) {
+  if (!n) return undefined
+  const own = (n.own?.length ? n.own : ['collect']).map(k => OWN_NAMES[k] ?? k).join('、')
+  const src = n.source?.status === 'secondary' ? '，据捷克主教团礼仪委员会网站（liturgie.cz）转录，未取得梵蒂冈原件' : ''
+  return `拉丁文：2002 年版之后新增的纪念日，仅${own}为该纪念日专有文本${src}；其余各节取自所列共同篇。`
+}
 const properLoader = new ProperLoader()
 const properDay = ref<ProperDay>()
 const properForms = ref(new Map<string, ProperForm>())
@@ -457,7 +465,7 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
                 v-if="properSections[slotId]"
                 :la="item.la" :zh="item.zh" :latin="properSections[slotId]!.la" :taiwan="properSections[slotId]!.taiwan"
                 :wanyou="properSections[slotId]!.wanyou" :display="display" :version="zhVersion"
-                :note="properSections[slotId]!.note ? '拉丁文：2002 年版之后新增的纪念日，仅此集祷经为官方专有文本；其余各节取自所列共同篇。' : undefined"
+                :note="post2002Note(properSections[slotId]!.note)"
               />
               <div v-else class="mr-slot-fallback" lang="zh-CN">
                 <strong>{{ item.zh }} · <span lang="la">{{ item.la }}</span></strong>

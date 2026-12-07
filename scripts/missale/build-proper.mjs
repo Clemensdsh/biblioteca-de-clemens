@@ -40,9 +40,10 @@ function formOf(id) {
   if (kind === 'commune') return commune[+k]
   if (kind === 'post2002') {
     const it = post.items.find(x => x.md === k)
-    return it && { blocks: [{ key: 'collect', ref: '', lines: it.collect.la.split('\n'), concl: it.collect.concl }], _it: it }
+    return it && { blocks: post2002Blocks(it), _it: it }
   }
 }
+const post2002Blocks = it => [{ key: 'collect', ref: '', lines: it.collect.la.split('\n'), concl: it.collect.concl }, ...(it.blocks ?? [])]
 const expand = c => (c ? CONCL[c.trim()] ?? CONCL[c.trim().replace(/\.?$/, '.')] : undefined)
 function latinOf(form) {
   const la = {}
@@ -165,7 +166,7 @@ for (const id of [...used].sort()) {
   const [kind] = id.split(':')
   const group = kind === 'sanctis' ? `sanctis-${String(sanctisMd[id]?.split('-')[0] ?? 0).padStart(2, '0')}` : kind
   const entry = { la: latinOf(f), zh: {} }
-  if (f._it) entry.note = { source: f._it.source, common: f._it.common, rank: f._it.rank, title: f._it.title_la }
+  if (f._it) entry.note = { source: f._it.source, common: f._it.common, rank: f._it.rank, title: f._it.title_la, own: f.blocks.map(b => b.key) }
   if (kind === 'sanctis' || kind === 'tempore') entry.title = f._title || undefined
   if (kind === 'commune') entry.name = communeName[id]
   for (const sec of SECTIONS) {

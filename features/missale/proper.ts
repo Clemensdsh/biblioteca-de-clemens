@@ -24,7 +24,7 @@ export interface ProperForm {
   zh: { taiwan?: Partial<Record<ProperSection, ZhBlock>>, wanyou?: Partial<Record<ProperSection, ZhBlock>> }
   title?: string
   name?: { name: string, n: number }
-  note?: { source?: { url?: string, decree?: string, status?: string }, common?: string, title?: string }
+  note?: { source?: { url?: string, decree?: string, status?: string }, common?: string, title?: string, own?: string[] }
 }
 
 export interface DayOption { i: string, b?: string, l: string, c?: string }
