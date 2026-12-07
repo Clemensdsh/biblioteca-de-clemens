@@ -228,8 +228,9 @@ export function build() {
     if (!entries[key].length)
       delete entries[key]
   }
+  const frameworkStats = mergeSidouFramework(entries)
   const m1670Stats = mergeMissale1670Collects(entries)
-  return { entries, reports, late, m1670Stats }
+  return { entries, reports, late, frameworkStats, m1670Stats }
 }
 
 function splitZhSentencesForAlign(text) {
@@ -343,6 +344,37 @@ function extractLatinCollectNorm(latinText) {
   return body.toLowerCase().replace(/[^a-z]/g, '')
 }
 
+/** 将《司鐸課典》中已存在但未经 segments.json 配对的每日高频框架经文合入 li-leisi.json（绝不覆盖已有条目，并按 sample 校验键一致） */
+function mergeSidouFramework(entries) {
+  const mapPath = join(dir, 'sidou-framework.json')
+  if (!existsSync(mapPath))
+    return { addedBlocks: 0, totalEntries: 0, mismatches: [] }
+  const cfg = JSON.parse(readFileSync(mapPath, 'utf8'))
+  const items = cfg.entries || []
+  let addedBlocks = 0
+  const mismatches = []
+  for (const item of items) {
+    if (item.sample) {
+      const blocks = loadHourBlocks(item.sample.date, item.sample.hour)
+      const blk = blocks.find(b => b.order === item.sample.order)
+      const actualKey = blk ? blockContentKey(blk.text) : null
+      if (actualKey !== item.key) {
+        mismatches.push(`${item.id}: expected ${item.key}, got ${actualKey}`)
+        continue
+      }
+    }
+    if (entries[item.key]) continue // 绝不覆盖已有条目
+    entries[item.key] = [{
+      s: item.source,
+      r: '',
+      l: item.line || 0,
+      p: [{ k: item.kind, t: item.text, ...(item.completed ? { c: 1 } : {}) }],
+    }]
+    addedBlocks++
+  }
+  return { addedBlocks, totalEntries: items.length, mismatches }
+}
+
 /** 将逐条核对过的 1670《彌撒經典》祝文合入 li-leisi.json（仅补充《司鐸課典》未覆盖的拉丁块，绝不覆盖已有条目） */
 function mergeMissale1670Collects(entries) {
   const mapPath = join(dir, 'missale1670-collects.json')
@@ -417,23 +449,30 @@ function printReport(reports) {
 }
 
 if (import.meta.url === `file://${(process.argv[1] ?? '').replace(/\\/g, '/')}` || process.argv[1]?.endsWith('build.mjs')) {
-  const { entries, reports, late, m1670Stats } = build()
+  const { entries, reports, late, frameworkStats, m1670Stats } = build()
   const args = process.argv.slice(2)
   if (args.includes('--report') || args.includes('--check')) {
     let bad = printReport(reports)
     for (const x of late) { bad++; console.log('  L' + x.line + ' 仅首句且全书无全文：' + x.text.slice(0, 30)) }
-    console.log(`\n${Object.keys(entries).length} 个块有译文（含《彌撒經典》补入 ${m1670Stats.addedBlocks} 块 / ${m1670Stats.addedOcc} 次全年出现，命中 ${m1670Stats.matchedCores}/${m1670Stats.totalCores} 条祝文）；${bad} 个单元未配到`)
+    for (const m of frameworkStats.mismatches) { bad++; console.log('  框架经文键不匹配：' + m) }
+    console.log(`\n${Object.keys(entries).length} 个块有译文（含《司鐸課典》框架经文 +${frameworkStats.addedBlocks}/${frameworkStats.totalEntries} 块、《彌撒經典》补入 ${m1670Stats.addedBlocks} 块 / ${m1670Stats.addedOcc} 次全年出现，命中 ${m1670Stats.matchedCores}/${m1670Stats.totalCores} 条祝文）；${bad} 个单元未配到`)
     if (m1670Stats.unmatchedCores.length)
       console.log('  《彌撒經典》未命中 coreKey:', m1670Stats.unmatchedCores.join(', '))
     if (args.includes('--check') && bad)
       process.exitCode = 1
   }
   else {
-    const out = { schemaVersion: SCHEMA, source: `${config.source}；並補錄康熙九年（1670）利類思譯《彌撒經典》祝文`, blocks: entries }
-    writeFileSync(join(dataRoot, 'li-leisi.json'), `${JSON.stringify(out)}\n`)
-    console.log(`wrote li-leisi.json: ${Object.keys(entries).length} blocks (Missale 1670 added +${m1670Stats.addedBlocks} blocks / +${m1670Stats.addedOcc} occurrences; matched ${m1670Stats.matchedCores}/${m1670Stats.totalCores})`)
-    if (m1670Stats.unmatchedCores.length)
-      console.log('  unmatched coreKeys:', m1670Stats.unmatchedCores)
+    if (frameworkStats.mismatches.length) {
+      console.error('sidou-framework.json key mismatches:', frameworkStats.mismatches)
+      process.exitCode = 1
+    }
+    else {
+      const out = { schemaVersion: SCHEMA, source: `${config.source}；並補錄康熙九年（1670）利類思譯《彌撒經典》祝文`, blocks: entries }
+      writeFileSync(join(dataRoot, 'li-leisi.json'), `${JSON.stringify(out)}\n`)
+      console.log(`wrote li-leisi.json: ${Object.keys(entries).length} blocks (framework +${frameworkStats.addedBlocks}/${frameworkStats.totalEntries}; Missale 1670 +${m1670Stats.addedBlocks} blocks / +${m1670Stats.addedOcc} occurrences; matched ${m1670Stats.matchedCores}/${m1670Stats.totalCores})`)
+      if (m1670Stats.unmatchedCores.length)
+        console.log('  unmatched coreKeys:', m1670Stats.unmatchedCores)
+    }
   }
 }
 

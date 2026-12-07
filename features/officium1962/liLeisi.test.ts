@@ -67,9 +67,51 @@ describe('利类思译本（司铎课典）', () => {
   })
 
   it('译本没有的块不显示，也不用别的文字补', () => {
-    // 晚经开场降福（Jube Domine）块译本有文字但不是该块的译文，不配
-    expect(lookup('2026-12-25', 'completorium', 1)).toBeUndefined()
+    // 平日夜课降福（Ille nos benedícat）在《司鐸課典》中无对应译文，保持留空
+    expect(lookup('2026-01-07', 'matutinum', 33)).toBeUndefined()
     expect(lookupLiLeisi(undefined, block('2026-12-25', 'laudes', 2))).toBeUndefined()
+  })
+
+  it('每日常用框架经文（开场/结束启应、解罪经、晨经/晚经固定祝文与降福、夜课毕经与降福）均准确命中且区分常年与四旬变体', () => {
+    // 常年与四旬期 Deus in adjutórium 两变体
+    const incipitNormal = lookup('2026-01-01', 'laudes', 1)
+    expect(incipitNormal?.[0].p[0].t).toContain('天主惟專於我扶祐')
+    expect(incipitNormal?.[0].p[0].t).toContain('亞勒路亞')
+    const incipitLent = lookup('2026-02-01', 'laudes', 1)
+    expect(incipitLent?.[0].p[0].t).toContain('讚美永福之王')
+    expect(incipitLent?.[0].p[0].t).not.toContain('亞勒路亞')
+
+    // 夜课开场 Dómine, lábia mea apéries（常年与四旬两变体）
+    expect(lookup('2026-01-01', 'matutinum', 1)?.[0].p[0].t).toContain('主啟我唇')
+    expect(lookup('2026-02-01', 'matutinum', 1)?.[0].p[0].t).toContain('譽歸榮福之主')
+
+    // 晚经开场降福、解罪经与 Converte nos、结尾降福、天主扶祐
+    expect(lookup('2026-12-25', 'completorium', 1)?.[0].p[0].t).toContain('全能天主今夜賜我等始終平靜')
+    const conf = lookup('2026-01-01', 'completorium', 3)?.[0].p[0].t
+    expect(conf).toContain('解罪經：籲告吾主全能天主')
+    expect(conf).toContain('望救世者吾天主盼視我等')
+    expect(lookup('2026-01-01', 'completorium', 19)?.[0].p[0].t).toContain('全能仁慈天主，降福庇蔭我等')
+    expect(lookup('2026-01-01', 'completorium', 21)?.[0].p[0].t).toContain('天主扶祐永與我等偕')
+
+    // 晨经固定祝文、Pretiosa、会堂日课与结语
+    expect(lookup('2026-01-01', 'prima', 11)?.[0].p[0].t).toContain('全能天主，賜我等已至於今日')
+    expect(lookup('2026-01-01', 'prima', 14)?.[0].p[0].t).toContain('望聖母瑪利亞及諸聖為我等代求天主')
+    expect(lookup('2026-01-01', 'prima', 15)?.[0].p[0].t).toContain('望主吾天主、天地之王')
+    expect(lookup('2026-01-01', 'prima', 17)?.[0].p[0].t).toContain('凡諸信者靈魂，賴天主仁慈息止安所')
+
+    // 通用结束启应、夜课毕经与降福、复活期晨经附经
+    expect(lookup('2026-01-01', 'laudes', 25)?.[0].p[0].t).toContain('凡諸信者靈魂，賴天主仁慈息止安所')
+    expect(lookup('2026-01-01', 'matutinum', 15)?.[0].p[0].t).toContain('俯聽吾僕輩祈禱')
+    expect(lookup('2026-01-01', 'matutinum', 64)?.[0].p[0].t).toContain('乞天神之王賜我等與諸聖為侣')
+    expect(lookup('2026-04-12', 'prima', 10)?.[0].p[0].t).toContain('基利斯督起扶祐我等，亞勒路亞')
+
+    // 全库 0 个「云云」半成品
+    for (const list of Object.values(data.blocks)) {
+      for (const entry of list) {
+        for (const part of entry.p)
+          expect(part.t).not.toContain('云云')
+      }
+    }
   })
 
   it('从 1670《彌撒經典》补入的祝文：将临、常年期主日与圣人瞻礼准确命中，已补全结句且标明出处', () => {

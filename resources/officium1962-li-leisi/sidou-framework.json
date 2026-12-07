@@ -1,0 +1,330 @@
+{
+  "_doc": "《司鐸課典》（sidou-kedian.txt）中已存在、但因 parse.mjs 过滤「啟：/默念：」或 segments.json 未涵盖 dialogue/blessing/absolution/pretiosa/chapter-office 等类型而尚未接入 li-leisi.json 的每日高频框架经文映射表。全部译文逐条核对拉丁原文并忠实取自 sidou-kedian.txt 原文（不改动底本物理行号、不覆盖已有条目、不留「云云」半成品）。",
+  "entries": [
+    {
+      "id": "deus-in-adjutorium-alleluia",
+      "key": "b:1cyc06n",
+      "sample": { "date": "2026-01-01", "hour": "laudes", "order": 1 },
+      "source": "天主聖三·申正經（係前一日）",
+      "line": 1243,
+      "kind": "dialogue",
+      "text": "啟：天主惟專於我扶祐。\n應：主速格以救助我。\n榮福：欽頌榮福於罷德肋及費畧及斯彼利多三多，若今茲、若永遠、及無窮世。亞孟。\n亞勒路亞。"
+    },
+    {
+      "id": "deus-in-adjutorium-laus-tibi",
+      "key": "b:17cgmpm",
+      "sample": { "date": "2026-02-01", "hour": "laudes", "order": 1 },
+      "source": "天主聖三·讚美經",
+      "line": 1499,
+      "kind": "dialogue",
+      "text": "啟：天主惟專於我等扶祐。\n應：主速格以救助我。\n榮福：欽頌榮福於罷德肋、及費畧、及斯彼利多三多。若今茲、若永遠、及無窮世。亞孟。\n讚美永福之王。"
+    },
+    {
+      "id": "matutinum-incipit-alleluia",
+      "key": "b:1vwjlcx",
+      "sample": { "date": "2026-01-01", "hour": "matutinum", "order": 1 },
+      "source": "天主聖三·夜課經",
+      "line": 1351,
+      "kind": "dialogue",
+      "text": "附經：主啟我唇。\n應：我音將頌揚主。\n附經：天主惟專於我扶祐。\n應：主速格以救助我。\n欽頌榮福於罷德肋、及費畧、及斯彼利多三多。若今茲、若永遠、及無窮世。亞孟。\n亞勒路亞。"
+    },
+    {
+      "id": "matutinum-incipit-laus-tibi",
+      "key": "b:1u2ezxw",
+      "sample": { "date": "2026-02-01", "hour": "matutinum", "order": 1 },
+      "source": "天主聖三·夜課經",
+      "line": 1351,
+      "kind": "dialogue",
+      "text": "附經：主啟我唇。\n應：我音將頌揚主。\n附經：天主惟專於我扶祐。\n應：主速格以救助我。\n欽頌榮福於罷德肋、及費畧、及斯彼利多三多。若今茲、若永遠、及無窮世。亞孟。\n譽歸榮福之主。"
+    },
+    {
+      "id": "completorium-confiteor-converte-nos",
+      "key": "b:w79vgb",
+      "sample": { "date": "2026-01-01", "hour": "completorium", "order": 3 },
+      "source": "天主聖三·晚經",
+      "line": 1311,
+      "kind": "dialogue",
+      "text": "附經：我等護祐因天主名者。\n應：造天地之主。（默念全天主經）\n解罪經：籲告吾主全能天主、卒世童貞聖瑪利亞、聖彌額爾亞爾甘若、聖若翰保第斯大、聖伯多祿聖保祿二位宗徒、一切聖人並吾昆仲。凡思言行得罪至極，我罪（拊心），我罪（拊心），我大罪（拊心）。望卒世童貞聖瑪利亞、聖彌額爾亞爾甘若、聖若翰保第斯大、聖伯多祿聖保祿二位宗徒、一切聖人並吾昆仲，為吾祈求天主。\n應：全能天主矜憐爾，免爾罪，致爾於常生。應：亞孟。\n祝文：望全能仁慈天主，且寬且釋且免我等罪愆。應：亞孟。\n附經：望救世者吾天主盼視我等。\n應：而退息義怒於我等身。"
+    },
+    {
+      "id": "completorium-singulare-confiteor",
+      "key": "b:fs22pj",
+      "sample": { "date": "2026-04-02", "hour": "completorium", "order": 1 },
+      "source": "天主聖三·晚經",
+      "line": 1311,
+      "kind": "dialogue",
+      "text": "解罪經：籲告吾主全能天主、卒世童貞聖瑪利亞、聖彌額爾亞爾甘若、聖若翰保第斯大、聖伯多祿聖保祿二位宗徒、一切聖人並吾昆仲。凡思言行得罪至極，我罪（拊心），我罪（拊心），我大罪（拊心）。望卒世童貞聖瑪利亞、聖彌額爾亞爾甘若、聖若翰保第斯大、聖伯多祿聖保祿二位宗徒、一切聖人並吾昆仲，為吾祈求天主。\n應：全能天主矜憐爾，免爾罪，致爾於常生。應：亞孟。\n祝文：望全能仁慈天主，且寬且釋且免我等罪愆。應：亞孟。"
+    },
+    {
+      "id": "completorium-sabbatum-sanctum-confiteor",
+      "key": "b:104z15r",
+      "sample": { "date": "2026-04-04", "hour": "completorium", "order": 1 },
+      "source": "天主聖三·晚經",
+      "line": 1311,
+      "kind": "dialogue",
+      "text": "解罪經：籲告吾主全能天主、卒世童貞聖瑪利亞、聖彌額爾亞爾甘若、聖若翰保第斯大、聖伯多祿聖保祿二位宗徒、一切聖人並吾昆仲。凡思言行得罪至極，我罪（拊心），我罪（拊心），我大罪（拊心）。望卒世童貞聖瑪利亞、聖彌額爾亞爾甘若、聖若翰保第斯大、聖伯多祿聖保祿二位宗徒、一切聖人並吾昆仲，為吾祈求天主。\n應：全能天主矜憐爾，免爾罪，致爾於常生。應：亞孟。\n祝文：望全能仁慈天主，且寬且釋且免我等罪愆。應：亞孟。"
+    },
+    {
+      "id": "completorium-benedicamus",
+      "key": "b:1k47nz4",
+      "sample": { "date": "2026-01-01", "hour": "completorium", "order": 18 },
+      "source": "天主聖三·晚經",
+      "line": 1337,
+      "kind": "dialogue",
+      "text": "附經：主俯聽我禱。\n應：我號聲上徹於主。\n附經：讚美主。\n應：謝天主。"
+    },
+    {
+      "id": "prima-benedicamus",
+      "key": "b:1l3ifbq",
+      "sample": { "date": "2026-01-01", "hour": "prima", "order": 12 },
+      "source": "天主聖三·晨經",
+      "line": 1574,
+      "kind": "dialogue",
+      "text": "附經：讚美主。\n應：謝天主。"
+    },
+    {
+      "id": "conclusio-standard",
+      "key": "b:1yry9kb",
+      "sample": { "date": "2026-01-01", "hour": "laudes", "order": 25 },
+      "source": "天主聖三·申正經／晚經",
+      "line": 1301,
+      "kind": "blessing",
+      "text": "附經：主俯聽我禱。\n應：我號聲上徹於主。\n附經：讚美主。\n應：謝天主。\n附經：凡諸信者靈魂，賴天主仁慈息止安所。\n應：亞孟。"
+    },
+    {
+      "id": "conclusio-paschalis",
+      "key": "b:hjbxez",
+      "sample": { "date": "2026-01-31", "hour": "vesperae", "order": 25 },
+      "source": "耶穌復活·申正經／天主聖三",
+      "line": 2306,
+      "kind": "blessing",
+      "text": "附經：主俯聽我禱。\n應：我號聲上徹於主。\n啟：讚美主亞勒路亞，亞勒路亞。\n應：謝天主亞勒路亞，亞勒路亞。\n附經：凡諸信者靈魂，賴天主仁慈息止安所。\n應：亞孟。"
+    },
+    {
+      "id": "conclusio-short",
+      "key": "b:gu8cml",
+      "sample": { "date": "2026-04-25", "hour": "laudes", "order": 25 },
+      "source": "天主聖三·晚經",
+      "line": 1337,
+      "kind": "blessing",
+      "text": "附經：主俯聽我禱。\n應：我號聲上徹於主。\n附經：讚美主。\n應：謝天主。"
+    },
+    {
+      "id": "completorium-incipit-noctem-quietam",
+      "key": "b:8c7asd",
+      "sample": { "date": "2026-01-01", "hour": "completorium", "order": 1 },
+      "source": "天主聖三·晚經",
+      "line": 1307,
+      "kind": "blessing",
+      "text": "附經：請降福。\n降福：全能天主今夜賜我等始終平靜。\n應：亞孟。"
+    },
+    {
+      "id": "completorium-benedictio-finalis",
+      "key": "b:1vtie1g",
+      "sample": { "date": "2026-01-01", "hour": "completorium", "order": 19 },
+      "source": "天主聖三·晚經",
+      "line": 1337,
+      "kind": "blessing",
+      "text": "降福：全能仁慈天主，降福庇蔭我等，罷德肋、及費畧、及斯彼利多三多。\n應：亞孟。"
+    },
+    {
+      "id": "prima-conclusio",
+      "key": "b:ojxesu",
+      "sample": { "date": "2026-01-01", "hour": "prima", "order": 17 },
+      "source": "天主聖三·晨經",
+      "line": 1578,
+      "kind": "blessing",
+      "text": "附經：我等之扶祐因天主名。\n應：造天地之主。\n附：請降福。\n降福：望天主降福於我等，而保護於諸凶惡，及引於常生之域。凡諸信者靈魂，賴天主仁慈息止安所。\n應：亞孟。"
+    },
+    {
+      "id": "completorium-divinum-auxilium",
+      "key": "b:eanvf5",
+      "sample": { "date": "2026-01-01", "hour": "completorium", "order": 21 },
+      "source": "天主聖三·晚經",
+      "line": 1347,
+      "kind": "blessing",
+      "text": "附經：天主扶祐永與我等偕。\n應：亞孟。"
+    },
+    {
+      "id": "conclusio-defunctorum",
+      "key": "b:ahte4w",
+      "sample": { "date": "2026-11-02", "hour": "completorium", "order": 7 },
+      "source": "已亡者日課·讚美經",
+      "line": 6536,
+      "kind": "blessing",
+      "text": "附經：主：望主賜伊等永安。應：及永光照之。\n附經：主：息止安所。應：亞孟。"
+    },
+    {
+      "id": "matutinum-benedictio-1",
+      "key": "b:4olix8",
+      "sample": { "date": "2026-01-01", "hour": "matutinum", "order": 16 },
+      "source": "天主聖三·夜課經",
+      "line": 1395,
+      "kind": "blessing",
+      "text": "請降福。\n降福：永父以永福降恩澤於我等。\n應：亞孟。"
+    },
+    {
+      "id": "matutinum-benedictio-2",
+      "key": "b:13xwgfb",
+      "sample": { "date": "2026-01-01", "hour": "matutinum", "order": 19 },
+      "source": "天主聖三·夜課經",
+      "line": 1402,
+      "kind": "blessing",
+      "text": "請降福。\n降福：望天主惟一聖子降福及扶持我等。\n應：亞孟。"
+    },
+    {
+      "id": "matutinum-benedictio-3",
+      "key": "b:gapqf5",
+      "sample": { "date": "2026-01-01", "hour": "matutinum", "order": 22 },
+      "source": "凡例·畢經及降福",
+      "line": 1217,
+      "kind": "blessing",
+      "text": "請降福。\n降福：望聖神之寵照吾司若心。\n應：亞孟。"
+    },
+    {
+      "id": "matutinum-benedictio-4",
+      "key": "b:mgxlbc",
+      "sample": { "date": "2026-01-01", "hour": "matutinum", "order": 37 },
+      "source": "凡例·畢經及降福",
+      "line": 1221,
+      "kind": "blessing",
+      "text": "請降福。\n降福：乞全能天主父盼視寬容我等。\n應：亞孟。"
+    },
+    {
+      "id": "matutinum-benedictio-5",
+      "key": "b:df7tic",
+      "sample": { "date": "2026-01-01", "hour": "matutinum", "order": 40 },
+      "source": "天主聖三·夜課經",
+      "line": 1444,
+      "kind": "blessing",
+      "text": "請降福。\n降福：望基利斯督賜吾常生之樂。\n應：亞孟。"
+    },
+    {
+      "id": "matutinum-benedictio-6",
+      "key": "b:14k2b",
+      "sample": { "date": "2026-01-01", "hour": "matutinum", "order": 43 },
+      "source": "凡例·畢經及降福",
+      "line": 1225,
+      "kind": "blessing",
+      "text": "請降福。\n降福：祈天主燃於吾心厥愛之火。\n應：亞孟。"
+    },
+    {
+      "id": "matutinum-benedictio-7",
+      "key": "b:1bdxxsc",
+      "sample": { "date": "2026-01-01", "hour": "matutinum", "order": 58 },
+      "source": "天主聖三·夜課經",
+      "line": 1478,
+      "kind": "blessing",
+      "text": "請降福。\n降福：祈因萬日畧經護祐我等。\n應：亞孟。"
+    },
+    {
+      "id": "matutinum-benedictio-8",
+      "key": "b:wtf2by",
+      "sample": { "date": "2026-01-01", "hour": "matutinum", "order": 61 },
+      "source": "天主聖三·夜課經",
+      "line": 1486,
+      "kind": "blessing",
+      "text": "請降福。\n降福：天主扶祐永偕我等。\n應：亞孟。"
+    },
+    {
+      "id": "matutinum-benedictio-9",
+      "key": "b:enwq7z",
+      "sample": { "date": "2026-01-01", "hour": "matutinum", "order": 64 },
+      "source": "天主聖三·夜課經",
+      "line": 1491,
+      "kind": "blessing",
+      "text": "請降福。\n降福：乞天神之王賜我等與諸聖為侣。\n應：亞孟。"
+    },
+    {
+      "id": "matutinum-benedictio-8-saint-m",
+      "key": "b:avu6fi",
+      "sample": { "date": "2026-01-14", "hour": "matutinum", "order": 36 },
+      "source": "共宗徒及聖史·夜課經",
+      "line": 3180,
+      "kind": "blessing",
+      "text": "請降福。\n降福：慶賀其瞻禮之聖人，幸為我等轉達。\n應：亞孟。"
+    },
+    {
+      "id": "matutinum-benedictio-8-saint-f",
+      "key": "b:131ckui",
+      "sample": { "date": "2026-01-21", "hour": "matutinum", "order": 36 },
+      "source": "共宗徒及聖史·夜課經",
+      "line": 3180,
+      "kind": "blessing",
+      "text": "請降福。\n降福：慶賀其瞻禮之聖人，幸為我等轉達。\n應：亞孟。"
+    },
+    {
+      "id": "matutinum-benedictio-8-saints-pl",
+      "key": "b:1dhrl5g",
+      "sample": { "date": "2026-01-20", "hour": "matutinum", "order": 36 },
+      "source": "凡例·畢經及降福",
+      "line": 1233,
+      "kind": "blessing",
+      "text": "請降福。\n降福：慶賀其瞻禮衆聖人，幸為我等轉達。\n應：亞孟。"
+    },
+    {
+      "id": "matutinum-absolutio-1",
+      "key": "b:mm0itk",
+      "sample": { "date": "2026-01-01", "hour": "matutinum", "order": 15 },
+      "source": "天主聖三·夜課經",
+      "line": 1393,
+      "kind": "absolution",
+      "text": "默念：在天我等父者。\n朗誦：又不我許陷於誘感。應：乃救我於凶惡。\n末經：吾主耶穌基利斯督，俯聽吾僕輩祈禱，而矜憐我等，其偕罷德肋、偕費畧、偕斯彼利多三多，乃生乃王無窮世。亞孟。"
+    },
+    {
+      "id": "matutinum-absolutio-2",
+      "key": "b:1i12j9u",
+      "sample": { "date": "2026-01-01", "hour": "matutinum", "order": 36 },
+      "source": "天主聖三·夜課經",
+      "line": 1436,
+      "kind": "absolution",
+      "text": "默念：在天我等父者。\n朗誦：又不我許陷於誘感。應：乃救我於凶惡。\n畢經：主仁慈扶祐我等，偕罷德肋、偕斯彼利多三多，乃生乃王永世。應：亞孟。"
+    },
+    {
+      "id": "matutinum-absolutio-3",
+      "key": "b:8q57om",
+      "sample": { "date": "2026-01-01", "hour": "matutinum", "order": 57 },
+      "source": "天主聖三·夜課經",
+      "line": 1476,
+      "kind": "absolution",
+      "text": "默念：在天我等父者。\n朗誦：又不我許陷於誘感。應：乃救我於凶惡。\n畢經：望全能仁慈天主解釋我等於罪桎梏。應：亞孟。"
+    },
+    {
+      "id": "prima-oratio-domine-deus-omnipotens",
+      "key": "b:1hdjs8n",
+      "sample": { "date": "2026-01-01", "hour": "prima", "order": 11 },
+      "source": "天主聖三·晨經",
+      "line": 1574,
+      "kind": "collect",
+      "text": "全能天主，賜我等已至於今日，懇祈因爾德能救我等，不許岐向於罪。導吾思言行履仁義。為聖子我等主耶穌基利斯督，其偕爾偕斯彼利多三多，為一天主，世生世王。亞孟。"
+    },
+    {
+      "id": "prima-pretiosa",
+      "key": "b:z0d8ur",
+      "sample": { "date": "2026-01-01", "hour": "prima", "order": 14 },
+      "source": "天主聖三·晨經",
+      "line": 1574,
+      "kind": "pretiosa",
+      "text": "附經：厥聖之苑，主前榮哉。\n祝文：望聖母瑪利亞及諸聖為我等代求天主，以蒙扶救聖祐。乃活乃王無窮世。亞孟。"
+    },
+    {
+      "id": "prima-officio-capituli",
+      "key": "b:7gu0nr",
+      "sample": { "date": "2026-01-01", "hour": "prima", "order": 15 },
+      "source": "天主聖三·晨經",
+      "line": 1574,
+      "kind": "chapter-office",
+      "completed": true,
+      "text": "附經：天主惟專於扶祐我。應：主速格以救助我。（三次念）\n榮福：欽頌榮福於罷德肋、及費畧、及斯彼利多三多。若今茲、若永遠、及無窮世。亞孟。\n天主矜憐我等，基利斯督矜憐我等，天主矜憐我等。\n默念天主經：至又不我許陷於誘感。應：乃救我於凶惡。\n附經：主盼視爾廝役及爾所造諸工，引導厥衆子。\n應：希吾主之光照我等，指引吾手之諸工。照我等，指引吾手之工。\n榮福：欽頌榮福於罷德肋、及費畧、及斯彼利多三多。應：若今茲，若永遠，及無窮世。亞孟。\n請衆同禱 祝文：望主吾天主、天地之王，今日且引且祝聖且治，凡吾神身若思言行，謹守主令及主令之諸工。若今世至無窮世，賴主扶祐，自此不玷屈，適於永安。救世者乃活乃王無窮世。應：亞孟。"
+    },
+    {
+      "id": "prima-versicle-exsurge-paschalis",
+      "key": "b:kcacmp",
+      "sample": { "date": "2026-04-12", "hour": "prima", "order": 10 },
+      "source": "耶穌升天·晨經",
+      "line": 2617,
+      "kind": "vers",
+      "text": "附經：基利斯督起扶祐我等，亞勒路亞。\n應：為爾名救我等，亞勒路亞。"
+    }
+  ]
+}
