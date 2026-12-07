@@ -1,0 +1,13 @@
+// 圣周星期六（Sabbato Sancto）中拉对照源文件。格式同 ordo-missae.txt。
+// 拉丁：Missale Romanum, editio typica tertia (2002)，Sabbato Sancto nn. 1–3（文字层 missal2002.txt 第 9650–9663 行）。
+// 中文：《感恩祭典》卷一“圣周星期六”（第 186 页）。只改 OCR 错字，不改译文。
+// 本日没有弥撒；夜间的“复活前夕守夜礼”见 triduum-vigilia.txt。
+
+§ ss-sabbato | Sabbato Sancto | 圣周星期六
+R: Sabbato sancto Ecclesia ad sepulcrum Domini immoratur, passionem eius et mortem, necnon ad inferos descensum meditans et eius resurrectionem exspectans, in oratione et ieiunio.
+r: 圣周星期六，教会在基督的墓旁守夜祈祷，默想他的苦难和死亡，并期待着他的复活，持守祈祷与禁食。
+R: A sacrificio Missæ, sacra mensa denudata, Ecclesia abstinet, usque dum, post sollemnem Vigiliam seu nocturnam resurrectionis exspectationem, locus detur gaudiis paschalibus, quorum abundantia in quinquaginta dies exundat.
+r: 本日不举行弥撒圣祭，祭台赤露，一直到复活前夕的隆重典礼后，逾越节的喜乐才显露出来，这种喜乐将会持续五十天之久。
+R: Sacra Communio hac die dari potest solummodo ad modum viatici.
+r: 今天只许分送“临终圣体”。
+N: 本日的祈祷以《时辰礼仪》（日课）为主；夜间举行的“复活前夕守夜礼”见本页另一标签。

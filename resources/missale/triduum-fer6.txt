@@ -1,0 +1,604 @@
+// 圣周星期五：主受难日礼仪（Feria VI in Passione Domini：Celebratio Passionis Domini）中拉对照源文件。格式同 ordo-missae.txt。
+// 拉丁：Missale Romanum, editio typica tertia (2002)，Feria VI in Passione Domini（PDF 第 190–202 页，文字层 missal2002.txt 第 9069–9650 行）。
+// 中文：《感恩祭典》（台湾地区主教团礼仪委员会 1982 年译本，据 1975 年拉丁第二版）卷一“圣周星期五：主受难日纪念救主受难”（第 165–186 页）；
+//       只改 OCR 错字（“閤/留/图”＝答，“芬”等），不改译文；与 2002 年拉丁不同、或拉丁有而中文没有的地方在 N: 行注明。
+// 读经（读经一、答唱咏、读经二、福音前欢呼）与受难史填在 [ … ] 空位：id 与普通弥撒相同（lectio-1 psalmus lectio-2 alleluia evangelium），页面按日期取数据。
+// 拉丁礼规里被排成“字 母 间 隔”的强调（“A l t a r e o m n i n o n u d u m s i t”）已还原成正常词序。
+
+§ gf-initium | Feria VI in Passione Domini | 圣周星期五：主受难日
+~ Celebratio Passionis Domini | 纪念救主受难的礼仪
+R: Hac et sequenti die, Ecclesia, ex antiquissima traditione, sacramenta, præter Pænitentiæ et Infirmorum Unctionis, penitus non celebrat.
+r: 教会依照古老的传统，今天和明天不举行弥撒圣祭（除告解圣事与病人傅油外，不举行任何圣事）。
+R: Hac die sacra Communio fidelibus distribuitur unice inter celebrationem Passionis Domini; infirmis autem, qui hanc celebrationem participare nequeunt, quacumque diei hora deferri potest.
+r: 本日只在“纪念救主受难”的仪式中分送圣体；不能参加仪式的病人，在任何时间均可领圣体。
+R: Altare omnino nudum sit: sine cruce, sine candelabris, sine tobaleis.
+r: 祭台应完全赤露：没有苦像，没有烛台，也没有台布。
+R: Horis postmeridianis huius feriæ, et quidem circa horam tertiam, nisi ex ratione pastorali tardior hora seligatur, fit celebratio Passionis Domini, constans ex tribus partibus, nempe ex liturgia verbi, adoratione Crucis et sacra Communione.
+r: 本日下午，约在三点钟（除非为了牧灵理由，选择较晚时刻），举行追忆救主受难的仪式。此仪式包括三部分：即圣道礼、朝拜十字架礼，及领圣体礼。
+R: Sacerdos et diaconus, si adest, vestibus coloris rubri sicut ad Missam induti, sub silentio ad altare accedunt et, facta reverentia altari, in faciem procumbunt, vel, pro opportunitate, in genua se prosternunt, et in silentio aliquamdiu orant. Omnes alii in genua se prosternunt.
+r: 主礼及圣职辅礼人员，身着红色弥撒用礼服（祭披），到祭台前，致敬后，伏于地上；或视情形需要，双膝跪下，全体默祷片刻。
+R: Deinde sacerdos cum ministris vadit ad sedem, ubi, versus ad populum stantem, dicit, extensis manibus, unam e sequentibus orationibus, omissa invitatione Orémus.
+r: 然后主礼与圣职辅礼人员就座，面向教友，合掌念以下祷词之一，不念“请大家祈祷”：
+? oratio-initialis-1 | Oratio (I) | 祷词（一）
+S: Reminíscere miseratiónum tuárum, Dómine,
+S: et fámulos tuos ætérna protectióne sanctífica,
+S: pro quibus Christus, Fílius tuus,
+S: per suum cruórem instítuit paschále mystérium.
+S: Qui vivit et regnat in sǽcula sæculórum.
+s: 上主，你的圣子基督为了拯救人类倾尽圣血，订立了逾越的奥迹，使我们追随他经过苦难而进入光荣。求你大发慈悲，常常护佑我们，圣化我们。以上……
+N: 《感恩祭典》此处结语只写“以上……”（省略）；拉丁为“Qui vivit et regnat in sǽcula sæculórum”。
+P: Amen.
+p: 阿们。
+? oratio-initialis-2 | Vel (II) | 或念（二）
+S: Deus, qui peccáti véteris hereditáriam mortem,
+S: in qua posteritátis genus omne succésserat,
+S: Christi Fílii tui, Dómini nostri, passióne solvísti,
+S: da, ut confórmes eídem facti,
+S: sicut imáginem terréni hóminis
+S: natúræ necessitáte portávimus,
+S: ita imáginem cæléstis
+S: grátiæ sanctificatióne portémus.
+S: Per Christum Dóminum nostrum.
+s: 全能的天主，举世人类由于原罪的遗毒，都隶属在死亡的定律下，幸赖你圣子，我们的主基督的苦难，使我们获得解救；依照本性，我们都相似我们的原祖，求你恩赐圣宠圣化我们，而能日益相似新亚当——基督。他是天主，永生永王。
+P: Amen.
+p: 阿们。
+?end
+
+§ gf-liturgia-verbi | Pars prima: Liturgia verbi | 第一部分 圣道礼仪
+R: Deinde, omnibus sedentibus, legitur prima lectio e libro Isaiæ prophetæ (52, 13 - 53, 12) cum suo psalmo.
+r: 然后，全体坐下，读经员宣读第一篇读经（依撒意亚先知书 52:13—53:12），随后唱答唱咏。
+[ lectio-1 | Lectio prima | 读经一 | 见当日读经（依 52:13—53:12） ]
+[ psalmus | Psalmus responsorius | 答唱咏 | 见当日读经（咏 30） ]
+R: Sequitur secunda lectio ex Epistola ad Hebræos (4, 14-16; 5, 7-9) et cantus ante Evangelium.
+r: 随后宣读第二篇读经（致希伯来人书 4:14-16；5:7-9）及福音前欢呼词。
+[ lectio-2 | Lectio secunda | 读经二 | 见当日读经（希 4:14-16；5:7-9） ]
+[ alleluia | Cantus ante Evangelium | 福音前欢呼词 | 见当日读经（斐 2:8-9） ]
+R: Deinde legitur historia Passionis Domini secundum Ioannem (18, 1 - 19, 42) eodem modo ac dominica præcedenti.
+r: 然后宣读若望所记的主耶稣基督受难史（18:1—19:42），方式同圣枝主日。
+[ evangelium | Passio Domini nostri Iesu Christi secundum Ioannem | 圣若望所记吾主耶稣基督受难史 | 见当日读经（若 18:1—19:42） ]
+R: Post lectionem Passionis Domini sacerdos habet brevem homiliam, cuius in fine fideles invitari possunt ut per breve tempus orationi instent.
+r: 受难史宣读之后，主礼作简短的讲道；讲道后，可请信友静默片刻祈祷。
+
+§ gf-oratio-universalis | Oratio universalis | 隆重祈祷文
+R: Liturgia verbi concluditur oratione universali, quæ fit hoc modo: diaconus, si adest vel, eo absente, minister laicus, stans ad ambonem, dicit invitationem, quo intentio significatur. Deinde omnes per aliquod temporis spatium in silentio orant, et postea sacerdos, stans ad sedem, vel, pro opportunitate, ad altare, manibus extensis, dicit orationem. Fideles per totum orationum tempus vel genuflexi vel stantes manere possunt.
+r: 圣道礼仪以“隆重祈祷文”作结束，此祷文用以下方式诵念：主礼站在座位前，如认为合适，也可以在读经台前，合掌念提示意向的前导词。然后全体默祷片刻，主礼则伸手念祝文。祈祷时信友或站或跪。
+R: Ante orationem sacerdotis adhiberi possunt, iuxta traditionem, invitationes diaconi Flectámus génua — Leváte, cum genuflexione omnium ad precationem in silentio. Conferentiæ tamen Episcoporum prævidere possunt alias invitationes ad introducendam orationem sacerdotis.
+r: 在主礼朗诵祝文之前，主教团可编写信友欢呼词，或决定保留以往执事所用的邀请词：“请大家跪下——请起立。”大家双膝跪地，各自默祷。
+R: In gravi necessitate publica, Episcopus diœcesanus permittere vel statuere potest, ut addatur specialis intentio.
+r: 如有公共的急需，当地主教可允许或命令加添特别意向。
+R: Oratio dicitur in tono simplici vel, si adhibentur invitationes Flectámus génua — Leváte, in tono sollemni.
+r: 祝文用简单调子念诵；如用“请跪下——请起立”的邀请，则用隆重调子。
+
+¶ gf-oratio-1 | I. Pro sancta Ecclesia | 一、为圣教会
+M: Orémus, dilectíssimi nobis, pro Ecclésia sancta Dei,
+M: ut eam Deus et Dóminus noster
+M: pacificáre, adunáre et custodíre dignétur
+M: toto orbe terrárum,
+M: detque nobis, quiétam et tranquíllam vitam degéntibus,
+M: glorificáre Deum Patrem omnipoténtem.
+m: 亲爱的兄弟姊妹们，请为圣教会祈祷，恳求我们的主天主，保护他的全体子民到处平安、统一，并求天主赐我们度安宁的生活，都能时时处处光荣全能的天主圣父。
+R: Oratio in silentio. Deinde sacerdos:
+r: 全体默祷。然后主礼念：
+S: Omnípotens sempitérne Deus,
+S: qui glóriam tuam ómnibus in Christo géntibus revelásti:
+S: custódi ópera misericórdiæ tuæ,
+S: ut Ecclésia tua, toto orbe diffúsa,
+S: stábili fide in confessióne tui nóminis persevéret.
+S: Per Christum Dóminum nostrum.
+s: 全能永生的天主，你曾藉基督将你的荣耀显示给万民。求你指导全球教会的工作，帮助我们保持信仰，将你的圣名和救恩传布到天涯地角。以上所求，是靠我们的主基督。
+P: Amen.
+p: 阿们。
+
+¶ gf-oratio-2 | II. Pro Papa | 二、为教宗
+M: Orémus et pro beatíssimo Papa nostro N.,
+M: ut Deus et Dóminus noster,
+M: qui elégit eum in órdine episcopátus,
+M: salvum atque incólumem custódiat Ecclésiæ suæ sanctæ,
+M: ad regéndum pópulum sanctum Dei.
+m: 请为我们的教宗祈祷，天主既然拣选了他担任主教的崇高职务，求天主也赏赐他健康和智慧，以领导天主的神圣子民。
+R: Oratio in silentio. Deinde sacerdos:
+r: 全体默祷。然后主礼念：
+S: Omnípotens sempitérne Deus,
+S: cuius iudício univérsa fundántur,
+S: réspice propítius ad preces nostras,
+S: et eléctum nobis Antístitem tua pietáte consérva,
+S: ut christiána plebs, quæ te gubernátur auctóre,
+S: sub ipso Pontífice, fídei suæ méritis augeátur.
+S: Per Christum Dóminum nostrum.
+s: 全能永生的天主，你以智慧治理世界万物；求你俯听我们的祈祷：你为我们拣选了教宗，求你仁慈地保护他，使我们在他的领导之下，能加强我们的信仰，成为名副其实的教友。以上所求，是靠我们的主基督。
+P: Amen.
+p: 阿们。
+
+¶ gf-oratio-3 | III. Pro omnibus ordinibus gradibusque fidelium | 三、为各级神职人员及教友
+M: Orémus et pro Epíscopo nostro N., *
+M: pro ómnibus Epíscopis, presbýteris, diáconis Ecclésiæ,
+M: et univérsa plebe fidélium.
+m: 请大家一起祈祷，首先为我们的主教，也为全体主教、神父、执事和教会的各级人员，并为天主的全体子民祈祷。
+N: 拉丁有“Epíscopo nostro N. *”（星号：主教本人不在时按礼规处理）；中文未另标。
+R: Oratio in silentio. Deinde sacerdos:
+r: 全体默祷。然后主礼念：
+S: Omnípotens sempitérne Deus,
+S: cuius Spíritu totum corpus Ecclésiæ
+S: sanctificátur et régitur,
+S: exáudi nos pro minístris tuis supplicántes,
+S: ut, grátiæ tuæ múnere, ab ómnibus tibi fidéliter serviátur.
+S: Per Christum Dóminum nostrum.
+s: 全能永生的天主，你的圣神领导并圣化教会，求你俯听我们为教会各级人员所作的祈祷，使我们都能追随自己的圣召，忠实地执行你赋给每个人的任务。以上所求，是靠我们的主基督。
+P: Amen.
+p: 阿们。
+
+¶ gf-oratio-4 | IV. Pro catechumenis | 四、为望教友
+M: Orémus et pro catechúmenis (nostris),
+M: ut Deus et Dóminus noster
+M: adapériat aures præcordiórum ipsórum
+M: ianuámque misericórdiæ,
+M: ut, per lavácrum regeneratiónis
+M: accépta remissióne ómnium peccatórum,
+M: et ipsi inveniántur in Christo Iesu Dómino nostro.
+m: 请为（我们的）望教友祈祷，求天主开启他们的耳目，聆听天主慈爱的召唤，使他们藉着再生的洗礼，获得罪赦，成为基督妙身——教会的成员。
+R: Oratio in silentio. Deinde sacerdos:
+r: 全体默祷。然后主礼念：
+S: Omnípotens sempitérne Deus,
+S: qui Ecclésiam tuam nova semper prole fecúndas,
+S: auge fidem et intelléctum catechúmenis (nostris),
+S: ut, renáti fonte baptísmatis,
+S: adoptiónis tuæ fíliis aggregéntur.
+S: Per Christum Dóminum nostrum.
+s: 全能永生的天主，你常以新的成员扩展你的教会；求你加强（我们这些）望教友的信德和智力，使他们藉着洗礼获得再生的大恩，成为你的义子义女。以上所求，是靠我们的主基督。
+P: Amen.
+p: 阿们。
+
+¶ gf-oratio-5 | V. Pro unitate Christianorum | 五、为基督徒合一
+M: Orémus et pro univérsis frátribus in Christum credéntibus,
+M: ut Deus et Dóminus noster eos, veritátem faciéntes,
+M: in una Ecclésia sua congregáre et custodíre dignétur.
+m: 请为所有信仰基督的兄弟姊妹们祈祷，求天主领导他们常随从真理，团聚在他唯一的教会内，并永远保持合一。
+R: Oratio in silentio. Deinde sacerdos:
+r: 全体默祷。然后主礼念：
+S: Omnípotens sempitérne Deus,
+S: qui dispérsa cóngregas et congregáta consérvas,
+S: ad gregem Fílii tui placátus inténde,
+S: ut, quos unum baptísma sacrávit,
+S: eos et fídei iungat intégritas
+S: et vínculum sóciet caritátis.
+S: Per Christum Dóminum nostrum.
+s: 全能永生的天主，你使分散的人重新团聚，使团聚一起的人保持合一；求你垂顾你圣子的羊群，使所有接受同一洗礼的人们，藉着完整的信德，和坚强的爱德，永远团结在一起。以上所求，是靠我们的主基督。
+P: Amen.
+p: 阿们。
+
+¶ gf-oratio-6 | VI. Pro Iudæis | 六、为犹太人
+M: Orémus et pro Iudǽis,
+M: ut, ad quos prius locútus est Dóminus Deus noster,
+M: eis tríbuat in sui nóminis amóre
+M: et in sui fœ́deris fidelitáte profícere.
+m: 请为犹太人祈祷，是他们首先听到了我们的主、天主的圣言；求天主赐他们日益敬爱他的圣名，忠实遵守他的盟约。
+R: Oratio in silentio. Deinde sacerdos:
+r: 全体默祷。然后主礼念：
+S: Omnípotens sempitérne Deus,
+S: qui promissiónes tuas Abrahæ eiúsque sémini contulísti,
+S: Ecclésiæ tuæ preces cleménter exáudi,
+S: ut pópulus acquisitiónis prióris
+S: ad redemptiónis mereátur plenitúdinem perveníre.
+S: Per Christum Dóminum nostrum.
+s: 全能永生的天主，你曾将救恩许给亚巴郎和他的后代子孙，请俯听你教会的祈祷，使首先被选的子民，也获得圆满的救恩。以上所求，是靠我们的主基督。
+P: Amen.
+p: 阿们。
+N: 拉丁依 2002 年版（1970 年文本）。教宗本笃十六世 2008 年曾为 1962 年礼书另订“为犹太人”的祷词，那不属于本版新礼经书。
+
+¶ gf-oratio-7 | VII. Pro iis qui in Christum non credunt | 七、为尚未信仰基督的人
+M: Orémus et pro iis qui in Christum non credunt,
+M: ut, luce Sancti Spíritus illustráti,
+M: viam salútis et ipsi váleant introíre.
+m: 请为尚未信仰基督的人们祈祷，求天主以圣神的真光照耀他们，领导他们走上救恩的道路。
+R: Oratio in silentio. Deinde sacerdos:
+r: 全体默祷。然后主礼念：
+S: Omnípotens sempitérne Deus,
+S: fac ut qui Christum non confiténtur,
+S: coram te sincéro corde ambulántes, invéniant veritátem,
+S: nosque, mútuo proficiéntes semper amóre
+S: et ad tuæ vitæ mystérium plénius percipiéndum sollícitos,
+S: perfectióres éffice tuæ testes caritátis in mundo.
+S: Per Christum Dóminum nostrum.
+s: 全能永生的天主，求你使那些不承认基督，却按照良心生活的人们，找到真理；也求你增进我们彼此间的友爱，使我们更充分地认清你生命的奥迹，在此尘世作为你仁爱的见证。以上所求，是靠我们的主基督。
+P: Amen.
+p: 阿们。
+
+¶ gf-oratio-8 | VIII. Pro iis qui in Deum non credunt | 八、为不相信天主的人
+M: Orémus et pro iis qui Deum non agnóscunt,
+M: ut, quæ recta sunt sincéro corde sectántes,
+M: ad ipsum Deum perveníre mereántur.
+m: 请为所有不相信天主的人祈祷，求天主帮助他们随从个人良心的指引，都能找到宇宙的真主。
+R: Oratio in silentio. Deinde sacerdos:
+r: 全体默祷。然后主礼念：
+S: Omnípotens sempitérne Deus,
+S: qui cunctos hómines condidísti,
+S: ut te semper desiderándo quǽrerent
+S: et inveniéndo quiéscerent,
+S: præsta, quǽsumus,
+S: ut inter nóxia quæque obstácula
+S: omnes, tuæ signa pietátis
+S: et in te credéntium testimónium
+S: bonórum óperum percipiéntes,
+S: te solum verum Deum nostríque géneris Patrem
+S: gáudeant confitéri.
+S: Per Christum Dóminum nostrum.
+s: 全能永生的天主，你创造了整个人类，使我们渴望地寻找你，并在找到你以后，而得到安息。求你使所有的人，能排除万难，体认到你慈爱的标记，和你信徒们善行的见证，因而欣然承认你是唯一的真天主和人类的慈父。以上所求，是靠我们的主基督。
+P: Amen.
+p: 阿们。
+
+¶ gf-oratio-9 | IX. Pro rempublicam moderantibus | 九、为政府官员
+M: Orémus et pro ómnibus rempúblicam moderántibus,
+M: ut Deus et Dóminus noster
+M: mentes et corda eórum secúndum voluntátem suam dírigat
+M: ad veram ómnium pacem et libertátem.
+m: 请为政府的一切官员祈祷，求天主按照他的圣意指引他们的思想和心神，使他们能为人民谋求真正的平安和自由。
+R: Oratio in silentio. Deinde sacerdos:
+r: 全体默祷。然后主礼念：
+S: Omnípotens sempitérne Deus,
+S: in cuius manu sunt hóminum corda et iura populórum,
+S: réspice benígnus ad eos, qui nos in potestáte moderántur,
+S: ut ubíque terrárum populórum prospéritas,
+S: pacis secúritas et religiónis libértas,
+S: te largiénte, consístant.
+S: Per Christum Dóminum nostrum.
+s: 全能永生的天主，你知道人心的渴望，也保护人民的权利；求你仁慈地眷顾所有身负公职的人们，使世界各地，依赖你的助佑，都能获享持久的平安，幸福的生活，以及信仰的自由。以上所求，是靠我们的主基督。
+P: Amen.
+p: 阿们。
+
+¶ gf-oratio-10 | X. Pro tribulatis | 十、为遭受苦难的人
+M: Orémus, dilectíssimi nobis, Deum Patrem omnipoténtem,
+M: ut cunctis mundo purget erróribus,
+M: morbos áuferat, famem depéllat,
+M: apériat cárceres, víncula solvat,
+M: viatóribus securitátem, peregrinántibus réditum,
+M: infirmántibus sanitátem
+M: atque moriéntibus salútem indúlgeat.
+m: 亲爱的兄弟姊妹们，请向全能的天主父祈祷：求他扫除世上的一切错谬，消除疾病，驱逐饥馑，弭平战乱，释放俘虏，使旅行者感到安全，流浪者返回家园，患病者早日康复，临终者获得救援。
+R: Oratio in silentio. Deinde sacerdos:
+r: 全体默祷。然后主礼念：
+S: Omnípotens sempitérne Deus,
+S: mæstórum consolátio, laborántium fortitúdo,
+S: pervéniant ad te preces
+S: de quacúmque tribulatióne clamántium,
+S: ut omnes sibi in necessitátibus suis
+S: misericórdiam tuam gáudeant affuísse.
+S: Per Christum Dóminum nostrum.
+s: 全能永生的天主，你是悲痛者的安慰，劳苦者的力量；在患难中呼求你的人，求你俯听他们的祈祷。使他们赖你的仁慈，获得所急需的助佑。以上所求，是靠我们的主基督。
+P: Amen.
+p: 阿们。
+
+§ gf-adoratio | Pars secunda: Adoratio sanctæ Crucis | 第二部分 朝拜十字圣架
+R: Oratione universali expleta, fit sollemnis adoratio sanctæ Crucis. E duplici forma ostensionis, quæ præbetur, aptior seligatur, secundum exigentias pastorales.
+r: 隆重祈祷文后，举行朝拜十字圣架礼。揭露十字架礼有两式，可按照牧灵需要，选用合适者。
+
+¶ gf-ostensio | Ostensio sanctæ Crucis | 显示十字架礼
+? ostensio-1 | Forma prior | 第一式
+R: Diaconus cum ministris vel alius minister idoneus adit sacristiam, ex qua processionaliter affert Crucem, velo violaceo obtectam, per ecclesiam ad medium presbyterii, comitantibus duobus ministris cum candelis accensis.
+r: 主礼者由两位手持蜡烛的辅礼者陪同，将遮盖着的十字架，带到祭台前。
+R: Sacerdos, stans ante altare versus ad populum, Crucem accipit, in summitate parum detegit et elevat, incipiens Ecce lignum Crucis, eum adiuvante in cantu diacono vel, si casus fert, schola. Omnes respondent: Veníte, adorémus. Cantu expleto, omnes in genua se prosternunt et parvo momento in silentio adorant, sacerdote stante et Crucem elevatam tenente.
+r: 主礼者站于祭台前，手接十字架，将上端稍微揭开，然后举起，同时唱“请看十字圣架”；执事可与司铎一起唱；如果需要，歌咏团也可帮助歌唱。全体答唱：“请大家前来朝拜”。歌唱完毕，主礼站立，高举着十字架，其他人则全体下跪，默祷片刻。
+S: Ecce lignum Crucis,
+S: in quo salus mundi pepéndit.
+s: 请看十字圣架，
+s: 基督藉着它拯救了整个世界。
+O: Veníte, adorémus.
+o: 请大家前来朝拜。
+R: Deinde sacerdos detegit dextrum brachium Crucis et iterum elevans Crucem incipit Ecce lignum, et fit ut supra. Denique detegit Crucem totaliter et elevans incipit tertio invitationem Ecce lignum, et fit sicut prima vice.
+r: 然后，主礼揭露十字架右臂，高举，同时唱“请看十字圣架”，礼节与以上相同。最后，主礼将整个十字架揭开，举起，第三次唱“请看十字圣架”，礼节与第一次相同。
+? ostensio-2 | Forma altera | 第二式
+R: Sacerdos, vel diaconus, cum ministris, vel alius minister idoneus vadit ad portam ecclesiæ, ubi accipit Crucem non velatam, ministri vero candelas accensas, et fit processio per ecclesiam ad presbyterium. Prope ianuam, in medio ecclesiæ et ante ingressum presbyterii qui portat Crucem eam elevat, cantans Ecce lignum, cui omnes respondent: Veníte, adorémus, et post unamquamque responsionem in genua se prosternunt et parvo momento in silentio adorant, ut supra.
+r: 主礼或执事偕同辅礼者，或另一位合适的辅礼者，到圣堂大门前，拿一个未被遮盖的十字架，辅礼者点燃蜡烛，然后列队走向祭台。持十字架者要在圣堂大门近处、圣堂中央及祭台间的入口前三处稍停；停步时，将十字架高举，同时唱“请看十字圣架”，全体答唱“请大家前来朝拜”；每次答唱后，全体下跪，默祷片刻。
+?end
+R: Deinde, comitantibus duobus ministris cum candelis accensis, sacerdos, vel diaconus portat Crucem ad ingressum presbyterii vel ad alium locum aptum et ibi deponit vel ministris sustentandam tradit, candelis a dextris et sinistris Crucis depositis.
+r: 然后，由两位持蜡烛者陪同，将十字架带到“祭台间”入口处或其他合适的地方，放置该处或交给两位辅礼者扶持，两旁置蜡烛，然后开始朝拜十字架礼。
+
+¶ gf-adoratio-ritus | Adoratio sanctæ Crucis | 朝拜十字架
+R: Ad adorationem Crucis, primus accedit solus sacerdos celebrans, casula et calceamentis, pro opportunitate, depositis. Deinde procedunt clerus, ministri laici et fideles, quasi processionaliter transeuntes, et reverentiam Cruci exhibentes per simplicem genuflexionem vel aliud signum aptum secundum usum regionis, v. gr. Crucem osculando.
+r: 主礼、圣职人员及教友依次到十字架前，按照地方习惯，以单膝下跪礼或以其他合适的方式（如亲吻十字架等），向十字架致敬。朝拜十字架时，可唱以下所提供的“苦难歌”，或其他合适的圣歌。行过朝拜礼后，可坐下等候，直到众人朝拜完毕。
+R: Unica tantum Crux adorationi præbeatur. Si propter populi concursum non omnes singulatim accedere possunt, sacerdos, postquam pars cleri et fidelium adorationem peregerit, Crucem sumit, et in medio ante altare consistens, paucis verbis populum ad sanctæ Crucis adorationem invitat et postea per breve tempus Crucem altius elevatam tenet, a fidelibus in silentio adorandam.
+r: 供人朝拜的十字架，只许用一个。如教友过多，不能一一朝拜，一部分教友行过朝拜礼后，司铎拿起十字架，站立在祭台前的中央，以简短的话邀请教友朝拜十字圣架，然后将十字架稍微举起，让教友静默地朝拜片刻。
+R: Dum autem sanctæ Crucis adoratio peragitur cantantur antiphona Crucem tuam, Improperia, hymnus Crux fidélis, vel alii cantus congrui, sedentibus omnibus, qui adorationem peregerunt.
+r: 朝拜十字架时可唱“对经”“苦难歌”（Improperia）、圣歌《忠贞的十字架》（Crux fidélis），或其他适当的歌曲。
+N: 中文《感恩祭典》只列“对经”与“苦难歌”；圣歌《忠贞的十字架》（Crux fidélis）与《赞美歌》没有对应的中文。
+
+¶ gf-cantus | Cantus in adoratione sanctæ Crucis peragendi | 朝拜十字架时所唱圣歌
+~ Ant. Crucem tuam adorámus | 对经
+T: Ant. Crucem tuam adorámus, Dómine,
+T: et sanctam resurrectiónem tuam laudámus et glorificámus:
+T: ecce enim propter lignum
+T: venit gáudium in univérso mundo.
+t: 主，我们敬拜你的十字架，
+t: 我们颂扬你的复活，
+t: 因为你藉十字圣木，
+t: 带给世人喜乐。
+T: Cf. Ps 66, 2
+T: Deus misereátur nostri, et benedícat nobis:
+T: illúminet vultum suum super nos,
+T: et misereátur nostri.
+t: （咏 66:2）
+t: 愿天主怜悯我们、降福我们，
+t: 愿他的圣容发出光辉照耀我们，
+t: 怜悯我们。
+R: Et repetitur antiphona: Crucem tuam...
+r: （重复对经：主，我们敬拜你的十字架……）
+
+¶ gf-improperia | Improperia | 苦难歌
+R: Partes quæ ad singulos choros spectant, indicantur numeris 1 (chorus primus), et 2 (chorus secundus); quæ autem ab utroque choro simul cantanda sunt, indicantur hoc modo: 1 et 2. Quidam versus etiam a duobus cantoribus cantari possunt.
+r: 歌词中的“1”“2”表示第一、第二歌咏团各自歌唱的部分，“1 et 2”表示两团同唱；有些诗节也可由两位领唱者唱。
+R: I
+r: （一）
+T: 1 et 2 Pópule meus, quid feci tibi?
+T: Aut in quo contristávi te? Respónde mihi!
+t: 我的子民，我为你做了什么？我在什么事上使你难过？
+t: 请答复我。
+T: 1 Quia edúxi te de terra Ægýpti:
+T: parásti Crucem Salvatóri tuo.
+t: 我领导你脱离了埃及的奴役；
+t: 你却把你的救主钉在十字架上。
+T: 1 Hágios o Theós.
+T: 2 Sanctus Deus.
+T: 1 Hágios Ischyrós.
+T: 2 Sanctus Fortis.
+T: 1 Hágios Athánatos, eléison himás.
+T: 2 Sanctus Immortális, miserére nobis.
+t: 神圣的天主，神圣而有大能，永生的天主，请垂怜我们。
+t:
+t:
+t:
+t:
+t:
+T: 1 et 2 Quia edúxi te per desértum quadragínta annis,
+T: et manna cibávi te,
+T: et introdúxi te in terram satis bonam:
+T: parásti Crucem Salvatóri tuo.
+t: 我领导你穿过旷野，四十年之久，保你安全；我使天降玛纳，供你充饥，助你到达福地；
+t:
+t:
+t: 你却把你的救主钉在十字架上。
+T: Hágios o Theós. — Sanctus Deus. — Hágios Ischyrós. — Sanctus Fortis. — Hágios Athánatos, eléison himás. — Sanctus Immortális, miserére nobis.
+t: 神圣的天主，神圣而有大能，永生的天主，请垂怜我们。
+T: 1 et 2 Quid ultra débui fácere tibi, et non feci?
+T: Ego quidem plantávi te
+T: víneam eléctam meam speciosíssimam:
+T: et tu facta es mihi nimis amára:
+T: acéto namque sitim meam potásti,
+T: et láncea perforásti latus Salvatóri tuo.
+t: 我还有什么没有为你做呢？你却给我结出了苦果；
+t:
+t: 我把你当做我特选的葡萄园，
+t:
+t: 你叫我喝酸醋来止渴，
+t: 又用长矛刺透我的肋旁。
+T: Hágios o Theós. — Sanctus Deus. — Hágios Ischyrós. — Sanctus Fortis. — Hágios Athánatos, eléison himás. — Sanctus Immortális, miserére nobis.
+t: 神圣的天主，神圣而有大能，永生的天主，请垂怜我们。
+R: II
+r: （二）
+R: Cantores:
+r: 领唱者：
+T: Ego propter te flagellávi Ægýptum
+T: cum primogénitis suis:
+T: et tu me flagellátum tradidísti.
+t: 我为救你，打击了奴役你的埃及人和他们的长子；
+t:
+t: 你却让人用皮鞭重重地抽打我。
+R: 1 et 2 repetunt:
+r: 两团重复：
+T: Pópule meus, quid feci tibi? Aut in quo contristávi te? Respónde mihi!
+t: 我的子民，我为你做了什么？我在什么事上使你难过？请答复我。
+R: Cantores:
+r: 领唱者：
+T: Ego edúxi te de Ægýpto,
+T: demérso Pharaóne in Mare Rubrum:
+T: et tu me tradidísti princípibus sacerdótum.
+t: 我领导你脱离了埃及的奴役，使追赶你的法郎皇帝淹没海底；
+t:
+t: 你却把我交付给反对我的司祭。
+R: 1 et 2 repetunt: Pópule meus...
+r: 两团重复：我的子民……
+T: Ego ante te apérui mare:
+T: et tu aperuísti láncea latus meum.
+t: 我为你分开了海水；
+t: 你却用长矛刺开了我的肋旁。
+R: 1 et 2 repetunt: Pópule meus...
+r: 两团重复：我的子民……
+T: Ego ante te præívi in colúmna nubis:
+T: et tu me duxísti ad prætórium Piláti.
+t: 我曾用云柱做你的向导；
+t: 你却把我领到比拉多的法庭。
+R: 1 et 2 repetunt: Pópule meus...
+r: 两团重复：我的子民……
+T: Ego te pavi manna per desértum:
+T: et tu me cecidísti álapis et flagéllis.
+t: 我在旷野里，曾给你玛纳充饥；
+t: 你却用巴掌、皮鞭把我毒打。
+R: 1 et 2 repetunt: Pópule meus...
+r: 两团重复：我的子民……
+T: Ego te potávi aqua salútis de petra:
+T: et tu me potásti felle et acéto.
+t: 我为了给你解渴，曾使岩石涌出活泉；
+t: 你为了给我解渴，却给我准备了酸醋苦胆。
+R: 1 et 2 repetunt: Pópule meus...
+r: 两团重复：我的子民……
+T: Ego propter te Chananæórum reges percússi:
+T: et tu percussísti arúndine caput meum.
+t: 我为了你，打击了迦南的众王；
+t: 你却把我的头颅交给无情的棍棒。
+R: 1 et 2 repetunt: Pópule meus...
+r: 两团重复：我的子民……
+T: Ego dedi tibi sceptrum regále:
+T: et tu dedísti cápiti meo spíneam corónam.
+t: 我赐给了你帝王的权杖；
+t: 你却把茨冠戴在我的头上。
+R: 1 et 2 repetunt: Pópule meus...
+r: 两团重复：我的子民……
+T: Ego te exaltávi magna virtúte:
+T: et tu me suspendísti in patíbulo Crucis.
+t: 我以大能把你高举在万民之上；
+t: 你却把我钉在十字架上。
+R: 1 et 2 repetunt: Pópule meus...
+r: 两团重复：我的子民……
+N: 中文《感恩祭典》的“苦难歌”共 12 节，依次对应拉丁第一部分三节与第二部分九节；拉丁每节后的叠句“Pópule meus”与三圣颂（Hágios o Theós…）在中文里只在开头与第一部分出现，其余按中文原样不重复。
+
+¶ gf-hymnus | Hymnus “Crux fidélis” | 圣歌《忠贞的十字架》
+r: 注：这首圣歌（Crux fidélis / Pange, lingua）《感恩祭典》没有对应的中文，本站不自译，只列拉丁。
+R: Omnes:
+T: Crux fidélis, inter omnes arbor una nóbilis,
+T: Nulla talem silva profert, flore, fronde, gérmine!
+T: Dulce lignum dulci clavo dulce pondus sústinens!
+R: Cantores:
+T: Pange, lingua, gloriósi prǽlium certáminis,
+T: Et super crucis tropǽo dic triúmphum nóbilem,
+T: Quáliter Redémptor orbis immolátus vícerit.
+R: Omnes:
+T: Crux fidélis, inter omnes arbor una nóbilis,
+T: Nulla talem silva profert, flore, fronde, gérmine!
+R: Cantores:
+T: De paréntis protoplásti fraude factor cóndolens,
+T: Quando pomi noxiális morte morsu córruit,
+T: Ipse lignum tunc notávit, damna ligni ut sólveret.
+R: Omnes:
+T: Dulce lignum dulci clavo dulce pondus sústinens!
+R: Cantores:
+T: Hoc opus nostræ salútis ordo depopóscerat,
+T: Multifórmis perditóris arte ut artem fálleret,
+T: Et medélam ferret inde, hostis unde lǽserat.
+R: Omnes:
+T: Crux fidélis, inter omnes arbor una nóbilis,
+T: Nulla talem silva profert, flore, fronde, gérmine!
+R: Cantores:
+T: Quando venit ergo sacri plenitúdo témporis,
+T: Missus est ab arce Patris Natus, orbis cónditor,
+T: Atque ventre virgináli carne factus pródiit.
+R: Omnes:
+T: Dulce lignum dulci clavo dulce pondus sústinens!
+R: Cantores:
+T: Vagit infans inter arta cónditus præsépia,
+T: Membra pannis involúta Virgo Mater álligat,
+T: Et manus pedésque et crura stricta cingit fáscia.
+R: Omnes:
+T: Crux fidélis, inter omnes arbor una nóbilis,
+T: Nulla talem silva profert, flore, fronde, gérmine!
+R: Cantores:
+T: Lustra sex qui iam perácta tempus implens córporis,
+T: se volénte, natus ad hoc, passióni déditus,
+T: agnus in crucis levátur immolándus stípite.
+R: Omnes:
+T: Dulce lignum dulci clavo dulce pondus sústinens!
+R: Cantores:
+T: En acétum, fel, arúndo, sputa, clavi, láncea;
+T: Mite corpus perforátur, sanguis, unda prófluit;
+T: Terra, pontus, astra, mundus quo lavántur flúmine!
+R: Omnes:
+T: Crux fidélis, inter omnes arbor una nóbilis,
+T: Nulla talem silva profert, flore, fronde, gérmine!
+R: Cantores:
+T: Flecte ramos, arbor alta, tensa laxa víscera,
+T: Et rigor lentéscat ille, quem dedit natívitas,
+T: Ut supérni membra Regis miti tendas stípite.
+R: Omnes:
+T: Dulce lignum dulci clavo dulce pondus sústinens!
+R: Cantores:
+T: Sola digna tu fuísti ferre sǽculi prétium
+T: Atque portum præparáre nauta mundo náufrago,
+T: Quem sacer cruor perúnxit fusus Agni córpore.
+R: Omnes:
+T: Crux fidélis, inter omnes arbor una nóbilis,
+T: Nulla talem silva profert, flore, fronde, gérmine!
+R: Conclusio numquam omittenda: Omnes:
+T: Æqua Patri Filióque, ínclito Paráclito,
+T: Sempitérna sit beátæ Trinitáti glória;
+T: cuius alma nos redémit atque servat grátia. Amen.
+R: Iuxta locorum condiciones aut populi traditiones et pro opportunitate pastorali, cantari potest Stabat Mater, secundum Graduale Romanum, vel alius cantus aptus in memoriam compassionis beatæ Mariæ Virginis.
+r: 依各地情形或民众传统，视牧灵需要，也可唱《圣母痛苦歌》（Stabat Mater）或其他适合纪念圣母同苦的歌曲。
+R: Adoratione expleta, Crux portatur a diacono vel ministro ad locum suum ad altare. Candelæ vero accensæ deponuntur circa vel supra altare vel prope Crucem.
+r: 朝拜礼毕，将十字架敬放在祭台上固有的地方。点燃的蜡烛则放在祭台周围，或十字架两旁。
+
+§ gf-communio | Pars tertia: Sacra Communio | 第三部分 领圣体礼
+R: Super altare extenditur tobalea et ponitur corporale et missale. Interim diaconus vel, eo deficiente, ipse sacerdos, velo umerali assumpto, reportat Ss.mum Sacramentum e loco repositionis, breviore via, ad altare, dum omnes in silentio stant. Duo ministri cum candelis accensis comitantur Ss.mum Sacramentum et deponunt candelabra circa vel supra altare.
+r: 祭台上铺台布、置圣体布和经本。然后执事（如无执事则主礼亲自）将圣体直接迎到祭台，全体静默肃立。圣体由两位手持蜡烛者陪同，到祭台后，将蜡烛置于祭台上或祭台旁边。
+R: Cum diaconus, si adest, Ss.mum Sacramentum super altare posuerit et discooperuerit pyxidem, sacerdos accedit ad altare et genuflectit.
+r: 执事将圣体放在祭台上，将圣盒打开，然后主礼到祭台前，请安后，登上祭台，合掌朗诵：
+S: Præcéptis salutáribus móniti,
+S: et divína institutióne formáti,
+S: audémus dícere:
+s: 我们既遵从救主的训示，
+s: 又承受他的教导，
+s: 才敢说：
+R: Sacerdos, extensis manibus, et omnes præsentes prosequuntur:
+r: 主礼伸手与全体一齐念：
+O: Pater noster, qui es in cælis:
+O: sanctificétur nomen tuum;
+O: advéniat regnum tuum;
+O: fiat volúntas tua, sicut in cælo, et in terra.
+O: Panem nostrum cotidiánum da nobis hódie;
+O: et dimítte nobis débita nostra,
+O: sicut et nos dimíttimus debitóribus nostris;
+O: et ne nos indúcas in tentatiónem;
+O: sed líbera nos a malo.
+o: 我们的天父……
+R: Manibus extensis, sacerdos solus prosequitur:
+r: 主礼伸手，独自念：
+S: Líbera nos, quǽsumus, Dómine, ab ómnibus malis,
+S: da propítius pacem in diébus nostris,
+S: ut, ope misericórdiæ tuæ adiúti,
+S: et a peccáto simus semper líberi
+S: et ab omni perturbatióne secúri:
+S: exspectántes beátam spem
+S: et advéntum Salvatóris nostri Iesu Christi.
+s: 上主，求你从一切灾祸中拯救我们，恩赐我们的时代得享平安；更求你大发慈悲，保佑我们脱免罪恶，并在一切困扰中，获得安全，使我们虔诚期待永生的幸福，和救主耶稣的来临。
+R: Iungit manus. Populus orationem concludit, acclamans:
+r: 主礼合掌，信友念：
+P: Quia tuum est regnum, et potéstas, et glória in sǽcula.
+p: 天下万国，普世权威，一切荣耀，永归于你。
+R: Sacerdos deinde, iunctis manibus, dicit secreto:
+r: 然后主礼合掌默念：
+S~: Percéptio Córporis tui, Dómine Iesu Christe,
+S~: non mihi provéniat in iudícium et condemnatiónem:
+S~: sed pro tua pietáte prosit mihi
+S~: ad tutaméntum mentis et córporis,
+S~: et ad medélam percipiéndam.
+s~: 主耶稣基督，愿我领受了你的圣体，因你的仁慈，身心获得保障和治疗，而不受到裁判和处罚。
+R: Deinde genuflectit, accipit particulam, eamque aliquantulum elevatam super pyxidem tenens, ad populum versus, clara voce dicit:
+r: 主礼请安，右手持圣体，稍高举面向信友说：
+S: Ecce Agnus Dei, ecce qui tollit peccáta mundi.
+S: Beáti qui ad cenam Agni vocáti sunt.
+s: 请看天主的羔羊，请看除免世罪者，
+s: 蒙召来赴圣宴的人，是有福的。
+R: Et una cum populo semel subdit:
+r: 与信友一齐念一次：
+O: Dómine, non sum dignus, ut intres sub tectum meum,
+O: sed tantum dic verbo, et sanábitur ánima mea.
+o: 主，我当不起你到我心里来，
+o: 只要你说一句话，我的灵魂就会痊愈。
+R: Et, ad altare versus, reverenter sumit Corpus Christi, secreto dicens: Corpus Christi. Deinde procedit ad distribuendam Communionem fidelibus. Durante Communione cani potest psalmus 21 vel alius cantus congruus.
+r: 然后主礼面向祭台，恭领圣体。然后给信友分送圣体，此时可唱合适的圣歌（咏 21 或其他）。
+R: Distributione Communionis peracta, pyxis per diaconum vel alium idoneum ministrum ad locum præparatum extra ecclesiam defertur, vel, si circumstantiæ id postulent, in tabernaculo reponitur.
+r: 送圣体后，圣体由合适的职员捧到圣堂外特别准备的地方供奉，或者视情形需要，放入圣堂中的圣体龛里。
+R: Deinde sacerdos dicit: Orémus, et servato pro opportunitate aliquo spatio sacri silentii, dicit orationem post Communionem:
+r: 然后，主礼可作一短时间的默祷，随后则念：
+¶ gf-post-communionem | Oratio post Communionem | 领圣体后经
+S: Omnípotens sempitérne Deus,
+S: qui nos Christi tui beáta morte et resurrectióne reparásti,
+S: consérva in nobis opus misericórdiæ tuæ,
+S: ut huius mystérii participatióne
+S: perpétua devotióne vivámus.
+S: Per Christum Dóminum nostrum.
+s: 全能永生的天主，你藉基督的圣死和复活，赐给了我们新生命。求你在我们身上保持你仁慈的工程，使我们因参与这奥迹，而能常常虔诚地事奉你。以上所求，是靠我们的主基督。
+P: Amen.
+p: 阿们。
+¶ gf-super-populum | Oratio super populum | 为信友祝福祷词
+R: Ad dimissionem diaconus vel, eo deficiente, ipse sacerdos dicere potest invitationem: Inclináte vos ad benedictiónem. Deinde sacerdos, stans versus ad populum, et super illum manus extendens, dicit hanc orationem super populum:
+r: 遣散礼：主礼面向信友，并向他们伸出双手，念以下祷词：
+S: Super pópulum tuum, quǽsumus, Dómine,
+S: qui mortem Fílii tui in spe suæ resurrectiónis recóluit,
+S: benedíctio copiósa descéndat,
+S: indulgéntia véniat, consolátio tribuátur,
+S: fides sancta succréscat, redémptio sempitérna firmétur.
+S: Per Christum Dóminum nostrum.
+s: 天主，你的子民追忆了你圣子的苦难圣死，并期待着他的复活；求你多多降福我们：宽恕我们的罪过，安慰我们的忧苦，加强我们的信德，确保我们永远的得救。以上所求，是靠我们的主基督。
+P: Amen.
+p: 阿们。
+R: Et omnes, facta Cruci genuflexione, discedunt sub silentio. Altare post celebrationem denudatur, relicta tamen super illud Cruce cum duobus vel quattuor candelabris.
+r: 全体在静默中离去，并在适当时间除去祭台上所有饰物（十字架与烛台可留在祭台上）。
+R: Hora vesperarum ab iis qui sollemni actioni liturgicæ postmeridianæ interfuerunt non celebratur.
+r: 参与此午后礼仪者，不必念晚祷。

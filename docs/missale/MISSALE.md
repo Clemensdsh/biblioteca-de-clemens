@@ -59,3 +59,7 @@
 
 - `npx vitest run features/missale`（11 项）：源文件与 JSON 一致；季节/周次与 2021–2036 时辰礼仪数据逐日一致；每日每个庆典的颂谢词与降福 id 都存在；样例日按礼规。
 - 页面：`pnpm run build` 后用本地静态服务看 `/missale-romanum/?date=YYYY-MM-DD`（`artifacts/scratch/serve-gzip.mjs`、`shot.mjs` 为无头 Edge 截图脚本，未入库）。
+
+## 七、2026-12-02 起：每日专有经文的数据采集（组件改名「弥撒礼仪」）
+
+来源、脚本、验证与下一步见 progress.md 条目 2026-12-02 弥撒礼仪。要点：拉丁以 2002 PDF 为准；中文并列台湾主教团（仅 2024-12-01 至 2026-12-31）与万有真原（任何年份）；OCR 用 Q:\Marker；iBreviary 只作核对。产物在 scripts/missale/out/（不入库）。

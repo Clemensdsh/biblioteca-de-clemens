@@ -1557,3 +1557,50 @@ s: 引导我们脱离短暂的人生，与基督一起进入永生的天乡。
 s: 因此，我们随同天上所有天使、圣人，
 s: 永远赞颂你，
 s: 不停地欢呼：
+
+§ sacerd | Præfatio de sacerdotio Christi et de ministerio sacerdotum (Missa chrismatis) | 论基督之司祭职及司铎的职务（圣油弥撒）
+~ De sacerdotio Christi et de ministerio sacerdotum | 基督的司祭职与司铎的职务
+R: Præfatio propria Missæ chrismatis, feria V Hebdomadæ sanctæ.
+r: 圣周星期四圣油弥撒的专用颂谢词。
+S: Vere dignum et iustum est, æquum et salutáre,
+S: nos tibi semper et ubíque grátias ágere:
+S: Dómine, sancte Pater, omnípotens ætérne Deus:
+S: Qui Unigénitum tuum Sancti Spíritus unctióne
+S: novi et ætérni testaménti constituísti Pontíficem,
+S: et ineffábili dignátus es dispositióne sancíre,
+S: ut únicum eius sacerdótium in Ecclésia servarétur.
+S: Ipse enim non solum regáli sacerdótio
+S: pópulum acquisitiónis exórnat,
+S: sed étiam fratérna hómines éligit bonitáte,
+S: ut sacri sui ministérii fiant mánuum impositióne partícipes.
+S: Qui sacrifícium rénovent, eius nómine,
+S: redemptiónis humánæ,
+S: tuis apparántes fíliis paschále convívium,
+S: et plebem tuam sanctam caritáte prævéniant,
+S: verbo nútriant, refíciant sacraméntis.
+S: Qui, vitam pro te fratrúmque salúte tradéntes,
+S: ad ipsíus Christi nitántur imáginem conformári,
+S: et constánter tibi fidem amorémque testéntur.
+S: Unde et nos, Dómine, cum Angelis et Sanctis univérsis
+S: tibi confitémur, in exsultatióne dicéntes:
+s: 主、圣父、全能永生的天主，我们时时处处感谢你，实在是理所当然的，并能使人得救。
+s:
+s:
+s: 你藉圣神的傅油立你的唯一子为新而永久之盟约的大司祭；并以奥妙的措施、使他的唯一司祭职，在教会内历久不息。
+s:
+s:
+s:
+s: 因为基督把他王者的司祭职，赐给了他救赎的全体子民；
+s:
+s: 又以兄弟般的真情选拔了某些人，透过覆手礼而分担他的司祭圣职。
+s:
+s: 他们应以基督的名义，重行他救赎人类的祭献，
+s:
+s: 给你的子女们摆设逾越圣宴。
+s: 他们应以爱心领导你的子民，藉圣道供给他们食粮，藉圣事带给他们力量。
+s:
+s: 他们应努力效法基督，为事奉你、并为拯救弟兄而献出生命，
+s:
+s: 藉信德与爱德勇敢为你作证。
+s: 因此，我们随同所有天使，和圣人圣女赞美你，不停地欢呼：
+s:

@@ -161,7 +161,7 @@ function condItems(item: Extract<OrdoItem, { type: 'cond' }>): OrdoItem[] {
     </OrdoItems>
 
     <div v-else-if="item.type === 'choice'" class="mr-choice" :class="{ 'is-inline': item.inline }">
-      <div class="mr-choice-tabs no-print" role="group" :aria-label="`选择：${item.options.map(o => o.zh).join('、')}`">
+      <div v-if="!ctx.auto?.[item.id] || chosen[item.id] === 'all'" class="mr-choice-tabs no-print" role="group" :aria-label="`选择：${item.options.map(o => o.zh).join('、')}`">
         <button
           v-for="option in item.options"
           :key="option.id"

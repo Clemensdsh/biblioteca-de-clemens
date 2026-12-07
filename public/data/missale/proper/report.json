@@ -1,0 +1,110 @@
+{
+ "years": [
+  2021,
+  2036
+ ],
+ "forms": 455,
+ "sources": {
+  "tempore": 206,
+  "sanctis": 2791,
+  "bmv-sabbato": 341,
+  "post2002-pending": 79,
+  "post2002": 65
+ },
+ "sizes": {
+  "commune": [
+   56,
+   104691
+  ],
+  "post2002": [
+   5,
+   4802
+  ],
+  "sanctis-01": [
+   14,
+   13179
+  ],
+  "sanctis-07": [
+   19,
+   18095
+  ],
+  "sanctis-08": [
+   29,
+   35057
+  ],
+  "sanctis-09": [
+   18,
+   27135
+  ],
+  "sanctis-02": [
+   14,
+   11732
+  ],
+  "sanctis-10": [
+   18,
+   22805
+  ],
+  "sanctis-11": [
+   22,
+   27479
+  ],
+  "sanctis-12": [
+   15,
+   19570
+  ],
+  "sanctis-03": [
+   9,
+   8751
+  ],
+  "sanctis-04": [
+   15,
+   9760
+  ],
+  "sanctis-05": [
+   18,
+   19016
+  ],
+  "sanctis-06": [
+   19,
+   24307
+  ],
+  "tempore": [
+   184,
+   433224
+  ]
+ },
+ "zhCoverage": {
+  "taiwan": 1083,
+  "wanyou": 1161,
+  "any": 1207,
+  "sections": 1741
+ },
+ "ingest": {
+  "masses": {
+   "taiwan": {
+    "ok": 620,
+    "weak": 53,
+    "none": 41,
+    "noref": 54,
+    "multi": 39,
+    "ambiguous": 1
+   },
+   "wanyou": {
+    "none": 366,
+    "ok": 4986,
+    "weak": 284,
+    "multi": 224,
+    "ambiguous": 27,
+    "noref": 45
+   }
+  },
+  "assigned": {
+   "taiwan": 3073,
+   "wanyou": 24632
+  },
+  "conflicts": {
+   "taiwan": 77,
+   "wanyou": 257
+  }
+ }
+}

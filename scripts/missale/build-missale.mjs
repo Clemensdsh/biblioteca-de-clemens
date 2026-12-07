@@ -21,6 +21,7 @@ const LA_SOURCE = 'Missale Romanum, editio typica tertia, Typis Vaticanis 2002'
 const ZH_SOURCE = '《感恩祭典》，台湾地区主教团礼仪委员会 1982 年译本（据 1975 年拉丁第二版），信德社 2005 年简体横排版'
 const BOOKS = [
   { source: 'ordo-missae.txt', out: 'ordoMissae.json', schema: 'missale.ordo.v2', la: `${LA_SOURCE}：Ordo Missae cum populo（nn. 1–146）及感恩经第一至第四式`, zh: `${ZH_SOURCE}卷一“有信友参与的弥撒规程”` },
+  { source: ['triduum-chrism.txt', 'triduum-fer5.txt', 'triduum-fer6.txt', 'triduum-sabbato.txt', 'triduum-vigilia.txt'], out: 'ordoTriduum.json', schema: 'missale.ordo.v2', la: `${LA_SOURCE}：Feria VI in Passione Domini（Celebratio Passionis Domini）、Sabbato Sancto、Vigilia Paschalis in nocte sancta`, zh: `${ZH_SOURCE}卷一“圣周星期五：主受难日”“圣周星期六”“复活前夕守夜礼”` },
   { source: 'praefationes.txt', out: 'praefationes.json', schema: 'missale.praefationes.v2', la: `${LA_SOURCE}：Ordo Missae 颂谢词；天使、圣若瑟颂谢词取自圣人专用部分`, zh: `${ZH_SOURCE}卷一“弥撒常用经文”颂谢词` },
   { source: 'benedictiones.txt', out: 'benedictiones.json', schema: 'missale.benedictiones.v2', la: `${LA_SOURCE}：Benedictiones sollemnes 1–20`, zh: `${ZH_SOURCE}卷一附录三“弥撒结束时隆重降福礼”` },
 ]
@@ -69,6 +70,7 @@ export function parse(text) {
   let section
   let target
   let choice
+  let choiceOuter
   let last
   // 条件块：%if 表达式 / %else / %endif，可嵌套
   const conds = []
@@ -125,10 +127,10 @@ export function parse(text) {
       continue
     }
     if ((m = /^\? ([\w-]+) \| (.+?) \| (.+?)(?: \| (inline))?$/.exec(line))) {
-      noCond(n, '?')
       const group = m[1].replace(/-\d+$/, '')
       if (!choice || choice.id !== group) {
         choice = { type: 'choice', id: group, options: [] }
+        choiceOuter = target
         if (m[4])
           choice.inline = true
         items().push(choice)
@@ -140,10 +142,9 @@ export function parse(text) {
       continue
     }
     if (line.trim() === '?end') {
-      noCond(n, '?end')
       if (!choice)
         errors.push(`第 ${n} 行：多余的 ?end`)
-      target = section.parts.at(-1).items
+      target = choiceOuter ?? section.parts.at(-1).items
       choice = undefined
       last = undefined
       continue
@@ -188,7 +189,8 @@ export function parse(text) {
         (last.notes ||= []).push(m[1])
       continue
     }
-    if ((m = /^([RSPDOLTM])([*~!]*): (.*)$/.exec(line))) {
+    if ((m = /^([RSPDOLTM])([*~!]*):(?: (.*))?$/.exec(line))) {
+      m[3] ??= '' // 允许空的拉丁行（本站只有中文的段落：拉丁在《罗马礼书》，不在弥撒经书里）
       const code = m[1]
       const flags = [...m[2]].map(f => FLAGS[f])
       const kind = code === 'R' ? 'rubric' : 'text'
@@ -261,9 +263,9 @@ export function parse(text) {
 {
   let failed = false
   for (const book of BOOKS) {
-    const { sections, errors, pairs, missingZh, misaligned } = parse(readFileSync(join(root, 'resources/missale', book.source), 'utf8'))
+    const { sections, errors, pairs, missingZh, misaligned } = parse([].concat(book.source).map(name => readFileSync(join(root, 'resources/missale', name), 'utf8')).join('\n'))
     if (errors.length) {
-      console.error(`${book.source}:\n  ${errors.join('\n  ')}`)
+      console.error(`${[].concat(book.source).join('+')}:\n  ${errors.join('\n  ')}`)
       failed = true
       continue
     }
@@ -271,7 +273,7 @@ export function parse(text) {
     const json = `${JSON.stringify(data)}\n`
     const out = join(root, 'features/missale', book.out)
     const without = [...new Set(missingZh)]
-    console.log(`${book.source}：${sections.length} 段，${pairs} 组经文，${missingZh.length} 组无中文${without.length ? `（${without.join('、')}）` : ''}，${misaligned.length} 组拉丁/中文行数不同（整段显示）`)
+    console.log(`${[].concat(book.source).join('+')}：${sections.length} 段，${pairs} 组经文，${missingZh.length} 组无中文${without.length ? `（${without.join('、')}）` : ''}，${misaligned.length} 组拉丁/中文行数不同（整段显示）`)
     if (process.argv.includes('--list-misaligned'))
       console.log(misaligned.map(line => `    ${line}`).join('\n'))
     if (checkOnly) {

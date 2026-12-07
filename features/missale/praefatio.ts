@@ -100,14 +100,17 @@ function seasonPrefaces(day: SeasonDay): { ids: string[], reason: string } {
   }
 }
 
-export function prefacesFor(day: SeasonDay, cel: Celebration): PrefaceChoice {
+/** chrism：圣周四上午的圣油弥撒（页面“弥撒格式”选了它）；否则圣周四指晚间的主的晚餐弥撒 */
+export function prefacesFor(day: SeasonDay, cel: Celebration, chrism = false): PrefaceChoice {
   const title = cel.title_la
   const md = day.date.slice(5)
 
   // the Triduum
   if (day.season === 'triduum') {
     if (day.weekday === 4)
-      return { options: ['euch-1'], reason: '主的晚餐弥撒用圣体颂谢词（一）。同日上午的祝圣圣油弥撒有专用颂谢词（De sacerdotio Christi et de ministerio sacerdotum，司铎职务），暂未收录。' }
+      return chrism
+        ? { options: ['sacerd'], reason: '圣油弥撒用专用颂谢词“论基督之司祭职及司铎的职务”（De sacerdotio Christi et de ministerio sacerdotum）。' }
+        : { options: ['euch-1'], reason: '主的晚餐弥撒用圣体颂谢词（一）。同日上午的圣油弥撒另有专用颂谢词，点上方的“圣油弥撒”按钮即可看到。' }
     if (day.weekday === 5)
       return { options: [], reason: '主受难日不举行弥撒。' }
     return { options: ['pasch-1'], reason: '圣周六白天不举行弥撒；复活前夕守夜礼的弥撒用复活期颂谢词（一），念“今夜”。' }

@@ -1,0 +1,255 @@
+{
+ "_说明": "新拉丁通行本（Nova Vulgata，梵蒂冈官网）补 1977 年读经集缺的读经；每条由 rml-nova.mjs 按 SPEC 取自官网页面，Ap 12,12a 只取第 12 节首句。",
+ "1Sam|1.20.22.24.28": {
+  "head": "Léctio libri primi Samuélis",
+  "ref": "1, 20-22. 24-28",
+  "paras": [
+   "Et factum est post circulum dierum concepit Anna et peperit filium vocavitque nomen eius Samuel, eo quod a Domino postulasset eum. Ascendit autem vir Elcana et omnis domus eius, ut immolaret Domino hostiam annuam et votum suum. Et Anna non ascendit; dixit enim viro suo: “ Non vadam, donec ablactetur infans, et ducam eum, et appareat ante conspectum Domini et maneat ibi iugiter ”.",
+   "Et adduxit eum secum, postquam ablactaverat, cum vitulo trium annorum et tribus modiis farinae et utre vini; et adduxit eum ad domum Domini in Silo. Puer autem erat adhuc infantulus. Et immolaverunt vitulum et obtulerunt puerum Heli, et ait Anna: “ Obsecro, mi domine; vivit anima tua, domine, ego sum illa mulier, quae steti coram te hic orans Dominum. Pro puero isto oravi, et dedit mihi Dominus petitionem meam, quam postulavi eum. Idcirco et ego commodavi eum Domino; cunctis diebus, quibus vivet, postulatus erit pro Domino ”. Et adoraverunt ibi Dominum."
+  ],
+  "source": "nova-vulgata",
+  "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_vt_i-samuelis_lt.html"
+ },
+ "2Reg|24.8.17": {
+  "head": "Léctio libri secúndi Regum",
+  "ref": "24, 8-17",
+  "paras": [
+   "Decem et octo annorum erat Ioachin, cum regnare coepisset, et tribus mensibus regnavit in Ierusalem. Nomen matris eius Naestha filia Elnathan de Ierusalem. Et fecit malum coram Domino iuxta omnia, quae fecerat pater eius. In tempore illo ascenderunt servi Nabuchodonosor regis Babylonis in Ierusalem, et venit urbs in obsidione. Venitque Nabuchodonosor rex Babylonis ad civitatem, cum servi eius oppugnarent eam; egressusque est Ioachin rex Iudae ad regem Babylonis ipse et mater eius et servi eius et principes eius et eunuchi eius; et cepit eum rex Babylonis anno octavo regni sui. Et protulit inde omnes thesauros domus Domini et thesauros domus regiae et concidit universa vasa aurea, quae fecerat Salomon rex Israel in templo Domini, iuxta verbum Domini. Et transtulit omnem Ierusalem et universos principes et omnes fortes exercitus decem milia in captivitatem et omnem artificem et clusorem; nihilque relictum est, exceptis pauperibus populi terrae. Transtulit quoque Ioachin in Babylonem; et matrem regis et uxores regis et eunuchos eius et cives validos terrae duxit in captivitatem de Ierusalem in Babylonem et omnes viros robustos septem milia et artifices et clusores mille, omnes viros fortes bellatores; duxitque eos rex Babylonis captivos in Babylonem. Et constituit Matthaniam patruum eius pro eo; imposuitque nomen ei Sedeciam."
+  ],
+  "source": "nova-vulgata",
+  "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_vt_ii-regum_lt.html"
+ },
+ "Ap|12.1.3.7.12.17": {
+  "head": "Léctio libri Apocalýpsis beáti Ioánnis apóstoli",
+  "ref": "12, 1-3. 7-12 a. 17",
+  "paras": [
+   "Et signum magnum apparuit in caelo: mulier amicta sole, et luna sub pedibus eius, et super caput eius corona stellarum duodecim; et in utero habens, et clamat parturiens et cruciatur, ut pariat. Et visum est aliud signum in caelo: et ecce draco rufus magnus, habens capita septem et cornua decem, et super capita sua septem diademata;",
+   "Et factum est proelium in caelo, Michael et angeli eius, ut proeliarentur cum dracone. Et draco pugnavit et angeli eius, et non valuit, neque locus inventus est eorum amplius in caelo. Et proiectus est draco ille magnus, serpens antiquus, qui vocatur Diabolus et Satanas, qui seducit universum orbem; proiectus est in terram, et angeli eius cum illo proiecti sunt. Et audivi vocem magnam in caelo dicentem: “ Nunc facta est salus et virtus et regnum Dei nostri et potestas Christi eius, quia proiectus est accusator fratrum nostrorum, qui accusabat illos ante conspectum Dei nostri die ac nocte. Et ipsi vicerunt illum propter sanguinem Agni et propter verbum testimonii sui; et non dilexerunt animam suam usque ad mortem.",
+   "Propterea laetamini, caeli et qui habitatis in eis.",
+   "Et iratus est draco in mulierem et abiit facere proelium cum reliquis de semine eius, qui custodiunt mandata Dei et habent testimonium Iesu."
+  ],
+  "source": "nova-vulgata",
+  "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_apocalypsis-ioannis_lt.html"
+ },
+ "Eph|4.7.16": {
+  "head": "Léctio Epístolæ beáti Pauli apóstoli ad Ephésios",
+  "ref": "4, 7-16",
+  "paras": [
+   "Unicuique autem nostrum data est gratia secundum mensuram donationis Christi. Propter quod dicit: “ Ascendens in altum captivam duxit captivitatem, dedit dona hominibus ”. Illud autem “ ascendit ” quid est, nisi quia et descendit in inferiores partes terrae? Qui descendit, ipse est et qui ascendit super omnes caelos, ut impleret omnia. Et ipse dedit quosdam quidem apostolos, quosdam autem prophetas, alios vero evangelistas, alios autem pastores et doctores ad instructionem sanctorum in opus ministerii, in aedificationem corporis Christi, donec occurramus omnes in unitatem fidei et agnitionis Filii Dei, in virum perfectum, in mensuram aetatis plenitudinis Christi, ut iam non simus parvuli fluctuantes et circumacti omni vento doctrinae in fallacia hominum, in astutia ad circumventionem erroris; veritatem autem facientes in caritate crescamus in illum per omnia, qui est caput Christus, ex quo totum corpus compactum et conexum per omnem iuncturam subministrationis secundum operationem in mensura uniuscuiusque partis augmentum corporis facit in aedificationem sui in caritate."
+  ],
+  "source": "nova-vulgata",
+  "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_epist-ephesios_lt.html"
+ },
+ "Hebr|2.10.18": {
+  "head": "Léctio Epístolæ ad Hebræos",
+  "ref": "2, 10-18",
+  "paras": [
+   "Decebat enim eum, propter quem omnia et per quem omnia, qui multos filios in gloriam adduxit, ducem salutis eorum per passiones consummare. Qui enim sanctificat et qui sanctificantur, ex uno omnes; propter quam causam non erubescit fratres eos vocare dicens: “ Nuntiabo nomen tuum fratribus meis, in medio ecclesiae laudabo te”; et iterum: “ Ego ero fidens in eum ”; et iterum: “ Ecce ego et pueri, quos mihi dedit Deus ”. Quia ergo pueri communicaverunt sanguini et carni, et ipse similiter participavit iisdem, ut per mortem destrueret eum, qui habebat mortis imperium, id est Diabolum, et liberaret eos, qui timore mortis per totam vitam obnoxii erant servituti. Nusquam enim angelos apprehendit, sed semen Abrahae apprehendit. Unde debuit per omnia fratribus similari, ut misericors fieret et fidelis pontifex in iis, quae sunt ad Deum, ut repropitiaret delicta populi; in quo enim passus est ipse tentatus, potens est eis, qui tentantur, auxiliari."
+  ],
+  "source": "nova-vulgata",
+  "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_epist-hebraeos_lt.html"
+ },
+ "Hebr|11.8.11.12.17.19": {
+  "head": "Léctio Epístolæ ad Hebræos",
+  "ref": "11, 8. 11-12. 17-19",
+  "paras": [
+   "Fide vocatus Abraham oboedivit in locum exire, quem accepturus erat in hereditatem; et exivit nesciens quo iret.",
+   "Fide — et ipsa Sara sterilis — virtutem in conceptionem seminis accepit etiam praeter tempus aetatis, quoniam fidelem credidit esse, qui promiserat; propter quod et ab uno orti sunt, et hoc emortuo, tamquam sidera caeli in multitudine, et sicut arena, quae est ad oram maris, innumerabilis.",
+   "Fide obtulit Abraham Isaac, cum tentaretur; et unigenitum offerebat ille, qui susceperat promissiones, ad quem dictum erat: “ In Isaac vocabitur tibi semen ”, arbitratus quia et a mortuis suscitare potens est Deus; unde eum et in parabola reportavit."
+  ],
+  "source": "nova-vulgata",
+  "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_epist-hebraeos_lt.html"
+ },
+ "Lc|12.22.32": {
+  "head": "+ Léctio sancti Evangélii secúndum Lucam",
+  "ref": "12, 22-32",
+  "paras": [
+   "Dixitque ad discipulos suos: “ Ideo dico vobis: nolite solliciti esse animae quid manducetis, neque corpori quid vestiamini. Anima enim plus est quam esca, et corpus quam vestimentum. Considerate corvos, quia non seminant neque metunt, quibus non est cellarium neque horreum, et Deus pascit illos; quanto magis vos pluris estis volucribus. Quis autem vestrum cogitando potest adicere ad aetatem suam cubitum? Si ergo neque, quod minimum est, potestis, quid de ceteris solliciti estis? Considerate lilia quomodo crescunt: non laborant neque nent; dico autem vobis: Nec Salomon in omni gloria sua vestiebatur sicut unum ex istis. Si autem fenum, quod hodie in agro est et cras in clibanum mittitur, Deus sic vestit, quanto magis vos, pusillae fidei. Et vos nolite quaerere quid manducetis aut quid bibatis et nolite solliciti esse. Haec enim omnia gentes mundi quaerunt; Pater autem vester scit quoniam his indigetis. Verumtamen quaerite regnum eius; et haec adicientur vobis. Noli timere, pusillus grex, quia complacuit Patri vestro dare vobis regnum."
+  ],
+  "source": "nova-vulgata",
+  "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_evang-lucam_lt.html"
+ },
+ "Lc|2.21.24": {
+  "head": "+ Léctio sancti Evangélii secúndum Lucam",
+  "ref": "2, 21-24",
+  "paras": [
+   "Et postquam consummati sunt dies octo, ut circumcideretur, vocatum est nomen eius Iesus, quod vocatum est ab angelo, priusquam in utero conciperetur. Et postquam impleti sunt dies purgationis eorum secundum legem Moysis, tulerunt illum in Hierosolymam, ut sisterent Domino, sicut scriptum est in lege Domini: “ Omne masculinum adaperiens vulvam sanctum Domino vocabitur ”, et ut darent hostiam secundum quod dictum est in lege Domini: par turturum aut duos pullos columbarum."
+  ],
+  "source": "nova-vulgata",
+  "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_evang-lucam_lt.html"
+ },
+ "Mc|14.22.25": {
+  "head": "+ Léctio sancti Evangélii secúndum Marcum",
+  "ref": "14, 22-25",
+  "paras": [
+   "Et manducantibus illis, accepit panem et benedicens fregit et dedit eis et ait: “ Sumite: hoc est corpus meum ”. Et accepto calice, gratias agens dedit eis; et biberunt ex illo omnes. Et ait illis: “ Hic est sanguis meus novi testamenti, qui pro multis effunditur. Amen dico vobis: Iam non bibam de genimine vitis usque in diem illum, cum illud bibam novum in regno Dei ”."
+  ],
+  "source": "nova-vulgata",
+  "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_evang-marcum_lt.html"
+ },
+ "Mt|26.36.42": {
+  "head": "+ Léctio sancti Evangélii secúndum Matthǽum",
+  "ref": "26, 36-42",
+  "paras": [
+   "Tunc venit Iesus cum illis in praedium, quod dicitur Gethsemani. Et dicit discipulis: “ Sedete hic, donec vadam illuc et orem ”. Et assumpto Petro et duobus filiis Zebedaei, coepit contristari et maestus esse. Tunc ait illis: “ Tristis est anima mea usque ad mortem; sustinete hic et vigilate mecum ”. Et progressus pusillum, procidit in faciem suam orans et dicens: “ Pater mi, si possibile est, transeat a me calix iste; verumtamen non sicut ego volo, sed sicut tu ”. Et venit ad discipulos et invenit eos dormientes; et dicit Petro: “ Sic non potuistis una hora vigilare mecum? Vigilate et orate, ut non intretis in tentationem; spiritus quidem promptus est, caro autem infirma ”. Iterum secundo abiit et oravit dicens: “ Pater mi, si non potest hoc transire, nisi bibam illud, fiat voluntas tua ”."
+  ],
+  "source": "nova-vulgata",
+  "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_evang-matthaeum_lt.html"
+ },
+ "Act|2.14.22.33": {
+  "head": "Léctio Actuum Apostolórum",
+  "ref": "2, 14. 22-33",
+  "paras": [
+   "Stans autem Petrus cum Undecim levavit vocem suam et locutus est eis: “ Viri Iudaei et qui habitatis Ierusalem universi, hoc vobis notum sit, et auribus percipite verba mea.",
+   "Viri Israelitae, audite verba haec: Iesum Nazarenum, virum approbatum a Deo apud vos virtutibus et prodigiis et signis, quae fecit per illum Deus in medio vestri, sicut ipsi scitis, hunc definito consilio et praescientia Dei traditum per manum iniquorum affigentes interemistis, quem Deus suscitavit, solutis doloribus mortis, iuxta quod impossibile erat teneri illum ab ea. David enim dicit circa eum: “Providebam Dominum coram me semper, quoniam a dextris meis est, ne commovear. Propter hoc laetatum est cor meum, et exsultavit lingua mea; insuper et caro mea requiescet in spe. Quoniam non derelinques animam meam in inferno neque dabis Sanctum tuum videre corruptionem. Notas fecisti mihi vias vitae, replebis me iucunditate cum facie tua”. Viri fratres, liceat audenter dicere ad vos de patriarcha David, quoniam et defunctus est et sepultus est, et sepulcrum eius est apud nos usque in hodiernum diem; propheta igitur cum esset et sciret quia iure iurando iurasset illi Deus de fructu lumbi eius sedere super sedem eius, providens locutus est de resurrectione Christi, quia neque derelictus est in inferno, neque caro eius vidit corruptionem. Hunc Iesum resuscitavit Deus, cuius omnes nos testes sumus. Dextera igitur Dei exaltatus, et promissione Spiritus Sancti accepta a Patre, effudit hunc, quem vos videtis et auditis."
+  ],
+  "source": "nova-vulgata",
+  "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_actus-apostolorum_lt.html"
+ },
+ "Io|20.1.2.11.18": {
+  "head": "+ Léctio sancti Evangélii secúndum Ioánnem",
+  "ref": "20, 1-2. 11-18",
+  "paras": [
+   "Prima autem sabbatorum Maria Magdalene venit mane, cum adhuc tenebrae essent, ad monumentum et videt lapidem sublatum a monumento. Currit ergo et venit ad Simonem Petrum et ad alium discipulum, quem amabat Iesus, et dicit eis: “ Tulerunt Dominum de monumento, et nescimus, ubi posuerunt eum! ”.",
+   "Maria autem stabat ad monumentum foris plorans. Dum ergo fleret, inclinavit se in monumentum et videt duos angelos in albis sedentes, unum ad caput et unum ad pedes, ubi positum fuerat corpus Iesu. Et dicunt ei illi: “ Mulier, quid ploras? ”. Dicit eis: “ Tulerunt Dominum meum, et nescio, ubi posuerunt eum ”. Haec cum dixisset, conversa est retrorsum et videt Iesum stantem; et non sciebat quia Iesus est. Dicit ei Iesus: “ Mulier, quid ploras? Quem quaeris? ”. Illa, existimans quia hortulanus esset, dicit ei: “ Domine, si tu sustulisti eum, dicito mihi, ubi posuisti eum, et ego eum tollam ”. Dicit ei Iesus: “ Maria! ”. Conversa illa dicit ei Hebraice: “ Rabbuni! ” — quod dicitur Magister —. Dicit ei Iesus: “ Iam noli me tenere, nondum enim ascendi ad Patrem; vade autem ad fratres meos et dic eis: Ascendo ad Patrem meum et Patrem vestrum, et Deum meum et Deum vestrum ”. Venit Maria Magdalene annuntians discipulis: “ Vidi Dominum! ”, et quia haec dixit ei."
+  ],
+  "source": "nova-vulgata",
+  "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_evang-ioannem_lt.html"
+ },
+ "Io|17.1.2.9.14.26": {
+  "head": "+ Léctio sancti Evangélii secúndum Ioánnem",
+  "ref": "17, 1-2. 9. 14-26",
+  "paras": [
+   "Haec locutus est Iesus; et, sublevatis oculis suis in caelum, dixit: “ Pater, venit hora: clarifica Filium tuum, ut Filius clarificet te, sicut dedisti ei potestatem omnis carnis, ut omne, quod dedisti ei, det eis vitam aeternam.",
+   "Ego pro eis rogo; non pro mundo rogo, sed pro his, quos dedisti mihi, quia tui sunt;",
+   "Ego dedi eis sermonem tuum, et mundus odio eos habuit, quia non sunt de mundo, sicut ego non sum de mundo. Non rogo, ut tollas eos de mundo, sed ut serves eos ex Malo. De mundo non sunt, sicut ego non sum de mundo. Sanctifica eos in veritate; sermo tuus veritas est. Sicut me misisti in mundum, et ego misi eos in mundum; et pro eis ego sanctifico meipsum, ut sint et ipsi sanctificati in veritate. Non pro his autem rogo tantum, sed et pro eis, qui credituri sunt per verbum eorum in me, ut omnes unum sint, sicut tu, Pater, in me et ego in te, ut et ipsi in nobis unum sint; ut mundus credat quia tu me misisti. Et ego claritatem, quam dedisti mihi, dedi illis, ut sint unum, sicut nos unum sumus; ego in eis, et tu in me, ut sint consummati in unum; ut cognoscat mundus, quia tu me misisti et dilexisti eos, sicut me dilexisti. Pater, quod dedisti mihi, volo, ut ubi ego sum, et illi sint mecum, ut videant claritatem meam, quam dedisti mihi, quia dilexisti me ante constitutionem mundi. Pater iuste, et mundus te non cognovit; ego autem te cognovi, et hi cognoverunt quia tu me misisti; et notum feci eis nomen tuum et notum faciam, ut dilectio, qua dilexisti me, in ipsis sit, et ego in ipsis ”."
+  ],
+  "source": "nova-vulgata",
+  "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_evang-ioannem_lt.html"
+ },
+ "Io|14.15.16.23.26": {
+  "head": "+ Léctio sancti Evangélii secúndum Ioánnem",
+  "ref": "14, 15-16. 23 b-26",
+  "paras": [
+   "Si diligitis me, mandata mea servabitis; et ego rogabo Patrem, et alium Paraclitum dabit vobis, ut maneat vobiscum in aeternum,",
+   "Si quis diligit me, sermonem meum servabit, et Pater meus diliget eum, et ad eum veniemus et mansionem apud eum faciemus;",
+   "qui non diligit me, sermones meos non servat. Et sermo, quem auditis, non est meus, sed eius qui misit me, Patris. Haec locutus sum vobis apud vos manens. Paraclitus autem, Spiritus Sanctus, quem mittet Pater in nomine meo, ille vos docebit omnia et suggeret vobis omnia, quae dixi vobis."
+  ],
+  "source": "nova-vulgata",
+  "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_evang-ioannem_lt.html"
+ },
+ "Io|15.26.27.16.12.15": {
+  "head": "+ Léctio sancti Evangélii secúndum Ioánnem",
+  "ref": "15, 26-27; 16, 12-15",
+  "paras": [
+   "Cum autem venerit Paraclitus, quem ego mittam vobis a Patre, Spiritum veritatis, qui a Patre procedit, ille testimonium perhibebit de me; sed et vos testimonium perhibetis, quia ab initio mecum estis.",
+   "Adhuc multa habeo vobis dicere, sed non potestis portare modo. Cum autem venerit ille, Spiritus veritatis, deducet vos in omnem veritatem; non enim loquetur a semetipso, sed quaecumque audiet, loquetur et, quae ventura sunt, annuntiabit vobis. Ille me clarificabit, quia de meo accipiet et annuntiabit vobis. Omnia, quaecumque habet Pater, mea sunt; propterea dixi quia de meo accipit et annuntiabit vobis."
+  ],
+  "source": "nova-vulgata",
+  "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_evang-ioannem_lt.html"
+ },
+ "1Io|3.1.2.21.24": {
+  "head": "Léctio Epístolæ primæ beáti Ioánnis apóstoli",
+  "ref": "3, 1-2. 21-24",
+  "paras": [
+   "Videte qualem caritatem dedit nobis Pater, ut filii Dei nominemur, et sumus! Propter hoc mundus non cognoscit nos, quia non cognovit eum. Carissimi, nunc filii Dei sumus, et nondum manifestatum est quid erimus; scimus quoniam, cum ipse apparuerit, similes ei erimus, quoniam videbimus eum, sicuti est.",
+   "Carissimi, si cor nostrum non reprehenderit nos, fiduciam habemus ad Deum et, quodcumque petierimus, accipimus ab eo, quoniam mandata eius custodimus et ea, quae sunt placita coram eo, facimus. Et hoc est mandatum eius, ut credamus nomini Filii eius Iesu Christi et diligamus alterutrum, sicut dedit mandatum nobis. Et, qui servat mandata eius, in ipso manet, et ipse in eo; et in hoc cognoscimus quoniam manet in nobis, ex Spiritu, quem nobis dedit."
+  ],
+  "source": "nova-vulgata",
+  "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_epist-i-ioannis_lt.html"
+ },
+ "Gen|15.1.6.21.1.3": {
+  "head": "Léctio libri Génesis",
+  "ref": "15, 1-6; 21, 1-3",
+  "paras": [
+   "His itaque transactis, factus est sermo Domini ad Abram per visionem dicens: “Noli timere, Abram! Ego protector tuus sum, et merces tua magna erit nimis”. Dixitque Abram: “Domine Deus, quid dabis mihi? Ego vadam absque liberis, et heres domus meae erit Damascenus Eliezer ”. Addiditque Abram: “En mihi non dedisti semen, et ecce vernaculus meus heres meus erit”. Sed ecce sermo Domini factus est ad eum: “Non erit hic heres tuus, sed qui egredietur de visceribus tuis, ipsum habebis heredem ”. Eduxitque eum foras et ait illi: “Suspice caelum et numera stellas, si potes”. Et dixit ei: “Sic erit semen tuum”. Credidit Domino, et reputatum est ei ad iustitiam.",
+   "Visitavit autem Dominus Saram, sicut promiserat, et implevit Sarae, quae locutus est; concepitque et peperit Abrahae filium in senectute eius tempore, quo praedixerat ei Deus. Vocavitque Abraham nomen filii sui, quem genuit ei Sara, Isaac"
+  ],
+  "source": "nova-vulgata",
+  "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_vt_genesis_lt.html"
+ },
+ "Rom|8.1.11": {
+  "head": "Léctio Epístolæ beáti Pauli apóstoli ad Romános",
+  "ref": "8, 1-11",
+  "paras": [
+   "Nihil ergo nunc damnationis est his, qui sunt in Christo Iesu; lex enim Spiritus vitae in Christo Iesu liberavit te a lege peccati et mortis. Nam, quod impossibile erat legi, in quo infirmabatur per carnem, Deus Filium suum mittens in similitudine carnis peccati et pro peccato, damnavit peccatum in carne, ut iustitia legis impleretur in nobis, qui non secundum carnem ambulamus sed secundum Spiritum. Qui enim secundum carnem sunt, quae carnis sunt, sapiunt; qui vero secundum Spiritum, quae sunt Spiritus. Nam sapientia carnis mors, sapientia autem Spiritus vita et pax; quoniam sapientia carnis inimicitia est in Deum, legi enim Dei non subicitur nec enim potest. Qui autem in carne sunt, Deo placere non possunt. Vos autem in carne non estis sed in Spiritu, si tamen Spiritus Dei habitat in vobis. Si quis autem Spiritum Christi non habet, hic non est eius. Si autem Christus in vobis est, corpus quidem mortuum est propter peccatum, Spiritus vero vita propter iustitiam. Quod si Spiritus eius, qui suscitavit Iesum a mortuis, habitat in vobis, qui suscitavit Christum a mortuis vivificabit et mortalia corpora vestra per inhabitantem Spiritum suum in vobis."
+  ],
+  "source": "nova-vulgata",
+  "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_epist-romanos_lt.html"
+ },
+ "Rom|8.8.17": {
+  "head": "Léctio Epístolæ beáti Pauli apóstoli ad Romános",
+  "ref": "8, 8-17",
+  "paras": [
+   "Qui autem in carne sunt, Deo placere non possunt. Vos autem in carne non estis sed in Spiritu, si tamen Spiritus Dei habitat in vobis. Si quis autem Spiritum Christi non habet, hic non est eius. Si autem Christus in vobis est, corpus quidem mortuum est propter peccatum, Spiritus vero vita propter iustitiam. Quod si Spiritus eius, qui suscitavit Iesum a mortuis, habitat in vobis, qui suscitavit Christum a mortuis vivificabit et mortalia corpora vestra per inhabitantem Spiritum suum in vobis. Ergo, fratres, debitores sumus non carni, ut secundum carnem vivamus. Si enim secundum carnem vixeritis, moriemini; si autem Spiritu opera corporis mortificatis, vivetis. Quicumque enim Spiritu Dei aguntur, hi filii Dei sunt. Non enim accepistis spiritum servitutis iterum in timorem, sed accepistis Spiritum adoptionis filiorum, in quo clamamus: “ Abba, Pater! ”. Ipse Spiritus testimonium reddit una cum spiritu nostro, quod sumus filii Dei. Si autem filii, et heredes: heredes quidem Dei, coheredes autem Christi, si tamen compatimur, ut et conglorificemur."
+  ],
+  "source": "nova-vulgata",
+  "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_epist-romanos_lt.html"
+ },
+ "1Cor|1.1.9": {
+  "head": "Léctio Epístolæ primæ beáti Pauli apóstoli ad Corínthios",
+  "ref": "1, 1-9",
+  "paras": [
+   "Paulus, vocatus apostolus Christi Iesu per voluntatem Dei, et Sosthenes frater ecclesiae Dei, quae est Corinthi, sanctificatis in Christo Iesu, vocatis sanctis cum omnibus, qui invocant nomen Domini nostri Iesu Christi in omni loco ipsorum et nostro: gratia vobis et pax a Deo Patre nostro et Domino Iesu Christo. Gratias ago Deo meo semper pro vobis in gratia Dei, quae data est vobis in Christo Iesu, quia in omnibus divites facti estis in illo, in omni verbo et in omni scientia, sicut testimonium Christi confirmatum est in vobis, ita ut nihil vobis desit in ulla donatione, exspectantibus revelationem Domini nostri Iesu Christi; qui et confirmabit vos usque ad finem sine crimine in die Domini nostri Iesu Christi. Fidelis Deus, per quem vocati estis in communionem Filii eius Iesu Christi Domini nostri."
+  ],
+  "source": "nova-vulgata",
+  "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_epist-i-corinthios_lt.html"
+ },
+ "Lc|24.46.53": {
+  "head": "+ Léctio sancti Evangélii secúndum Lucam",
+  "ref": "24, 46-53",
+  "paras": [
+   "Et dixit eis: “ Sic scriptum est, Christum pati et resurgere a mortuis die tertia, et praedicari in nomine eius paenitentiam in remissionem peccatorum in omnes gentes, incipientibus ab Ierusalem. Vos estis testes horum. Et ecce ego mitto promissum Patris mei in vos; vos autem sedete in civitate, quoadusque induamini virtutem ex alto ”. Eduxit autem eos foras usque in Bethaniam et, elevatis manibus suis, benedixit eis. Et factum est, dum benediceret illis, recessit ab eis et ferebatur in caelum. Et ipsi adoraverunt eum et regressi sunt in Ierusalem cum gaudio magno et erant semper in templo benedicentes Deum."
+  ],
+  "source": "nova-vulgata",
+  "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_evang-lucam_lt.html"
+ },
+ "Tit|2.11.14.3.4.7": {
+  "head": "Léctio Epístolæ beáti Pauli apóstoli ad Titum",
+  "ref": "2, 11-14; 3, 4-7",
+  "paras": [
+   "Apparuit enim gratia Dei salutaris omnibus hominibus erudiens nos, ut abnegantes impietatem et saecularia desideria sobrie et iuste et pie vivamus in hoc saeculo, exspectantes beatam spem et adventum gloriae magni Dei et salvatoris nostri Iesu Christi; qui dedit semetipsum pro nobis, ut nos redimeret ab omni iniquitate et mundaret sibi populum peculiarem, sectatorem bonorum operum.",
+   "Cum autem benignitas et humanitas apparuit salvatoris nostri Dei, non ex operibus iustitiae, quae fecimus nos, sed secundum suam misericordiam salvos nos fecit per lavacrum regenerationis et renovationis Spiritus Sancti, quem effudit super nos abunde per Iesum Christum salvatorem nostrum, ut iustificati gratia ipsius heredes simus secundum spem vitae aeternae."
+  ],
+  "source": "nova-vulgata",
+  "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_epist-titum_lt.html"
+ },
+ "Hebr|9.24.28.10.19.23": {
+  "head": "Léctio Epístolæ ad Hebræos",
+  "ref": "9, 24-28; 10, 19-23",
+  "paras": [
+   "Non enim in manufacta Sancta Christus introivit, quae sunt similitudo verorum, sed in ipsum caelum, ut appareat nunc vultui Dei pro nobis; neque ut saepe offerat semetipsum, quemadmodum pontifex intrat in Sancta per singulos annos in sanguine alieno. Alioquin oportebat eum frequenter pati ab origine mundi; nunc autem semel in consummatione saeculorum ad destitutionem peccati per sacrificium sui manifestatus est. Et quemadmodum statutum est hominibus semel mori, post hoc autem iudicium, sic et Christus, semel oblatus ad multorum auferenda peccata, secundo sine peccato apparebit exspectantibus se in salutem.",
+   "Habentes itaque, fratres, fiduciam in introitum Sanctorum in sanguine Iesu, quam initiavit nobis viam novam et viventem per velamen, id est carnem suam, et sacerdotem magnum super domum Dei, accedamus cum vero corde in plenitudine fidei, aspersi corda a conscientia mala et abluti corpus aqua munda; teneamus spei confessionem indeclinabilem, fidelis enim est, qui repromisit;"
+  ],
+  "source": "nova-vulgata",
+  "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_epist-hebraeos_lt.html"
+ },
+ "Is|1.10.17": {
+  "head": "Léctio libri Isaíæ prophétæ",
+  "ref": "1, 10-17",
+  "paras": [
+   "Audite verbum Domini, principes Sodomorum; percipite auribus legem Dei nostri, populus Gomorrae. “ Quo mihi multitudinem victimarum vestrarum?, dicit Dominus. Plenus sum holocaustis arietum et adipe pinguium; et sanguinem vitulorum et agnorum et hircorum nolui. Cum veneritis ante conspectum meum, quis quaesivit haec de manibus vestris, ut ambularetis in atriis meis? Ne afferatis ultra sacrificium vanum; abominatio mihi incensum, neomenia et sabbatum et conventus; non feram scelus cum coetu sollemni; calendas vestras et sollemnitates vestras odivit anima mea, facta sunt mihi molesta, laboravi sustinens. Et cum extenderitis manus vestras, avertam oculos meos a vobis; et cum multiplicaveritis orationem, non exaudiam: manus enim vestrae sanguine plenae sunt. Lavamini, mundi estote, auferte malum cogitationum vestrarum ab oculis meis; quiescite agere perverse, discite benefacere: quaerite iudicium, subvenite oppresso, iudicate pupillo, defendite viduam."
+  ],
+  "source": "nova-vulgata",
+  "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_vt_isaiae_lt.html"
+ },
+ "Io|19.25.34": {
+  "head": "+ Léctio sancti Evangélii secúndum Ioánnem",
+  "ref": "19, 25-34",
+  "paras": [
+   "Stabant autem iuxta crucem Iesu mater eius et soror matris eius, Maria Cleopae, et Maria Magdalene. Cum vidisset ergo Iesus matrem et discipulum stantem, quem diligebat, dicit matri: “ Mulier, ecce filius tuus ”. Deinde dicit discipulo: “ Ecce mater tua ”. Et ex illa hora accepit eam discipulus in sua. Post hoc sciens Iesus quia iam omnia consummata sunt, ut consummaretur Scriptura, dicit: “ Sitio ”. Vas positum erat aceto plenum; spongiam ergo plenam aceto hyssopo circumponentes, obtulerunt ori eius. Cum ergo accepisset acetum, Iesus dixit: “ Consummatum est! ”. Et inclinato capite tradidit spiritum. Iudaei ergo, quoniam Parasceve erat, ut non remanerent in cruce corpora sabbato, erat enim magnus dies illius sabbati, rogaverunt Pilatum, ut frangerentur eorum crura, et tollerentur. Venerunt ergo milites et primi quidem fregerunt crura et alterius, qui crucifixus est cum eo; ad Iesum autem cum venissent, ut viderunt eum iam mortuum, non fregerunt eius crura, sed unus militum lancea latus eius aperuit, et continuo exivit sanguis et aqua."
+  ],
+  "source": "nova-vulgata",
+  "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_evang-ioannem_lt.html"
+ },
+ "Lc|22.14.23.56": {
+  "head": "+ Passio Dómini nostri Iesu Christi secúndum Lucam",
+  "ref": "22, 14 — 23, 56",
+  "paras": [
+   "Et cum facta esset hora, discubuit, et apostoli cum eo. Et ait illis: “ Desiderio desideravi hoc Pascha manducare vobiscum, antequam patiar. Dico enim vobis: Non manducabo illud, donec impleatur in regno Dei ”. Et accepto calice, gratias egit et dixit: “ Accipite hoc et dividite inter vos. Dico enim vobis: Non bibam amodo de generatione vitis, donec regnum Dei veniat ”. Et accepto pane, gratias egit et fregit et dedit eis dicens: “ Hoc est corpus meum, quod pro vobis datur. Hoc facite in meam commemorationem ”. Similiter et calicem, postquam cenavit, dicens: “ Hic calix novum testamentum est in sanguine meo, qui pro vobis funditur. Verumtamen ecce manus tradentis me mecum est in mensa; et quidem Filius hominis, secundum quod definitum est, vadit; verumtamen vae illi homini, per quem traditur! ”. Et ipsi coeperunt quaerere inter se, quis esset ex eis, qui hoc facturus esset. Facta est autem et contentio inter eos, quis eorum videretur esse maior. Dixit autem eis: “ Reges gentium dominantur eorum; et, qui potestatem habent super eos, benefici vocantur. Vos autem non sic, sed qui maior est in vobis, fiat sicut iunior; et, qui praecessor est, sicut ministrator. Nam quis maior est: qui recumbit, an qui ministrat? Nonne qui recumbit? Ego autem in medio vestrum sum, sicut qui ministrat. Vos autem estis, qui permansistis mecum in tentationibus meis; et ego dispono vobis, sicut disposuit mihi Pater meus regnum, ut edatis et bibatis super mensam meam in regno meo et sedeatis super thronos iudicantes duodecim tribus Israel. Simon, Simon, ecce Satanas expetivit vos, ut cribraret sicut triticum; ego autem rogavi pro te, ut non deficiat fides tua. Et tu, aliquando conversus, confirma fratres tuos ”. Qui dixit ei: “ Domine, tecum paratus sum et in carcerem et in mortem ire ”. Et ille dixit: “ Dico tibi, Petre, non cantabit hodie gallus, donec ter abneges nosse me ”. Et dixit eis: “ Quando misi vos sine sacculo et pera et calceamentis, numquid aliquid defuit vobis? ”. At illi dixerunt: “ Nihil ”. Dixit ergo eis: “ Sed nunc, qui habet sacculum, tollat, similiter et peram; et, qui non habet, vendat tunicam suam et emat gladium. Dico enim vobis: Hoc, quod scriptum est, oportet impleri in me, illud: “Cum iniustis deputatus est”. Etenim ea, quae sunt de me, adimpletionem habent ”. At illi dixerunt: “ Domine, ecce gladii duo hic ”. At ille dixit eis: “ Satis est ”. Et egressus ibat secundum consuetudinem in montem Olivarum; secuti sunt autem illum et discipuli. Et cum pervenisset ad locum, dixit illis: “ Orate, ne intretis in tentationem ”. Et ipse avulsus est ab eis, quantum iactus est lapidis, et, positis genibus, orabat dicens: “ Pater, si vis, transfer calicem istum a me; verumtamen non mea voluntas sed tua fiat ”. Apparuit autem illi angelus de caelo confortans eum. Et factus in agonia prolixius orabat. Et factus est sudor eius sicut guttae sanguinis decurrentis in terram. Et cum surrexisset ab oratione et venisset ad discipulos, invenit eos dormientes prae tristitia et ait illis: “ Quid dormitis? Surgite; orate, ne intretis in tentationem ”. Adhuc eo loquente, ecce turba; et, qui vocabatur Iudas, unus de Duodecim, antecedebat eos et appropinquavit Iesu, ut oscularetur eum. Iesus autem dixit ei: “ Iuda, osculo Filium hominis tradis? ”. Videntes autem hi, qui circa ipsum erant, quod futurum erat, dixerunt: “ Domine, si percutimus in gladio? ”. Et percussit unus ex illis servum principis sacerdotum et amputavit auriculam eius dextram. Respondens autem Iesus ait: “ Sinite usque huc! ”. Et cum tetigisset auriculam eius, sanavit eum. Dixit autem Iesus ad eos, qui venerant ad se principes sacerdotum et magistratus templi et seniores: “ Quasi ad latronem existis cum gladiis et fustibus? Cum cotidie vobiscum fuerim in templo, non extendistis manus in me; sed haec est hora vestra et potestas tenebrarum ”. Comprehendentes autem eum, duxerunt et introduxerunt in domum principis sacerdotum. Petrus vero sequebatur a longe. Accenso autem igni in medio atrio et circumsedentibus illis, sedebat Petrus in medio eorum. Quem cum vidisset ancilla quaedam sedentem ad lumen et eum fuisset intuita, dixit: “ Et hic cum illo erat! ”. At ille negavit eum dicens: “ Mulier, non novi illum! ”. Et post pusillum alius videns eum dixit: “ Et tu de illis es! ”. Petrus vero ait: “ O homo, non sum! ”. Et intervallo facto quasi horae unius, alius quidam affirmabat dicens: “ Vere et hic cum illo erat, nam et Galilaeus est! ”. Et ait Petrus: “ Homo, nescio quid dicis! ”. Et continuo adhuc illo loquente cantavit gallus. Et conversus Dominus respexit Petrum; et recordatus est Petrus verbi Domini, sicut dixit ei: “ Priusquam gallus cantet hodie, ter me negabis ”. Et egressus foras flevit amare. Et viri, qui tenebant illum, illudebant ei caedentes; et velaverunt eum et interrogabant eum dicentes: “ Prophetiza: Quis est, qui te percussit? ”. Et alia multa blasphemantes dicebant in eum. Et ut factus est dies, convenerunt seniores plebis et principes sacerdotum et scribae et duxerunt illum in concilium suum dicentes: “ Si tu es Christus, dic nobis ”. Et ait illis: “ Si vobis dixero, non credetis; si autem interrogavero, non respondebitis mihi. Ex hoc autem erit Filius hominis sedens a dextris virtutis Dei ”. Dixerunt autem omnes: “ Tu ergo es Filius Dei? ”. Qui ait ad illos: “ Vos dicitis quia ego sum ”. At illi dixerunt: “ Quid adhuc desideramus testimonium? Ipsi enim audivimus de ore eius! ”.",
+   "Et surgens omnis multitudo eorum duxerunt illum ad Pilatum. Coeperunt autem accusare illum dicentes: “ Hunc invenimus subvertentem gentem nostram et prohibentem tributa dare Caesari et dicentem se Christum regem esse ”. Pilatus autem interrogavit eum dicens: “ Tu es rex Iudaeorum? ”. At ille respondens ait: “ Tu dicis ”. Ait autem Pilatus ad principes sacerdotum et turbas: “ Nihil invenio causae in hoc homine ”. At illi invalescebant dicentes: “ Commovet populum docens per universam Iudaeam et incipiens a Galilaea usque huc! ”. Pilatus autem audiens interrogavit si homo Galilaeus esset; et ut cognovit quod de Herodis potestate esset, remisit eum ad Herodem, qui et ipse Hierosolymis erat illis diebus. Herodes autem, viso Iesu, gavisus est valde; erat enim cupiens ex multo tempore videre eum, eo quod audiret de illo et sperabat signum aliquod videre ab eo fieri. Interrogabat autem illum multis sermonibus; at ipse nihil illi respondebat. Stabant etiam principes sacerdotum et scribae constanter accusantes eum. Sprevit autem illum Herodes cum exercitu suo et illusit indutum veste alba et remisit ad Pilatum. Facti sunt autem amici inter se Herodes et Pilatus in ipsa die; nam antea inimici erant ad invicem. Pilatus autem, convocatis principibus sacerdotum et magistratibus et plebe, dixit ad illos: “ Obtulistis mihi hunc hominem quasi avertentem populum, et ecce ego coram vobis interrogans nullam causam inveni in homine isto ex his, in quibus eum accusatis, sed neque Herodes; remisit enim illum ad nos. Et ecce nihil dignum morte actum est ei. Emendatum ergo illum dimittam ”. Exclamavit autem universa turba dicens: “ Tolle hunc et dimitte nobis Barabbam! ”, qui erat propter seditionem quandam factam in civitate et homicidium missus in carcerem. Iterum autem Pilatus locutus est ad illos volens dimittere Iesum, at illi succlamabant dicentes: “ Crucifige, crucifige illum! ”. Ille autem tertio dixit ad illos: “ Quid enim mali fecit iste? Nullam causam mortis invenio in eo; corripiam ergo illum et dimittam ”. At illi instabant vocibus magnis postulantes, ut crucifigeretur, et invalescebant voces eorum. Et Pilatus adiudicavit fieri petitionem eorum: dimisit autem eum, qui propter seditionem et homicidium missus fuerat in carcerem, quem petebant; Iesum vero tradidit voluntati eorum. Et cum abducerent eum, apprehenderunt Simonem quendam Cyrenensem venientem de villa et imposuerunt illi crucem portare post Iesum. Sequebatur autem illum multa turba populi et mulierum, quae plangebant et lamentabant eum. Conversus autem ad illas Iesus dixit: “ Filiae Ierusalem, nolite flere super me, sed super vos ipsas flete et super filios vestros, quoniam ecce venient dies, in quibus dicent: “Beatae steriles et ventres, qui non genuerunt, et ubera, quae non lactaverunt!”. Tunc incipient dicere montibus: “Cadite super nos!”, et collibus: “Operite nos!”, quia si in viridi ligno haec faciunt, in arido quid fiet? ”. Ducebantur autem et alii duo nequam cum eo, ut interficerentur. Et postquam venerunt in locum, qui vocatur Calvariae, ibi crucifixerunt eum et latrones, unum a dextris et alterum a sinistris. Iesus autem dicebat: “ Pater, dimitte illis, non enim sciunt quid faciunt ”. Dividentes vero vestimenta eius miserunt sortes. Et stabat populus exspectans. Et deridebant illum et principes dicentes: “ Alios salvos fecit; se salvum faciat, si hic est Christus Dei electus! ”. Illudebant autem ei et milites accedentes, acetum offerentes illi et dicentes: “ Si tu es rex Iudaeorum, salvum te fac! ”. Erat autem et superscriptio super illum: “ Hic est rex Iudaeorum ”. Unus autem de his, qui pendebant, latronibus blasphemabat eum dicens: “ Nonne tu es Christus? Salvum fac temetipsum et nos! ”. Respondens autem alter increpabat illum dicens: “ Neque tu times Deum, quod in eadem damnatione es? Et nos quidem iuste, nam digna factis recipimus! Hic vero nihil mali gessit ”. Et dicebat: “ Iesu, memento mei, cum veneris in regnum tuum ”. Et dixit illi: “ Amen dico tibi: Hodie mecum eris in paradiso ”. Et erat iam fere hora sexta, et tenebrae factae sunt in universa terra usque in horam nonam, et obscuratus est sol, et velum templi scissum est medium. Et clamans voce magna Iesus ait: “ Pater, in manus tuas commendo spiritum meum ”; et haec dicens exspiravit. Videns autem centurio, quod factum fuerat, glorificavit Deum dicens: “ Vere hic homo iustus erat! ”. Et omnis turba eorum, qui simul aderant ad spectaculum istud et videbant, quae fiebant, percutientes pectora sua revertebantur. Stabant autem omnes noti eius a longe et mulieres, quae secutae erant eum a Galilaea, haec videntes. Et ecce vir nomine Ioseph, qui erat decurio, vir bonus et iustus Hic non consenserat consilio et actibus eorum — ab Arimathaea civitate Iudaeorum, qui exspectabat regnum Dei, hic accessit ad Pilatum et petiit corpus Iesu et depositum involvit sindone et posuit eum in monumento exciso, in quo nondum quisquam positus fuerat. Et dies erat Parasceves, et sabbatum illucescebat. Subsecutae autem mulieres, quae cum ipso venerant de Galilaea, viderunt monumentum et quemadmodum positum erat corpus eius; et revertentes paraverunt aromata et unguenta et sabbato quidem siluerunt secundum mandatum."
+  ],
+  "source": "nova-vulgata",
+  "url": "https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_evang-lucam_lt.html"
+ }
+}

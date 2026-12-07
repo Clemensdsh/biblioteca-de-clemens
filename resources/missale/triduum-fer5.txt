@@ -1,0 +1,219 @@
+// 圣周星期四“主的晚餐弥撒”（Feria V in Cena Domini, Ad Missam vespertinam）中拉对照源文件。格式同 ordo-missae.txt。
+// 拉丁：Missale Romanum, editio typica tertia (2002)，Feria V in Cena Domini nn. 1–44（文字层 missal2002.txt 第 8666–9058 行）。
+// 中文：《感恩祭典》卷一“逾越节三日庆典 · 圣周星期四 · 主的晚餐弥撒”（第 156–164 页，PDF 0 基页 342–350），台湾地区主教团 1982 年译本；对着页图录入，不改译文。
+// 本日弥撒仍用普通弥撒结构（进堂式、圣道礼仪、圣祭礼仪、领圣体礼），当日专有经文（进堂咏、集祷经、读经、献礼经、领主咏、领圣体后经）取自当日数据；
+// 本文件只收这一天特有的部分：开头礼规、灌足礼、献礼时的“仁爱之歌”、罗马法典的专用语、迁供圣体。页面把它们嵌进普通弥撒的相应位置（features/missale/triduum.ts）。
+// 无官方中文的行：灌足礼对经第 2（“主耶稣晚餐后……”）、仁爱之歌（Ubi caritas 全文）、第 33、44 号礼规——如实只列拉丁。
+
+§ ct-initium | Feria V in Cena Domini · Ad Missam vespertinam | 圣周星期四：主的晚餐弥撒（礼规）
+R: Missa in Cena Domini celebratur horis vespertinis, tempore magis opportuno cum plena participatione totius communitatis localis, omnibus sacerdotibus et ministris officium suum implentibus.
+r: 按照教会古老的传统，本日禁止举行无教友参与的弥撒。弥撒宜在晚间适当的时刻举行，以纪念主的最后晚餐，全堂区或所属团体均宜参加此台弥撒，所有司铎及神职人员，皆宜在此弥撒中执行其个别的职务。
+R: Concelebrare valent omnes sacerdotes etsi hac die Missam chrismatis iam concelebraverint, vel si, pro christifidelium bono, alteram Missam celebrare debent.
+r: 某些神父曾在圣油弥撒中参与共祭，或为了教友的利益已举行了弥撒，则可在晚间举行共祭弥撒。
+R: Ubi vero ratio pastoralis id postulet, loci Ordinarius alteram Missam in ecclesiis et oratoriis permittere poterit, horis vespertinis celebrandam, et, in casu veræ necessitatis, etiam horis matutinis, sed tantummodo pro fidelibus qui nullo modo Missam vespertinam participare valent. Caveatur tamen ne huiusmodi celebrationes in bonum privatarum personarum vel parvorum cœtuum peculiarium fiant et ne præiudicio sint Missæ vespertinæ.
+r: 为了牧灵方面的需要，本地主教可准许，在圣堂、公开小堂，举行另一台晚间弥撒；假如真正需要，也可以为晚间无法参与弥撒的教友，在午前举行一台弥撒。但应注意，不要为了私人利益而举行此种弥撒，并注意勿使晚间的主要弥撒受到损害。
+R: Sacra Communio fidelibus distribui potest tantummodo infra Missam; infirmis vero deferri valet quacumque diei hora.
+r: 只可在弥撒中给教友分送圣体，但病人可在任何时刻领圣体。
+R: Altare floribus ornetur ea moderatione, quæ indoli huius diei conveniat. Tabernaculum omnino vacuum sit; pro Communione vero cleri et populi hodie et crastina die sufficiens copia panis consecretur in eadem Missa.
+r: 圣体柜要空着：本日及次日供圣职人员及教友所领的圣体，当在本日弥撒中祝圣。
+N: 页图（第 156 页）第 1 条只有“圣体柜要空着”一句；拉丁多出的“祭台以花装饰，适度，合于本日性质”中文无对应。
+R: Dicitur Glória in excélsis. Dum cantatur hymnus, pulsantur campanæ, eoque expleto, silent usque ad Glória in excélsis Vigiliæ paschalis, nisi Episcopus diœcesanus, pro opportunitate, aliud statuerit. Item, eodem tempore organum aliaque musica instrumenta adhiberi possunt tantummodo ad cantum sustentandum.
+r: 念“光荣颂”：唱光荣颂时当摇铃。此后直到复活节前夕不再摇铃。如本主教团或本区主教另有规定，不在此例。
+N: 中文无“管风琴与乐器此时只可用以托住歌声”一句。
+
+§ ct-lotio | Lotio pedum | 灌足礼
+R: Post proclamationem Evangelii sacerdos habet homiliam, in qua illustrantur potissima mysteria quæ hac Missa recoluntur, institutio scilicet sacræ Eucharistiæ et ordinis sacerdotalis necnon et mandatum Domini de caritate fraterna.
+r: 讲道时宜阐明本弥撒所追忆的奥迹：即圣体圣事和圣秩圣事的建立，以及主留给人类的爱德的诫命。讲道后，如认为对教友有益，可行“灌足礼”。
+R: Completa homilia proceditur, ubi ratio pastoralis id suadeat, ad lotionem pedum.
+r: 
+R: Viri selecti deducuntur a ministris ad sedilia loco apto parata. Tunc sacerdos (deposita, si necesse sit, casula) accedit ad singulos, eisque fundit aquam super pedes et abstergit, adiuvantibus ministris.
+r: 特选的几位男教友由辅祭引导至特定座位。然后主祭（如需要，可脱去祭披）到每个教友跟前，以水洗脚，并以毛巾擦干，辅祭者在旁协助。
+R: Interim cantantur aliquæ e sequentibus antiphonis, vel alii cantus apti.
+r: 灌足时可唱以下对经，或其他适当圣歌。
+~ Antiphonæ | 对经
+R: Antiphona 1 · Cf. Io 13, 4.5.15
+r: 对经一　参阅若 13:4、5、15
+T: Postquam surréxit Dóminus a cena,
+T: misit aquam in pelvim,
+T: et cœpit laváre pedes discipulórum:
+T: hoc exémplum relíquit eis.
+t: 主从席间起来，把水倒在盆里，开始给门徒们洗脚：
+t: 这是主给他们留下的榜样。
+R: Antiphona 2 · Cf. Io 13, 12.13.15
+T: Dóminus Iesus, postquam cenávit cum discípulis suis,
+T: lavit pedes eórum, et ait illis:
+T: “Scitis quid fécerim vobis ego, Dóminus et Magíster?
+T: Exémplum dedi vobis, ut et vos ita faciátis”.
+t: 
+N: 本条对经（对经二）《感恩祭典》未收，如实只列拉丁。
+R: Antiphona 3 · Io 13, 6.7.8
+r: 对经二　若 13:6、7、8
+T: Dómine, tu mihi lavas pedes? Respóndit Iesus et dixit ei:
+T: Si non lávero tibi pedes, non habébis partem mecum.
+T: V. Venit ergo ad Simónem Petrum, et dixit ei Petrus:
+T: — Dómine.
+T: V. Quod ego fácio, tu nescis modo: scies autem póstea.
+T: — Dómine.
+t: 主，你要给我洗脚吗？耶稣回答说：“如果我不给你洗脚，你与我就没有关系了。”
+t: 领：于是耶稣来到伯多禄跟前，伯多禄向他说：
+t: 主，你要……
+t: 领：我所做的，你现在还不明了，但是将来自会明了。
+t: ——主，你要……
+R: Antiphona 4 · Cf. Io 13, 14
+r: 对经三　参阅若 13:14
+T: Si ego, Dóminus et Magíster vester, lavi vobis pedes:
+T: quanto magis debétis alter alteríus laváre pedes?
+t: 我这作主人、作老师的，尚且给你们洗脚，你们不是也应该彼此洗脚吗？
+R: Antiphona 5 · Io 13, 35
+r: 对经四　若 13:35
+T: In hoc cognóscent omnes, quia discípuli mei estis,
+T: si dilectiónem habuéritis ad ínvicem.
+T: V. Dixit Iesus discípulis suis.
+T: — In hoc.
+t: 你们彼此相亲相爱，世人才会认出你们是我的门徒来。
+t: 领：耶稣向他的门徒们说：
+t: ——你们彼此……
+R: Antiphona 6 · Io 13, 34
+r: 对经五　若 13:34
+T: Mandátum novum do vobis, ut diligátis ínvicem,
+T: sicut diléxi vos, dicit Dóminus.
+t: 主说：我给你们一条新命令：就是你们要彼此相爱，如同我爱了你们一样。
+R: Antiphona 7 · 1 Cor 13, 13
+r: 对经六　格前 13:13
+T: Máneant in vobis fides, spes, cáritas, tria hæc:
+T: maior autem horum est cáritas.
+T: V. Nunc autem manent fides, spes, cáritas, tria hæc:
+T: maior horum est cáritas.
+T: — Máneant.
+t: 你们该保持信德、望德、爱德；但其中最大的是爱德。
+t: 领：现今存在的信德、望德、爱德，其中最大的是爱德。
+t: ——你们该……
+~ Orationem universalem | 信友祷词
+R: Post lotionem pedum, sacerdos lavat et abstergit manus, casulam resumit ac revertitur ad sedem, ibique moderatur orationem universalem. Non dicitur Credo.
+r: 灌足礼后，或（如不行灌足礼）讲道后，不念“信经”，立刻念“信友祷词”。
+N: 《感恩祭典》（第 161–163 页）为本日附有专用的“信友祷词”，2002 年拉丁弥撒经书没有这一全文，故只列中文，不配拉丁。主祭：亲爱的兄弟姊妹们：“主耶稣被交付的那一夜，拿起饼来说：‘这就是我的身体’。晚餐后，又拿起杯来说：‘这一杯就是我的血，新而永久的盟约之血’”。我们以诚恳的心情共同祈祷。
+N: 领一：请为所有信仰基督的人祈祷，求主感动他们的心，使他们的信德在爱德上表现出来。我们同声祈祷。答：求主俯听我们。
+N: 领二：请为今天参与这神圣晚餐的人祈祷，求主赐给他们爱火，尽力实行爱德。我们同声祈祷。答
+N: 领三：请为一切悲观失望的人祈祷，求主藉善心人的协助，给予他们安慰。我们同声祈祷。答
+N: 领四：请为我们堂区内不明白教理的信友祈祷，求主赐给他们良机，使他们了解基督的圣爱，并使他们师法基督爱人的榜样。我们同声祈祷。答
+N: 主祭：上主，求你赐给基督信徒爱人的热火，使你的教会藉着他们的善行，能引导更多的人认识基督。他是天主，永生永王。
+
+§ ct-oblatio | Præsentatio donorum | 献礼时的仁爱之歌
+R: Incipiente liturgia eucharistica, instrui potest processio fidelium, in qua cum pane et vino præsentari possunt dona pro pauperibus. Interim cantatur sequens, vel alius cantus aptus.
+r: 圣祭礼仪开始时，信友可携带赠送给穷人的礼物，列队到祭台前献礼。同时可唱以下或其他适当的圣歌。
+T: Ant. Ubi cáritas est vera, Deus ibi est.
+t: 对经：哪里有仁爱，哪里有真情，就有天主同在。
+N: 《感恩祭典》只收这一句对经，仁爱之歌（Ubi caritas）的各节没有官方中文，下列只有拉丁。
+T: V. Congregávit nos in unum Christi amor.
+T: V. Exsultémus et in ipso iucundémur.
+T: V. Timeámus et amémus Deum vivum.
+T: V. Et ex corde diligámus nos sincéro.
+T: Ant. Ubi cáritas est vera, Deus ibi est.
+T: V. Simul ergo cum in unum congregámur:
+T: V. Ne nos mente dividámur, caveámus.
+T: V. Cessent iúrgia malígna, cessent lites.
+T: V. Et in médio nostri sit Christus Deus.
+T: Ant. Ubi cáritas est vera, Deus ibi est.
+T: V. Simul quoque cum beátis videámus
+T: V. Gloriánter vultum tuum, Christe Deus:
+T: V. Gáudium, quod est imménsum atque probum,
+T: V. Sǽcula per infiníta sæculórum. Amen.
+
+§ ct-canon | Canon Romanus · formæ propriæ | 罗马法典（感恩经第一式）本日专用语
+R: Præfatio: De sacrificio et de sacramento Christi. Textus sine cantu: Præfatio I de Ss.ma Eucharistia, p. 545. Quando adhibetur Canon Romanus, dicitur hæc forma particularis eiusdem, cum Communicántes, Hanc ígitur et Qui prídie propriis.
+r: 念“圣体颂谢词”（一）见（25）页。如用感恩经第一式，则当念以下专用经文：
+~ Communicantes | 我们联合
+R: Infra Actionem
+S: Communicántes, et diem sacratíssimum celebrántes,
+S: quo Dóminus noster Iesus Christus
+S: pro nobis est tráditus,
+S: sed et memóriam venerántes,
+S: in primis gloriósæ semper Vírginis Maríæ,
+S: Genetrícis eiúsdem Dei et Dómini nostri Iesu Christi:
+S: sed et beáti Ioseph, eiúsdem Vírginis Sponsi,
+S: et beatórum Apostolórum ac Mártyrum tuórum,
+S: Petri et Pauli, Andréæ,
+S: (Iacóbi, Ioánnis,
+S: Thomæ, Iacóbi, Philíppi,
+S: Bartholomǽi, Matthǽi,
+S: Simónis et Thaddǽi:
+S: Lini, Cleti, Cleméntis, Xysti,
+S: Cornélii, Cypriáni,
+S: Lauréntii, Chrysógoni,
+S: Ioánnis et Pauli,
+S: Cosmæ et Damiáni)
+S: et ómnium Sanctórum tuórum;
+S: quorum méritis precibúsque concédas,
+S: ut in ómnibus protectiónis tuæ muniámur auxílio.
+S: (Per Christum Dóminum nostrum. Amen.)
+s: 我们联合整个教会，庆祝这至圣之日，因为我们的主耶稣基督已为我们牺牲了；我们也首先纪念终身童贞荣福玛利亚——我们的主耶稣基督天主之母，并纪念圣母的净配圣若瑟，及你的圣宗徒和殉道者：伯多禄、保禄、安德肋，以及所有圣人；藉他们的功劳和祈祷，求赐我们在一切境遇中，蒙受你的护佑。（以上所求，是靠我们的主基督。阿们。）
+~ Hanc igitur | 上主，我们恳求你
+R: Manibus extensis, prosequitur:
+r: 伸手继续念：
+S: Hanc ígitur oblatiónem servitútis nostræ,
+S: sed et cunctæ famíliæ tuæ,
+S: quam tibi offérimus ob diem,
+S: in qua Dóminus noster Iesus Christus
+S: trádidit discípulis suis
+S: Córporis et Sánguinis sui mystéria celebránda,
+S: quǽsumus, Dómine, ut placátus accípias:
+S: diésque nostros in tua pace dispónas,
+S: atque ab ætérna damnatióne nos éripi
+S: et in electórum tuórum iúbeas grege numerári.
+S: (Per Christum Dóminum nostrum. Amen.)
+s: 上主，我们恳求你，惠然收纳你的仆人和你全家所奉献的这些礼品：因为我们的主耶稣基督，在这一天，把他圣体圣血的奥迹，托付给了他的门徒们，并命令他们以后照样举行。求你使我们一生平安度日，脱免永罚，并恩准我们加入你拣选的人群中。（以上所求，是靠我们的主基督。阿们。）
+~ Quam oblationem et Qui pridie | 天主，我们恳求你 · 他在为了我们……
+R: Tenens manus expansas super oblata, dicit:
+r: 覆手于祭品上念：
+S: Quam oblatiónem tu, Deus, in ómnibus, quǽsumus,
+S: benedíctam, adscríptam, ratam,
+S: rationábilem, acceptabilémque fácere dignéris:
+S: ut nobis Corpus et Sanguis fiat dilectíssimi Fílii tui,
+S: Dómini nostri Iesu Christi.
+s: 天主，我们恳求你，圣化并接受这些礼品，使成为你歆飨的完美祭献；就是你钟爱之子——我们的主耶稣基督的圣体圣血。
+R: Iungit manus.
+r: （合掌）
+S: Qui, prídie quam pro nostra
+S: omniúmque salúte paterétur,
+S: hoc est hódie,
+S: accipit panem,
+S: eumque parum elevatum super altare tenens,
+S: prosequitur:
+S: accépit panem in sanctas ac venerábiles manus suas,
+S: elevat oculos,
+S: et elevátis óculis in cælum
+S: ad te Deum Patrem suum omnipoténtem,
+S: tibi grátias agens benedíxit,
+S: fregit, dedítque discípulis suis, dicens:
+s: 他在为了我们和众人的得救而受难的前一天，也就是今天，（拿起面饼，稍微举起，继续念：）把面饼拿在他神圣而可敬的手中，举目向天，仰望你、他的全能天主圣父，感谢赞颂你，把面饼分开，交给他的门徒说：
+R: parum se inclinat
+r: （稍微俯身。）
+S!: Accípite et manducáte ex hoc omnes:
+S!: Hoc est enim Corpus meum,
+S!: quod pro vobis tradétur.
+s: 你们大家拿去吃：这就是我的身体，将为你们而牺牲。
+N: 其余（祝圣酒杯、纪念词、各结语）《感恩祭典》注明“完全与感恩经第一式同”，页面照普通弥撒的感恩经第一式显示。
+
+§ ct-translatio | Translatio Ss.mi Sacramenti | 迁供圣体
+R: Opportune momento Communionis sacerdos Eucharistiam de mensa altaris diaconis vel acolythis vel aliis ministris extraordinariis committit, ut postea ad infirmos qui communicandi sunt domi deferatur.
+r: 
+R: Distributione Communionis peracta, pyxis cum particulis pro Communione diei sequentis relinquitur super altare. Sacerdos, stans ad sedem, dicit orationem post Communionem.
+r: 分送圣体后，将存放圣体的圣盒留在祭台上，准备次日领用。弥撒以“领圣体后经”结束。
+N: 拉丁第 33 号（把圣体交给执事、辅祭或非常务施领圣体者，以便送给家中病人）中文无对应。
+R: Oratione post Communionem dicta, sacerdos stans imponit et benedicit incensum in thuribulo et genuflexus ter incensat Ss.mum Sacramentum. Deinde, assumpto velo umerali albi coloris, surgit et accipit pyxidem et eam extremitatibus veli cooperit.
+r: 念完“领圣体后经”，主祭站在祭台前添香，然后跪下向圣体三次上香。上香后，披上肩衣，用衣边盖上圣盒，双手捧起。
+R: Instruitur processio, qua defertur Ss.mum Sacramentum cum intorticiis et incenso per ecclesiam ad locum repositionis, paratum in aliqua ecclesiæ parte vel in aliquo sacello convenienter ornato. Præcedit minister laicus cum cruce medius inter alios duos cum cereis accensis. Sequuntur alii candelas accensas gestantes. Ante sacerdotem deferentem Ss.mum Sacramentum, procedit thuriferarius cum thuribulo fumigante. Interim cantatur hymnus Pange, lingua (exclusis duabus ultimis strophis), vel alius cantus eucharisticus.
+r: 然后列队游行：持十字架者为前导；主祭手捧圣体盒，由持蜡烛者及持香炉者陪同，穿过圣堂，到供奉圣体的祭台：此祭台要加以适当的装饰。游行时，唱圣诗“伟大圣体”，略去最后两节，或唱其他适合的圣歌。（如“圣体颂”见新礼弥撒用曲简谱修订扩充版 105 页）。
+R: Cum processio pervenerit ad locum repositionis, sacerdos, adiuvante, si opus sit, diacono, deponit pyxidem in tabernaculo, cuius porta aperta manet. Deinde, thure imposito, genuflexus Ss.mum Sacramentum incensat, dum cantatur Tantum ergo sacraméntum vel alius cantus eucharisticus. Deinde diaconus vel ipse sacerdos Sacramentum in tabernaculo reponit et portam claudit.
+r: 到达后，主祭放下圣体盒，添香，跪下向圣体上香，同时唱“伟大圣体”。然后关锁圣体柜。
+R: Post aliquod tempus adorationis in silentio, sacerdos et ministri, facta genuflexione, revertuntur in sacristiam.
+r: 主祭与辅礼者作短时间的默祷，然后请安，返回更衣所。
+R: Tempore opportuno denudatur altare et auferuntur, si fieri potest, cruces ab ecclesia. Expedit ut cruces, quæ forte in ecclesia remanent, velentur.
+r: 然后撤去祭台上的一切装饰和用具；如果可能，圣堂中所有苦像也都撤去。如不可能，更好加以遮盖。
+R: Hora vesperarum ab iis, qui Missæ in Cena Domini interfuerunt, non celebratur.
+r: 今晚要参加弥撒的人，不必念晚祷。
+R: Invitentur fideles, ut per congruum noctis tempus, secundum locorum et rerum adiuncta, adorationem peragant coram Ss.mo Sacramento asservato, ita tamen ut post mediam noctem hæc adoratio absque sollemnitate fiat.
+r: 要劝告教友，尽可能在夜间，多来朝拜圣体；但半夜以后，不可行隆重的朝拜礼。
+R: Si in eadem ecclesia celebratio Passionis Domini feria VI sequenti locum non habet, Missa concluditur more solito et Ss.mum Sacramentum in tabernaculo reponitur.
+r: 
+N: 拉丁第 44 号（若次日圣周五在同一圣堂不举行受难礼仪，则弥撒照常结束，圣体放回圣体柜）中文无对应。

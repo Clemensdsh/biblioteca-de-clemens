@@ -19,6 +19,8 @@ export interface MissaleCtx {
   warnings: Record<string, string>
   /** the option shown when none was chosen (by group id) */
   defaults: Record<string, string>
+  /** groups whose option the day decides (by group id): shown without the choice buttons (the gospel's evangelist) */
+  auto?: Record<string, boolean>
 }
 
 export const MISSALE_CTX: InjectionKey<Ref<MissaleCtx>> = Symbol('missale-ctx')
@@ -56,7 +58,19 @@ export function dayFlags(day: SeasonDay, cel: Celebration, options: DayFlagOptio
   const pascha = day.easterOctave || (day.season === 'triduum' && day.weekday === 6)
   const ascensio = /^IN ASCENSIONE DOMINI/.test(title)
   const pentecostes = /^DOMINICA PENTECOSTES/.test(title)
+  // 光荣颂（IGMR 53）：主日（将临期、四旬期及圣周的主日除外）、庆日、节日，以及复活八日庆期、圣周四（主的晚餐与圣油弥撒）和复活前夕；纪念日与平日不唱
+  const sunday = day.weekday === 0 || cel.rank === 'sunday'
+  // 追思已亡（11/2，即使落在主日）不唱光荣颂
+  const allSouls = cel.rank === 'commemoration_of_all_souls' || /COMMEMORATIONE OMNIUM FIDELIUM/i.test(title)
+  const gloria = !allSouls && (cel.rank === 'solemnity' || cel.rank === 'feast'
+    || (sunday && !['adventus', 'quadragesima', 'hebdomada-sancta'].includes(day.season))
+    || day.easterOctave
+    || (day.season === 'triduum' && (day.weekday === 4 || day.weekday === 6)))
+  // 信经（IGMR 68）：主日和庆日；圣周四、复活前夕（以重发圣洗誓愿代替）不念
+  const credo = (sunday || cel.rank === 'solemnity') && !(day.season === 'triduum')
   return {
+    gloria,
+    credo,
     nativitas,
     epiphania,
     pascha,

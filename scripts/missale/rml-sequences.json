@@ -1,0 +1,95 @@
+{
+  "_说明": "继抒咏拉丁文：取自 1977 年《Missale Romanum cum lectionibus》（Paddle OCR，页码见 source；OCR 错字 cálitus→cǽlitus、ponas→pœnas、facsanctórum→fac sanctórum、mnortuis→mortuis 等已按原书拼写改正）。一节一条，便于与中文逐节对照。",
+  "victimae": {
+    "name": "Víctimæ pascháli laudes",
+    "rubric": "Dici debet hac die; in diebus infra octavam, ad libitum.",
+    "source": "1977 vol2 PDF 页 369–370（印刷页 372–373）",
+    "lines": [
+      "Víctimæ pascháli laudes ímmolent Christiáni.",
+      "Agnus redémit oves: Christus ínnocens Patri reconciliávit peccatóres.",
+      "Mors et vita duéllo conflixére mirándo: dux vitæ mórtuus regnat vivus.",
+      "Dic nobis, María, quid vidísti in via?",
+      "Sepúlcrum Christi vivéntis: et glóriam vidi resurgéntis,",
+      "angélicos testes, sudárium et vestes.",
+      "Surréxit Christus spes mea: præcédet vos in Galiléam.",
+      "Scimus Christum surrexísse a mórtuis vere: tu nobis, victor Rex, miserére."
+    ]
+  },
+  "veni": {
+    "name": "Veni, Sancte Spíritus",
+    "rubric": "In Dominica Pentecostes dici debet.",
+    "source": "1977 vol2 PDF 页 593（印刷页 596）",
+    "lines": [
+      "Veni, Sancte Spíritus, et emítte cǽlitus lucis tuæ rádium.",
+      "Veni, pater páuperum, veni, dator múnerum, veni, lumen córdium.",
+      "Consolátor óptime, dulcis hospes ánimæ, dulce refrigérium.",
+      "In labóre réquies, in æstu tempéries, in fletu solácium.",
+      "O lux beatíssima, reple cordis íntima tuórum fidélium.",
+      "Sine tuo númine, nihil est in hómine, nihil est innóxium.",
+      "Lava quod est sórdidum, riga quod est áridum, sana quod est sáucium.",
+      "Flecte quod est rígidum, fove quod est frígidum, rege quod est dévium.",
+      "Da tuis fidélibus, in te confidéntibus, sacrum septenárium.",
+      "Da virtútis méritum, da salútis éxitum, da perénne gáudium."
+    ]
+  },
+  "lauda": {
+    "name": "Lauda, Sion",
+    "rubric": "Hæc sequentia ad libitum dicitur vel integra vel forma breviore, inde a verbis: Ecce panis.",
+    "source": "1977 vol3 PDF 页 717–718（印刷页 718–719）",
+    "short": 21,
+    "lines": [
+      "Lauda, Sion, Salvatórem, lauda ducem et pastórem in hymnis et cánticis.",
+      "Quantum potes, tantum aude: quia maior omni laude, nec laudáre súfficis.",
+      "Laudis thema speciális, panis vivus et vitális hódie propónitur.",
+      "Quem, in sacra mensa cenæ, turbæ fratrum duodénæ datum non ambígitur.",
+      "Sit laus plena, sit sonóra, sit iucúnda, sit decóra mentis iubilátio.",
+      "Dies enim sollémnis ágitur, in qua mensæ prima recólitur huius institútio.",
+      "In hac mensa novi Regis, novum Pascha novæ legis Phase vetus términat.",
+      "Vetustátem nóvitas, umbram fugat véritas, noctem lux elíminat.",
+      "Quod in cena Christus gessit, faciéndum hoc expréssit in sui memóriam.",
+      "Docti sacris institútis, panem, vinum in salútis consecrámus hóstiam.",
+      "Dogma datur christiánis, quod in carnem transit panis, et vinum in sánguinem.",
+      "Quod non capis, quod non vides, animósa firmat fides, præter rerum órdinem.",
+      "Sub divérsis speciébus, signis tantum, et non rebus, latent res exímiæ.",
+      "Caro cibus, sanguis potus: manet tamen Christus totus, sub utráque spécie.",
+      "A suménte non concísus, non confráctus, non divísus: ínteger accípitur.",
+      "Sumit unus, sumunt mille: quantum isti, tantum ille: nec sumptus consúmitur.",
+      "Sumunt boni, sumunt mali: sorte tamen inæquáli, vitæ vel intéritus.",
+      "Mors est malis, vita bonis: vide paris sumptiónis quam sit dispar éxitus.",
+      "Fracto demum sacraménto, ne vacílles, sed meménto, tantum esse sub fragménto, quantum toto tégitur.",
+      "Nulla rei fit scissúra, signi tantum fit fractúra: qua nec status nec statúra signáti minúitur.",
+      "Ecce panis angelórum, factus cibus viatórum: vere panis filiórum, non mitténdus cánibus.",
+      "In figúris præsignátur, cum Isaac immolátur: agnus paschæ deputátur: datur manna pátribus.",
+      "Bone Pastor, panis vere, Iesu, nostri miserére: tu nos pasce, nos tuére: tu nos bona fac vidére in terra vivéntium.",
+      "Tu, qui cuncta scis et vales: qui nos pascis hic mortáles: tuos ibi commensáles, coherédes et sodáles fac sanctórum cívium."
+    ]
+  },
+  "stabat": {
+    "name": "Stabat Mater",
+    "rubric": "Hæc sequentia ad libitum dicitur vel integra vel forma breviore, inde a verbis: Sancta mater.",
+    "source": "1977 vol4 PDF 页 702–704（印刷页 701–703）",
+    "short": 11,
+    "lines": [
+      "Stabat mater dolorósa iuxta crucem lacrimósa, dum pendébat Fílius.",
+      "Cuius ánimam geméntem, contristátam et doléntem pertransívit gládius.",
+      "O quam tristis et afflícta fuit illa benedícta mater Unigéniti!",
+      "Quæ mærébat et dolébat, pia mater, cum vidébat Nati pœnas íncliti.",
+      "Quis est homo qui non fleret, matrem Christi si vidéret in tanto supplício?",
+      "Quis non posset contristári, piam matrem contemplári doléntem cum Fílio?",
+      "Pro peccátis suæ gentis vidit Iesum in torméntis et flagéllis súbditum.",
+      "Vidit suum dulcem Natum moriéntem, desolátum, cum emísit spíritum.",
+      "Eia, Mater, fons amóris, me sentíre vim dolóris fac ut tecum lúgeam.",
+      "Fac ut árdeat cor meum in amándo Christum Deum, ut sibi compláceam.",
+      "Sancta mater, istud agas, Crucifíxi fige plagas cordi meo válide.",
+      "Tui Nati vulneráti, tam dignáti pro me pati, pœnas mecum dívide.",
+      "Fac me vere tecum flere, Crucifíxo condolére, donec ego víxero.",
+      "Iuxta crucem tecum stare, ac me tibi sociáre in planctu desídero.",
+      "Virgo vírginum præclára, mihi iam non sis amára, fac me tecum plángere.",
+      "Fac ut portem Christi mortem, passiónis fac me sortem et plagas recólere.",
+      "Fac me plagis vulnerári, cruce hac inebriári et cruóre Fílii.",
+      "Flammis urar ne succénsus, per te, Virgo, sim defénsus in die iudícii.",
+      "Fac me cruce custodíri, morte Christi præmuníri, confovéri grátia.",
+      "Quando corpus moriétur, fac ut ánimæ donétur paradísi glória. Amen."
+    ]
+  }
+}

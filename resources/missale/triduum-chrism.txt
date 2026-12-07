@@ -1,0 +1,309 @@
+// 圣周星期四上午“圣油弥撒”（Feria V Hebdomadæ sanctæ, Ad Missam chrismatis）中拉对照源文件。格式同 ordo-missae.txt。
+// 拉丁：Missale Romanum, editio typica tertia (2002)，Feria V Hebdomadæ sanctæ nn. 1–15（文字层 missal2002.txt 第 8506–8610 行）。
+// 中文：《感恩祭典》卷一“圣周星期四 · 祝圣圣油仪式”“祝圣圣油弥撒”（第 143–155 页，PDF 0 基页 329–341），台湾地区主教团 1982 年译本；只改 OCR 错字，不改译文。
+// 本日弥撒仍用普通弥撒结构，当日专有经文（进堂咏、集祷经、读经、献礼经、领主咏、领圣体后经）取自当日数据；这里只收圣油弥撒特有的部分：
+//   开头礼规、重发司铎誓愿、圣油的呈献、病人圣油/圣洗圣油的降福、坚振圣油的祝圣、礼成后的圣油游行。
+// 圣油的呈献、三篇祝福/祝圣经文及礼成游行的拉丁不在弥撒经书里，而在《罗马礼书》（Pontificale Romanum）的 Ordo benedicendi oleum catechumenorum et infirmorum et conficiendi chrisma（1971 年标准版，Typis Polyglottis Vaticanis）：
+//   取自该标准版的扫描本（archive.org/details/OrdoBenOleum1971）文字层，OCR 错字已改（✠、qu^sumus、Arnen、halat 等），拼写保持原书无重音写法；
+//   n. 16–28 对应：n.16–19 圣油的呈献、n.20 病人油、n.21–22 圣洗油、n.23–25 坚振油、n.27–28 礼成游行。中文《感恩祭典》据此译出。
+// 专用颂谢词（De sacerdotio Christi et de ministerio sacerdotum）见 praefationes.txt 的 sacerd 段。
+
+§ cm-initium | Ad Missam chrismatis | 圣油弥撒（礼规）
+R: Benedictio olei infirmorum, olei catechumenorum et consecratio chrismatis fit ab Episcopo, secundum Ordinem in Pontificali Romano descriptum, de more hac die, in Missa propria horis matutinis celebranda.
+r: 病人圣油和圣洗圣油的祝福，与坚振圣油的祝圣，通常是在圣周星期四午前特别举行的弥撒中，由主教主持。
+R: Si vero ea die clerus et populus difficilius congregari possunt cum Episcopo, Missa chrismatis anticipari potest alia die, sed prope Pascha.
+r: 如果当日神职人员和教友不易集体参与弥撒，则可提前在某一日举行，但须接近复活节，并常当用专有弥撒。
+R: Hæc Missa, quam Episcopus cum suo presbyterio concelebrat, sit veluti manifestatio communionis presbyterorum cum suo Episcopo: expedit proinde ut omnes presbyteri, quantum fieri potest, ipsam participent et in ea Communionem sumant, etiam sub utraque specie. Ad unitatem autem presbyterii diœcesis significandam, presbyteri, qui cum Episcopo concelebrant, sint e diversis regionibus diœcesis.
+r: 主教同他（本教区）的司铎共祭，并祝圣圣油的这台弥撒，应视为司铎们同他们的主教共融的表现。因此，尽可能使所有的司铎都参加，并在这台弥撒中恭领圣体圣血；表示教区内神职人员的和谐一致，当邀请教区各处的司铎与主教共祭。
+R: Iuxta morem traditum, benedictio olei infirmorum fit ante finem Precis eucharisticæ, benedictio autem olei catechumenorum et consecratio chrismatis post Communionem. Attamen, propter rationes pastorales, licet universum ritum benedictionis post liturgiam verbi peragi.
+r: 按照拉丁礼的习惯，病人圣油在感恩经结束前祝圣，圣洗与坚振圣油则在领圣体后祝圣。但为了牧灵理由，整个祝圣礼都可在圣道礼仪后举行。
+R: Dicitur Glória in excélsis.
+r: 念“光荣颂”。
+N: 《感恩祭典》此处另有“祝圣圣油仪式”的总说明（第 143–146 页）：圣油的材料（常用橄榄油，坚振油混以香液）、祝圣的职权（坚振油属主教；病人圣油由主教或依法有权的司铎祝福）、应准备的物品等，本站未全收。
+
+§ cm-propria | Propria Missæ chrismatis | 圣油弥撒的专有经文（《感恩祭典》）
+R: Ant. ad introitum · Ap 1, 6
+r: 进堂咏　参阅默 1:6
+T: Iesus Christus fecit nos regnum et sacerdótes
+T: Deo et Patri suo:
+T: ipsi glória et impérium in sǽcula sæculórum. Amen.
+t: 耶稣基督使我们成为一个王国，成为天主、他的圣父的司祭，
+t: 
+t: 愿光荣和权能归于他，世世无穷。阿们。
+R: Collecta
+r: 集祷经
+S: Deus, qui Unigénitum Fílium tuum unxísti Spíritu Sancto
+S: Christúmque Dóminum constituísti,
+S: concéde propítius,
+S: ut, eiúsdem consecratiónis partícipes effécti,
+S: testes Redemptiónis inveniámur in mundo.
+S: Per Dóminum.
+s: 天主，你以圣神给你的独生子傅了油，并立他为基督和万有之主；你曾使我们分享他被祝圣的恩惠，求你使我们在人间能为他的救世大业作证。他是天主，和你及圣神，永生永王。
+R: Super oblata
+r: 献礼经
+S: Huius sacrifícii poténtia, Dómine, quǽsumus,
+S: et vetustátem nostram cleménter abstérgat,
+S: et novitátem nobis áugeat et salútem.
+S: Per Christum.
+s: 上主，求你大发慈悲，藉这祭献的效能，赏赐我们脱去习于犯罪的旧我，革新生活，并能获得救恩。
+R: Ant. ad communionem · Ps 88, 2
+r: 领主咏　咏 88:2
+T: Misericórdias Dómini in ætérnum cantábo;
+T: in generatiónem et generatiónem
+T: annuntiábo veritátem tuam in ore meo.
+t: 我要永远歌颂上主的仁慈，世世代代称扬你的信实。
+R: Post communionem
+r: 领圣体后经
+S: Súpplices te rogámus, omnípotens Deus,
+S: ut, quos tuis réficis sacraméntis,
+S: Christi bonus odor éffici mereántur.
+S: Qui vivit et regnat in sǽcula sæculórum.
+s: 全能的天主，你藉圣体圣事加强了我们革新生活的力量，求你使我们能成为基督的化身，散发出圣德的芬芳。以上……
+
+§ cm-promissiones | Renovatio promissionum sacerdotalium | 重发司铎誓愿
+R: Post lectionem Evangelii Episcopus homiliam habet, in qua, initium sumens e textu lectionum quæ in liturgia verbi lectæ sunt, populum atque suos presbyteros de sacerdotali unctione alloquitur hortans presbyteros ad fidelitatem in suo munere servandam, eosque invitans ad promissiones suas sacerdotales publice renovandas.
+r: 主教在讲道时，应劝勉司铎们忠于职守，也要邀请他们重发司铎誓愿。
+R: Homilia expleta, Episcopus, his vel similibus verbis, cum presbyteris colloquitur:
+r: 讲道后，主教用以下或类似的言词向司铎们说：
+S: Fílii caríssimi, ánnua redeúnte memória diéi,
+S: qua Christus Dóminus sacerdótium suum cum Apóstolis nobísque communicávit,
+S: vultis olim factas promissiónes coram Epíscopo vestro et pópulo sancto Dei renováre?
+s: 亲爱的弟兄们，今天我们特别纪念主基督将他的司祭职颁授给宗徒和我们每位司铎，你们愿意在你们的主教和天主的子民面前，重发你们以前所发过的誓愿吗？
+s:
+s:
+R: Presbyteri, una simul, respondent:
+r: 司铎：
+O: Volo.
+o: 愿意。
+S: Vultis Dómino Iesu árctius coniúngi et conformári,
+S: vobismetípsis abrenuntiántes atque promíssa confirmántes sacrórum officiórum,
+S: quæ, Christi amóre indúcti, erga eius Ecclésiam,
+S: sacerdotális vestræ ordinatiónis die, cum gáudio suscepístis?
+s: 你们愿意同主耶稣更亲密地结合，更相似他，牺牲自己，任劳任怨，并愿忠实遵守你们在领受司祭圣品时，为追随基督，服务教会所发的圣职誓愿吗？
+s:
+s:
+s:
+R: Presbyteri:
+r: 司铎：
+O: Volo.
+o: 愿意。
+S: Vultis fidéles esse dispensatóres mysteriórum Dei per sanctam Eucharístiam ceterásque litúrgicas actiónes,
+S: atque sacrum docéndi munus, Christum Caput atque Pastórem sectándo, fidéliter implére,
+S: non bonórum cúpidi, sed animárum zelo tantum indúcti?
+s: 你们愿意藉着圣体圣事和其他礼仪行为，追随我们的领袖——善牧基督，忠实地执行神圣的训导职务，不为贪求世福，只为热诚地救人吗？
+s:
+s:
+R: Presbyteri:
+r: 司铎：
+O: Volo.
+o: 愿意。
+R: Deinde, ad populum conversus, Episcopus prosequitur:
+r: 然后主教向教友继续说：
+S: Vos autem, fílii dilectíssimi, pro presbýteris vestris oráte,
+S: ut Dóminus super eos bona sua abundánter effúndat,
+S: quátenus fidéles minístri Christi, Summi Sacerdótis,
+S: vos ad eum perdúcant, qui fons est salútis.
+s: 亲爱的教友们，请为你们的神父祈祷：愿天主赐给他们丰富的恩宠，使他们以基督大司祭代理人的身份，引导你们找到救恩的泉源——基督。
+s:
+s:
+s:
+P: Christe, audi nos. Christe, exáudi nos.
+p: 基督，求你俯听我们；基督，求你垂允我们。
+S: Et pro me étiam oráte, ut fidélis sim múneri apostólico humilitáti meæ commísso,
+S: et inter vos effíciar viva et perféctior in dies imágo Christi Sacerdótis,
+S: Boni Pastóris, Magístri et ómnium Servi.
+s: 请你们也为我祈祷，使我忠于我的使徒职务，日益效法基督，作你们的司祭、善牧和导师：就是作你们的公仆，为你们服务。
+s:
+s:
+P: Christe, audi nos. Christe, exáudi nos.
+p: 基督，求你俯听我们；基督，求你垂允我们。
+S: Dóminus nos omnes in sua caritáte custódiat,
+S: et ipse nos univérsos, pastóres et oves, ad vitam perdúcat ætérnam.
+s: 愿天主在他的圣爱中保存我们众人，领导我们作牧人的、和羊群都到达永生。
+s:
+O: Amen.
+o: 阿们。
+R: Sequitur oratio universalis. Non dicitur Credo.
+r: 不念“信经”及“信友祷词”（降福病人油·祝圣坚振油见以上 20—28 号）。
+
+§ cm-oblatio | Præsentatio olei | 圣油的呈献
+R: Post orationem universalem, diaconi et ministri ad olea deferenda designati, vel, ipsis deficientibus, aliqui presbyteri et ministri necnon fideles, qui panem et vinum cum aqua deferunt, accedunt ordinatim ad sacrarium vel ad locum ubi olea et aliae oblationes parata fuerunt. Revertentes autem ad altare, hoc ordine procedunt: primus minister portans vas cum aromatibus, si Episcopus ipse velit conficere chrisma, tum alius minister cum ampulla olei catechumenorum, si benedici debet, deinde alius cum ampulla olei infirmorum. Oleum pro chrismate ultimo loco a diacono vel presbytero defertur. Eos sequuntur ministri, qui panem, vinum et aquam ad Eucharistiam celebrandam deferunt.
+r: 重发司铎誓愿以后，负责携带圣油的执事和辅礼者（如无以上所说执事等，则由几位司铎与辅礼者，或呈送饼、酒和水的教友），依次到达圣所，或存放圣油和其他礼品的处所。回到祭台时，当依下列顺序前进：第一辅礼者手捧香料器皿（如果主教愿意当场调合香料），另一辅礼者持圣洗圣油瓶（如果应该祝福圣洗圣油），第三辅礼者手持病人圣油，其后为一执事或司铎携带坚振圣油，最后是为举行圣祭呈献饼、酒和水的辅礼者。
+R: Processione per ecclesiam progrediente, schola, omnibus respondentibus, cantat hymnum O Redemptor, vel alium cantum aptum, loco cantus ad offertorium.
+r: 游行行列进入圣堂时，歌咏团可唱合适的圣歌，代替“奉献曲”。
+R: Cum ad altare vel ad sedem pervenerint, Episcopus dona recipit. Diaconus, ampullam pro sacro chrismate portans, eam Episcopo exhibet, dicens alta voce: Oleum ad sanctum chrisma, quam Episcopus accipit et tradit uni ex diaconis sibi ministrantibus, qui ipsam super mensa praeparata collocat. Idem fit ab iis qui ampullas olei infirmorum et catechumenorum portant. Prior dicit: Oleum infirmorum; alter vero: Oleum catechumenorum. Quae similiter ab Episcopo accipiuntur et a ministris super mensa parata collocantur.
+r: 执事等到达祭台或主教座位后，主教接过礼品。执事手捧坚振圣油瓶，呈递给主教，同时高声说：“坚振油。”主教接过来，交给辅礼的一位执事，放在预先准备好的桌子上。然后持病人圣油者将油瓶呈上，高声说：“病人油”；最后，持领洗圣油者将油瓶呈上，高声说：“圣洗油”；主教都同样接过来，交给辅礼者，放在预先准备好的桌子上。
+R: Deinde Missa procedit, ut in ritu concelebrationis habetur, usque ad finem Precis eucharisticæ, nisi universum ritum benedictionis immediate peragi debeat (cf. n. 12). Quo in casu omnia disponuntur ut infra describitur (n. 26).
+r: 然后弥撒照共祭礼规进行，直到感恩经结束，除非祝福礼立刻举行。在此情形下，一切礼节将按以下第 26 号所述进行。
+N: 拉丁出自《罗马礼书》祝福圣油礼（1971 年标准版）n. 16–19，下同；其中“O Redemptor”圣歌的乐谱与歌词本站未收。
+
+§ cm-infirmorum | Benedictio olei infirmorum | 祝福病人油
+R: Antequam Episcopus dicat Per quem hæc ómnia, in Prece eucharistica I, vel doxologiam Per ipsum, in aliis Precibus eucharisticis, is qui ampullam olei infirmorum detulit, ipsam ad altare defert et coram Episcopo sustinet, dum hic oleum infirmorum benedicit, hanc proferens orationem:
+r: 如用感恩经第一式，在主教念“主，你藉着圣子，不停地创造”（Per quem hæc ómnia）以前，如用其他感恩经，则在念“藉着基督，偕同基督……”以前，持病人油者手捧油瓶走向祭台，站在主教前面，主教祝福油，念以下经文：
+S: Deus, totius consolationis Pater,
+S: qui per Filium tuum infirmantium languoribus mederi voluisti,
+S: orationi fidei adesto propitius:
+S: emitte, quaesumus,
+S: Spiritum tuum Sanctum Paraclitum de caelis
+S: in hanc pinguedinem olei,
+S: quam de viridi ligno producere dignatus es
+S: ad refectionem corporis,
+S: ut tua sancta benedictione ✠ sit omni,
+S: qui hoc unguento perungitur,
+S: tutamen corporis, animae ac spiritus,
+S: ad evacuandos omnes dolores, omnes infirmitates,
+S: omnemque aegritudinem.
+S: Sit oleum tuum sanctum, Domine, nobis a te benedictum
+S: in nomine Domini nostri Iesu Christi.
+S: (Qui tecum vivit et regnat in saecula saeculorum. Amen.)
+s: 天主，施予安慰的慈父，你愿藉你的圣子耶稣基督医治人的病痛；求你俯听我们充满信心的祈祷，从天上派遣施慰的圣神来降福这些油。这是你为人类所创造的，用以强化我们的身体；愿你的降福使所有敷用这油的人，都能除去一切痛苦、一切衰弱和疾病，并获得身心和灵魂的健康。
+s: 天主，愿这圣油成为你赐给我们圣宠的工具，因我们的主耶稣基督之名。（他和你永生永王。答：阿们。）
+N: 拉丁：《罗马礼书》1971 年标准版 n. 20。括弧内的结束语只在感恩经外祝福圣油时诵念。祝福完毕后，将病人圣油放回原处，弥撒继续进行，直到领圣体礼完毕后。
+
+§ cm-post-communionem | Post communionem: benedictio olei catechumenorum et consecratio chrismatis | 领圣体后：祝福圣洗油、祝圣坚振油
+R: Dicta oratione post Communionem, ampullæ cum oleis benedicendis collocantur a ministris super mensa in medio presbyterii opportune disposita. Episcopus, habens circa se ex utraque parte presbyteros concelebrantes, in modum coronæ, aliis ministris retro ipsum consistentibus, procedit, si benedicendum est, ad benedictionem olei catechumenorum, ac deinde ad consecrationem chrismatis.
+r: 念完“领圣体后经”后，辅礼人员将盛圣洗油的油瓶放在祭台间的桌子上。主教由共祭的司铎左右陪同，作半圆形，其他辅礼者则站在主教后面，然后进行祝福礼，先祝福圣洗油（如有需要），而后祝圣坚振油。
+~ Benedictio olei catechumenorum | 祝福圣洗油
+R: Omnibus ita dispositis, Episcopus, stans ad populum conversus, manibus extensis, dicit sequentem orationem:
+r: 一切齐备之后，主教面向教友，伸开双手，念以下祷词：
+S: Deus, plebis tuae virtus et praesidium,
+S: qui signum roboris in olei creatura posuisti,
+S: hoc oleum benedicere digneris;
+S: et catechumenis, qui eo linientur,
+S: concede fortitudinem,
+S: ut, divinam sapientiam et virtutem accipientes,
+S: Evangelium Christi tui altius intellegant,
+S: magno animo labores vitae christianae aggrediantur,
+S: et, digni adoptionis filiorum effecti,
+S: se in Ecclesia tua renasci et vivere laetentur.
+S: Per Christum Dominum nostrum.
+s: 全能的天主，你是我们的能力、我们的保障，你在所创造的油膏中注入了力量，求你降福这些油，使望教者在领洗时敷用此油，获得力量，接受天上的智慧和德能，使他们更深切了解基督的福音，慷慨接受基督信徒生活的挑战；并使他们能成为你的子女，在你的教会中获得重生的喜乐，善度新生活。以上所求，是靠我们的主基督。
+O: Amen.
+o: 阿们。
+N: 拉丁：《罗马礼书》1971 年标准版 n. 21–22。
+~ Consecratio chrismatis | 祝圣坚振油
+R: Deinde Episcopus infundit aromata in oleum et conficit chrisma, nisi iam antea fuerit praeparatum, nihil dicens.
+r: 然后主教在油中注入香料，制成坚振油；如以前已准备好，则不必再注入香料。行此礼时不念任何经文。
+R: Quo facto, invitationem ad orandum profert:
+r: 主教邀请众人祈祷说：
+S: Oremus, fratres carissimi, Deum Patrem omnipotentem,
+S: ut hoc unguentum benedicat et sanctificet;
+S: qui vero exterius inde peruncti fuerint,
+S: liniantur interius,
+S: et divinae redemptionis digni reddantur.
+s: 亲爱的兄弟姊妹们，请大家祈求全能的天主圣父，降福并圣化这些油：使所有敷用此油的人，能在内心感到它的效力，并能获得永恒的救恩。
+N: 拉丁：《罗马礼书》1971 年标准版 n. 23–25（文字取自该标准版的扫描本 archive.org/details/OrdoBenOleum1971 的文字层，OCR 的明显错字已改；拼写保持原书的无重音写法）。
+R: Tunc Episcopus, pro opportunitate, halat super os ampullae chrismatis, et extensis manibus unam ex sequentibus orationibus consecrationis profert.
+r: 此时主教可斟酌情形，向油瓶口嘘气，然后伸开双手，念以下祝圣经文之一：
+? cm-consecratio-1 | Forma prima | 第一式
+S: Deus, incrementorum omnium
+S: et profectuum spiritalium auctor,
+S: gratulationis obsequium suscipe benignus,
+S: quod voce nostra laetanter tibi reddit Ecclesia.
+S: Tu enim in principio terram producere fructifera ligna iussisti,
+S: inter quae huius pinguissimi liquoris
+S: ministrae olivae nascerentur,
+S: quarum fructus sacro chrismati deserviret.
+S: Nam et David,
+S: prophetico spiritu gratiae tuae sacramenta praenoscens,
+S: vultus nostros in oleo exhilarandos esse cantavit;
+S: et, cum mundi crimina diluvio quondam expiarentur effuso,
+S: similitudinem futuri muneris
+S: columba demonstrans per olivae ramum
+S: pacem terris redditam nuntiavit.
+S: Quod in novissimis temporibus
+S: manifestis est effectibus declaratum,
+S: cum, baptismatis aquis
+S: omnium criminum
+S: commissa delentibus,
+S: haec olei unctio vultus nostros iucundos efficit ac serenos.
+S: Inde etiam Moysi famulo tuo mandatum dedisti,
+S: ut Aaron fratrem suum, prius aqua lotum,
+S: per infusionem huius unguenti constitueret sacerdotem.
+S: Accessit ad hoc et amplior honor,
+S: cum Filius tuus Iesus Christus, Dominus noster,
+S: lavari se a Ioanne undis Iordanicis exegisset,
+S: tunc enim, Spiritu Sancto
+S: in columbae similitudine desuper misso,
+S: subsequentis vocis testimonio declarasti
+S: in ipso Unigenito tibi optime complacuisse,
+S: et manifeste visus es comprobare
+S: eum oleo laetitiae prae consortibus suis ungendum
+S: David propheta, mente praesaga, cecinerat.
+s: 天主，是你使万物增多，人类进步。求你慈祥地接受我们知恩报爱的心情，收纳教会今天藉着我们的祈祷向你所表现的敬意。你在创世之初，就命令土地生出许多果树。你使橄榄树为人产生丰盛的脂膏，用以制作圣油。达味因先知的特恩已预知你恩宠的圣事，他曾歌颂我们将藉傅油而喜形于色的面容。当人类的罪恶被洪水洗刷净尽后，鸽子衔着一根橄榄树枝，报告大地和平的恢复。这也是将来更大的恩惠的预像。
+s: 这一切已经在我们的世代实现：洗礼的水涤除人类的罪恶，敷上这圣油，会使我们喜溢眉宇。你也曾命令你的仆人梅瑟，将他的长兄亚郎，先经过水的洗涤，然后敷油立为司祭。尤其光荣无比的是你的圣子、我们的主耶稣基督，在约旦河水中，从若翰手中接受了洗礼以后，你曾派遣圣神以鸽子的形象降下，继而以声音作证，指明基督是你钟爱的独生子。如此你清楚地指出，达味的预言已经应验：你给基督傅了喜乐的油，超过其他国王。
+R: Omnes concelebrantes manum dexteram ad chrisma extendunt usque ad finem orationis, nihil dicentes.
+r: （所有共祭神父，将右手伸开，指向圣油，直到经文结束，不念任何经文。）
+S: Te igitur deprecamur, Domine,
+S: ut huius creaturae pinguedinem
+S: sanctificare
+S: tua benedictione ✠ digneris,
+S: et ei Sancti Spiritus immiscere virtutem,
+S: cooperante Christi tui potentia,
+S: a cuius sancto nomine chrisma nomen accepit,
+S: unde unxisti sacerdotes, reges, prophetas et martyres tuos;
+S: ut spiritalis lavacri baptismate renovandis
+S: creaturam chrismatis in sacramentum perfectae salutis
+S: vitaeque confirmes;
+S: ut, sanctificatione unctionis infusa
+S: et corruptione primae nativitatis absorpta,
+S: templum tuae maiestatis effecti,
+S: acceptabilis vitae innocentia redolescant;
+S: ut, secundum constitutionis tuae sacramentum,
+S: regio et sacerdotali propheticoque honore perfusi,
+S: vestimento incorrupti muneris induantur;
+S: ut sit his, qui renati fuerint ex aqua et Spiritu Sancto,
+S: chrisma salutis,
+S: eosque aeternae vitae participes
+S: et caelestis gloriae faciat esse consortes.
+S: Per Christum Dominum nostrum.
+s: 上主，我们恳求你，降福并圣化你所创造的这油膏。更求你因你基督的大能，在这油内注入圣神的德能，圣油的命名正是由基督的圣名而来。你曾以此圣油祝圣你的司祭、国王、先知和殉道者。求你使这油膏，为所有藉洗礼而重生的人，成为圆满救恩与生命的圣事标志。求你使受洗者藉傅油礼的圣化能力，除去原罪的败坏，成为你光荣的圣殿，散发出纯洁生活的馨香。求你使人藉你制定的圣事，获得君王、司祭和先知的尊荣，穿上不朽职位的外衣。求你使这圣油，为那些由水和圣神再生的人，成为救恩的圣油，并使他们获得永生，分享天上的光荣。以上所求，是靠我们的主基督。
+O: Amen.
+o: 阿们。
+? cm-consecratio-2 | Forma altera | 第二式
+S: Deus, sacramentorum auctor vitaeque largitor,
+S: gratias agimus ineffabili pietati tuae,
+S: qui sanctificationis olei mysterium
+S: in antiquo foedere adumbrasti,
+S: et, ubi venit temporum plenitudo,
+S: in dilecto Filio tuo singulariter effulgere voluisti.
+S: Cum enim Filius tuus, Dominus noster,
+S: paschali sacramento humanum genus salvum fecisset,
+S: Ecclesiam tuam replevit Spiritu Sancto,
+S: et caelestibus muneribus mirabiliter instruxit,
+S: ut per eam salutis opus in mundo compleretur.
+S: Exinde sacro chrismatis mysterio
+S: divitias gratiarum tuarum hominibus ita dispensas,
+S: ut filii tui, baptismatis lavacro renati,
+S: Spiritus unctione firmentur,
+S: et, Christo tuo conformes effecti,
+S: eius propheticum, sacerdotale regaleque munus participent.
+s: 天主，你是圣事的建立者、生命的施予者，我们感谢你无比的慈爱；你在旧约时代已将油的圣化能力预先显示给世人；时期一到，你就在你的爱子基督身上特别表彰出来。因为当你的圣子、我们的主基督以逾越奥迹、拯救了人类的时刻，便以圣神充满了你的教会，赋给它各种天上的恩宠，使它在世界上完成你救世的工程。
+s: 从那时起，你就藉着圣油的奥秘，给世人分施你恩宠的宝藏：你的子女们经过洗礼获得再生之后，你藉圣神的傅油、使他们益趋坚强，肖似你的基督，分享他先知、司祭和君王的职位。
+R: Omnes concelebrantes manum dexteram ad chrisma extendunt usque ad finem orationis, nihil dicentes.
+r: （所有共祭神父，将右手伸开，指向圣油，直到经文结束，不念任何经文。）
+S: Te igitur deprecamur, Domine,
+S: ut, per tuae gratiae virtutem,
+S: haec aromatis et olei commixtio
+S: fiat nobis benedictionis ✠ tuae sacramentum;
+S: in fratres nostros, hac unctione conspersos,
+S: Sancti Spiritus dona largiter effunde;
+S: loca vel res, sacris oleis signata,
+S: splendore sanctitatis exorna;
+S: sed in primis, huius unguenti mysterio,
+S: Ecclesiae tuae perfice augmentum,
+S: donec ad illam plenitudinis crescat mensuram,
+S: qua tu, aeterna luce refulgens,
+S: omnia omnibus eris cum Christo in Spiritu Sancto,
+S: per omnia saecula saeculorum.
+s: 上主，我们恳求你，藉你恩宠的效能，使这油膏与香料的掺合，成为你降福的标志及泉源；求你将圣神的恩惠，慷慨地倾注在我们傅过油的兄弟姊妹身上；并使傅过油的处所或物品，放射出圣洁的光辉；更求你藉这傅油的奥秘，扩展你的教会，直到她达于圆满的境界：那时你将在永恒的光辉中，偕同基督，并在圣神内，成为万有中的万有，直到永远。
+O: Amen.
+o: 阿们。
+?end
+
+§ cm-processio | Conclusio | 礼成与圣油游行
+R: Impertita benedictione conclusiva Missae, Episcopus imponit incensum, et ordinatur processio ad secretarium. Olea benedicta a suis quaeque ministris immediate post crucem deferuntur, schola et populo cantantibus aliquos versus hymni O Redemptor (n. 17), vel alium cantum aptum.
+R: In secretario, Episcopus presbyteros opportune moneat de oleis sacris tractandis et honorandis, necnon et diligenter conservandis.
+r: 弥撒结束时降福完毕后，主教添香，列队游行，回至圣所。降福过的圣油，各由辅礼人员捧着跟随在持十字架者之后，此时，圣诗团与信友可唱一合适的圣歌。在圣所内，主教可劝告司铎当如何使用并尊重圣油，如何留神保存。
+R: Receptio sacrorum oleorum fieri potest in singulis parœciis vel ante celebrationem Missæ vespertinæ in Cena Domini, vel alio tempore, quod opportunius videbitur.
+N: 拉丁第 1–2 条出自《罗马礼书》1971 年标准版 n. 27–28，第 3 条为弥撒经书 n. 15（各堂区领受圣油，可在晚间主的晚餐弥撒前，或在其他较方便的时间举行）。中文一段合译 n. 27–28，弥撒经书 n. 15 中文无对应。

@@ -1,0 +1,8 @@
+[
+  { "vol": "vol1", "chunk": "p1323", "book": "Eph", "ref": "3, 12-17", "newRef": "4, 1-6", "note": "1977 版印刷错：此块标题 Ad Ephésios、正文是 Eph 4,1-6（Obsecro vos…），出处却印成 Col 的 3,12-17（与下一块互换）" },
+  { "vol": "vol1", "chunk": "p1323", "book": "Col", "ref": "4, 1-6", "newRef": "3, 12-17", "note": "同上：此块标题 Ad Colossénses、正文是 Col 3,12-17（Indúite vos sicut elécti Dei…），出处却印成 Eph 的 4,1-6" },
+  { "vol": "vol3", "chunk": "p1381", "book": "Eph", "ref": "3, 12-17", "newRef": "4, 1-6", "note": "同 vol1 p1323（三卷各印一遍，错得一样）" },
+  { "vol": "vol3", "chunk": "p1381", "book": "Col", "ref": "4, 1-6", "newRef": "3, 12-17", "note": "同 vol1 p1323" },
+  { "vol": "vol4", "chunk": "p1181", "book": "Eph", "ref": "3, 12-17", "newRef": "4, 1-6", "note": "同 vol1 p1323" },
+  { "vol": "vol4", "chunk": "p1181", "book": "Col", "ref": "4, 1-6", "newRef": "3, 12-17", "note": "同 vol1 p1323" }
+]

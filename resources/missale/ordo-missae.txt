@@ -28,7 +28,7 @@
 //
 // 按礼仪日取舍：
 //   %if 条件 … %else … %endif     条件见 features/missale/dayContext.ts 的 dayFlags：
-//                                 nativitas epiphania pascha ascensio pentecostes propria defuncti
+//                                 nativitas epiphania pascha ascensio pentecostes propria defuncti gloria（本日唱光荣颂）credo（本日念信经）
 //                                 deacon（有执事） paenitentia3（忏悔词选了第三式）；! 取反，& 与，| 或
 // ? id | 拉丁 | 中文 | inline         末尾加 | inline 的可选组不显示各式的标题（如福音书名）
 
@@ -192,6 +192,7 @@ r: （已选“忏悔词”第三式，其中已含垂怜经，此处省略。�
 %endif
 
 ¶ gloria | Gloria | 光荣颂
+%if gloria
 R: Deinde, quando præscribitur, cantatur vel dicitur hymnus:
 r: 光荣颂（按礼规的指示可念或唱）
 O: Glória in excélsis Deo
@@ -230,6 +231,9 @@ o: 因为只有你是圣的，只有你是主，
 o: 只有你是至高无上的。
 o: 耶稣基督，你和圣神，同享天主圣父的光荣。
 o: 阿们。
+%else
+r: 本日不唱（念）“光荣颂”。
+%endif
 
 ¶ collecta | Collecta | 集祷经
 R: Quo hymno expleto, sacerdos, manibus iunctis, dicit:
@@ -266,6 +270,7 @@ l: 以上是天主的圣言。
 N: 按各地区习惯，也可念“上主的圣言。”（拉丁 Verbum Dómini 原意即“上主的圣言”）。
 O: Deo grátias.
 o: 感谢天主。
+[ sequentia | Sequentia | 继抒咏 | 仅复活节、五旬节、圣体圣血节等有继抒咏的日子显示 ]
 R: Sequitur Allelúia, vel alter cantus a rubricis statutus, prouti tempus liturgicum postulat.
 r: 接唱：“阿肋路亚”，或其他圣歌。
 [ alleluia | Allelúia vel versus ante Evangelium | 福音前欢呼 | 见当日读经 ]
@@ -342,6 +347,7 @@ R: Deinde fit homilia, quæ a sacerdote vel diacono habenda est omnibus diebus d
 r: 讲道（主日及法定应守之庆节应讲道，其他有教友参与弥撒中也最好作简短讲道）
 
 ¶ credo | Symbolum | 信经
+%if credo
 R: Homilia expleta, cantatur vel dicitur, quando præscribitur, symbolum seu professio fidei:
 r: 信经（按礼规指示）
 ? credo-1 | Symbolum Nicænum-Constantinopolitanum | 信经第一式
@@ -447,6 +453,9 @@ o: 我信肉身的复活。
 O: vitam ætérnam. Amen.
 o: 我信永恒的生命。阿们。
 ?end
+%else
+r: 本日不念“信经”。
+%endif
 
 ¶ oratio-universalis | Oratio universalis | 信友祷词
 R: Deinde fit oratio universalis, seu oratio fidelium.
@@ -1867,6 +1876,7 @@ p: 阿们。
 § ritus-conclusionis | Ritus conclusionis | 礼成式
 R: Sequuntur, si necessariæ sint, breves annuntiationes ad populum.
 r: 可向信友作简短报告。
+[ super-populum | Oratio super populum | 礼成前的祝福祷词 | 仅有此祷词的日子（四旬期平日等）显示 ]
 R: Deinde fit dimissio. Sacerdos, versus ad populum, extendens manus, dicit:
 r: 主祭面向信友，伸手祝福说：
 S: Dóminus vobíscum.
@@ -1886,11 +1896,18 @@ r: 此降福礼，在特定节日，可以其它隆重降福礼，或为信友�
 [ benedictio-sollemnis | Benedictio sollemnis | 隆重降福 | 可选；按日期建议 ]
 R: Deinde diaconus, vel ipse sacerdos, manibus iunctis, versus ad populum dicit:
 r: 执事或主祭面向信友，合掌念：
+%if pascha|pentecostes
+M: Ite, missa est, allelúia, allelúia.
+m: 弥撒礼成，阿肋路亚，阿肋路亚。
+P: Deo grátias, allelúia, allelúia.
+p: 感谢天主，阿肋路亚，阿肋路亚。
+%else
 M: Ite, missa est.
 m: 弥撒礼成。
 P: Deo grátias.
 p: 感谢天主。
 N: 2008 年拉丁修订重印本另增三种遣散词（Ite, ad Evangélium Dómini nuntiándum 等），本页所据 2002 年版只有此式。
+%endif
 R: Deinde sacerdos altare osculo de more veneratur, ut initio. Facta denique profunda inclinatione cum ministris, recedit.
 r: 主祭亲祭台，与辅祭人员向祭台致敬，退席。
 R: Si qua actio liturgica immediate sequatur, ritus dimissionis omittuntur.

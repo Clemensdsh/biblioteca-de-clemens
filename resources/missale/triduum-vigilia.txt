@@ -1,0 +1,917 @@
+// 复活前夕守夜礼（Vigilia Paschalis in nocte sancta）中拉对照源文件。格式同 ordo-missae.txt。
+// 拉丁：Missale Romanum, editio typica tertia (2002)，Vigilia Paschalis in nocte sancta nn. 1–69（文字层 missal2002.txt 第 9665–10540 行）。
+// 中文：《感恩祭典》卷一“复活前夕守夜礼”（第 187–222 页，台湾地区主教团 1982 年译本，据 1975 年拉丁第二版）；只改 OCR 错字，不改译文。
+//   “閤/留/图/容”＝答，“一”＝破折号等 OCR 变形已还原。中文《复活宣报》只有“短式”（与 2002 年拉丁 forma brevior 对应），长式无对应中文。
+// 九篇读经（七篇旧约 + 书信 + 福音）与答唱咏在 [ … ] 空位：vp-lectio-1…7、vp-psalmus-1…7、vp-epistola、vp-alleluia、evangelium，页面按日期取数据；
+// 每篇读经后的“祷词”（拉丁 Orationes post lectiones）写在本文件里；第四部分圣祭礼仪用普通弥撒的常规与当日专有经文，页面接在本部分之后。
+
+§ vp-initium | Vigilia Paschalis in nocte sancta | 复活前夕守夜礼
+~ Sacratissima nox | 至圣之夜
+R: Ex antiquissima traditione ista nox est observabilis Domino (Ex 12, 42), ita ut fideles iuxta monitum Evangelii (Lc 12, 35-37) lucernas ardentes in manibus gestantes, similes sint hominibus exspectantibus Dominum, quando revertatur, ut, cum venerit, vigilantes eos inveniat et discumbere faciat ad mensam suam.
+r: 依据极古老的传统，这一夜是为上主守夜而定（出 12:42）。福音（路 12:35-37）也劝告我们要如同忠实的仆人，手持油灯，等待着主人的归来，如此当他归来时，看到我们守夜不寐，将邀请我们与他共餐。
+R: Vigilia huius noctis, quæ est summa ac nobilissima omnium sollemnitatum, unica sit pro unaquaque ecclesia. Ita autem ordinatur, ut post lucernarium et præconium paschale (quod est pars prima huius Vigiliæ), sancta Ecclesia meditetur mirabilia, quæ fecit Dominus Deus populo suo ab initio, confidens verbo eius et promisso (pars secunda seu liturgia verbi), usque dum, appropinquante die, cum novis membris in Baptismate renatis (pars tertia), vocatur ad mensam, quam Dominus populo suo præparavit, memoriale mortis et resurrectionis suæ, donec veniat (pars quarta).
+r: 本夜的礼仪分为四部分：（一）烛光礼：这是守夜的开始。（二）圣道礼：教会默思天主从开始为他的子民所做的一切奇事，并对他的圣言和许诺表示信心。（三）洗礼：复活节的日子已近，又有新的成员加入教会，他们藉着洗礼而得再生。（四）圣祭礼：整个教会都被主邀请参与他的盛筵，这是他藉自己的死亡与复活为我们所准备的。
+R: Tota celebratio Vigiliæ paschalis peragi debet noctu, ita ut vel non incipiatur ante initium noctis, vel finiatur ante diluculum diei dominicæ.
+r: 全部礼仪应在夜间举行，故在黄昏以前不得开始，在主日黎明以前必须结束。
+R: Missa Vigiliæ, etsi ante mediam noctem celebratur, est Missa paschalis dominicæ Resurrectionis.
+r: 即使夜间弥撒在半夜前举行，该弥撒仍为复活节弥撒。
+R: Qui participat Missam noctis, iterum communicare potest in Missa in die. Qui celebrat vel concelebrat Missam noctis, potest iterum Missam in die celebrare aut concelebrare. Vigilia paschalis locum tenet Officii lectionis.
+r: 夜间参与弥撒者，在另一台复活节弥撒中，仍可领圣体。在夜间举行弥撒或共祭的神父，主日仍可举行另一台弥撒或共祭。（复活前夕守夜礼代替诵读日课。）
+R: Sacerdoti assistat de more diaconus. Eo vero absente, munera sui ordinis a sacerdote celebrante vel concelebrante assumuntur, exceptis iis quæ infra indicantur. Sacerdos et diaconus induuntur, sicut ad Missam, paramentis albi coloris.
+r: 主礼与辅礼者穿白色祭披，一如弥撒中所用者。
+R: Parentur candelæ pro omnibus participantibus Vigiliam. Luminaria vero ecclesiæ exstinguuntur.
+r: 应准备参与夜间礼仪者所用的蜡烛。圣堂内所有灯光完全熄灭。
+
+§ vp-lucernarium | Pars prima: Sollemne initium Vigiliæ seu Lucernarium | 第一部分 烛光礼
+~ Benedictio ignis et præparatio cerei | 祝圣新火、准备蜡烛
+R: Loco apto, extra ecclesiam, præparatur rogus ardens. Populo ibi congregato, accedit sacerdos cum ministris, e quibus unus portat cereum paschalem. Crux processionalis ac luminaria non portantur. Ubi autem ignis extra ecclesiam accendi non potest, ritus peragitur ut infra, n. 13.
+r: 在圣堂外合适的地方，准备一个火盆。信友在周围站立，司铎由辅礼者陪同到该处行礼，一位辅礼者手持复活蜡。如在圣堂外不能点火，则照以下第 13 号行礼。
+R: Sacerdos et fideles signant se dum ipse dicit: In nómine Patris, et Fílii, et Spíritus Sancti, ac dein populum congregatum de more salutat eumque breviter admonet de vigilia nocturna, his vel similibus verbis:
+r: 主礼照常问候在场教友，并简短地介绍本夜礼节要义，可用以下或类似的话向教友们说：
+S: Fratres caríssimi, hac sacratíssima nocte,
+S: in qua Dóminus noster Iesus Christus
+S: de morte transívit ad vitam,
+S: Ecclésia invítat fílios dispérsos per orbem terrárum,
+S: ut ad vigilándum et orándum convéniant.
+S: Si ita memóriam egérimus Páschatis Dómini,
+S: audiéntes verbum et celebrántes mystéria eius,
+S: spem habébimus participándi triúmphum eius de morte
+S: et vivéndi cum ipso in Deo.
+s: 亲爱的兄弟姊妹们：在这至圣之夜，我们的主耶稣基督经过死亡，获得新生；教会邀请分散在全球各地的子女，聚在一起，守夜祈祷。如果我们聆听救主的圣言，庆祝他死而复活的奥迹，我们也有希望分享他战胜死亡的荣耀，并偕同他生活于天主内。
+R: Deinde sacerdos benedicit ignem, dicens, manibus extensis:
+r: 然后祝圣新火。
+S: Orémus.
+S: Deus, qui per Fílium tuum
+S: claritátis tuæ ignem fidélibus contulísti,
+S: novum hunc ignem + sanctífica,
+S: et concéde nobis,
+S: ita per hæc festa paschália
+S: cæléstibus desidériis inflammári,
+S: ut ad perpétuæ claritátis
+S: puris méntibus valeámus festa pertíngere.
+S: Per Christum Dóminum nostrum.
+s: 请大家祈祷：天主，你藉你的圣子，将你光明之火赐给了我们，求你圣化这新火，使我们藉此逾越庆祝而燃起向慕天乡之情，好能以纯洁的心神，分享你永恒的光明。以上……
+P: Amen.
+p: 阿们。
+R: Novo igne benedicto, unus ministrorum portat cereum paschalem ante sacerdotem, qui cum stilo incidit crucem in ipsum cereum. Deinde facit super eam litteram græcam Alpha, subtus vero litteram Omega, et inter brachia crucis quattuor numeros exprimentes annum currentem, interim dicens:
+r: 如认为例行的复活蜡祝圣礼，富有象征意义，而适合于某些人民的思想习惯，可照以下方式祝圣蜡烛：新火祝圣后，辅礼者将蜡烛带到主礼面前，主礼用小刀在蜡上刻画一个十字。然后又在十字上下两端，分别刻画希腊字母 A 及 Ω，在十字的四角空处，刻画本年的四个数字，刻画时念：
+S: 1. Christus heri et hódie (incidit hastam erectam);
+S: 2. Princípium et Finis (incidit hastam transversam);
+S: 3. Alpha (incidit supra hastam erectam litteram Alpha);
+S: 4. et Omega (incidit subtus hastam erectam litteram Omega).
+S: 5. Ipsíus sunt témpora (incidit primum numerum anni currentis in angulo superiore sinistro crucis);
+S: 6. et sǽcula (incidit secundum numerum anni currentis in angulo superiore dextro crucis).
+S: 7. Ipsi glória et impérium (incidit tertium numerum anni currentis in angulo inferiore sinistro crucis);
+S: 8. per univérsa æternitátis sǽcula. Amen (incidit quartum numerum anni currentis in angulo inferiore dextro crucis).
+s: 一、基督过去和现在（画十字的纵线），
+s: 二、元始和终结（画十字横线），
+s: 三、阿耳法（画 A 字在十字上端），
+s: 四、和敖默加（画 Ω 字在十字下端），
+s: 五、时间属于他（在十字左上角画本年第一数目字），
+s: 六、世代也属于他（在十字右上角画本年第二数目字），
+s: 七、愿光荣和权力都归于他（在十字左下角画本年第三数目字），
+s: 八、直到永远。阿们（在十字右下角画本年第四数目字）。
+R: Incisione crucis et aliorum signorum peracta, sacerdos infigere potest in cereum quinque grana incensi, in modum crucis, interim dicens:
+r: 刻画完后，主礼可将五枚乳香钉，依十字形式，插入圣蜡中，同时念：
+S: 1. Per sua sancta vúlnera
+S: 2. gloriósa
+S: 3. custódiat
+S: 4. et consérvet nos
+S: 5. Christus Dóminus. Amen.
+s: 一、愿我们的主基督，
+s: 二、因他神圣的，
+s: 三、光荣的五伤，
+s: 四、助佑我们，
+s: 五、保护我们。阿们。
+R: Ubi propter difficultates forte occurrentes non accenditur rogus, benedictio ignis circumstantiis aptatur. Populo ut alias in ecclesia congregato, sacerdos cum ministris cereum paschalem deferentibus venit ad portam ecclesiæ. Populus, quantum fieri potest, vertit se ad sacerdotem. Fit salutatio et monitio, ut supra n. 9; deinde benedicitur ignis et præparatur cereus, ut supra nn. 10-12.
+r: 假如在圣堂外燃点柴火有困难，祝圣新火礼当适应实际情况：信友可聚集在圣堂中，主礼和携带蜡烛等物的辅礼者，来到圣堂门口，信友要尽可能转身面向主礼。主礼向信友致候，作简短劝语（见以上 8 号所述），然后祝圣新火（见 9 号）；如果愿意，可依照 10—12 号所述，行燃烛礼。
+R: De novo igne sacerdos accendit cereum paschalem, dicens:
+r: 主礼以圣火点燃复活蜡，同时念：
+S: Lumen Christi glorióse resurgéntis
+S: díssipet ténebras cordis et mentis.
+s: 愿光荣复活的基督，以他的真光驱散我们心灵的黑暗。
+N: 中文说明：“为了牧灵方面的需要，以上各项礼节可全部或任意选用。主教团也可决定其他适合本国文化和习尚的方式。”拉丁原文：“Quoad elementa quæ præcedunt, Conferentiæ Episcoporum possunt etiam alias formas statuere, populorum ingenio magis accommodatas.”
+
+¶ vp-processio | Processio | 游行礼
+R: Cereo accenso, unus ex ministris assumit carbones ardentes de igne ac ponit eos in thuribulum et sacerdos, moro solito, incensum imponit. Diaconus vel, eo absente, alius minister idoneus, accipit a ministro cereum paschalem et ordinatur processio. Thuriferarius cum thuribulo fumiganti incedit ante diaconum vel alium ministrum, qui cereum paschalem defert. Sequuntur sacerdos cum ministris et populus, qui omnes candelas extinctas manu gestant.
+r: 然后执事或（执事不在时）主礼接过复活蜡，举起，高唱：
+R: Ad portam ecclesiæ, diaconus, stans et elevans cereum cantat:
+S: Lumen Christi.
+s: 基督的光。
+R: Et omnes respondent:
+O: Deo grátias.
+o: 感谢天主。
+R: Sacerdos accendit candelam suam de igne cerei paschalis.
+r: （主教团也可规定其他更合适的欢呼词。）然后全体由执事持蜡前导，依次进入圣堂。如用香，则持香炉者走在执事前方。
+R: Deinde diaconus procedit ad medium ecclesiæ et, stans et elevans cereum, iterum cantat:
+r: 走到圣堂内近门口处，执事举高圣蜡，再度高唱：
+S: Lumen Christi.
+s: 基督的光。
+R: Et omnes respondent:
+O: Deo grátias.
+o: 感谢天主。
+R: Omnes candelam accendunt de igne cerei paschalis et procedunt.
+r: 此时由圣蜡取火，点燃每人手中的小蜡烛。
+R: Diaconus, cum venerit ante altare, stans versus populum, elevat cereum et tertio cantat:
+r: 执事到达祭台间后，面向信友，第三次高唱：
+S: Lumen Christi.
+s: 基督的光。
+R: Et omnes respondent:
+O: Deo grátias.
+o: 感谢天主。
+R: Deinde diaconus cereum paschalem deponit super candelabrum magnum iuxta ambonem paratum, vel in medio presbyterii. Et accenduntur lampades per ecclesiam, exceptis cereis altaris.
+r: 此时圣堂中的灯均开亮。执事则将复活蜡放在烛台上，此烛台放在祭台间的中央，或放在读经台旁。
+
+¶ vp-praeconium | Præconium paschale | 复活宣报
+R: Cum ad altare pervenerit, sacerdos vadit ad sedem suam, candelam ministro tradit, imponit et benedicit thus sicut ad Evangelium in Missa. Diaconus adit sacerdotem et dicens: Iube, domne, benedícere, petit et accipit benedictionem a sacerdote dicente submissa voce:
+r: 主礼到达祭台前面，立即到座位去。如用香，此时可添香，然后执事求司铎祝福，司铎低声念：
+S: Dóminus sit in corde tuo et in lábiis tuis,
+S: ut digne et competénter annúnties
+S: suum paschále præcónium:
+S: in nómine Patris, et Fílii, + et Spíritus Sancti.
+s: 愿主降福你，使你诚心诚意，恭读他复活的喜讯。因父、及子、及圣神之名。
+D: Amen.
+d: 阿们。
+R: Quæ benedictio omittitur, si præconium annuntiatur ab alio qui non sit diaconus.
+r: （如宣报者不是执事，则省略这祝福。）
+R: Diaconus, incensatis libro et cereo, annuntiat præconium paschale in ambone vel ad legile, omnibus stantibus et candelas accensas in manibus tenentibus. Præconium paschale annuntiari potest, absente diacono, ab ipso sacerdote vel ab alio presbytero concelebrante. Si vero, pro necessitate cantor laicus Præconium annuntiat, omittit verba Quaprópter astántes vos usque ad finem invitationis, necnon salutationem Dóminus vobíscum. Præconium forma etiam breviore cantari potest.
+r: 执事，或（执事不在时）主礼自己，可先向经书及圣蜡奉香，然后走向读经台或讲道台宣报复活的喜讯。全体会众则手持点燃的蜡烛，肃立恭听。需要时，复活喜讯也可由非执事之唱经员宣报：此时应省去“亲爱的弟兄们”及以后的词句，应省去问候词“愿主与你们同在”（即下文括弧内者）。复活宣报分长式和短式两种，可任选其一。主教团有权将其加以改编，即加入一些信友的欢呼词。
+? exsultet-1 | Forma brevior | 短式（有中文）
+T: Exsúltet iam angélica turba cælórum:
+T: exsúltent divína mystéria:
+T: et pro tanti Regis victória tuba ínsonet salutáris.
+t: 天上的众天使，请欢欣踊跃！天主的众仆人，请赞颂上主，为了伟大君王的胜利，一起讴歌庆祝。
+t:
+t:
+T: Gáudeat et tellus tantis irradiáta fulgóribus:
+T: et, ætérni Regis splendóre illustráta,
+T: totíus orbis se séntiat amisísse calíginem.
+t: 普世万民，请击鼓奏乐！因为永生之王的光辉驱散了黑暗，照耀着世界。
+t:
+t:
+T: Lætétur et mater Ecclésia,
+T: tanti lúminis adornáta fulgóribus:
+T: et magnis populórum vócibus hæc aula resúltet.
+t: 我们的慈母圣教会，要与我们同乐！天主的子民共聚一堂，同声欢唱，庆祝基督光荣的复活。
+t:
+t:
+D: (Dóminus vobíscum.
+D: Et cum spíritu tuo.)
+d: （领：愿主与你们同在。
+d: 答：也与你的心灵同在。）
+D: Sursum corda.
+d: 领：请举心向上。
+P: Habémus ad Dóminum.
+p: 答：我们全心归向上主。
+D: Grátias agámus Dómino Deo nostro.
+d: 领：请大家感谢主，我们的天主。
+P: Dignum et iustum est.
+p: 答：这是理所当然的。
+T: Vere dignum et iustum est,
+T: invisíbilem Deum Patrem omnipoténtem
+T: Filiúmque eius Unigénitum,
+T: Dóminum nostrum Iesum Christum,
+T: toto cordis ac mentis afféctu et vocis ministério personáre.
+T: Qui pro nobis ætérno Patri Adæ débitum solvit,
+T: et véteris piáculi cautiónem pio cruóre detérsit.
+t: 我们全心全灵，同声赞颂无形可见的、全能的天主圣父，并称扬他的唯一圣子——我们的主耶稣基督，实在是理所当然的：
+t:
+t:
+t:
+t:
+t: 因为基督代表我们，向圣父还清了亚当的罪债，并为我们受苦牺牲，免除了我们应受的处罚。
+t:
+T: Hæc sunt enim festa paschália,
+T: in quibus verus ille Agnus occíditur,
+T: cuius sánguine postes fidélium consecrántur.
+t: 现在是我们的逾越庆典：真正的代罪羔羊为我们作了祭献，他的宝血保护信友合家平安。
+t:
+t:
+T: Hæc nox est,
+T: in qua primum patres nostros, fílios Israel
+T: edúctos de Ægýpto,
+T: Mare Rubrum sicco vestígio transíre fecísti.
+t: 在这一夜，你拯救了以色列的子孙，你帮助他们逃离埃及，安然穿过红海，摆脱了奴役他们的敌人。
+t:
+t:
+t:
+T: Hæc ígitur nox est,
+T: quæ peccatórum ténebras colúmnæ illuminatióne purgávit.
+t: 在这一夜，你藉火柱的光芒，驱散了罪恶的黑暗。
+t:
+T: Hæc nox est,
+T: quæ hódie per univérsum mundum in Christo credéntes,
+T: a vítiis sǽculi et calígine peccatórum segregátos,
+T: reddit grátiæ, sóciat sanctitáti.
+t: 在这一夜，普世的基督信徒，远离了邪恶，涤除了罪污，恢复了圣宠，加入圣者的行列。
+t:
+t:
+t:
+T: Hæc nox est,
+T: in qua, destrúctis vínculis mortis,
+T: Christus ab ínferis victor ascéndit.
+t: 在这一夜，耶稣基督摧毁了死亡的锁链，凯旋地走出了阴府。
+t:
+t:
+T: O mira circa nos tuæ pietátis dignátio!
+T: O inæstimábilis diléctio caritátis:
+T: ut servum redímeres, Fílium tradidísti!
+t: 圣父，你对我们的照顾，令人惊奇，你对我们的慈爱，无法估计：为了拯救奴婢，你竟然将爱子舍弃。
+t:
+t:
+T: O certe necessárium Adæ peccátum,
+T: quod Christi morte delétum est!
+T: O felix culpa,
+T: quæ talem ac tantum méruit habére Redemptórem!
+t: 亚当的罪过确有必要：赖基督的死亡，一笔勾销。天主救人的计划真是深奥。
+t:
+t: 幸运的罪过啊！你竟然为人赚得了如此伟大的救主！
+t:
+T: Huius ígitur sanctificátio noctis fugat scélera, culpas lavat:
+T: et reddit innocéntiam lapsis et mæstis lætítiam.
+t: 这真是神圣的一夜：他为我们驱逐邪恶，涤除罪过，使堕落者痛心悔改，给忧苦者带来了喜乐。
+t:
+T: O vere beáta nox,
+T: in qua terrénis cæléstia, humánis divína iungúntur!
+t: 这真是幸福的一夜：天上与人间又走上合一之路，天主与人类再和好如初。
+t:
+T: In huius ígitur noctis grátia,
+T: súscipe, sancte Pater, laudis huius sacrifícium vespertínum,
+T: quod tibi in hac cérei oblatióne sollémni,
+T: per ministrórum manus
+T: de opéribus apum, sacrosáncta reddit Ecclésia.
+t: 在这神圣的一夜，祈求圣父接受我们的赞颂，收纳我们的晚祭。教会藉着你拣选的圣职人员，将蜂蜜制成的蜡烛，呈奉在你台前，代表我们对你的心愿。
+t:
+t:
+t:
+t:
+T: Orámus ergo te, Dómine,
+T: ut céreus iste in honórem tui nóminis consecrátus,
+T: ad noctis huius calíginem destruéndam,
+T: indefíciens persevéret.
+T: Et in odórem suavitátis accéptus,
+T: supérnis lumináribus misceátur.
+t: 上主，我们恳求你，使这为光荣你而奉献的蜡烛，驱逐长夜的黑暗，常燃不熄。愿此蜡烛的光芒，为天主所悦纳，犹如馨香；加入星辰的行列，照耀四方。
+t:
+t:
+t:
+t:
+T: Flammas eius lúcifer matutínus invéniat:
+T: Ille, inquam, lúcifer, qui nescit occásum:
+T: Christus Fílius tuus,
+T: qui, regréssus ab ínferis, humáno géneri serénus illúxit,
+T: et vivit et regnat in sǽcula sæculórum.
+t: 愿此烛光常燃不熄，直到晓明之星的升起。这永远照耀的晓明之星，就是指基督自己。他已从死者中复活，光照普世，他是你的圣子，永生永王。
+t:
+t:
+t:
+t:
+P: Amen.
+p: 阿们。
+? exsultet-2 | Forma longior | 长式（无中文）
+r: 注：《感恩祭典》只收了与拉丁短式对应的中文复活宣报；长式没有对应的中文，本站不自译，只列拉丁。
+T: Exsúltet iam angélica turba cælórum:
+T: exsúltent divína mystéria:
+T: et pro tanti Regis victória tuba ínsonet salutáris.
+T: Gáudeat et tellus tantis irradiáta fulgóribus:
+T: et, ætérni Regis splendóre illustráta,
+T: totíus orbis se séntiat amisísse calíginem.
+T: Lætétur et mater Ecclésia,
+T: tanti lúminis adornáta fulgóribus:
+T: et magnis populórum vócibus hæc aula resúltet.
+T: (Quaprópter astántes vos, fratres caríssimi,
+T: ad tam miram huius sancti lúminis claritátem,
+T: una mecum, quæso,
+T: Dei omnipoténtis misericórdiam invocáte.
+T: Ut, qui me non meis méritis
+T: intra Levitárum númerum dignátus est aggregáre,
+T: lúminis sui claritátem infúndens,
+T: cérei huius laudem implére perfíciat).
+D: (Dóminus vobíscum.
+P: Et cum spíritu tuo.)
+D: Sursum corda.
+P: Habémus ad Dóminum.
+D: Grátias agámus Dómino Deo nostro.
+P: Dignum et iustum est.
+T: Vere dignum et iustum est,
+T: invisíbilem Deum Patrem omnipoténtem
+T: Filiúmque eius Unigénitum,
+T: Dóminum nostrum Iesum Christum,
+T: toto cordis ac mentis afféctu et vocis ministério personáre.
+T: Qui pro nobis ætérno Patri Adæ débitum solvit,
+T: et véteris piáculi cautiónem pio cruóre detérsit.
+T: Hæc sunt enim festa paschália,
+T: in quibus verus ille Agnus occíditur,
+T: cuius sánguine postes fidélium consecrántur.
+T: Hæc nox est,
+T: in qua primum patres nostros,
+T: fílios Israel edúctos de Ægýpto,
+T: Mare Rubrum sicco vestígio transíre fecísti.
+T: Hæc ígitur nox est,
+T: quæ peccatórum ténebras colúmnæ illuminatióne purgávit.
+T: Hæc nox est,
+T: quæ hódie per univérsum mundum in Christo credéntes,
+T: a vítiis sǽculi et calígine peccatórum segregátos,
+T: reddit grátiæ, sóciat sanctitáti.
+T: Hæc nox est,
+T: in qua, destrúctis vínculis mortis,
+T: Christus ab ínferis victor ascéndit.
+T: Nihil enim nobis nasci prófuit, nisi rédimi profuísset.
+T: O mira circa nos tuæ pietátis dignátio!
+T: O inæstimábilis diléctio caritátis:
+T: ut servum redímeres, Fílium tradidísti!
+T: O certe necessárium Adæ peccátum,
+T: quod Christi morte delétum est!
+T: O felix culpa,
+T: quæ talem ac tantum méruit habére Redemptórem!
+T: O vere beáta nox,
+T: quæ sola méruit scire tempus et horam,
+T: in qua Christus ab ínferis resurréxit!
+T: Hæc nox est, de qua scriptum est:
+T: Et nox sicut dies illuminábitur:
+T: et nox illuminátio mea in delíciis meis.
+T: Huius ígitur sanctificátio noctis fugat scélera, culpas lavat:
+T: et reddit innocéntiam lapsis et mæstis lætítiam.
+T: Fugat ódia, concórdiam parat et curvat impéria.
+T: In huius ígitur noctis grátia,
+T: súscipe, sancte Pater, laudis huius sacrifícium vespertínum,
+T: quod tibi in hac cérei oblatióne sollémni,
+T: per ministrórum manus
+T: de opéribus apum, sacrosáncta reddit Ecclésia.
+T: Sed iam colúmnæ huius præcónia nóvimus,
+T: quam in honórem Dei rútilans ignis accéndit.
+T: Qui, licet sit divísus in partes,
+T: mutuáti tamen lúminis detriménta non novit.
+T: Alitur enim liquántibus ceris,
+T: quas in substántiam pretiósæ huius lámpadis
+T: apis mater edúxit.
+T: O vere beáta nox,
+T: in qua terrénis cæléstia, humánis divína iungúntur!
+T: Orámus ergo te, Dómine,
+T: ut céreus iste in honórem tui nóminis consecrátus,
+T: ad noctis huius calíginem destruéndam,
+T: indefíciens persevéret.
+T: Et in odórem suavitátis accéptus,
+T: supérnis lumináribus misceátur.
+T: Flammas eius lúcifer matutínus invéniat:
+T: Ille, inquam, lúcifer, qui nescit occásum:
+T: Christus Fílius tuus,
+T: qui, regréssus ab ínferis, humáno géneri serénus illúxit,
+T: et vivit et regnat in sǽcula sæculórum.
+P: Amen.
+?end
+
+§ vp-liturgia-verbi | Pars secunda: Liturgia verbi | 第二部分 圣道礼仪
+R: In hac Vigilia, matre omnium Vigiliarum, proponuntur novem lectiones, scilicet septem e Vetere Testamento et duæ e Novo (Epistola et Evangelium), quæ omnes legendæ sunt ubicumque fieri potest, ut indoles Vigiliæ, quæ diuturnitatem exigit, servetur.
+r: 为这至圣之夜，教会提供了九篇圣经：七篇取自旧约，两篇取自新约（书信与福音）。
+R: Attamen ubi graviores circumstantiæ pastorales id postulent, minui potest numerus lectionum e Vetere Testamento; semper tamen attendatur lectionem verbi Dei esse partem fundamentalem huius Vigiliæ paschalis. Legantur saltem tres lectiones e Vetere Testamento desumptæ, et quidem ex Lege et Prophetis, et canantur respectivi Psalmi responsorii. Numquam autem omittatur lectio cap. 14 Exodi cum suo cantico.
+r: 为了牧灵理由，可以减少旧约的读经的数目；但应注意，读经是本夜庆典的基本成分。旧约的读经至少应读三篇，不得已时至少也要读两篇。但总不可省略出谷纪第十四章的一篇读经。
+R: Depositis candelis, omnes sedent. Antequam incipiantur lectiones, sacerdos populum admonet, his vel similibus verbis:
+r: 全体放下蜡烛，坐下。读经以前，司铎劝告信友们，可用以下（或类似）的话说：
+S: Vigíliam sollémniter ingréssi, fratres caríssimi,
+S: quiéto corde nunc verbum Dei audiámus.
+S: Meditémur, quómodo Deus pópulum suum
+S: elápsis tempóribus salvum fécerit,
+S: et novíssime nobis Fílium suum míserit Redemptórem.
+S: Orémus, ut Deus noster hoc paschále salvatiónis opus
+S: ad plenam redemptiónem perfíciat.
+s: 亲爱的兄弟姊妹们，我们已隆重地进入这守夜的时辰，现在我们要安心恭听天主的圣训。我们要深思天主如何在过去拯救了他的选民，最后竟将自己的亲生子派遣到世上来，作我们的救主。我们祈求天主，藉着这逾越节的庆典，完成他在我们身上已经开始的救赎工程。
+R: Deinde sequuntur lectiones. Lector ad ambonem pergit et lectionem profert. Postea psalmista seu cantor psalmum dicit, populo responsum proferente. Omnibus deinde surgentibus, sacerdos dicit Orémus, et, postquam omnes per aliquod tempus in silentio oraverint, dicit orationem lectioni respondentem. Loco psalmi responsorii servari potest spatium sacri silentii, omissa hoc in casu pausa post Orémus.
+r: 然后开始读经。读经员到读经台宣读第一篇读经。读完后，唱经员领诵答唱咏，信友答诵“答句”。然后，全体起立，司铎念“请大家祈祷”，默祷片刻后，念集祷经（祷词）。“答唱咏”也可用默想代替，此时，“请大家祈祷”后的默祷时间可取消。
+
+¶ vp-1 | Lectio I: De creatione | 读经一（创造万有）
+[ vp-lectio-1 | Lectio prima | 读经一 | 见当日读经（创 1:1—2:2 或 1:1,26-31a） ]
+[ vp-psalmus-1 | Psalmus responsorius | 答唱咏 | 咏 103 或 32 ]
+R: Post primam lectionem (De creatione: Gen 1, 1 – 2, 2 vel 1, 1.26-31a) et psalmum (103 vel 32).
+r: （第一篇读经及答唱咏之后）
+? vp-oratio-1-1 | Oratio (I) | 祷词（一）
+S: Orémus.
+S: Omnípotens sempitérne Deus,
+S: qui es in ómnium óperum tuórum dispensatióne mirábilis,
+S: intéllegant redémpti tui, non fuísse excelléntius,
+S: quod inítio factus est mundus,
+S: quam quod in fine sæculórum
+S: Pascha nostrum immolátus est Christus.
+S: Qui vivit et regnat in sǽcula sæculórum.
+s: 请大家祈祷：全能永生的天主，你在创造万物的工程上显示出你奇妙的智慧；求你帮助我们被救赎的人都能了解你藉着我们的逾越羔羊基督的牺牲，所完成的救世工程，比第一次创造的世界更为奥妙。他是天主，永生永王。
+P: Amen.
+p: 阿们。
+? vp-oratio-1-2 | Vel, De creatione hominis | 或：论人的创造
+S: Deus, qui mirabíliter creásti hóminem
+S: et mirabílius redemísti,
+S: da nobis, quǽsumus,
+S: contra oblectaménta peccáti mentis ratióne persístere,
+S: ut mereámur ad ætérna gáudia perveníre.
+S: Per Christum Dóminum nostrum.
+s: 天主，你奇妙地创造了人类，更加奇妙地救赎了人类。求你使我们善用你恩赐的理智，以抗拒罪恶的诱惑，因而得享永远的福乐。以上所求，是靠我们的主基督。
+P: Amen.
+p: 阿们。
+?end
+
+¶ vp-2 | Lectio II: De sacrificio Abrahæ | 读经二（亚巴郎的祭献）
+[ vp-lectio-2 | Lectio secunda | 读经二 | 见当日读经（创 22:1-18 或 22:1-2,9a,10-13,15-18） ]
+[ vp-psalmus-2 | Psalmus responsorius | 答唱咏 | 咏 15 ]
+R: Post secundam lectionem (De sacrificio Abrahæ: Gen 22, 1-18; vel 1-2.9a.10-13.15-18) et psalmum (15).
+r: （第二篇读经及答唱咏之后）
+S: Orémus.
+S: Deus, Pater summe fidélium,
+S: qui promissiónis tuæ fílios diffúsa adoptiónis grátia
+S: in toto terrárum orbe multíplicas,
+S: et per paschále sacraméntum
+S: Abraham púerum tuum
+S: universárum, sicut iurásti, géntium éfficis patrem,
+S: da pópulis tuis digne ad grátiam tuæ vocatiónis intráre.
+S: Per Christum Dóminum nostrum.
+s: 请大家祈祷：天主、所有信者的慈父，你曾许诺给亚巴郎，使他成为万民之祖；并藉基督的死亡与复活，实践了你的诺言：从世界各地召选新的子民。求你使我们答复你的召唤，欣然接受你的邀请，度圣宠的新生活。以上所求，是靠我们的主基督。
+P: Amen.
+p: 阿们。
+
+¶ vp-3 | Lectio III: De transitu Maris Rubri | 读经三（选民过红海）
+[ vp-lectio-3 | Lectio tertia | 读经三 | 见当日读经（出 14:15—15:1，不可省略） ]
+[ vp-psalmus-3 | Canticum | 出谷纪咏 | 出 15:1-6,17-18 ]
+R: Post tertiam lectionem (De transitu Maris Rubri: Ex 14, 15 – 15, 1) et eius canticum (Ex 15).
+r: （第三篇读经及歌咏之后）
+? vp-oratio-3-1 | Oratio (I) | 祷词（一）
+S: Orémus.
+S: Deus, cuius antíqua mirácula
+S: étiam nostris tempóribus coruscáre sentímus,
+S: dum, quod uni pópulo
+S: a persecutióne Pharaónis liberándo
+S: déxteræ tuæ poténtia contulísti,
+S: id in salútem géntium
+S: per aquam regeneratiónis operáris,
+S: præsta, ut in Abrahæ fílios
+S: et in Israelíticam dignitátem
+S: totíus mundi tránseat plenitúdo.
+S: Per Christum Dóminum nostrum.
+s: 请大家祈祷：天主，你昔日所行的奇迹，今日仍闪烁着光辉：正如你昔日曾以大能拯救了一个被迫害的民族，现在你愿以再生的洗礼拯救整个人类；求你使天下万民，都能成为亚巴郎的子孙和你特选的子民。以上所求，是靠我们的主基督。
+P: Amen.
+p: 阿们。
+? vp-oratio-3-2 | Vel (II) | 或（二）
+S: Deus, qui primis tempóribus
+S: impléta mirácula novi testaménti luce reserásti,
+S: ut et Mare Rubrum forma sacri fontis exsísteret,
+S: et plebs a servitúte liberáta
+S: christiáni pópuli sacraménta præférret,
+S: da, ut omnes gentes,
+S: Israélis privilégium mérito fídei consecútæ,
+S: Spíritus tui participatióne regeneréntur.
+S: Per Christum Dóminum nostrum.
+s: 天主，你藉福音的光照，显示了你在旧约时代所行奇迹的意义：你使红海成为洗礼的象征，使被拯救的选民成为教会的标记。求你使天下万民都能分享以色列的信德和特恩，并藉圣神而获得再生。以上所求，是靠我们的主基督。
+P: Amen.
+p: 阿们。
+?end
+
+¶ vp-4 | Lectio IV: De nova Ierusalem | 读经四（新耶路撒冷）
+[ vp-lectio-4 | Lectio quarta | 读经四 | 见当日读经（依 54:5-14） ]
+[ vp-psalmus-4 | Psalmus responsorius | 答唱咏 | 咏 29 ]
+R: Post quartam lectionem (De nova Ierusalem: Is 54, 5-14) et psalmum (29).
+r: （第四篇读经及答唱咏之后）
+S: Orémus.
+S: Omnípotens sempitérne Deus,
+S: multíplica in honórem nóminis tui
+S: quod patrum fídei spopondísti,
+S: et promissiónis fílios sacra adoptióne diláta,
+S: ut, quod prióres sancti non dubitavérunt futúrum,
+S: Ecclésia tam magna ex parte iam cognóscat implétum.
+S: Per Christum Dóminum nostrum.
+s: 请大家祈祷：全能永生的天主，为了你的光荣，求你实践你昔日的诺言，使你的选民日益增多，并使古圣先贤坚信必将实现的诺言，在教会中应验。以上所求，是靠我们的主基督。
+P: Amen.
+p: 阿们。
+R: Vel alia ex orationibus, quæ sequuntur lectiones forte omissas.
+r: 如省略以下读经，也可选用这些读经后的祝文，代替前者。
+
+¶ vp-5 | Lectio V: De salute omnibus gratuito oblata | 读经五（天主自愿拯救所有的人）
+[ vp-lectio-5 | Lectio quinta | 读经五 | 见当日读经（依 55:1-11） ]
+[ vp-psalmus-5 | Canticum | 依撒意亚歌 | 依 12:2-6 ]
+R: Post quintam lectionem (De salute omnibus gratuito oblata: Is 55, 1-11) et canticum (Is 12).
+r: （第五篇读经及歌咏之后）
+S: Orémus.
+S: Omnípotens sempitérne Deus,
+S: spes única mundi,
+S: qui prophetárum tuórum præcónio
+S: præséntium témporum declarásti mystéria,
+S: auge pópuli tui vota placátus,
+S: quia in nullo fidélium nisi ex tua inspiratióne provéniunt
+S: quarúmlibet increménta virtútum.
+S: Per Christum Dóminum nostrum.
+s: 请大家祈祷：全能永生的天主，你是世界唯一的希望；你通过先知们的宣讲，已经把今夜所庆祝的奥迹启示给我们；求你帮助我们，成为你忠诚的子民，因为只有依赖你的启发，我们才能修德行善。以上所求，是靠我们的主基督。
+P: Amen.
+p: 阿们。
+
+¶ vp-6 | Lectio VI: De fonte sapientiæ | 读经六（智慧之泉）
+[ vp-lectio-6 | Lectio sexta | 读经六 | 见当日读经（巴 3:9-15,32—4:4） ]
+[ vp-psalmus-6 | Psalmus responsorius | 答唱咏 | 咏 18 ]
+R: Post sextam lectionem (De fonte sapientiæ: Bar 3, 9-15.31 – 4, 4) et psalmum (18).
+r: （第六篇读经及答唱咏之后）
+S: Orémus.
+S: Deus, qui Ecclésiam tuam
+S: semper géntium vocatióne multíplicas,
+S: concéde propítius,
+S: ut, quos aqua baptísmatis ábluis,
+S: contínua protectióne tueáris.
+S: Per Christum Dóminum nostrum.
+s: 请大家祈祷：天主，你常召万民加入你的教会，以获得救恩。求你使所有领过洗的人，都能不断地获得你慈祥的照顾。以上所求，是靠我们的主基督。
+P: Amen.
+p: 阿们。
+
+¶ vp-7 | Lectio VII: De corde novo et spiritu novo | 读经七（新的心和新的精神）
+[ vp-lectio-7 | Lectio septima | 读经七 | 见当日读经（则 36:16-28） ]
+[ vp-psalmus-7 | Psalmus responsorius | 答唱咏 | 咏 41-42 ] 
+R: Post septimam lectionem (De corde novo et spiritu novo: Ez 36, 16-28) et psalmum (41-42).
+r: （第七篇读经及答唱咏之后）
+? vp-oratio-7-1 | Oratio (I) | 祷词（一）
+S: Orémus.
+S: Deus, incommutábilis virtus et lumen ætérnum,
+S: réspice propítius ad totíus Ecclésiæ sacraméntum,
+S: et opus salútis humánæ
+S: perpétuæ dispositiónis efféctu
+S: tranquíllius operáre;
+S: totúsque mundus experiátur et vídeat
+S: deiécta érigi, inveteráta renovári
+S: et per ipsum Christum redíre ómnia in íntegrum,
+S: a quo sumpsére princípium.
+S: Qui vivit et regnat in sǽcula sæculórum.
+s: 请大家祈祷：天主，你有无限的权能，你是永恒的真光。求你仁慈地垂视你的整个教会，将你的救恩有效地广施给全人类，使普世万民都能看到：跌倒的必将站起，古老的将要革新，破碎的必要藉着基督重归完整。他是万物的根源，永生永王。
+P: Amen.
+p: 阿们。
+? vp-oratio-7-2 | Vel (II) | 或（二）
+S: Orémus.
+S: Deus, qui nos ad celebrándum paschále sacraméntum
+S: utriúsque Testaménti páginis ínstruis,
+S: da nobis intellégere misericórdiam tuam,
+S: ut ex perceptióne præséntium múnerum
+S: firma sit exspectátio futurórum.
+S: Per Christum Dóminum nostrum.
+s: 请大家祈祷：天主，你以旧约和新约的训言，教导我们如何庆祝这逾越节的奥迹。求你帮助我们了解你对我们的慈爱，使我们现世接受你的恩惠，也加强我们对将来永福的希望。以上所求，是靠我们的主基督。
+P: Amen.
+p: 阿们。
+? vp-oratio-7-3 | Vel (本夜如有人领洗) | 或（本夜如有人领洗）
+r: 本夜如有人领洗，可念以下祷词：
+S: Orémus.
+S: Omnípotens sempitérne Deus,
+S: adésto magnæ pietátis tuæ sacraméntis,
+S: et ad recreándos novos pópulos,
+S: quos tibi fons baptísmatis párturit,
+S: spíritum adoptiónis emítte,
+S: ut, quod nostræ humilitátis gérendum est mystério,
+S: virtútis tuæ impleátur efféctu.
+S: Per Christum Dóminum nostrum.
+s: 请大家祈祷：全能永生的天主，求你亲临这显示伟大仁爱的圣事，并派遣施慰的圣神，使今夜即将领受洗礼的信友，成为你新选的子民，也使我们卑微的服务，藉着你的助佑，获得圆满的效果。以上所求，是靠我们的主基督。
+P: Amen.
+p: 阿们。
+?end
+r: 注：第三个祷词的拉丁原文取自 2002 年版“诸圣祷文”之后的祷词（Si adsunt baptizandi），与《感恩祭典》此处“如有人领洗”的祝文是同一篇。
+
+¶ vp-gloria | Glória in excélsis | 光荣颂与集祷经
+R: Post ultimam lectionem e Vetere Testamento cum suo psalmo responsorio et sua oratione, accenduntur cerei altaris, et sacerdos intonat hymnum Glória in excélsis Deo, quem omnes prosequuntur, dum pulsantur campanæ, iuxta locorum consuetudines. Tonus integer in Graduali romano invenitur.
+r: 读完最后一篇旧约读经，及答唱咏，并念完祷词后，点燃祭台上的蜡烛；主礼唱（或朗诵）“天主在天受光荣”，信友继续念下去，同时也依照当地习惯，摇铃或打钟。
+[ ordo-gloria | Hymnus Glória in excélsis | 光荣颂 | 同弥撒常规 ]
+R: Expleto hymno, sacerdos dicit collectam, more solito.
+r: 光荣颂唱完后，主礼依常规念“集祷经”：
+S: Orémus.
+S: Deus, qui hanc sacratíssimam noctem
+S: glória domínicæ resurrectiónis illústras,
+S: éxcita in Ecclésia tua adoptiónis spíritum,
+S: ut, córpore et mente renováti,
+S: puram tibi exhibeámus servitútem.
+S: Per Dóminum.
+s: 请大家祈祷：天主，你以复活之基督的光辉，照亮了这至圣之夜，求你在教会内激起义子的精神，使我们洗心革面，好能以纯洁的身心事奉你。以上所求，是靠你的子、我们的主天主、耶稣基督，他和你及圣神，永生永王。
+P: Amen.
+p: 阿们。
+
+¶ vp-epistola | Lectio de Apostolo | 宗徒书信
+R: Deinde lector profert lectionem de Apostolo.
+r: 然后读经员宣读宗徒书信。
+[ vp-epistola | Lectio de Apostolo | 书信 | 见当日读经（罗 6:3-11） ]
+R: Lecta Epistola, omnibus surgentibus, sacerdos ter sollemniter intonat, vocem gradatim elevando Allelúia, quod omnes repetunt. Si necesse est, psalmista Allelúia intonat. Deinde psalmista vel cantor profert psalmum 117, populo respondente Allelúia.
+r: 书信读完后，全体起立，主礼隆重地领唱“阿肋路亚”，全体重唱一次。然后唱经员领唱圣咏（咏 117），全体答唱“阿肋路亚”。必要时，“阿肋路亚”也可由唱经员代替司铎领唱。
+[ vp-alleluia | Allelúia | 阿肋路亚与咏 117 | 咏 117 ]
+R: Sacerdos, more solito, imponit incensum et diacono benedicit. Ad Evangelium non portantur luminaria, sed tantum incensum.
+r: 读福音时，不用蜡烛；但可上香。
+[ evangelium | Evangelium | 福音 | 见当日读经（甲年玛 28:1-10；乙年谷 16:1-8；丙年路 24:1-12） ]
+R: Post Evangelium homilia, etsi brevis, ne omittatur.
+r: 福音后，立刻讲道。然后进行圣洗礼仪。
+
+§ vp-baptismalis | Pars tertia: Liturgia baptismalis | 第三部分 圣洗礼仪
+R: Post homiliam proceditur ad liturgiam baptismalem. Sacerdos cum ministris vadit ad fontem baptismalem, si hic est in conspectu fidelium. Secus ponitur vas cum aqua in presbyterio.
+r: 如圣洗池位于众人可以看到的地方，主礼与辅礼者到圣洗池旁，否则将水缸置于祭台间。
+R: Vocantur, si adsunt, catechumeni, qui præsentantur a patrinis, vel, si sunt parvuli, portantur a parentibus et patrinis, in faciem ecclesiæ congregatæ.
+r: 若有成人领洗，则此时由代父或代母领导前来，如领洗者为婴儿，则由父母或代父母抱到众教友前面。
+R: Tunc, si processio ad baptisterium vel ad fontem habenda sit, ea statim ordinatur. Præcedit minister cum cereo paschali, eumque sequuntur baptizandi cum patrinis, deinde ministri, diaconus et sacerdos. Durante processione, canuntur litaniæ (n. 43). Expletis litaniis, sacerdos facit monitionem (n. 40).
+r: 走向圣洗池时，如有较长的游行式，则在游行时唱祷文：即将领洗者在游行前被请参加游行；游行由持复活蜡者领导前行，随后为即将领洗者及代父母，最后为主礼及辅礼者。以上劝语，常在降福付洗圣水前宣读。
+R: Si autem liturgia baptismalis in presbyterio peragitur, sacerdos statim monitionem introductoriam facit, his vel similibus verbis:
+r: 然后主礼教导群众，可用以下或类似的话说：
+R: Si adsunt baptizandi:
+r: 如有人领洗，说：
+S: Précibus nostris, caríssimi,
+S: fratrum nostrórum beátam spem unánimes adiuvémus,
+S: ut Pater omnípotens ad fontem regeneratiónis eúntes
+S: omni misericórdiæ suæ auxílio prosequátur.
+s: 亲爱的兄弟姊妹们，今天有（几位）朋友就要领受再生的洗礼；我们要以热诚的祈祷帮助他（们）祈求我们的天父爱护、保佑他（们）。
+R: Si benedicendus est fons, sed non adsunt baptizandi:
+r: 只降福圣洗池，而没有人领洗说：
+S: Dei Patris omnipoténtis grátiam, caríssimi,
+S: super hunc fontem súpplices invocémus,
+S: ut qui ex eo renascéntur
+S: adoptiónis fíliis in Christo aggregéntur.
+s: 亲爱的兄弟姊妹们，我们要祈求天主，降福这付洗用的水池，使所有即将从这圣洗池再生的人，都能在基督内，成为天主钟爱的子女。
+R: Et canuntur litaniæ a duobus cantoribus, omnibus stantibus (propter tempus paschale) et respondentibus. In litaniis addi possunt aliqua nomina Sanctorum, præsertim vero Titularis ecclesiæ vel Patronorum loci et eorum qui sunt baptizandi.
+r: 以下“诸圣祷文”，由两位唱经员领唱，全体答唱。唱时要站立，因为这是复活期。在祷文中可加入圣堂主保或地方主保圣人的名字，以及领洗者的主保圣人的名字。
+R: Si non adsunt baptizandi, neque benedicendus est fons, omissis litaniis, statim proceditur ad benedictionem aquæ (n. 54).
+r: 如无人领洗，也不降福圣洗池，则不念祷文，立刻进行降福圣水礼。
+
+¶ vp-litaniae | Litaniæ sanctorum | 诸圣祷文
+S: Kýrie, eléison.
+s: 上主，求你垂怜。
+P: Kýrie, eléison.
+p: 上主，求你垂怜。
+S: Christe, eléison.
+s: 基督，求你垂怜。
+P: Christe, eléison.
+p: 基督，求你垂怜。
+S: Kýrie, eléison.
+s: 上主，求你垂怜。
+P: Kýrie, eléison.
+p: 上主，求你垂怜。
+S: Sancta María, Mater Dei,
+S: Sancte Míchael,
+S: Sancti Angeli Dei,
+S: Sancte Ioánnes Baptísta,
+S: Sancte Ioseph,
+S: Sancti Petre et Paule,
+S: Sancte Andréa,
+S: Sancte Ioánnes,
+S: Sancta María Magdaléna,
+S: Sancte Stéphane,
+S: Sancte Ignáti Antiochéne,
+S: Sancte Laurénti,
+S: Sanctæ Perpétua et Felícitas,
+S: Sancta Agnes,
+S: Sancte Gregóri,
+S: Sancte Augustíne,
+S: Sancte Athanási,
+S: Sancte Basíli,
+S: Sancte Martíne,
+S: Sancte Benedícte,
+S: Sancti Francísce et Domínice,
+S: Sancte Francísce (Xavier),
+S: Sancte Ioánnes María (Vianney),
+S: Sancta Catharína (Senénsis),
+S: Sancta Terésia a Iesu,
+S: Omnes Sancti et Sanctæ Dei,
+s: 天主之母圣玛利亚，圣弥额尔，天主的圣天使，圣若瑟，圣若翰洗者，圣伯多禄和圣保禄，圣安德肋，圣若望，圣玛达肋纳，圣斯德望，圣老楞佐，圣依纳爵安提约基雅，圣依搦斯，圣伯尔伯都亚和圣斐理谦，圣额我略，圣奥斯定，圣亚大纳削，圣巴西略，圣玛尔定，圣本笃，圣方济各和圣多明我，圣沙勿略，圣维雅内，圣德肋撒，圣加大利纳瑟纳，天主的众圣人圣女，
+P: Ora pro nobis. (Oráte pro nobis.)
+p: 请为我们祈祷。
+N: 拉丁每位圣人名后全体答“Ora pro nobis”（复数圣人用“Oráte pro nobis”）；中文《感恩祭典》将全部圣人名连写，答“请为我们祈祷”，此处依其原样并成一格。
+S: Propítius esto,
+S: Ab omni malo,
+S: Ab omni peccáto,
+S: A morte perpétua,
+S: Per incarnatiónem tuam,
+S: Per mortem et resurrectiónem tuam,
+S: Per effusiónem Spíritus Sancti,
+s: 望主垂怜，
+s: 从一切邪恶中，从一切罪恶中，从永死中，
+s: 因主降生成人的奥迹，因主的圣死与复活，因圣神的降临，
+P: Líbera nos, Dómine.
+p: 求主拯救我们。
+S: Peccatóres,
+s: 我们罪人，
+P: Te rogámus, audi nos.
+p: 求主俯听我们。
+R: Si adsunt baptizandi
+r: （如有人领洗：）
+S: Ut hos eléctos per grátiam
+S: Baptísmi regeneráre dignéris,
+s: 求主藉洗礼赐给这几位特选者再生的恩宠。
+P: Te rogámus, audi nos.
+p: 求主俯听我们。
+R: Si non adsunt baptizandi
+r: （如无人领洗：）
+S: Ut hunc fontem,
+S: regenerándis tibi fíliis,
+S: grátia tua sanctificáre dignéris,
+s: 求主赐圣宠圣化这给你产生子女的圣洗池。
+P: Te rogámus, audi nos.
+p: 求主俯听我们。
+S: Iesu, Fili Dei vivi,
+s: 耶稣，生活天主之子，
+P: Te rogámus, audi nos.
+p: 求主俯听我们。
+S: Christe, audi nos.
+s: 基督，求你俯听我们。
+P: Christe, audi nos.
+p: 基督，求你俯听我们。
+S: Christe, exáudi nos.
+s: 基督，求你垂允我们。
+P: Christe, exáudi nos.
+p: 基督，求你垂允我们。
+R: Si adsunt baptizandi, sacerdos, extensis manibus, dicit hanc orationem:
+r: （如有人领洗，主礼伸手念祷词：见读经七后第三个祷词。）
+
+¶ vp-aqua | Benedictio aquæ baptismalis | 祝福水
+R: Deinde sacerdos benedicit aquam baptismalem dicens, extensis manibus, hanc orationem:
+r: 然后，主礼降福付洗用水，合掌念：
+S: Deus, qui invisíbili poténtia
+S: per sacramentórum signa mirábilem operáris efféctum,
+S: et creatúram aquæ multis modis præparásti,
+S: ut baptísmi grátiam demonstráret;
+s: 天主，你以无形的能力藉圣事的标记，产生惊人的功效，你曾以多种方式利用你所创造的水，显示洗礼带给人的恩宠。
+S: Deus, cuius Spíritus
+S: super aquas inter ipsa mundi primórdia ferebátur,
+S: ut iam tunc virtútem sanctificándi
+S: aquárum natúra concíperet;
+s: 天主，你的圣神在创世之初已运行在大水之上，使大水含有圣化的能力。
+S: Deus, qui regeneratiónis spéciem
+S: in ipsa dilúvii effusióne signásti,
+S: ut uníus eiusdémque eleménti mystério
+S: et finis esset vítiis et orígo virtútum;
+s: 天主，你曾使灭世的洪水，成为圣洗的预像：你用同样的水消灭人的罪恶，恢复人的圣洁。
+S: Deus, qui Abrahæ fílios
+S: per Mare Rubrum sicco vestígio transíre fecísti,
+S: ut plebs, a Pharaónis servitúte liberáta,
+S: pópulum baptizatórum præfiguráret;
+s: 天主，你藉红海的水，使以色列子民摆脱了法郎的奴役，安渡红海，而不湿双足，成为新选民受洗的预像。
+S: Deus, cuius Fílius, in aqua Iordánis a Ioánne baptizátus,
+S: Sancto Spíritu est inúnctus,
+S: et, in cruce pendens,
+S: una cum sánguine aquam de látere suo prodúxit,
+S: ac, post resurrectiónem suam, discípulis iussit:
+S: “ Ite, docéte omnes gentes, baptizántes eos
+S: in nómine Patris, et Fílii, et Spíritus Sancti ”:
+s: 天主，你的圣子在约旦河的水中，接受了若翰的洗礼，和圣神的傅油。当他悬在十字架上的时候，水和血从他的肋旁一起流出；他复活以后，又吩咐门徒们说：“你们要去训导万民，因父、及子、及圣神之名，给他们授洗。”
+S: réspice in fáciem Ecclésiæ tuæ,
+S: eíque dignáre fontem baptísmatis aperíre.
+S: Sumat hæc aqua Unigéniti tui grátiam de Spíritu Sancto,
+S: ut homo, ad imáginem tuam cónditus,
+S: sacraménto baptísmatis
+S: a cunctis squalóribus vetustátis ablútus,
+S: in novam infántiam
+S: ex aqua et Spíritu Sancto resúrgere meréatur.
+s: 天主，求你仁慈垂视你的教会，给她开启圣洗的水泉。但愿这水由圣神接受你圣子的恩宠，使按照你的肖像受造的人类，能由水及圣神，涤除罪污，获得新生。
+R: Et immittens, pro opportunitate, cereum paschalem in aquam semel vel ter, prosequitur:
+r: 主礼可将复活蜡放入水中（一次或三次），继续念：
+S: Descéndat, quǽsumus, Dómine,
+S: in hanc plenitúdinem fontis
+S: per Fílium tuum virtus Spíritus Sancti,
+s: 天主，愿圣神的大能，藉你的圣子，充满这个水泉。
+R: et tenens cereum in aqua prosequitur:
+r: 主礼手持放入水中的圣蜡，继续念：
+S: ut omnes, cum Christo consepúlti
+S: per baptísmum in mortem,
+S: ad vitam cum ipso resúrgant.
+S: Qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus,
+S: per ómnia sǽcula sæculórum.
+s: 使所有藉洗礼与基督同死同葬的人，也与他一起复活，获得新生。以上所求，是靠我们的主基督。
+P: Amen.
+p: 阿们。
+R: Deinde tollitur cereus de aqua, populo acclamante:
+r: 然后将圣蜡从水中取出，信友可作以下或类似的欢呼：
+O: Benedícite, fontes, Dómino,
+O: laudáte et superexaltáte eum in sǽcula.
+o: 水泉水源！请赞美上主，请歌颂他，直到永远。
+R: Aquæ baptismalis benedictione expleta et acclamatione populi prolata, sacerdos, stans, interrogat ad abrenuntiationem faciendam adultos atque parentes vel patrinos parvulorum, ut in respectivis Ordinibus Ritualis Romani determinatur. Si unctio cum oleo catechumenorum adultorum facta non sit antea, inter ritus immediate præparatorios, fit hoc momento. Deinde sacerdos singulos adultos de fide interrogat, atque, si de parvulis agitur, triplicem professionem fidei ab omnibus parentibus et patrinis simul requirit, ut in respectivis Ordinibus indicatur. Peractis interrogationibus, sacerdos baptizat electos adultos et parvulos. Post baptismum sacerdos infantes ungit chrismate. Omnibus vero, sive adultis sive parvulis, vestis candida traditur. Deinde sacerdos vel diaconus accipit cereum paschalem de manu ministri atque cerei neophytorum accenduntur. Pro infantibus ritus Effetha omittitur.
+r: 领洗者个别地宣誓弃绝魔鬼，信仰天主，接受洗礼；成人领洗者，接受洗礼后，如有主教或有权付坚振的司铎，可立刻领坚振圣事。（施行洗礼前可唱“洗礼前游行曲”）（洗礼的各项问答与礼节依《圣洗礼典》。）
+R: Postea, nisi ablutio baptismalis aliique ritus explanativi, in presbyterio locum habuerint, fit reditus in presbyterium, processione ordinata uti antea, neophytis vel patrinis seu parentibus cereum accensum gestantibus. Durante processione canitur canticum baptismale Vidi aquam vel alius cantus aptus. Si adulti sunt baptizati, Episcopus vel, eo absente, presbyter qui baptismum contulit statim sacramentum Confirmationis eis ministret in presbyterio, ut in Pontificali aut Rituali Romano indicatur.
+r: （洗礼后，回到祭台间，新领洗者手持点燃的蜡烛随行，可唱洗礼圣歌。若有成人领洗，主教或授洗的司铎随即在祭台间付坚振圣事。）
+
+¶ vp-aqua-benedicenda | Benedictio aquæ (si non adsunt baptizandi) | 降福圣水（无人领洗时）
+R: Si vero non adsunt baptizandi, neque fons baptismalis benedicendus est, sacerdos ad aquam benedicendam fideles introducit, dicens:
+r: 如果没有人领洗，也不须降福圣洗池，则用以下祷词降福圣水：
+S: Dóminum Deum nostrum, fratres caríssimi,
+S: supplíciter exorémus,
+S: ut hanc creatúram aquæ benedícere dignétur,
+S: super nos aspergéndam in nostri memóriam baptísmi.
+S: Ipse autem nos renováre dignétur,
+S: ut Spirítui, quem accépimus, fidéles maneámus.
+s: 亲爱的兄弟姊妹们，我们要恳求上主、我们的天主，降福他所创造的这些水，我们将用这水洒在我们身上，以纪念我们领洗的鸿恩。求天主帮助我们革新自己，使我们常能忠于我们所领受的圣神，成为天主的好儿女。
+R: Et post brevem pausam in silentio hanc orationem profert, extensis manibus:
+r: 默祷片刻，然后合掌继续念：
+S: Dómine Deus noster,
+S: pópulo tuo hac nocte sacratíssima vigilánti
+S: adésto propítius:
+S: et nobis, mirábile nostræ creatiónis opus,
+S: sed et redemptiónis nostræ mirabílius, memorántibus,
+S: hanc aquam benedícere tu dignáre.
+S: Ipsam enim tu fecísti,
+S: ut et arva fecunditáte donáret,
+S: et levámen corpóribus nostris munditiámque præbéret.
+S: Aquam étiam tuæ minístram misericórdiæ condidísti:
+S: nam per ipsam solvísti tui pópuli servitútem
+S: illiúsque sitim in desérto sedásti;
+S: per ipsam novum fœdus nuntiavérunt prophétæ,
+S: quod eras cum homínibus initúrus;
+S: per ipsam dénique, quam Christus in Iordáne sacrávit,
+S: corrúptam natúræ nostræ substántiam
+S: in regeneratiónis lavácro renovásti.
+S: Sit ígitur hæc aqua nobis suscépti baptísmatis memória,
+S: et cum frátribus nostris, qui sunt in Páschate baptizáti,
+S: gáudia nos tríbuas sociáre.
+S: Per Christum Dóminum nostrum.
+s: 上主，我们的天主，求你俯听你的子民在此守夜所作的祈祷：降临到我们中间，降福这些水，使我们因而追忆造化工程的美妙，尤其感念你救赎我们的奇恩。你创造了水，以灌溉田地，使五谷丰收，并作为人类解渴和洗净的日常用品。你又使水成为你广施慈恩的工具：因为你藉海水解脱了你子民的奴役，又用泉水解除了他们在旷野中的口渴；先知们早已预言，你要用水与人类订立新的盟约；基督曾在约旦河中以洗礼圣化了水，藉以刷新我们有罪的本性，使我们在洗礼中获得崭新的生命。愿这些水成为我们领洗的纪念，使我们与所有在逾越节领洗的兄弟姊妹，共享复活的喜乐。以上所求，是靠我们的主基督。
+P: Amen.
+p: 阿们。
+
+¶ vp-renovatio | Renovatio promissionum baptismalium | 重宣圣洗誓愿
+R: Ritu baptismi (et confirmationis) expleto, vel si hic non habuit locum, post benedictionem aquæ, omnes, stantes et candelas accensas in manibus gestantes, promissionem fidei baptismalis, una cum baptizandis, renovant, nisi iam locum habuerit. Sacerdos fideles alloquitur, his vel similibus verbis:
+r: 施行洗礼（及坚振）后，或（无洗礼时）降福水后，全体起立，手持点燃的蜡烛，重宣圣洗誓愿。主礼可用以下或类似的话向信友致词说：
+S: Per paschále mystérium, fratres caríssimi,
+S: in baptísmo consepúlti sumus cum Christo,
+S: ut cum eo in novitáte vitæ ambulémus.
+S: Quaprópter, quadragesimáli observatióne absolúta,
+S: sancti baptísmatis promissiónes renovémus,
+S: quibus olim Sátanæ et opéribus eius abrenuntiávimus,
+S: et Deo in sancta Ecclésia cathólica servíre promísimus.
+S: Quaprópter:
+s: 亲爱的兄弟姊妹们，我们藉逾越的奥迹，已在洗礼中与基督一起埋葬，好能与他一起复活，度一个新生活。因此，我们度过了四十天的斋期之后，要重发领洗时所发的誓愿：就是弃绝魔鬼，和它的行为，并要忠诚地事奉天主，服从教会。所以：
+? vp-abrenuntiatio-1 | Formula I | 第一式
+S: Abrenuntiátis Sátanæ?
+s: 主礼：你们弃绝魔鬼吗？
+O: Abrenúntio.
+o: 全体：弃绝。
+S: Et ómnibus opéribus eius?
+s: 主礼：你们弃绝魔鬼的一切行为吗？
+O: Abrenúntio.
+o: 全体：弃绝。
+S: Et ómnibus pompis eius?
+s: 主礼：你们弃绝魔鬼的一切诱惑吗？
+O: Abrenúntio.
+o: 全体：弃绝。
+? vp-abrenuntiatio-2 | Vel (formula II) | 另一式
+S: Abrenuntiátis peccáto, ut in libertáte filiórum Dei vivátis?
+s: 主礼：为了度天主子女自由的生活，你们弃绝罪恶吗？
+O: Abrenúntio.
+o: 全体：弃绝。
+S: Abrenuntiátis seductiónibus iniquitátis, ne peccátum vobis dominétur?
+S: Abrenuntiátis Sátanæ, qui est auctor et princeps peccáti?
+s:
+O: Abrenúntio.
+?end
+r: 注：中文《感恩祭典》的“另一式”只收了第一问（“为了度天主子女自由的生活，你们弃绝罪恶吗？”），拉丁另有后两问，没有对应的中文，本站不自译。
+R: Deinde sacerdos prosequitur:
+r: 然后司铎继续问：
+S: Créditis in Deum Patrem omnipoténtem, creatórem cæli et terræ?
+s: 主礼：你们信全能的天主圣父创造了天地吗？
+O: Credo.
+o: 全体：我们信。
+S: Créditis in Iesum Christum, Fílium eius únicum, Dóminum nostrum, natum ex María Vírgine, passum et sepúltum, qui a mórtuis resurréxit et sedet ad déxteram Patris?
+s: 主礼：你们信我们的主耶稣基督，天主的独生子，由童贞玛利亚诞生，受苦受难，死而复活，现今在天上享受光荣吗？
+O: Credo.
+o: 全体：我们信。
+S: Créditis in Spíritum Sanctum, sanctam Ecclésiam cathólicam, sanctórum communiónem, remissiónem peccatórum, carnis resurrectiónem et vitam ætérnam?
+s: 主礼：你们信圣神，圣而公教会，诸圣的相通，罪过的赦免，肉身的复活和永生吗？
+O: Credo.
+o: 全体：我们信。
+R: Et sacerdos concludit:
+r: 主礼结束说：
+S: Et Deus omnípotens, Pater Dómini nostri Iesu Christi,
+S: qui nos regenerávit ex aqua et Spíritu Sancto,
+S: quique nobis dedit remissiónem peccatórum,
+S: ipse nos custódiat grátia sua,
+S: in Christo Iesu Dómino nostro,
+S: in vitam ætérnam.
+s: 全能的天主、我们的主耶稣基督之父，以水和圣神使我们再生，并且赦免了我们的罪过。愿他以圣宠保佑我们，使我们永远作耶稣基督的忠实弟子。
+O: Amen.
+o: 阿们。
+R: Sacerdos aspergit populum aqua benedicta, omnibus cantantibus:
+r: 然后，主礼向信友洒圣水，全体唱：
+T: Ant. Vidi aquam egrediéntem de templo,
+T: a látere dextro, allelúia;
+T: et omnes, ad quos pervénit aqua ista, salvi facti sunt
+T: et dicent: Allelúia, allelúia.
+t: 对经：我看见水从圣殿右边流出来，阿肋路亚；所有被这水洗洁的人都已得救，他们齐声高唱：阿肋路亚，阿肋路亚。
+t:
+t:
+t:
+R: Cantari potest etiam alius cantus indolem baptismalem præ se ferens. Interim neophyti deducuntur ad locum suum inter fideles. Si benedictio aquæ baptismalis facta non est in baptisterio, diaconus et ministri reverenter portant vas aquæ ad fontem. Si benedictio fontis locum non habuit, aqua benedicta reponitur loco convenienti.
+r: 或唱其他适于洗礼的圣歌（可唱“洗礼欢呼曲”）。新领洗者回到座位。如付洗圣水是在祭台间祝圣，主礼此时则恭敬地将圣水送到圣洗池。如不曾降福圣洗池，则将圣水置于合适的地方。
+
+¶ vp-oratio-fidelium | Oratio universalis | 信友祷词
+R: Aspersione facta, sacerdos redit ad sedem, ubi, omisso symbolo, moderatur orationem universalem, quam neophyti primum participant.
+r: 洒圣水后，主礼回到座位，不念信经，立刻开始“信友祷词”。
+r: 注：拉丁 2002 年版只说“主礼主持信友祷词，新领洗者首次参与”，没有给出祷词文本；中文《感恩祭典》附有一套示范祷词，如下。
+r: 主祭：各位兄弟姊妹，我们的主耶稣基督已经从死人中复活了，在庆祝他凯旋的喜乐中，别忘记这是我们将来复活得常生的先声，现在我们向他祈祷。
+r: 领：请为我们的教会祈祷，求主赐她在人世间，成为光明的照世灯塔。
+r: 答：求主俯听我们。
+r: 领：请为我们的国家祈祷，求主恩赐国运昌隆，民生安乐。
+r: 领：请为我们的生计祈祷，求主恩赐风调雨顺，五谷丰登，经济繁荣。
+r: 领：请为我们的堂区祈祷，求主恩赐教友信德活泼，虔诚日增，相亲相爱，守望相助。
+r: 主祭：至圣圣父，求你垂视所有与你圣子同生同死的信徒，恩赐我们在世不断更新，日后同享光荣。以上所求是靠我们的主基督。答：阿们。
+
+§ vp-eucharistica | Pars quarta: Liturgia eucharistica | 第四部分 圣祭礼仪
+R: Sacerdos accedit ad altare et more solito incipit liturgiam eucharisticam. Præstat, ut panis et vinum afferantur a neophytis vel, si sint parvuli, ab eorum parentibus vel patrinis.
+r: 主礼到祭台前，依照常规开始圣祭礼仪（见弥撒常用经）。面饼和酒最好由新领洗者送到祭台上去。
+R: Super oblata: Súscipe, quǽsumus, Dómine, preces pópuli tui cum oblatiónibus hostiárum, ut, paschálibus initiáta mystériis, ad æternitátis nobis medélam, te operánte, profíciant. Per Christum.
+r: 献礼经：天主，求你收纳我们的祈祷和奉献，使这由逾越奥迹而开始的祭祀，靠你的助佑，成为我们永生的神药。
+R: Præfatio paschalis I: De mysterio paschali (in hac potíssimum nocte). In Prece eucharistica, memoria fit baptizatorum et patrinorum, iuxta formulas quæ in Missali et Rituali Romano pro singulis Precibus eucharisticis inveniuntur.
+r: 复活节颂谢词第一式“……今夜”。用感恩经第一式时，念专用“我们联合”及“上主，我们恳求你”。
+R: Ante Ecce Agnus Dei, sacerdos neophytos breviter monere potest de prima Communione recipienda et de pretio tanti mysterii, quod est initiationis culmen et totius vitæ christianæ centrum. Expedit ut neophyti sacram Communionem recipiant sub utraque specie, una cum patrinis, matrinis, parentibus et coniugibus catholicis, necnon catechistis laicis.
+r: （圣体前，主礼可简短提醒新领洗者将首次领圣体及其意义。新领洗者宜领圣体圣血，与代父母、父母、教友配偶及教理讲授员一起。）
+R: Ant. ad communionem (1 Cor 5, 7-8): Pascha nostrum immolátus est Christus; ítaque epulémur in ázymis sinceritátis et veritátis, allelúia. Opportune cantatur psalmus 117.
+r: 领主咏（格前 5:7-8）：我们的逾越节羔羊——基督，已为我们作了牺牲；因此我们该用纯洁和真诚的无酵面饼来庆祝佳节。阿肋路亚。（可适时唱咏 117。）
+R: Post communionem: Spíritum nobis, Dómine, tuæ caritátis infúnde, ut, quos sacraméntis paschálibus satiásti, tua fácias pietáte concórdes. Per Christum.
+r: 领圣体后经：天主，你以逾越节圣事滋养了我们，求你将圣爱之神，倾注在我们心中，使我们藉你的爱常能和平相处。
+R: Ad populum dimittendum, diaconus vel, eo absente, ipse sacerdos cantat vel dicit: Ite, missa est, allelúia, allelúia. Omnes respondent: Deo grátias, allelúia, allelúia.
+r: 礼成式：执事或主祭自己唱：“弥撒礼成，阿肋路亚，阿肋路亚。”众：“感谢天主，阿肋路亚，阿肋路亚。”
+N: 第四部分的常规经文（献礼经之后的奉献礼、颂谢词、感恩经、领圣体礼、礼成式）与普通弥撒相同，页面在此之后接排“弥撒常规”相应各节，并填入当日专有经文。

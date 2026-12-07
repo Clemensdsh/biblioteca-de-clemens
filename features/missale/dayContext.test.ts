@@ -28,6 +28,23 @@ describe('the day’s flags', () => {
     expect(flagsOn('2027-01-02', 'Die 2 ianuarii', 'weekday').nativitas).toBe(false)
   })
 
+  it('Gloria and Creed follow the day (IGMR 53, 68)', () => {
+    const g = (date: string, rank: string) => { const f = flagsOn(date, 'x', rank); return [f.gloria, f.credo] }
+    expect(g('2026-07-12', 'sunday')).toEqual([true, true]) // ordinary Sunday
+    expect(g('2026-12-06', 'sunday')).toEqual([false, true]) // Advent Sunday: no Gloria
+    expect(g('2026-03-08', 'sunday')).toEqual([false, true]) // Lent Sunday
+    expect(g('2026-03-29', 'sunday')).toEqual([false, true]) // Palm Sunday
+    expect(g('2026-03-03', 'weekday')).toEqual([false, false]) // Lent weekday
+    expect(g('2026-03-19', 'solemnity')).toEqual([true, true]) // St Joseph in Lent
+    expect(g('2026-08-06', 'feast')).toEqual([true, false]) // a feast: Gloria, no Creed
+    expect(g('2026-09-08', 'optional_memorial')).toEqual([false, false])
+    expect(g('2026-04-02', 'weekday')).toEqual([true, false]) // Holy Thursday: Gloria, no Creed
+    expect(g('2026-04-05', 'solemnity')).toEqual([true, true]) // Easter Sunday
+    expect(g('2026-04-07', 'solemnity')).toEqual([true, true]) // Easter octave (a solemnity)
+    expect(g('2026-04-21', 'weekday')).toEqual([false, false]) // Easter weekday after the octave
+    expect(g('2026-04-26', 'sunday')).toEqual([true, true]) // Easter-season Sunday
+  })
+
   it('Epiphany, Ascension and Pentecost', () => {
     expect(flagsOn('2027-01-06', 'IN EPIPHANIA DOMINI sollemnitas', 'solemnity').epiphania).toBe(true)
     expect(flagsOn('2026-05-14', 'IN ASCENSIONE DOMINI sollemnitas', 'solemnity').ascensio).toBe(true)

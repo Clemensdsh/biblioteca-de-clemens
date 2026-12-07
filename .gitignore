@@ -59,3 +59,6 @@ scripts/officium1962/codex/codex-out/
 
 # scraped wanyouzhenyuan raw pages (large, regenerable)
 scripts/liturgia-horarum/wanyou/out/raw/
+
+# 弥撒礼仪抓取/解析/OCR 产物（见 progress.md 2026-12-02）
+scripts/missale/out/

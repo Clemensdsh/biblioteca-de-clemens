@@ -1,0 +1,168 @@
+{
+ "about": "2002 年第三版拉丁 PDF 之后新增的纪念日拉丁文（官方页面）；pending 为尚未取得官方文本者，页面留空。",
+ "items": [
+  {
+   "md": "10-11",
+   "title_la": "S. Ioannis XXIII, papæ",
+   "rank": "optional_memorial",
+   "common": "pastorum: pro papa",
+   "collect": {
+    "la": "Omnípotens sempitérne Deus,\nqui per orbem terrárum in beáto Ioánne, papa,\nChristi boni pastóris vivum effulgére fecísti exémplum,\nconcéde nobis, quaésumus, ut, eius intercessióne,\nabundántiam christiánae caritátis laetánter effúndere valeámus.",
+    "concl": "Per Dóminum."
+   },
+   "source": {
+    "url": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20140912_testi-liturgici-gxxiii_lt.html",
+    "decree": "Pastor aeternus, 29 maii 2014",
+    "status": "official"
+   }
+  },
+  {
+   "md": "10-22",
+   "title_la": "S. Ioannis Pauli II, papæ",
+   "rank": "optional_memorial",
+   "common": "pastorum: pro papa",
+   "collect": {
+    "la": "Deus, dives in misericórdia,\nqui beátum Ioánnem Paulum, papam,\nunivérsae Ecclésiae tuae praeésse voluísti,\npraesta, quaésumus, ut, eius institútis edócti,\ncorda nostra salutíferae grátiae Christi,\nuníus redemptóris hóminis, fidénter aperiámus.",
+    "concl": "Qui tecum."
+   },
+   "source": {
+    "url": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20110402_colletta_lt.html",
+    "decree": "Decretum 2 aprilis 2011（beatificatio）；2014 inscriptio in Calendarium: Prot. N. 309/14",
+    "status": "official"
+   },
+   "note": "本页为 2011 年（宣福时）颁布，写 beátum；2014 年封圣后官方“denuo reproducuntur”版本页面未取到，是否改作 sanctum 待核。"
+  },
+  {
+   "md": "05-29",
+   "title_la": "S. Pauli VI, papæ",
+   "rank": "optional_memorial",
+   "common": "pastorum: pro papa",
+   "collect": {
+    "la": "Deus, qui Ecclésiam tuam regéndam\nbeáto Paulo papæ commisísti,\nstrénuo Fílii tui Evangélii apóstolo,\npræsta, quǽsumus, ut, ab eius institútis illumináti,\nad civílem amóris cultum in mundum dilatándum\ntibi collaboráre valeámus.",
+    "concl": "Per Dóminum."
+   },
+   "source": {
+    "url": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20190125_adnexusdecreto-celebrazione-paolovi_la.html",
+    "decree": "Prot. N. 29/19, 25 ianuarii 2019",
+    "status": "official"
+   }
+  },
+  {
+   "md": "10-05",
+   "title_la": "S. Faustinæ Kowalska, virginis",
+   "rank": "optional_memorial",
+   "common": "virginum: pro una virgine vel sanctarum: pro religiosis",
+   "collect": {
+    "la": "Deus, qui sanctæ Faustínæ munus tribuísti\nimménsas tuæ infinítæ misericórdiæ divítias diffundéndi,\nipsa intercedénte nobis concéde,\nut eius exémplo de tua bonitáte plene confídere\natque caritátis ópera generóse perfícere valeámus.",
+    "concl": "Per Dóminum."
+   },
+   "source": {
+    "url": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20200518_decreto-celebrazione-santafaustina-adnexus_la.html",
+    "decree": "Prot. N. 229/20, 18 maii 2020",
+    "status": "official"
+   }
+  },
+  {
+   "md": "12-10",
+   "title_la": "Beatæ Mariæ Virginis de Loreto",
+   "rank": "optional_memorial",
+   "common": "beatæ Mariæ Virginis",
+   "collect": {
+    "la": "Deus, qui promíssa Pátribus adímplens\nbeátam Vírginem Maríam elegísti,\nut Mater fíeret Salvatóris,\nconcéde nobis illíus exémpla sectári,\ncuius humílitas tibi plácuit,\net obœdiéntia nobis prófuit.",
+    "concl": "Per Dóminum."
+   },
+   "source": {
+    "url": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20191007_decreto-celebrazione-verginediloreto-adnexus_la.html",
+    "decree": "Prot. N. 404/19, 7 octobris 2019",
+    "status": "official"
+   }
+  },
+  {
+   "md": "10-09",
+   "title_la": "S. Ioannis Henrici Newman, presbyteri et Ecclesiæ doctoris",
+   "rank": "optional_memorial",
+   "common": "pastorum: pro uno pastore, vel doctorum Ecclesiæ",
+   "collect": {
+    "la": "Deus, qui sanctum Ioánnem Henrícum, presbýterum,\nlumen benígnum tuum sequéntem\npacem in Ecclésia tua inveníre contulísti,\nconcéde propítius ut, eius intercessióne et exémplo,\nex umbris et imagínibus\nin plenitúdinem veritátis tuæ perducámur.",
+    "concl": "Per Dominum."
+   },
+   "source": {
+    "url": "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2026/02/03/0095/00182.html",
+    "decree": "Decretum 9 novembris 2025（公布于 2026-02-03）",
+    "status": "official"
+   },
+   "note": "取自教廷新闻室公报所附拉丁附件；结语写作 Per Dominum（无重音）。"
+  },
+  {
+   "md": "09-05",
+   "title_la": "S. Teresiæ de Calcutta, virginis",
+   "rank": "optional_memorial",
+   "common": "virginum: pro una virgine, vel sanctorum: pro iis qui opera misericordiæ exercuerunt",
+   "collect": {
+    "la": "Deus, qui beátam Terésiam, vírginem, vocásti,\nut amóri Fílii tui in cruce sitiéntis\nexímia caritáte in paupérrimos respondéret,\nda nobis, quǽsumus, eius intercessióne,\nin afflíctis frátribus Christo ministráre.",
+    "concl": "Qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum."
+   },
+   "source": {
+    "url": "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2025/02/11/0125/00250.html",
+    "decree": "Prot. N. 703/24, 24 decembris 2024",
+    "status": "official"
+   }
+  }
+ ],
+ "pending": [
+  {
+   "md": "02-27",
+   "title_la": "S. Gregorii Narecensis, abbatis et Ecclesiæ doctoris",
+   "need": "官方附件 adnexus-decreto-dottori.pdf 是扫描件，待 Marker OCR（含约翰·阿维拉 05-10、希尔德加德 09-17）",
+   "url": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/adnexus-decreto-dottori.pdf"
+  },
+  {
+   "md": "05-10",
+   "title_la": "S. Ioannis de Avila, presbyteri et Ecclesiæ doctoris",
+   "need": "同上",
+   "url": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/adnexus-decreto-dottori.pdf"
+  },
+  {
+   "md": "09-17",
+   "title_la": "S. Hildegardis Bingensis, virginis et Ecclesiæ doctoris",
+   "need": "同上",
+   "url": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/adnexus-decreto-dottori.pdf"
+  },
+  {
+   "md": "07-29",
+   "title_la": "Ss. Marthæ, Mariæ et Lazari",
+   "need": "官方附件（Prot. N. 35/21）未取到；仅有博客转录（含错字，如 qáesumus），不使用",
+   "candidates": "textosparalaliturgia.blogspot.com/2021/03/missale-romanum-ss-marth-mari-et-lazari.html"
+  },
+  {
+   "md": "09-23",
+   "title_la": "S. Pii de Pietrelcina, presbyteri",
+   "need": "官方文本未取到；仅有博客转录",
+   "candidates": "textosparalaliturgia.blogspot.com/2015/06/missale-romanum-s-pii-de-pietrelcina.html"
+  },
+  {
+   "md": "09-12",
+   "title_la": "Ss. Nominis Beatæ Mariæ Virginis",
+   "need": "官方文本未取到；仅有博客转录",
+   "candidates": "textosparalaliturgia.blogspot.com/2014/09/missale-romanum-sanctissimi-nominis-mari.html"
+  },
+  {
+   "md": "12-09",
+   "title_la": "S. Ioannis Didaci Cuauhtlatoatzin",
+   "need": "官方文本未取到；仅有博客转录",
+   "candidates": "textosparalaliturgia.blogspot.com/2015/06/missale-romanum-s-ioannis-didaci.html"
+  },
+  {
+   "md": "12-12",
+   "title_la": "Beatæ Mariæ Virginis de Guadalupe",
+   "need": "官方文本未取到；仅有二手站点",
+   "candidates": "breviarium.info"
+  },
+  {
+   "md": "07-22",
+   "title_la": "S. Mariæ Magdalenæ（节日，新增专用颂谢词）",
+   "need": "官方拉丁决议 sanctae-m-magdalenae-decretum_la.pdf 是扫描件，待 Marker OCR",
+   "url": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/sanctae-m-magdalenae-decretum_la.pdf"
+  }
+ ]
+}
