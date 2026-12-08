@@ -47,6 +47,10 @@ export interface DayFlagOptions {
   deacon: boolean
   /** the chosen form of the penitential act (id) */
   paenitentia?: string
+  /** 当日有第二篇读经、继抒咏、礼成前的祝福祷词（页面依数据给出；没有则隐藏相应模块） */
+  lectio2?: boolean
+  sequentia?: boolean
+  superpop?: boolean
 }
 
 export function dayFlags(day: SeasonDay, cel: Celebration, options: DayFlagOptions): Record<string, boolean> {
@@ -80,6 +84,9 @@ export function dayFlags(day: SeasonDay, cel: Celebration, options: DayFlagOptio
     defuncti: cel.rank === 'commemoration_of_all_souls',
     deacon: options.deacon,
     paenitentia3: options.paenitentia === 'paenitentia-3',
+    lectio2: Boolean(options.lectio2),
+    sequentia: Boolean(options.sequentia),
+    superpop: Boolean(options.superpop),
   }
 }
 

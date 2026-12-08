@@ -33,12 +33,16 @@ export function massWithHours(sections: OrdoSection[], o: MassHoursOptions): Ord
     if (section.id === 'ritus-initiales') {
       const parts: OrdoPart[] = []
       if (o.opening === 'hymn') {
-        parts.push(part('hours-opening', 'Laudes matutinæ · Hymnus', '晨祷：引言与赞美诗', [slot('hours-opening', 'Hymnus', '赞美诗')]))
+        // 前面有序经或诵读日课时，开端词（“天主，求你快来救我”）已念过，只剩赞美诗
+        const hymnOnly = o.ol || o.inv
+        parts.push(hymnOnly
+          ? part('hours-opening', 'Laudes matutinæ · Hymnus', '晨祷：赞美诗', [slot('hours-opening', 'Hymnus', '赞美诗')])
+          : part('hours-opening', 'Laudes matutinæ · Versus introductorius et Hymnus', '晨祷：开端词与赞美诗', [slot('hours-opening', 'Hymnus', '赞美诗')]))
       }
       else {
         parts.push(...section.parts.filter(p => p.id === 'ritus-initiales'))
       }
-      parts.push(part('hours-psalmodia', 'Laudes matutinæ · Psalmodia', '晨祷：咏经', [slot('hours-psalmodia', 'Psalmodia', '圣咏吟唱')]))
+      parts.push(part('hours-psalmodia', 'Laudes matutinæ · Psalmodia', '晨祷：圣咏吟唱', [slot('hours-psalmodia', 'Psalmodia', '圣咏吟唱')]))
       // 悔罪礼省略；“求主垂怜”视情形，保留；光荣颂、集祷经照旧
       parts.push(...section.parts.filter(p => p.id !== 'ritus-initiales' && p.id !== 'actus-paenitentialis'))
       out.push({ ...section, parts })
@@ -55,9 +59,12 @@ export function massWithHours(sections: OrdoSection[], o: MassHoursOptions): Ord
       out.push({
         ...section,
         parts: section.parts.map((p) => {
-          const k = p.items.findIndex(i => i.type === 'slot' && i.id === 'post-communionem')
-          if (k < 0)
+          const slotAt = p.items.findIndex(i => i.type === 'slot' && i.id === 'post-communionem')
+          if (slotAt < 0)
             return p
+          // 撒加利亚赞歌放在“请大家祈祷”之前：赞歌念完，主祭才邀请大家祈祷，再念领圣体后经
+          const invite = p.items.findIndex(i => i.type === 'rubric' && i.la.join(' ').startsWith('Deinde, stans ad altare'))
+          const k = invite >= 0 && invite < slotAt ? invite : slotAt
           const items = [...p.items]
           items.splice(k, 0, slot('hours-benedictus', 'Canticum Zachariæ', '撒加利亚赞歌（Benedictus）'))
           return { ...p, items }

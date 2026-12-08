@@ -29,7 +29,7 @@ const manifest = ref<Manifest>()
 const day = ref<Day>()
 const eve = ref<Eve | null>(null)
 const date = ref('')
-/** 序经不单列时辰：并入后面的诵读日课或晨祷，由“含序经”勾选项控制（总则 35 号） */
+/** 序经不单列时辰：并入后面的诵读日课或晨祷，由“含序经”勾选项控制（总论 35 号） */
 const PAGE_HOURS = HOURS.filter(item => item.slug !== 'invitatorium')
 const hour = ref<HourSlug>('laudes')
 const inv = ref(false)
@@ -153,7 +153,7 @@ watch(chineseVersion, (value) => {
     loadChinese()
 })
 
-// ---- 与别的时辰、弥撒连接（总则 93–99；规则在 features/coniunctio）：诵读日课页可加晨祷、加晨祷和弥撒；晨祷页可加诵读、加弥撒、加诵读和弥撒 ----
+// ---- 与别的时辰、弥撒连接（总论 93–99；规则在 features/coniunctio）：诵读日课页可加晨祷、加晨祷和弥撒；晨祷页可加诵读、加弥撒、加诵读和弥撒 ----
 const plus = ref('')
 const comboOptions = computed(() => hour.value === 'officium-lectionis'
   ? [{ value: 'laudes', label: '加晨祷' }, { value: 'laudes+missa', label: '加晨祷和弥撒' }]
@@ -330,7 +330,7 @@ function selectCelebration(event: Event) {
           <input type="checkbox" :checked="plus === option.value" :disabled="Boolean(comboBlocked)" @change="setPlus(option.value, ($event.target as HTMLInputElement).checked)">
           <span>{{ option.label }}</span>
         </label>
-        <label class="lh-toggle" title="序经放在当天第一个祈祷之前（总则 35 号）；勾上后该祈祷的开端词省略">
+        <label class="lh-toggle" title="序经放在当天第一个祈祷之前（总论 35 号）；勾上后该祈祷的开端词省略">
           <input type="checkbox" :checked="inv" @change="setInv(($event.target as HTMLInputElement).checked)">
           <span>含序经</span>
         </label>
@@ -637,13 +637,16 @@ function selectCelebration(event: Event) {
 }
 
 .lh-hour-tabs {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 0.3rem;
   margin-block: 0.75rem;
 }
 
 .lh-hour-tabs button {
+  flex: 1 1 8rem;
+  max-width: 10.5rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -793,8 +796,9 @@ html.dark .lh-page {
     overflow-x: clip;
   }
 
-  .lh-hour-tabs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .lh-hour-tabs button {
+    flex-basis: calc(50% - 0.3rem);
+    max-width: none;
   }
 
   .lh-date-field {

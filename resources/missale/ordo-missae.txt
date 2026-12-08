@@ -175,6 +175,7 @@ p: 阿们。
 ¶ kyrie | Kyrie | 垂怜经
 %if !paenitentia3
 R: Sequuntur invocationes Kýrie, eléison, nisi iam præcesserint in aliqua formula actus pænitentialis.
+r: 忏悔礼后，开始“垂怜经”，除非“垂怜经”已包括在忏悔礼中。
 S: Kýrie, eléison.
 s: 上主，求你垂怜。
 P: Kýrie, eléison.
@@ -237,6 +238,7 @@ r: 本日不唱（念）“光荣颂”。
 
 ¶ collecta | Collecta | 集祷经
 R: Quo hymno expleto, sacerdos, manibus iunctis, dicit:
+r: 然后，主祭邀请会众祈祷。
 S: Orémus.
 s: （合掌）请大家祈祷。
 R: Et omnes una cum sacerdote per aliquod temporis spatium in silentio orant. Tunc sacerdos, manibus extensis, dicit orationem collectam, qua expleta, populus acclamat:
@@ -244,7 +246,6 @@ r: （默祷片刻）主祭伸手念“集祷经”（用长结语词）
 [ collecta | Collecta | 集祷经 | 见当日弥撒 ]
 P: Amen.
 p: 阿们。
-N: 《感恩祭典》在此列出集祷经的三种长结语（“以上所求是靠你的子、我们的主天主、耶稣基督……”等）；拉丁本把结语印在各篇集祷经之后，弥撒常规内不列。
 
 § liturgia-verbi | Liturgia verbi | 圣道礼仪
 R: Deinde lector ad ambonem pergit, et legit primam lectionem, quam omnes sedentes auscultant.
@@ -260,6 +261,7 @@ o: 感谢天主。
 R: Psalmista, seu cantor, psalmum cantat vel dicit, populo responsum proferente.
 r: “答唱咏”。唱经者领唱（或领念）圣咏，信友答唱（或念）。
 [ psalmus | Psalmus responsorius | 答唱咏 | 见当日读经 ]
+%if lectio2
 R: Postea, si habenda sit secunda lectio, lector eam ex ambone legit, ut supra.
 r: 若读第二篇读经，则在读经台，读经如前。
 [ lectio-2 | Lectio secunda | 第二篇读经 | 见当日读经 ]
@@ -270,7 +272,10 @@ l: 以上是天主的圣言。
 N: 按各地区习惯，也可念“上主的圣言。”（拉丁 Verbum Dómini 原意即“上主的圣言”）。
 O: Deo grátias.
 o: 感谢天主。
-[ sequentia | Sequentia | 继抒咏 | 仅复活节、五旬节、圣体圣血节等有继抒咏的日子显示 ]
+%endif
+%if sequentia
+[ sequentia | Sequentia | 继抒咏 | 继抒咏 ]
+%endif
 R: Sequitur Allelúia, vel alter cantus a rubricis statutus, prouti tempus liturgicum postulat.
 r: 接唱：“阿肋路亚”，或其他圣歌。
 [ alleluia | Allelúia vel versus ante Evangelium | 福音前欢呼 | 见当日读经 ]
@@ -453,8 +458,6 @@ o: 我信肉身的复活。
 O: vitam ætérnam. Amen.
 o: 我信永恒的生命。阿们。
 ?end
-%else
-r: 本日不念“信经”。
 %endif
 
 ¶ oratio-universalis | Oratio universalis | 信友祷词
@@ -1876,7 +1879,9 @@ p: 阿们。
 § ritus-conclusionis | Ritus conclusionis | 礼成式
 R: Sequuntur, si necessariæ sint, breves annuntiationes ad populum.
 r: 可向信友作简短报告。
-[ super-populum | Oratio super populum | 礼成前的祝福祷词 | 仅有此祷词的日子（四旬期平日等）显示 ]
+%if superpop
+[ super-populum | Oratio super populum | 礼成前的祝福祷词 | 礼成前的祝福祷词 ]
+%endif
 R: Deinde fit dimissio. Sacerdos, versus ad populum, extendens manus, dicit:
 r: 主祭面向信友，伸手祝福说：
 S: Dóminus vobíscum.
