@@ -1,0 +1,66 @@
+---
+title: "12.12 瓜达卢佩圣母 自由纪念 相关经文"
+date: 2026-12-12
+categories:
+  - "礼仪馆"
+  - "礼规与弥撒"
+tags:
+  - "译稿"
+---
+
+12月12日为瓜达卢佩圣母（Beata María Virgen de Guadalupe）自由纪念。兹将日课中该纪念日的专用经文（诵读二、对答咏、结束祷词）西班牙文与中文左右对照辑录如下。
+
+### 序言
+
+1531年12月，圣母在墨西哥城北郊的特佩亚克山上，先后向印第安人胡安·迭戈显现，并把一件印有她圣像的斗篷留给了他。这幅圣像至今供奉在墨西哥城的瓜达卢佩圣母大殿，是美洲最受敬礼的玛利亚圣像。圣母自称是“真天主的母亲”，也是所有呼求她之人的“仁慈的母亲”，并要求在这地方建一座圣堂。瓜达卢佩圣母被尊为墨西哥和整个美洲的主保。圣若望保禄二世于1999年定12月12日为整个美洲的庆日（Fiesta），并于2002年册封胡安·迭戈为圣人；在墨西哥，这一天作为大庆日举行；在西班牙等地的礼历中，则是自由纪念。
+
+### Segunda lectura (诵读二)
+
+| Español | 中文 |
+| --- | --- |
+| **¿No estoy aquí yo, tu Madre?**<br>De la narración conocida con el nombre «Nican Mopohua».<br>Siglo XVI, del archivo de la archidiócesis de la ciudad de México | **我不是在这里吗？我是你的母亲**<br>取自名为《尼堪·莫波瓦》（Nican Mopohua）的叙事。<br>十六世纪，出自墨西哥城总教区档案馆。 |
+| El año 1531, cuando habían pasado algunos días del mes de diciembre, un indio pobre y afable, cuyo nombre era Juan Diego, según se dice, de Cuauhtitlan, cuya atención espiritual correspondía a los religiosos que residían en Tlatilolco, acudía un sábado, muy de mañana, a Tlatilolco para participar en la liturgia. Cuando llegó al monte llamado Tepeyac, ya había amanecido. Oyó un canto que procedía de la cima del monte y que ya no volvió a escuchar, oyó que alguien lo llamaba desde lo alto del monte. Se le decía: «Amado, Juan Diego». Inmediatamente se atrevió a subir hasta el lugar desde donde había sido llamado. Cuando llegó a la cima del monte, vio a una señora de pie, que lo llamó para que se acercara. Cuando llegó ante ella, se admiró grandemente de su belleza. Su vestido brillaba como el sol. | 一五三一年十二月的某几天过后，有一位贫穷而和善的印第安人，名叫胡安·迭戈。据说他来自瓜乌蒂特兰，他的灵性照顾由居住在特拉特洛尔科的修士们负责。一个星期六，他清晨就动身前往特拉特洛尔科参加礼仪。当他走到名叫特佩亚克的山边时，天已经亮了。他听见山顶传来歌声，这歌声后来再没有听到；又听见有人在山上呼唤他，说：“亲爱的胡安·迭戈。”他立刻鼓起勇气，登上呼唤他的地方。到了山顶，他看见一位女士站在那里，招呼他走近。他来到她面前，对她的美丽惊叹不已：她的衣裳像太阳一样闪耀。 |
+| La Virgen le declaró en seguida su voluntad. Le dijo: «Amadísimo hijo, has de saber que yo soy santa María, la perfecta siempre Virgen, la Madre del Dios verdadero, el Autor de la vida, que ha creado y sostiene todas las cosas, el Señor de cielo y tierra. Anhelo y deseo ardientemente que en este lugar sea edificado un templo, donde yo lo mostraré, lo alabaré manifestándolo, derramaré mi amor y piedad, mi auxilio y protección, porque yo soy en verdad vuestra Madre clemente, la tuya, la de todos los que permanezcáis unidos en esta tierra y la de todos los que me amen, me busquen y me invoquen con devoción y confianza. Allí escucharé sus lágrimas y aflicciones, derramaré mi bien en sus angustias y les ofreceré remedio en toda tribulación. Para que se cumpla mi deseo, ve al palacio del obispo de la ciudad de México. Le dirás que yo te he enviado para hacerle saber cómo deseo que se me edifique aquí una casa, que se me erija en el valle un templo». | 童贞圣母随即向他说明她的心愿。她对他说：“最亲爱的孩子，你要知道，我是圣玛利亚，永远的完美童贞，真天主的母亲；祂是生命的缔造者，创造并维系万物，是天地的主宰。我热切渴望在这地方建造一座圣堂，我要在那里彰显祂，称颂祂，倾注我的慈爱与怜悯，我的助佑与保护，因为我确实是你们仁慈的母亲：是你的母亲，是所有同住在这片土地上的人的母亲，也是所有爱我、寻求我、怀着虔诚和信赖呼求我的人的母亲。我要在那里聆听他们的眼泪和痛苦，在他们的困苦中施予我的恩惠，在一切患难中给他们医治。为了使我的心愿实现，你到墨西哥城主教的府邸去，告诉他，是我派你去的，让他知道我多么希望在这里为我建造一座房子，在山谷中为我兴建一座圣堂。” |
+| Cuando llegó a la ciudad, se dirigió inmediatamente a la casa del obispo, cuyo nombre era Juan de Zumárraga, de la Orden de San Francisco. Cuando el prelado oyó a Juan Diego, no le creyó, respondiéndole: «Hijo, vuelve otro día y te escucharé. Yo pensaré qué conviene hacer a propósito de tu voluntad y deseo». | 胡安到了城里，立即前往主教的住所。主教名叫胡安·德·苏马拉加，属于方济各会。主教听了胡安·迭戈的话，并不相信，回答他说：“孩子，改天再来，我会听你说。我要想一想，对你的愿望和请求该怎么办。” |
+| Otro día vio que la Reina bajaba de la montaña desde donde lo contemplaba. Ella le salió al encuentro cerca de la montaña, lo detuvo y le dijo: «Escucha, amado hijo: No temas nada, no sufras, ni hagas nada por causa de la enfermedad de tu tío o de cualquier otra angustia. ¿No estoy aquí yo, tu Madre? ¿No has sido puesto bajo mi sombra y protección? ¿No soy yo tu fuente de vida y felicidad? ¿No permaneces en mi regazo y en mis brazos? ¿Tienes necesidad de cualquier otra cosa? No sufras, no te turbes. Sube, amado hijo, a la cima del monte y verás diversas flores en el lugar donde me viste y te hablé. Córtalas, reúnelas y baja a traerlas ante mí». | 另一天，他看见母后从山上下来，从山上注视着他。她在山边迎上前去，拦住他说：“孩子，亲爱的，你听着：什么也不要怕，不要忧愁，也不要为你叔父的病，或为任何别的苦恼而做什么。我不是在这里吗？我是你的母亲。你不是在我的荫庇和保护之下吗？我不是你生命与幸福的泉源吗？你不是安息在我的怀中、我的臂弯里吗？你还需要别的什么吗？不要忧愁，不要不安。亲爱的孩子，上到山顶去，在你见到我并和我说话的地方，你会看到各样的花。你把它们摘下来，聚在一起，再下来，带到我面前。” |
+| Bajó Juan y entregó a la Reina del cielo las flores que había reunido. Ella, al verlas, las tomó con sus venerables manos, las colocó en la capa de Juan y le dijo: «Amadísimo hijo, estas flores son el signo que debes llevar al obispo. Tú eres mi legado, y a tu fidelidad encomiendo este asunto. Te ordeno severamente que no abras tu manto a no ser en presencia del obispo y que le muestres lo que llevas. Le contarás que te ordené subir al monte y recoger allí las flores, así como lo que viste y contemplaste con admiración, para que crea y procure construir el templo que deseo». Cuando la Reina del Cielo le ordenó esto, aprisa tomó el camino para la ciudad de México. Iba alegre porque todo sucedía de modo favorable. | 胡安下山，把采来的花献给天上的母后。她一见这些花，就用她可敬的双手接过来，放进胡安的斗篷里，对他说：“最亲爱的孩子，这些花就是你要带给主教的凭证。你是我的使者，我把这件事托付给你的忠信。我严厉命令你：除非在主教面前，不可打开你的斗篷，并要把你带着的东西给他看。你要告诉他，我吩咐你上山去采花，也要告诉他你所见到的、所惊叹地瞻仰的一切，好使他相信，并努力建造我所希望的圣堂。”天上的母后这样吩咐了之后，他便匆匆上路，往墨西哥城去。他心中欢喜，因为一切都顺利进行。 |
+| Juan, tras entrar, se postró ante el obispo y le contó lo que había visto y el fin con el que había sido enviado. Le dijo: «Señor, he cumplido lo que me habías ordenado. He ido a decir a mi Señora, la Reina del Cielo, santa María, Madre de Dios, que tú pedías un signo para creerme y construir un templo donde la Virgen misma desea. Le dije que yo había prometido traerte una señal de su voluntad.<br>Ella escuchó tu petición: bondadosamente aceptó que tú pidieras una señal de su voluntad y hoy, muy de mañana, me ordenó que viniera hasta ti». | 胡安进去之后，在主教面前俯伏，向他讲述了他所见到的，以及自己受派遣的目的。他说：“主啊，我已经照你吩咐的做了。我去告诉我的主母，天上的母后，圣玛利亚，天主之母，说你要一个凭证才肯相信我，才肯建造圣母自己所希望的圣堂。我告诉她，我曾答应给你带来她心愿的一个记号。<br>她听了你的请求，慈祥地接受了你要求一个她心愿的记号，今天一大早，她就吩咐我到你这里来。” |
+| Acudió toda la ciudad: veían una venerable imagen, se admiraban al verla como obra divina y suplicaban. Aquel día, el tío de Juan Diego dijo cuál era la advocación de la Virgen y que sería llamada con el nombre de santa María siempre Virgen de Guadalupe. | 全城的人都赶来了：他们看见一幅可敬的圣像，见了它，都惊叹这是天主的作品，并向它祈求。就在那一天，胡安·迭戈的叔父说出了圣母的称号：她将被称为圣玛利亚、永远童贞的瓜达卢佩圣母。 |
+
+### Responsorio (对答咏) Ct 2, 14; Ap 12, 1 (歌2:14；默12:1)
+
+| Español | 中文 |
+| --- | --- |
+| Paloma mía, que anidas en los huecos de la peña, en las grietas del barranco, déjame ver tu figura.<br>\* Déjame escuchar tu voz, permíteme ver tu rostro, porque es muy dulce tu hablar y graciosa tu semblante. | 我的鸽子啊！你在岩石的穴中，在峭壁的隐处，让我看看你的面貌。<br>\* 让我听听你的声音，让我看见你的容颜，因为你的声音柔和，你的面貌秀美。 |
+| Y una gran señal apareció en el cielo: una Mujer, vestida del sol, y una corona de doce estrellas sobre su cabeza.<br>\* Déjame escuchar tu voz, permíteme ver tu rostro, porque es muy dulce tu hablar y graciosa tu semblante. | 天上出现了一个大异兆：有一个女人，身披太阳，头戴十二颗星的荣冠。<br>\* 让我听听你的声音，让我看见你的容颜，因为你的声音柔和，你的面貌秀美。 |
+
+或：
+
+| Español | 中文 |
+| --- | --- |
+| **EL MEJOR HOMENAJE A MARÍA: AMAR A DIOS Y AL PRÓJIMO**<br>Del Mensaje del papa Pablo sexto al pueblo mexicano<br>(L'Osservatore Romano, 18 de octubre de 1970) | **对玛利亚最好的敬意：爱天主，爱近人**<br>取自教宗保禄六世致墨西哥人民的讯息<br>（《罗马观察报》，1970年10月18日） |
+| Amadísimos hijos, deseamos unir nuestra voz a ese himno filial que el pueblo mexicano eleva hoy a la Madre de Dios. La devoción a la Virgen Santísima de Guadalupe debe ser para todos vosotros una constante y particular exigencia de auténtica renovación cristiana. La corona que ella espera de todos vosotros no es tanto una corona material, sino una preciosa corona espiritual, formada por un profundo amor a Cristo y por un sincero amor a todos los hombres: los dos mandamientos que resumen el mensaje evangélico. La misma Virgen Santísima, con su ejemplo, nos guía en estos dos caminos. | 最亲爱的孩子们，我们愿意与墨西哥人民今天向天主之母献上的那首孝爱的颂歌合在一起。对至圣的瓜达卢佩童贞的敬礼，应当成为你们人人持续的、特别的要求，要求自己作真正的基督徒的更新。她期待你们的冠冕，与其说是一顶物质的冠冕，不如说是一顶珍贵的神性的冠冕，是由对基督深厚的爱和对所有人诚挚的爱编成的：这就是概括福音讯息的那两条诫命。至圣的童贞本人，以她的榜样，在这两条道路上引导我们。 |
+| En primer lugar, nos pide que hagamos de Cristo el centro y la cumbre de toda nuestra vida cristiana. Ella misma se oculta, con suprema humildad, para que la figura de su Hijo aparezca a los hombres con todo su incomparable fulgor. Por eso, la misma devoción mariana alcanza su plenitud y su expresión más exacta cuando es un camino hacia el Señor y dirige todo el amor hacia él, como ella supo hacerlo, al entrelazar en un mismo impulso la ternura de madre y la piedad de creatura. | 首先，她要求我们把基督作为我们整个基督徒生活的中心和顶点。她本人以至高的谦卑隐藏起来，好使她圣子的形象带着他无与伦比的光辉显示给众人。所以，对玛利亚的敬礼本身，在它走向主、并把全部的爱都引向主的时候，达到最圆满、最确切的表达。这一点她深知，她把母亲的慈爱和受造物的虔敬交织在同一种推动之中。 |
+| Pero además, y precisamente porque amaba tan entrañablemente a Cristo, nuestra Madre cumplió cabalmente ese segundo mandamiento que debe ser la norma de todas las relaciones humanas: el amor al prójimo. ¡Qué bella y delicada intervención de María en las bodas de Caná cuando mueve a su Hijo a realizar el primer milagro de convertir el agua en vino, sólo para ayudar a aquellos jóvenes esposos! Es todo un signo del constante amor de la Virgen Santísima por la humanidad necesitada, y debe ser un ejemplo para todos los que quieren considerarse verdaderamente hijos suyos. | 此外，正因为她如此深深地爱着基督，我们的母亲也圆满地实践了第二条诫命，这条诫命应该规范人与人之间的一切关系：爱近人。看，在加纳婚宴上，玛利亚的干预是多么美丽而细腻，她促使她的圣子行了第一个奇迹，把水变成酒，只是为了帮助那对年轻的夫妇！这正是至圣的童贞对需要帮助的人类持久之爱的标记，也应当成为所有愿意真正做她的儿女的人的榜样。 |
+| Un cristiano no puede menos que demostrar su solidaridad para solucionar la situación de aquellos a quienes aún no ha llegado el pan de la cultura o la oportunidad de un trabajo honorable y justamente remunerado; no puede quedar insensible mientras las nuevas generaciones no encuentren el cauce para hacer realidad sus legítimas aspiraciones, y mientras una parte de la humanidad siga estando marginada a las ventajas de la civilización y del progreso. Por ese motivo, en esta fiesta tan señalada, os exhortamos de corazón a dar a vuestra vida cristiana un marcado sentido social —como pide el Concilio—, que os haga estar siempre en primera línea en todos los esfuerzos para el progreso y en todas las iniciativas para mejorar la situación de los que sufren necesidad. Ved en cada hombre un hermano, y en cada hermano a Cristo, de manera que el amor a Dios y el amor al prójimo se unan en un mismo amor, vivo y operante, que es lo único que puede redimir las miserias del mundo, renovándolo en su raíz más honda: el corazón del hombre. | 一个基督徒，不能不表示自己的团结，去解决那些尚未得到文化之粮、未获得体面而报酬公正的工作机会的人们的处境；当新的一代还找不到途径去实现他们的正当愿望，而一部分人类仍被排挤在文明与进步的好处之外时，他不能无动于衷。因此，在这个节日里，我们衷心劝告你们，使你们的基督徒生活带上鲜明的社会意义，就像大公会议所要求的那样：愿你们永远走在一切为进步所作的努力、一切改善困苦者处境的倡议的最前列。要在每一个人身上看见一位弟兄，在每一位弟兄身上看见基督，使对天主的爱和对近人的爱结合成同一种生动而有效的爱，这爱是唯一能够从最深的根源，也就是人的心，更新并救赎世界苦难的爱。 |
+| El que tiene mucho que sea consciente de su obligación de servir y de contribuir con generosidad para el bien de todos. El que tiene poco o no tiene nada que, mediante la ayuda de una sociedad justa, se esfuerce en superarse y en elevarse a sí mismo y aun en cooperar al progreso de los que sufren su misma situación. Y, todos, sentid el deber de uniros fraternalmente para ayudar a forjar este mundo nuevo que anhela la humanidad. | 富有的人，要意识到自己有服务并慷慨地为众人谋福利的义务。拥有很少或一无所有的人，要借着一个公正社会的帮助，努力超越并提升自己，甚至也为与他们处境相同的人的进步合作。所有人，都要感到有责任兄弟般地团结起来，帮助缔造人类所渴望的新世界。 |
+| Esto es lo que hoy os pide la Virgen de Guadalupe, esto es la fidelidad al Evangelio, de la que ella supo ser el ejemplo eminente. | 这就是今天瓜达卢佩圣母向你们所要求的，这就是对福音的忠信，而她在这方面留下了卓越的榜样。 |
+| Sobre vosotros, muy queridos hijos, imploramos confiado la maternal benevolencia de la Madre de Dios y Madre de la Iglesia, para que siga protegiendo a vuestra nación y la dirija e impulse cada vez más por los caminos del progreso, del amor fraternal y de la pacífica convivencia. | 最后，我亲爱的孩子们，我们满怀信赖，恳求天主之母和教会之母慈爱的眷顾，愿她继续保护你们的国家，并推动它沿着进步、兄弟之爱和和平共处的道路，越来越向前走。 |
+
+### Responsorio (对答咏) Mt 22, 37-38; 1 Jn 4, 20; cf. Mt 25, 40 (玛22:37-38；若一4:20；参玛25:40)
+
+| Español | 中文 |
+| --- | --- |
+| Amarás al Señor, tu Dios, con toda tu alma y con toda tu mente: éste es el principal y el primero de los mandamientos.<br>\* Pero si alguno dice: «Yo amo a Dios», y no ama a su hermano, está mintiendo. | 你应全心、全灵、全意，爱上主你的天主：这是最大也是第一条诫命。<br>\* 可是，如果有人说“我爱天主”，却不爱自己的弟兄，就是撒谎的。 |
+| Todo lo que hacéis a uno de estos mis humildes hermanos, a mí me lo hacéis.<br>\* Si alguno dice: «Yo amo a Dios», y no ama a su hermano, está mintiendo. | 凡你们对我这些最小兄弟中的一个所做的，就是对我做的。<br>\* 如果有人说“我爱天主”，却不爱自己的弟兄，就是撒谎的。 |
+
+### Oración conclusiva / Colecta (结束祷词 / 集祷经)
+
+| Español | 中文 |
+| --- | --- |
+| Oremos.<br><br>Oh, Dios, Padre de las misericordias, que pusiste a tu pueblo bajo el singular patrocinio de la santísima Madre de tu Hijo, concede a cuantos la invocan con el título de Guadalupe, que busquen con fe decidida el progreso de los pueblos por los caminos de la justicia y de la paz. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios por los siglos de los siglos.<br><br>Amén. | 请大家祈祷。<br><br>天主，仁慈之父，祢把祢的子民置于祢圣子之母的特殊护佑之下。求祢赐给所有以瓜达卢佩为名呼求她的人，怀着坚定的信德，沿着正义与和平的道路，寻求各民族的进步。以上所求，是靠我们的主耶稣基督，祢的圣子，祂和祢及圣神，是唯一天主，永生永王。<br><br>阿们。 |
+
+### 译文来源
+
+- 序言：为本站据历史概况自撰，并非官方序言，仅供阅读参考。
+- 诵读二、对答咏和结束祷词：从西班牙文自译，不是官方译本。
