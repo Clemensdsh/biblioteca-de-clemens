@@ -52,7 +52,13 @@ const prevHour = computed(() => PAGE_HOURS[hourIndex.value - 1])
 const nextHour = computed(() => PAGE_HOURS[hourIndex.value + 1])
 const atFirst = computed(() => !manifest.value || date.value <= manifest.value.from)
 const atLast = computed(() => !manifest.value || date.value >= manifest.value.to)
-const current = computed(() => day.value?.celebrations[celebration.value])
+// 晚祷、夜祷若属后一天的主日/节日（第一晚祷），不论用户在“当日可选庆典”里选了什么，一律取当日默认庆典的这两个时辰
+// （数据里默认庆典的晚祷已是后一天的经文；周六的自由纪念日等不可能比主日大，见 eve.ts）
+const defaultCelebration = computed(() => day.value?.celebrations[day.value.defaultCelebration])
+const eveHour = computed(() => ['mv', 'mk'].includes(PAGE_HOURS[hourIndex.value]?.code ?? ''))
+const firstVespers = computed(() => !!defaultCelebration.value && !!eve.value && eveHour.value
+  && hasFirstVespersOfNextDay(defaultCelebration.value.rank, defaultCelebration.value.title_la, eve.value, collectBlocks(defaultCelebration.value, ['mv'])))
+const current = computed(() => firstVespers.value ? defaultCelebration.value : day.value?.celebrations[celebration.value])
 const currentHour = computed(() => current.value?.hours.find(item => item.code === PAGE_HOURS[hourIndex.value].code))
 // a saint's biographical note is shown once, in the first hour of the celebration that has it
 const bioHours = computed(() => current.value && day.value ? bioHourCodes(current.value, day.value.blocks) : new Set<string>())
@@ -60,9 +66,6 @@ const bioHours = computed(() => current.value && day.value ? bioHourCodes(curren
 const RANK = /^(.*?),?\s+(sollemnitas|festum|memoria(?: ad libitum)?|pro commemoratione|Hebdomada \d+ Psalterii)$/
 // The Evening Prayer, and the Night Prayer after it, of a day before a Sunday or solemnity that has
 // First Vespers are that next day's: the title over them is the next day's (see eve.ts)
-const firstVespers = computed(() => !!current.value && !!eve.value
-  && ['mv', 'mk'].includes(currentHour.value?.code ?? '')
-  && hasFirstVespersOfNextDay(current.value.rank, current.value.title_la, eve.value, collectBlocks(current.value, ['mv'])))
 const shownTitle = computed(() => (firstVespers.value ? eve.value?.title_la : current.value?.title_la) || '')
 const shownDate = computed(() => (firstVespers.value ? eve.value?.date : day.value?.date))
 const eveLabel = computed(() => currentHour.value?.code === 'mk'
@@ -170,7 +173,10 @@ const combo = computed(() => {
 const comboNotes = computed(() => combinationNotes(combo.value, inv.value && comboOptions.value.length > 0))
 /** 序经只在诵读日课页、晨祷页提供；它的数据是当天庆典的 mi 时辰 */
 const invHour = computed(() => comboOptions.value.length && inv.value ? current.value?.hours.find(item => item.code === 'mi') : undefined)
+/** 用户手动勾选过，或网址明确写了 inv：之后切换时辰不再自动改它 */
+let invTouched = false
 function setInv(on: boolean) {
+  invTouched = true
   inv.value = on
   pushUrl()
 }
@@ -187,10 +193,14 @@ function fromUrl() {
   if (requested === 'invitatorium') {
     hour.value = 'laudes'
     inv.value = true
+    invTouched = true
   }
   else {
     hour.value = PAGE_HOURS.some(item => item.slug === requested) ? requested as HourSlug : defaultHourSlug()
-    inv.value = params.get('inv') === '1'
+    // 诵读日课页的“含序经”默认勾选（网址 inv=0 表示取消）；其他页默认不勾
+    const invParam = params.get('inv')
+    inv.value = invParam === null ? hour.value === 'officium-lectionis' : invParam === '1'
+    invTouched = invParam !== null
   }
   plus.value = params.get('plus') ?? ''
   const wanted = params.get('date')
@@ -258,8 +268,9 @@ function pushUrl() {
     params.set('c', String(celebration.value))
   if (plus.value && comboOptions.value.some(o => o.value === plus.value))
     params.set('plus', plus.value)
-  if (inv.value && comboOptions.value.length)
-    params.set('inv', '1')
+  // 只在与该页默认值（诵读日课勾、其余不勾）不同时才写进网址，否则刷新后会被当成手动设置
+  if (comboOptions.value.length && inv.value !== (hour.value === 'officium-lectionis'))
+    params.set('inv', inv.value ? '1' : '0')
   window.history.pushState({}, '', `${window.location.pathname}?${params}`)
 }
 
@@ -270,6 +281,9 @@ async function goDate(next: string) {
 
 function selectHour(slug: HourSlug) {
   hour.value = slug
+  // 没有手动改过“含序经”时，切到诵读日课默认勾上，切到别的时辰默认不勾
+  if (!invTouched)
+    inv.value = slug === 'officium-lectionis'
   if (!comboOptions.value.some(o => o.value === plus.value))
     plus.value = ''
   pushUrl()
@@ -388,7 +402,7 @@ function selectCelebration(event: Event) {
     <article v-if="day && current && currentHour && !loading" class="lh-office" :style="{ '--lh-font-scale': fontScale, '--lh-zh-font-scale': zhFontScale, '--lh-column-width': `${columnWidth}%` }">
       <header class="lh-office-header">
         <p class="lh-date">{{ day.date }}</p>
-        <label v-if="day.celebrations.length > 1" class="lh-celebration no-print">
+        <label v-if="day.celebrations.length > 1 && !firstVespers" class="lh-celebration no-print">
           <span>当日可选庆典</span>
           <select :value="celebration" lang="la" @change="selectCelebration">
             <option v-for="(item, index) in day.celebrations" :key="index" :value="index">{{ item.title_la }}{{ display !== 'latin' && chineseName(item.title_la) ? `  ·  ${chineseName(item.title_la)}` : '' }}</option>
