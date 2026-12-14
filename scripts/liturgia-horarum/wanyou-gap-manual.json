@@ -42,6 +42,16 @@
     "note": "中文本没有乙年的赞主曲对经，每年印的都是甲年那一条；照页面放上，不与拉丁乙年对经配对，页面标文本不对应"
   },
   {
+    "stype": "ves",
+    "date": "2026-12-13",
+    "format": "collect",
+    "section": 17,
+    "key": "ADV13NE_vMAGNIFIKATB",
+    "id": "ant-adv13ne-magB",
+    "kind": "o",
+    "note": "中文本没有乙年的谢主曲对经，每年印的都是甲年那一条；照页面放上，不与拉丁乙年对经配对，页面标文本不对应"
+  },
+  {
     "stype": "lod",
     "date": "2026-12-20",
     "format": "collect",

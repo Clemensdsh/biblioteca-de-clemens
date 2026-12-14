@@ -104,6 +104,10 @@ describe('Liturgia Horarum data', () => {
     const ben = wy[part('mrch', 'CANTICUM EVANGELICUM').block].find(r => r.key === 'ADV13NE_rBENEDIKTUSB')?.zh
     expect(ben?.[0]).toBe('o')
     expect(ben?.[1]).toContain('若翰在狱中')
+    // Vespers: the Magnificat antiphon of year B, likewise
+    const mag = wy[part('mv', 'CANTICUM EVANGELICUM').block].find(r => r.key === 'ADV13NE_vMAGNIFIKATB')?.zh
+    expect(mag?.[0]).toBe('o')
+    expect(mag?.[1]).toContain('你就是要来的那一位吗')
     const hk = await loader.chinese('2026-12-13', 'hkdlc')
     const hkBen = hk[part('mrch', 'CANTICUM EVANGELICUM').block].find(r => r.key === 'ADV13NE_rBENEDIKTUSB')?.zh
     expect(hkBen?.[0]).toBe('o')
