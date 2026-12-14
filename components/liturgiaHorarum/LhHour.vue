@@ -110,8 +110,27 @@ function htmlWithoutPater(html: string): string {
   return end < 0 ? html : html.slice(0, end + 6)
 }
 
+// A row whose own text in the chosen version does not correspond to the Latin, where the other version has a
+// translation of it (row.alt, data.ts): the translation is shown, with a button for this row alone to show
+// the version's own text instead. The version switch of the page and every other row are not touched.
+const showOwn = reactive(new Set<string>())
+const altKey = (block: string, n: number) => `${block}:${n}`
+const VERSION_NAMES: Record<string, string> = { hkdlc: '香港本', wanyou: '万有真原' }
+function toggleOwn(block: string, n: number) {
+  const key = altKey(block, n)
+  if (showOwn.has(key))
+    showOwn.delete(key)
+  else
+    showOwn.add(key)
+}
+function altLabel(row: ZhRow, block: string, n: number) {
+  const other = VERSION_NAMES[row.alt![2]!] ?? row.alt![2]
+  const mine = row.alt![2] === 'hkdlc' ? VERSION_NAMES.wanyou : VERSION_NAMES.hkdlc
+  return showOwn.has(altKey(block, n)) ? `改看${other}的对应译文` : `改看${mine}自己的文本（文本不对应）`
+}
+
 function texts(block: string) {
-  const rows = props.zhBlocks[block] || []
+  const rows = (props.zhBlocks[block] || []).map((row, n) => row.alt && !showOwn.has(altKey(block, n)) ? { ...row, zh: row.alt } : row)
   return props.noPater ? rowsWithoutPater(rows) : rows
 }
 
@@ -253,6 +272,7 @@ function noteBefore(block: string, n: number) {
                 <p v-for="(text, k) in rubricOf(row)?.before" :key="`rb${k}`" class="lh-zh-rubric">{{ text }}</p>
                 <p v-for="(line, lineNo) in formatZh(row.key ?? '', zhBody(row), row.la)" :key="lineNo" :class="line.cls === 'label' ? 'lh-zh-body' : `lh-zh-${line.cls}`"><template v-if="line.cls === 'label'"><span class="lh-zh-label">{{ line.text }}</span><span>{{ line.content }}</span></template><template v-else>{{ line.text }}</template></p>
                 <p v-for="(text, k) in rubricOf(row)?.after" :key="`ra${k}`" class="lh-zh-rubric">{{ text }}</p>
+                <button v-if="row.alt" type="button" class="lh-alt no-print" @click="toggleOwn(blockId(part), n)">{{ altLabel(row, blockId(part), n) }}</button>
               </div>
             </div>
           </div>
@@ -372,6 +392,19 @@ function noteBefore(block: string, n: number) {
   color: var(--va-c-text-light);
   font-family: var(--va-font-sans, system-ui, sans-serif);
   font-size: 0.78em;
+}
+
+.lh-alt {
+  margin: 0.2rem 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--va-c-text-light);
+  font-family: var(--va-font-sans, system-ui, sans-serif);
+  font-size: 0.78em;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
 }
 
 .lh-zh-missing {

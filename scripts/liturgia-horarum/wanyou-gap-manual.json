@@ -33,6 +33,16 @@
   },
   {
     "stype": "lod",
+    "date": "2026-12-13",
+    "format": "collect",
+    "section": 30,
+    "key": "ADV13NE_rBENEDIKTUSB",
+    "id": "ant-adv13ne-benB",
+    "kind": "o",
+    "note": "中文本没有乙年的赞主曲对经，每年印的都是甲年那一条；照页面放上，不与拉丁乙年对经配对，页面标文本不对应"
+  },
+  {
+    "stype": "lod",
     "date": "2026-12-20",
     "format": "collect",
     "section": 30,

@@ -60,7 +60,12 @@ export interface Day {
 }
 
 /** manual: a hand-made verse pairing for this exact text (zh/align-<version>.json), if any */
-export type ZhRow = { la: string, key: string | null, zh: ZhText | null, manual?: ManualGroup[] }
+/**
+ * alt: where this version has its own text for the row that does not correspond to the Latin ('o' or 's')
+ * and the other version has a translation of it ('t'), that translation, marked as taken from the other
+ * version. The page shows it by default and offers a button for the row to show the version's own text.
+ */
+export type ZhRow = { la: string, key: string | null, zh: ZhText | null, manual?: ManualGroup[], alt?: ZhText }
 export type ZhBlocks = Record<string, ZhRow[]>
 type LatinRows = Record<string, Array<[string, string | null]>>
 type ChineseRows = Record<string, Array<ZhText | null>>
@@ -161,8 +166,31 @@ export class LiturgiaHorarumLoader {
     }
   }
 
-  /** Chinese text for the same title and common files used by a day. */
+  /**
+   * Chinese text for the same title and common files used by a day. Where the version's own text of a row
+   * does not correspond to the Latin and the other version has a translation, the row also carries it (alt);
+   * the other version's files are fetched only then.
+   */
   async chinese(date: string, version: ZhVersion): Promise<ZhBlocks> {
+    const blocks = await this.chineseOf(date, version)
+    const own = (zh: ZhText | null) => !!zh && (zh[0] === 'o' || zh[0] === 's') && !zh[2]
+    if (!Object.values(blocks).some(rows => rows.some(row => own(row.zh) && !(row.key && PSALM_KEY.test(row.key)))))
+      return blocks
+    const other: ZhVersion = version === 'wanyou' ? 'hkdlc' : 'wanyou'
+    const theirs = await this.chineseOf(date, other).catch(() => null)
+    if (!theirs)
+      return blocks
+    for (const [id, rows] of Object.entries(blocks)) {
+      rows.forEach((row, i) => {
+        const them = theirs[id]?.[i]?.zh
+        if (own(row.zh) && !(row.key && PSALM_KEY.test(row.key)) && them?.[0] === 't' && them[2] !== version)
+          row.alt = [them[0], them[1], them[2] ?? other]
+      })
+    }
+    return blocks
+  }
+
+  private async chineseOf(date: string, version: ZhVersion): Promise<ZhBlocks> {
     const year = await this.json<Record<string, YearEntry>>(`years/${date.slice(0, 4)}.json`)
     const entry = year[date]
     if (!entry)
@@ -290,7 +318,7 @@ function bioZh(la: string, bios: Record<string, { hant: string, hans: string }>,
 }
 
 /** A text transcribed from the scanned book (zh/ocr-commons.json, by hash of its Latin row) */
-export interface OcrText { hant: string, hans: string, src: string }
+export interface OcrText { hant: string, hans: string, src: string, kind?: 'o' }
 
 /** Chinese from the scan for a row of Latin the sources have no text for: 香港本 as printed, else simplified with its source. */
 export function ocrZh(la: string, ocr: Record<string, OcrText>, version: ZhVersion): ZhText | null {
@@ -306,7 +334,8 @@ export function wanyouGapZh(la: string, gap: Record<string, OcrText>, version: Z
   const found = gap[rowHash('wy', la, '')]
   if (!found)
     return null
-  return version === 'wanyou' ? ['t', found.hans] : ['t', found.hant, 'wanyou']
+  const kind = found.kind ?? 't'
+  return version === 'wanyou' ? [kind, found.hans] : [kind, found.hant, 'wanyou']
 }
 
 /** A Chinese-row whose Latin is (part of) the note: the note itself or the empty div after it. */

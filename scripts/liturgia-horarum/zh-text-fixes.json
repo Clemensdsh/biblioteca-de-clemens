@@ -1,0 +1,11 @@
+{
+  "_comment": "已核实的中文文字错误（OCR/录入）：对 public/data/liturgia-horarum/zh/<version>/**/*.json 做整串替换；由 apply-zh-text-fixes.mjs 应用（幂等）。重新生成 zh 数据后应再运行一次。",
+  "fixes": [
+    {
+      "version": "wanyou",
+      "find": "又打的女子",
+      "replace": "犹大的女子",
+      "note": "诗篇 47 (48):12“熙雍山因你的公正而喜悦，犹大的女子也因此而踊跃。”万有真原版把“犹大”误成“又打”；香港本为“猶大的女子”，正确。2026-12-03"
+    }
+  ]
+}

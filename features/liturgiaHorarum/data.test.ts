@@ -91,6 +91,73 @@ describe('Liturgia Horarum data', () => {
     expect(hk[first.block].find(r => r.key === 'SCAP_OCR_cCIT1')?.zh?.[2]).toBe('wanyou')
   })
 
+  it('2026-12-13: readings are 万有真原’s own; the year-B Benedictus antiphon is shown as not corresponding', async () => {
+    const loader = new LiturgiaHorarumLoader(localFetch)
+    const day = await loader.day('2026-12-13')
+    const cel = day.celebrations[day.defaultCelebration]
+    const part = (hour: string, title: string) =>
+      cel.hours.find(h => h.code === hour)!.versions[0].parts.find(p => 'block' in p && p.title === title) as { block: string }
+    const wy = await loader.chinese('2026-12-13', 'wanyou')
+    const first = wy[part('mpc', 'LECTIO PRIOR').block].find(r => r.key === 'ADV13NEc_CIT1')?.zh
+    expect(first?.[1]).toContain('依撒意亚先知书29:12-24')
+    expect(first?.[2]).toBeUndefined()
+    const ben = wy[part('mrch', 'CANTICUM EVANGELICUM').block].find(r => r.key === 'ADV13NE_rBENEDIKTUSB')?.zh
+    expect(ben?.[0]).toBe('o')
+    expect(ben?.[1]).toContain('若翰在狱中')
+    const hk = await loader.chinese('2026-12-13', 'hkdlc')
+    const hkBen = hk[part('mrch', 'CANTICUM EVANGELICUM').block].find(r => r.key === 'ADV13NE_rBENEDIKTUSB')?.zh
+    expect(hkBen?.[0]).toBe('o')
+    expect(hkBen?.[2]).toBe('wanyou')
+  })
+
+  it.each(['2023-12-17', '2028-12-17', '2034-12-17'])('%s: Sunday III of Advent on 17 December takes the short readings and intercessions of 17 December (LH I p. 220)', async (date) => {
+    const loader = new LiturgiaHorarumLoader(localFetch)
+    const day = await loader.day(date)
+    const cel = day.celebrations[day.defaultCelebration]
+    const block = (hour: string, title: string) =>
+      (cel.hours.find(h => h.code === hour)!.versions[0].parts.find(p => 'block' in p && p.title === title) as { block: string }).block
+    expect(day.blocks[block('mrch', 'LECTIO BREVIS')]).toContain('Is 11, 1-3a')
+    expect(day.blocks[block('mrch', 'PRECES')]).toContain('Custódi plebem tuam')
+    expect(day.blocks[block('mv', 'LECTIO BREVIS')]).toContain('1 Th 5, 23-24')
+    expect(day.blocks[block('mpred', 'LECTIO BREVIS')]).toContain('Is 4, 2')
+    const wy = await loader.chinese(date, 'wanyou')
+    expect(wy[block('mrch', 'LECTIO BREVIS')].some(r => r.zh?.[1].includes('依11:1'))).toBe(true)
+    expect(wy[block('mrch', 'PRECES')].some(r => r.zh?.[1].includes('天主父从永远就已决定拯救自己的子民'))).toBe(true)
+  })
+
+  it('shows 万有真原’s own text, marked as not corresponding, where the Latin has a unit it does not translate', async () => {
+    // Lent I, year A: the Latin has its own Benedictus antiphon, the Chinese book prints one for every year
+    const loader = new LiturgiaHorarumLoader(localFetch)
+    const day = await loader.day('2023-02-26')
+    const cel = day.celebrations[day.defaultCelebration]
+    const lauds = cel.hours.find(h => h.code === 'mrch')!.versions[0].parts.find(p => 'block' in p && p.title === 'CANTICUM EVANGELICUM') as { block: string }
+    const row = (await loader.chinese('2023-02-26', 'wanyou'))[lauds.block].find(r => r.key === 'POST1_rBENEDIKTUS1NEA')
+    expect(row?.zh?.[0]).toBe('o')
+    expect(row?.zh?.[1]).toContain('耶稣被圣神领往旷野')
+    expect(row?.zh?.[2]).toBeUndefined()
+  })
+
+  it('offers the other version’s translation (alt) where the version’s own text does not correspond', async () => {
+    const loader = new LiturgiaHorarumLoader(localFetch)
+    const found: Array<{ date: string, key: string | null, own: string, alt: string }> = []
+    for (const date of ['2022-02-28', '2023-01-14', '2023-04-30', '2025-12-17']) {
+      const rows = Object.values(await loader.chinese(date, 'wanyou')).flat()
+      for (const row of rows) {
+        if (row.alt)
+          found.push({ date, key: row.key, own: row.zh![0], alt: `${row.alt[0]}:${row.alt[2]}` })
+      }
+    }
+    expect(found.length).toBeGreaterThan(0)
+    for (const row of found) {
+      expect(['o', 's']).toContain(row.own)
+      expect(row.alt).toBe('t:hkdlc')
+    }
+    // the other way round: a row has alt only where the version's own text is not a translation
+    const hk = Object.values(await loader.chinese('2025-12-17', 'hkdlc')).flat()
+    for (const row of hk.filter(r => r.alt))
+      expect(['o', 's']).toContain(row.zh![0])
+  })
+
   it('reports a date outside the data', async () => {
     await expect(new LiturgiaHorarumLoader(localFetch).day(addDays(manifest.to, 1))).rejects.toThrow()
   })

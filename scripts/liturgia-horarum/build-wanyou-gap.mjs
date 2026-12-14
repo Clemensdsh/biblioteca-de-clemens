@@ -162,8 +162,9 @@ function byDate(row, kind, isResp) {
 
 const result = {}
 const report = { paired: [], unpaired: [] }
-const put = (row, text, src, label) => {
-  result[rowHash('wy', row.la, '')] = { hans: text, hant: toHant(text), src }
+const put = (row, text, src, label, kind) => {
+  // kind 'o': a text the Chinese books print in this place that is not the Latin row's (the page marks it 文本不对应)
+  result[rowHash('wy', row.la, '')] = { hans: text, hant: toHant(text), src, ...(kind ? { kind } : {}) }
   report.paired.push(`${label} ${row.key}`)
 }
 
@@ -264,7 +265,7 @@ if (existsSync(manualPath)) {
       const lines = section.lines.map((l, i) => (i === 0 ? l.replace(/^：/, '') : l))
       const text = (entry.format === 'collect' ? lines : [section.ref, section.heading, ...lines]).filter(Boolean).join('\n')
       for (const target of targets)
-        put(target, text, `万有真原 ${entry.date} ${section.label}`, `manual ${entry.id}`)
+        put(target, text, `万有真原 ${entry.date} ${section.label}`, `manual ${entry.id}`, entry.kind)
     }
     catch (error) {
       report.unpaired.push(`manual ${entry.id}: ${error.message}`)
