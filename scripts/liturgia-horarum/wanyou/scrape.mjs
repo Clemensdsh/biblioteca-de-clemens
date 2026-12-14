@@ -42,6 +42,7 @@ let main=[...new Set(input.mainDates)], shift=[...new Set(input.shiftCheckDates)
 let jobs=[...main.flatMap(d=>['let','lod','ves'].map(s=>[d,s])),...shift.flatMap(d=>['let','lod','ves'].map(s=>[d,s]))];
 if(process.argv.includes('--extra')) { let kinds=new Set(['PSALMODIA','LECTIO','HYMNUS','RESPONSORIUM BREVE']); let dates=[...new Set(input.celebrations.filter(c=>c.kinds.some(k=>kinds.has(k))).map(c=>c.date))]; jobs=dates.flatMap(d=>['med','comp'].map(s=>[d,s])); }
 if(process.argv.includes('--reparse')) jobs=(await readdir(path('raw/'))).filter(n=>/^\d{4}-\d\d-\d\d-[a-z]+\.html$/.test(n)).map(n=>[n.slice(0,10),n.slice(11,-5)]);
+{ let a=process.argv.find(x=>x.startsWith('--jobs=')); if(a) jobs=JSON.parse(await readFile(a.slice(7),'utf8')); }  // --jobs=file.json: [["2027-06-26","ves"],...]
 if(process.argv.includes('--offline')) jobs=[['2026-07-03','let'],['2026-07-25','let'],['2026-07-25','lod'],['2026-07-25','ves'],['2026-07-25','med'],['2026-07-25','comp']];
 for(const [date,stype] of jobs){let key=`${date}-${stype}`,raw=path(`raw/${key}.html`),txt=path(`text/${key}.json`),url=`https://www.wanyouzhenyuan.cn/index.php?m=daily&stype=${stype}&date=${date}`,status=200,error=null,blocked=false;
  let html;if(await exists(raw)) html=await readFile(raw,'utf8');else {let r=await request(url);status=r.status;error=r.error||(!r.status||r.status<200||r.status>=300?`HTTP ${r.status}`:null);blocked=r.blocked;if(!error&&!blocked){html=r.body;await writeFile(raw,html)}}

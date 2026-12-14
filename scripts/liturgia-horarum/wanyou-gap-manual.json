@@ -82,5 +82,260 @@
     "section": 9,
     "key": "08DEC_3ANTx",
     "id": "ant-08dec-3"
+  },
+  {
+    "stype": "ves",
+    "date": "2021-06-26",
+    "format": "collect",
+    "section": 17,
+    "key": "_13NE_1MAGNIFIKATB",
+    "id": "ant-13ne-1magnifikatb",
+    "kind": "o",
+    "note": "中文本此处印的是另一条对经（每年一条），照万有真原该日页面放上，不与拉丁对经配对，页面标文本不对应"
+  },
+  {
+    "stype": "ves",
+    "date": "2022-01-03",
+    "format": "collect",
+    "section": 35,
+    "key": "VIAN1_vMAGNIFIKAT3",
+    "id": "ant-vian1-vmagnifikat3",
+    "kind": "o",
+    "note": "中文本此处印的是另一条对经（每年一条），照万有真原该日页面放上，不与拉丁对经配对，页面标文本不对应"
+  },
+  {
+    "stype": "ves",
+    "date": "2028-06-17",
+    "format": "collect",
+    "section": 41,
+    "key": "_11NE_1MAGNIFIKATC",
+    "id": "ant-11ne-1magnifikatc",
+    "kind": "o",
+    "note": "中文本此处印的是另一条对经（每年一条），照万有真原该日页面放上，不与拉丁对经配对，页面标文本不对应"
+  },
+  {
+    "stype": "ves",
+    "date": "2029-06-02",
+    "format": "collect",
+    "section": 41,
+    "key": "_9NE_1MAGNIFIKATA",
+    "id": "ant-9ne-1magnifikata",
+    "note": "万有真原该日页面同一日课同一位置的对经，与拉丁对应（译文）"
+  },
+  {
+    "stype": "ves",
+    "date": "2033-02-19",
+    "format": "collect",
+    "section": 17,
+    "key": "_7NE_1MAGNIFIKATB",
+    "id": "ant-7ne-1magnifikatb",
+    "kind": "o",
+    "note": "中文本此处印的是另一条对经（每年一条），照万有真原该日页面放上，不与拉丁对经配对，页面标文本不对应"
+  },
+  {
+    "stype": "lod",
+    "date": "2030-03-03",
+    "format": "collect",
+    "section": 19,
+    "key": "_8NE_rBENEDIKTUSB",
+    "id": "ant-8ne-rbenediktusb",
+    "kind": "o",
+    "note": "中文本此处印的是另一条对经（每年一条），照万有真原该日页面放上，不与拉丁对经配对，页面标文本不对应"
+  },
+  {
+    "stype": "ves",
+    "date": "2030-03-03",
+    "format": "collect",
+    "section": 17,
+    "key": "_8NE_vMAGNIFIKATB",
+    "id": "ant-8ne-vmagnifikatb",
+    "kind": "o",
+    "note": "中文本此处印的是另一条对经（每年一条），照万有真原该日页面放上，不与拉丁对经配对，页面标文本不对应"
+  },
+  {
+    "stype": "lod",
+    "date": "2035-05-27",
+    "format": "collect",
+    "section": 45,
+    "key": "_8NE_rBENEDIKTUSA",
+    "id": "ant-8ne-rbenediktusa",
+    "kind": "o",
+    "note": "中文本此处印的是另一条对经（每年一条），照万有真原该日页面放上，不与拉丁对经配对，页面标文本不对应"
+  },
+  {
+    "stype": "ves",
+    "date": "2035-05-27",
+    "format": "collect",
+    "section": 41,
+    "key": "_8NE_vMAGNIFIKATA",
+    "id": "ant-8ne-vmagnifikata",
+    "kind": "o",
+    "note": "中文本此处印的是另一条对经（每年一条），照万有真原该日页面放上，不与拉丁对经配对，页面标文本不对应"
+  },
+  {
+    "stype": "ves",
+    "date": "2030-01-11",
+    "format": "collect",
+    "section": 17,
+    "key": "VIAN2_vMAGNIFIKAT11",
+    "id": "ant-vian2-vmagnifikat11",
+    "note": "万有真原该日页面同一日课同一位置的对经，与拉丁对应（译文）"
+  },
+  {
+    "stype": "lod",
+    "date": "2021-04-18",
+    "format": "collect",
+    "section": 19,
+    "key": "VN1_rBENEDIKTUS3NEB",
+    "id": "ant-vn1-rbenediktus3neb",
+    "kind": "o",
+    "note": "中文本此处印的是另一条对经（每年一条），照万有真原该日页面放上，不与拉丁对经配对，页面标文本不对应"
+  },
+  {
+    "stype": "ves",
+    "date": "2026-12-27",
+    "format": "collect",
+    "section": 17,
+    "key": "SVROD_vMAGNIFIKATB",
+    "id": "ant-svrod-vmagnifikatb",
+    "kind": "o",
+    "note": "中文本此处印的是另一条对经（每年一条），照万有真原该日页面放上，不与拉丁对经配对，页面标文本不对应"
+  },
+  {
+    "stype": "ves",
+    "date": "2021-06-20",
+    "format": "collect",
+    "section": 17,
+    "key": "_12NE_vMAGNIFIKATB",
+    "id": "ant-12ne-vmagnifikatb",
+    "kind": "o",
+    "note": "中文本此处印的是另一条对经（每年一条），照万有真原该日页面放上，不与拉丁对经配对，页面标文本不对应"
+  },
+  {
+    "stype": "ves",
+    "date": "2021-11-06",
+    "format": "collect",
+    "section": 17,
+    "key": "_32NE_1MAGNIFIKATB",
+    "id": "ant-32ne-1magnifikatb",
+    "kind": "o",
+    "note": "中文本此处印的是另一条对经（每年一条），照万有真原该日页面放上，不与拉丁对经配对，页面标文本不对应"
+  },
+  {
+    "stype": "ves",
+    "date": "2030-03-02",
+    "format": "collect",
+    "section": 17,
+    "key": "_8NE_1MAGNIFIKATB",
+    "id": "ant-8ne-1magnifikatb",
+    "kind": "o",
+    "note": "中文本此处印的是另一条对经（每年一条），照万有真原该日页面放上，不与拉丁对经配对，页面标文本不对应"
+  },
+  {
+    "stype": "lod",
+    "date": "2029-06-03",
+    "format": "collect",
+    "section": 45,
+    "key": "_9NE_rBENEDIKTUSA",
+    "id": "ant-9ne-rbenediktusa",
+    "kind": "o",
+    "note": "中文本此处印的是另一条对经（每年一条），照万有真原该日页面放上，不与拉丁对经配对，页面标文本不对应"
+  },
+  {
+    "stype": "ves",
+    "date": "2029-06-03",
+    "format": "collect",
+    "section": 41,
+    "key": "_9NE_vMAGNIFIKATA",
+    "id": "ant-9ne-vmagnifikata",
+    "kind": "o",
+    "note": "中文本此处印的是另一条对经（每年一条），照万有真原该日页面放上，不与拉丁对经配对，页面标文本不对应"
+  },
+  {
+    "stype": "ves",
+    "date": "2035-05-26",
+    "format": "collect",
+    "section": 41,
+    "key": "_8NE_1MAGNIFIKATA",
+    "id": "ant-8ne-1magnifikata",
+    "kind": "o",
+    "note": "中文本此处印的是另一条对经（每年一条），照万有真原该日页面放上，不与拉丁对经配对，页面标文本不对应"
+  },
+  {
+    "stype": "ves",
+    "date": "2034-06-10",
+    "format": "collect",
+    "section": 41,
+    "key": "_10NE_1MAGNIFIKATC",
+    "id": "ant-10ne-1magnifikatc",
+    "kind": "o",
+    "note": "中文本此处印的是另一条对经（每年一条），照万有真原该日页面放上，不与拉丁对经配对，页面标文本不对应"
+  },
+  {
+    "stype": "lod",
+    "date": "2030-01-12",
+    "format": "collect",
+    "section": 19,
+    "key": "VIAN2_rBENEDIKTUS12",
+    "id": "ant-vian2-rbenediktus12",
+    "note": "万有真原该日页面同一日课同一位置的对经，与拉丁对应（译文）"
+  },
+  {
+    "stype": "lod",
+    "date": "2034-06-11",
+    "format": "collect",
+    "section": 45,
+    "key": "_10NE_rBENEDIKTUSC",
+    "id": "ant-10ne-rbenediktusc",
+    "kind": "o",
+    "note": "中文本此处印的是另一条对经（每年一条），照万有真原该日页面放上，不与拉丁对经配对，页面标文本不对应"
+  },
+  {
+    "stype": "ves",
+    "date": "2034-06-11",
+    "format": "collect",
+    "section": 41,
+    "key": "_10NE_vMAGNIFIKATC",
+    "id": "ant-10ne-vmagnifikatc",
+    "note": "万有真原该日页面同一日课同一位置的对经，与拉丁对应（译文）"
+  },
+  {
+    "stype": "lod",
+    "date": "2028-06-18",
+    "format": "collect",
+    "section": 45,
+    "key": "_11NE_rBENEDIKTUSC",
+    "id": "ant-11ne-rbenediktusc",
+    "kind": "o",
+    "note": "中文本此处印的是另一条对经（每年一条），照万有真原该日页面放上，不与拉丁对经配对，页面标文本不对应"
+  },
+  {
+    "stype": "ves",
+    "date": "2028-06-18",
+    "format": "collect",
+    "section": 41,
+    "key": "_11NE_vMAGNIFIKATC",
+    "id": "ant-11ne-vmagnifikatc",
+    "note": "万有真原该日页面同一日课同一位置的对经，与拉丁对应（译文）"
+  },
+  {
+    "stype": "lod",
+    "date": "2030-02-24",
+    "format": "collect",
+    "section": 19,
+    "key": "_7NE_rBENEDIKTUSB",
+    "id": "ant-7ne-rbenediktusb",
+    "kind": "o",
+    "note": "中文本此处印的是另一条对经（每年一条），照万有真原该日页面放上，不与拉丁对经配对，页面标文本不对应"
+  },
+  {
+    "stype": "ves",
+    "date": "2030-02-24",
+    "format": "collect",
+    "section": 17,
+    "key": "_7NE_vMAGNIFIKATB",
+    "id": "ant-7ne-vmagnifikatb",
+    "kind": "o",
+    "note": "中文本此处印的是另一条对经（每年一条），照万有真原该日页面放上，不与拉丁对经配对，页面标文本不对应"
   }
 ]

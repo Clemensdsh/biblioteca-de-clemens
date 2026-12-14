@@ -162,6 +162,23 @@ describe('Liturgia Horarum data', () => {
       expect(['o', 's']).toContain(row.zh![0])
   })
 
+  it('has a Chinese antiphon at the Gospel canticles of year B/A/C Sundays from the page of the proper office', async () => {
+    // [date, key, kind]: the 万有真原 page holds several offices (Corpus Christi, saints); the Sunday's own is taken
+    const cases: Array<[string, string, string]> = [
+      ['2027-06-26', '_13NE_1MAGNIFIKATB', 'o'], // I Vespers of Sunday 13, year B: another antiphon
+      ['2030-03-03', '_8NE_vMAGNIFIKATB', 'o'],
+      ['2027-06-20', '_12NE_vMAGNIFIKATB', 'o'],
+      ['2027-04-11', 'VN1_rBENEDIKTUS3NEB', 'o'],
+      ['2030-01-12', 'VIAN2_rBENEDIKTUS12', 't'], // the same antiphon: a translation
+    ]
+    const loader = new LiturgiaHorarumLoader(localFetch)
+    for (const [date, key, kind] of cases) {
+      const rows = Object.values(await loader.chinese(date, 'wanyou')).flat().filter(r => r.key === key && r.zh)
+      expect(rows.length, `${date} ${key}`).toBeGreaterThan(0)
+      expect(rows[0].zh![0], `${date} ${key}`).toBe(kind)
+    }
+  })
+
   it('reports a date outside the data', async () => {
     await expect(new LiturgiaHorarumLoader(localFetch).day(addDays(manifest.to, 1))).rejects.toThrow()
   })
