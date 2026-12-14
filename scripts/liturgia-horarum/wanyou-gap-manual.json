@@ -60,14 +60,6 @@
     "id": "ant-adv24ne-ben"
   },
   {
-    "stype": "lod",
-    "date": "2026-05-17",
-    "format": "collect",
-    "section": 67,
-    "key": "VN2_rBENEDIKTUS7NEA",
-    "id": "ant-vn2-7ne-ben"
-  },
-  {
     "stype": "med",
     "date": "2026-12-08",
     "format": "collect",
@@ -173,15 +165,6 @@
     "note": "中文本此处印的是另一条对经（每年一条），照万有真原该日页面放上，不与拉丁对经配对，页面标文本不对应"
   },
   {
-    "stype": "ves",
-    "date": "2030-01-11",
-    "format": "collect",
-    "section": 17,
-    "key": "VIAN2_vMAGNIFIKAT11",
-    "id": "ant-vian2-vmagnifikat11",
-    "note": "万有真原该日页面同一日课同一位置的对经，与拉丁对应（译文）"
-  },
-  {
     "stype": "lod",
     "date": "2021-04-18",
     "format": "collect",
@@ -273,15 +256,6 @@
   },
   {
     "stype": "lod",
-    "date": "2030-01-12",
-    "format": "collect",
-    "section": 19,
-    "key": "VIAN2_rBENEDIKTUS12",
-    "id": "ant-vian2-rbenediktus12",
-    "note": "万有真原该日页面同一日课同一位置的对经，与拉丁对应（译文）"
-  },
-  {
-    "stype": "lod",
     "date": "2034-06-11",
     "format": "collect",
     "section": 45,
@@ -337,5 +311,128 @@
     "id": "ant-7ne-vmagnifikatb",
     "kind": "o",
     "note": "中文本此处印的是另一条对经（每年一条），照万有真原该日页面放上，不与拉丁对经配对，页面标文本不对应"
+  },
+  {
+    "stype": "let",
+    "date": "2026-08-08",
+    "format": "plain",
+    "section": 31,
+    "key": "OCR18SOc_CIT1",
+    "id": "gap-ocr18soc-cit1",
+    "note": "万有真原该日页面同一日课同一位置的文本，与拉丁对应（译文；读经起讫节差一二节、作者与篇名相同）"
+  },
+  {
+    "stype": "let",
+    "date": "2026-06-13",
+    "format": "plain",
+    "section": 18,
+    "key": "SRDCAPM_cCIT2",
+    "id": "gap-srdcapm-ccit2",
+    "note": "万有真原该日页面同一日课同一位置的文本，与拉丁对应（译文；读经起讫节差一二节、作者与篇名相同）"
+  },
+  {
+    "stype": "let",
+    "date": "2026-06-13",
+    "format": "responsory",
+    "section": 19,
+    "key": "SRDCAPM_cCIT2#R",
+    "id": "gap-srdcapm-ccit2-r",
+    "note": "万有真原该日页面同一日课同一位置的文本，与拉丁对应（译文；读经起讫节差一二节、作者与篇名相同）"
+  },
+  {
+    "stype": "let",
+    "date": "2022-03-31",
+    "format": "plain",
+    "section": 10,
+    "key": "POST1_cCIT1_4STV",
+    "id": "gap-post1-ccit1-4stv",
+    "note": "万有真原该日页面同一日课同一位置的文本，与拉丁对应（译文；读经起讫节差一二节、作者与篇名相同）"
+  },
+  {
+    "stype": "let",
+    "date": "2022-02-24",
+    "format": "plain",
+    "section": 13,
+    "key": "OCR7STVc_CIT1",
+    "id": "gap-ocr7stvc-cit1",
+    "note": "万有真原该日页面同一日课同一位置的文本，与拉丁对应（译文；读经起讫节差一二节、作者与篇名相同）"
+  },
+  {
+    "stype": "let",
+    "date": "2029-06-04",
+    "format": "plain",
+    "section": 14,
+    "key": "OCR9POc_CIT2",
+    "id": "gap-ocr9poc-cit2",
+    "note": "万有真原该日页面同一日课同一位置的文本，与拉丁对应（译文；读经起讫节差一二节、作者与篇名相同）"
+  },
+  {
+    "stype": "lod",
+    "date": "2026-03-07",
+    "format": "collect",
+    "section": 30,
+    "key": "07MAR_rBENEDIKTUS",
+    "id": "gap-07mar-rbenediktus",
+    "note": "万有真原该日页面同一日课同一位置的文本，与拉丁对应（译文；读经起讫节差一二节、作者与篇名相同）"
+  },
+  {
+    "stype": "let",
+    "date": "2026-05-01",
+    "format": "collect",
+    "section": 1,
+    "key": "01MAJ_cHYMNUS",
+    "id": "gap-01maj-chymnus",
+    "kind": "o",
+    "note": "中文本此处印的是另一篇（另一出处或另一作者），照万有真原该日页面放上，不与拉丁配对，页面标文本不对应"
+  },
+  {
+    "stype": "let",
+    "date": "2026-07-09",
+    "format": "plain",
+    "section": 16,
+    "key": "09JUL_cCIT2",
+    "id": "gap-09jul-ccit2",
+    "kind": "o",
+    "note": "中文本此处印的是另一篇（另一出处或另一作者），照万有真原该日页面放上，不与拉丁配对，页面标文本不对应"
+  },
+  {
+    "stype": "let",
+    "date": "2026-07-09",
+    "format": "responsory",
+    "section": 17,
+    "key": "09JUL_cCIT2#R",
+    "id": "gap-09jul-ccit2-r",
+    "kind": "o",
+    "note": "中文本此处印的是另一篇（另一出处或另一作者），照万有真原该日页面放上，不与拉丁配对，页面标文本不对应"
+  },
+  {
+    "stype": "let",
+    "date": "2026-09-23",
+    "format": "plain",
+    "section": 15,
+    "key": "23SEP_cCIT2",
+    "id": "gap-23sep-ccit2",
+    "kind": "o",
+    "note": "中文本此处印的是另一篇（另一出处或另一作者），照万有真原该日页面放上，不与拉丁配对，页面标文本不对应"
+  },
+  {
+    "stype": "let",
+    "date": "2026-09-23",
+    "format": "responsory",
+    "section": 16,
+    "key": "23SEP_cCIT2#R",
+    "id": "gap-23sep-ccit2-r",
+    "kind": "o",
+    "note": "中文本此处印的是另一篇（另一出处或另一作者），照万有真原该日页面放上，不与拉丁配对，页面标文本不对应"
+  },
+  {
+    "stype": "lod",
+    "date": "2026-12-07",
+    "format": "collect",
+    "section": 14,
+    "key": "07DEC_rHYMNUS",
+    "id": "gap-07dec-rhymnus",
+    "kind": "o",
+    "note": "中文本此处印的是另一篇（另一出处或另一作者），照万有真原该日页面放上，不与拉丁配对，页面标文本不对应"
   }
 ]

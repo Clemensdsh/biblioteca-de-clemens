@@ -110,6 +110,7 @@ for (const page of pages.values()) {
 
 // ---- the Latin rows without Chinese
 const fixes = existsSync(`${DATA}zh/fixes.json`) ? readJson(`${DATA}zh/fixes.json`) : {}
+const ocr = existsSync(`${DATA}zh/ocr-commons.json`) ? readJson(`${DATA}zh/ocr-commons.json`) : {}
 const files = [...readdirSync(`${DATA}zh/rows/common`).map(f => `common/${f}`), ...readdirSync(`${DATA}zh/rows/titles`).map(f => `titles/${f}`)]
 const gapRows = [] // { id, i, key, la }
 for (const f of files) {
@@ -119,7 +120,8 @@ for (const f of files) {
     lines.forEach(([la, key], i) => {
       if (!key || key.startsWith('@') || plain(la).length < 25)
         return
-      const has = zhs.some(z => (z.blocks ?? z)[id]?.[i]) || fixes[id]?.[i]
+      // a row the scanned book (zh/ocr-commons.json, read before this file's texts by data.ts) already has is no gap
+      const has = zhs.some(z => (z.blocks ?? z)[id]?.[i]) || fixes[id]?.[i] || ocr[rowHash('ocr', la, '')]
       if (!has)
         gapRows.push({ id, i, key, la })
     })
@@ -262,8 +264,10 @@ if (existsSync(manualPath)) {
       if (!section)
         throw new Error('scraped section not found')
       // the site prints some antiphons after a stray full-width colon
-      const lines = section.lines.map((l, i) => (i === 0 ? l.replace(/^：/, '') : l))
-      const text = (entry.format === 'collect' ? lines : [section.ref, section.heading, ...lines]).filter(Boolean).join('\n')
+      // "line": one of the section's paragraphs (the versicle printed under an antiphon in the same section)
+      const lines = (entry.line == null ? section.lines : [section.lines[entry.line]]).map((l, i) => (i === 0 ? l.replace(/^：/, '') : l))
+      // "responsory": a responsory after a reading, headed as the automatic pairing writes it
+      const text = (entry.format === 'collect' ? lines : entry.format === 'responsory' ? ['对答咏', section.ref, ...lines] : [section.ref, section.heading, ...lines]).filter(Boolean).join('\n')
       for (const target of targets)
         put(target, text, `万有真原 ${entry.date} ${section.label}`, `manual ${entry.id}`, entry.kind)
     }

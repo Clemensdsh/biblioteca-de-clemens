@@ -179,6 +179,25 @@ describe('Liturgia Horarum data', () => {
     }
   })
 
+  it('has the Chinese readings, responsories and prayers that the automatic pairing could not place (万有真原 day pages, proper office chosen)', async () => {
+    const cases: Array<[string, string, string]> = [
+      ['2022-03-31', 'POST1_cCIT1_4STV', 't'], // Num 13:1-3,17-33 for 12,16–13,17-33
+      ['2022-02-17', 'OCR6STVc_CIT2', 't'],
+      ['2026-12-16', 'ADV13STRc_CIT2', 't'],
+      ['2026-08-08', 'OCR18SOc_CIT1', 't'], // Hos 6:1-7:2 for 5,14–7,2: cut two verses shorter, the same reading
+      ['2026-09-23', '23SEP_cCIT2', 'o'], // St Pius of Pietrelcina: the Chinese book prints another reading
+      ['2026-03-07', '07MAR_rBENEDIKTUS', 't'],
+    ]
+    const loader = new LiturgiaHorarumLoader(localFetch)
+    for (const [date, key, kind] of cases) {
+      const day = await loader.day(date)
+      const zh = Object.values(await loader.chinese(date, 'wanyou')).flat().filter(r => r.key === key && r.zh)
+      expect(zh.length, `${date} ${key}`).toBeGreaterThan(0)
+      expect(zh[0].zh![0], `${date} ${key}`).toBe(kind)
+      expect(day.date).toBe(date)
+    }
+  })
+
   it('reports a date outside the data', async () => {
     await expect(new LiturgiaHorarumLoader(localFetch).day(addDays(manifest.to, 1))).rejects.toThrow()
   })
