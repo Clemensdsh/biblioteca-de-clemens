@@ -175,21 +175,30 @@ watch(chineseVersion, (value) => {
 
 // ---- 与别的时辰、弥撒连接（总论 93–99；规则在 features/coniunctio）：诵读日课页可加晨祷、加晨祷和弥撒；晨祷页可加诵读、加弥撒、加诵读和弥撒 ----
 const plus = ref('')
+// 诵读日课 → 晨祷 → 圣人录 可连成一串（99 号；圣人录接晨祷结束祷词之后）。值里含 'ol' 表示加诵读，'ms' 表示加圣人录，'missa' 表示加弥撒；
+// 圣人录标签页上的“加晨祷”“加诵读和晨祷”则把圣人录放在晨祷之后（圣人录始终在最后）。
 const comboOptions = computed(() => hour.value === 'officium-lectionis'
-  ? [{ value: 'laudes', label: '加晨祷' }, { value: 'laudes+missa', label: '加晨祷和弥撒' }]
+  ? [{ value: 'laudes', label: '加晨祷' }, { value: 'laudes+ms', label: '加晨祷和圣人录' }, { value: 'laudes+missa', label: '加晨祷和弥撒' }]
   : hour.value === 'laudes'
-    ? [{ value: 'ol', label: '加诵读' }, { value: 'missa', label: '加弥撒' }, { value: 'ol+missa', label: '加诵读和弥撒' }]
-    : [])
+    ? [{ value: 'ol', label: '加诵读' }, { value: 'ol+ms', label: '加诵读和圣人录' }, { value: 'missa', label: '加弥撒' }, { value: 'ol+missa', label: '加诵读和弥撒' }]
+    : hour.value === MARTYROLOGY
+      ? [{ value: 'laudes', label: '加晨祷' }, { value: 'ol+laudes', label: '加诵读和晨祷' }]
+      : [])
 const comboBlocked = computed(() => unavailableReason(date.value ? seasonDay(date.value) : undefined))
 const combo = computed(() => {
-  const empty = { ol: false, laudes: false, missa: false }
+  const empty = { ol: false, laudes: false, missa: false, ms: false }
   if (!plus.value || comboBlocked.value || !comboOptions.value.some(o => o.value === plus.value))
     return empty
-  return { ol: hour.value === 'officium-lectionis' || plus.value.includes('ol'), laudes: true, missa: plus.value.includes('missa') }
+  return {
+    ol: hour.value === 'officium-lectionis' || plus.value.includes('ol'),
+    laudes: true,
+    missa: plus.value.includes('missa'),
+    ms: isMartyrology.value || plus.value.endsWith('+ms'),
+  }
 })
-const comboNotes = computed(() => combinationNotes(combo.value, inv.value && comboOptions.value.length > 0))
+const comboNotes = computed(() => combinationNotes(combo.value, Boolean(invHour.value)))
 /** 序经只在诵读日课页、晨祷页提供；它的数据是当天庆典的 mi 时辰 */
-const invHour = computed(() => comboOptions.value.length && inv.value ? current.value?.hours.find(item => item.code === 'mi') : undefined)
+const invHour = computed(() => comboOptions.value.length && inv.value && (!isMartyrology.value || combo.value.laudes) ? current.value?.hours.find(item => item.code === 'mi') : undefined)
 /** 用户手动勾选过，或网址明确写了 inv：之后切换时辰不再自动改它 */
 let invTouched = false
 function setInv(on: boolean) {
@@ -207,8 +216,13 @@ function setPlus(value: string, on: boolean) {
 // ---- 圣人录接在时辰之后（《殉道圣人录》程序第 1、5、6 条）：只接晨祷或小时辰的结束祷词。
 // 不做“圣人录与弥撒”的任何连接：书里对此没有规定（也没有圣人录嵌入弥撒的说法），所以选了“加弥撒”时一律不提供。
 const msBlockedByMass = computed(() => combo.value.missa)
-const msAllowed = computed(() => !isMartyrology.value && MARTYROLOGY_AFTER.includes(hour.value as HourSlug) && !msBlockedByMass.value)
-const msOn = computed(() => ms.value && msAllowed.value)
+const msAllowed = computed(() => !isMartyrology.value && MARTYROLOGY_AFTER.includes(hour.value as HourSlug) && !msBlockedByMass.value && !combo.value.ms)
+/** 单独的“加圣人录”勾选（不经连接选项） */
+const msToggleOn = computed(() => ms.value && msAllowed.value)
+/** 圣人录接在本页内容之后：连接选项里选了圣人录，或勾了“加圣人录” */
+const msOn = computed(() => msToggleOn.value || (combo.value.ms && !isMartyrology.value) || (isMartyrology.value && combo.value.laudes))
+/** 圣人录标签页选了“加晨祷”时，主体是晨祷（含可能的诵读日课）；否则没有时辰主体 */
+const mainHour = computed(() => isMartyrology.value ? (combo.value.laudes ? laudesHour.value : undefined) : currentHour.value)
 function setMs(on: boolean) {
   ms.value = on
   pushUrl()
@@ -299,7 +313,7 @@ function pushUrl() {
   // 只在与该页默认值（诵读日课勾、其余不勾）不同时才写进网址，否则刷新后会被当成手动设置
   if (comboOptions.value.length && inv.value !== (hour.value === 'officium-lectionis'))
     params.set('inv', inv.value ? '1' : '0')
-  if (msOn.value)
+  if (msToggleOn.value)
     params.set('ms', '1')
   window.history.pushState({}, '', `${window.location.pathname}?${params}`)
 }
@@ -374,7 +388,7 @@ function selectCelebration(event: Event) {
           <input type="checkbox" :checked="plus === option.value" :disabled="Boolean(comboBlocked)" @change="setPlus(option.value, ($event.target as HTMLInputElement).checked)">
           <span>{{ option.label }}</span>
         </label>
-        <label class="lh-toggle" title="序经放在当天第一个祈祷之前（总论 35 号）；勾上后该祈祷的开端词省略">
+        <label v-if="!isMartyrology || combo.laudes" class="lh-toggle" title="序经放在当天第一个祈祷之前（总论 35 号）；勾上后该祈祷的开端词省略">
           <input type="checkbox" :checked="inv" @change="setInv(($event.target as HTMLInputElement).checked)">
           <span>含序经</span>
         </label>
@@ -459,8 +473,8 @@ function selectCelebration(event: Event) {
         <p class="lh-hour-title" lang="la">{{ currentHour?.name_la ?? 'Martyrologium' }}<span v-if="display !== 'latin'" class="lh-hour-zh" lang="zh-CN"> · {{ hourZh }}</span><span v-if="firstVespers" class="lh-eve-note">  ·  {{ eveLabel.la }}<span v-if="display !== 'latin'" lang="zh-CN"> · {{ eveLabel.zh }}</span></span></p>
       </header>
       <!-- “圣人录”标签：时辰礼仪之外单独诵读（原第一时辰经的位置） -->
-      <MartyrologyRite v-if="isMartyrology" :reading-date="date" form="standalone" :display="display" />
-      <template v-else-if="currentHour">
+      <MartyrologyRite v-if="isMartyrology && !mainHour" :reading-date="date" form="standalone" :display="display" />
+      <template v-else-if="mainHour">
       <template v-if="invHour && !combo.missa">
         <h3 class="lh-combo-title" lang="la">{{ invHour.name_la }}<span v-if="display !== 'latin'" lang="zh-CN"> · {{ invHour.name_zh }}</span></h3>
         <LhHour :key="`${day.date}-${celebration}-inv`" :hour="invHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :show-posture="showPosture" :saint-name="saintName" :show-bio="false" />
@@ -475,9 +489,9 @@ function selectCelebration(event: Event) {
         <h3 class="lh-combo-title" lang="la">{{ laudesHour.name_la }}<span v-if="display !== 'latin'" lang="zh-CN"> · {{ laudesHour.name_zh }}</span></h3>
         <LhHour :key="`${day.date}-${celebration}-laudes`" :hour="laudesHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :show-posture="showPosture" :saint-name="saintName" :show-bio="bioHours.has('mrch')" :omit="LAUDES_AFTER_OL.omit" :trim-end="msOn" />
       </template>
-      <LhHour v-else :key="`${day.date}-${celebration}-${hour}`" :hour="currentHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :show-posture="showPosture" :saint-name="saintName" :show-bio="bioHours.has(currentHour.code)" :omit="leadFilter(Boolean(invHour) && (currentHour.code === 'mpc' || currentHour.code === 'mrch')).omit" :trim-end="msOn" />
+      <LhHour v-else :key="`${day.date}-${celebration}-${hour}`" :hour="mainHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :show-posture="showPosture" :saint-name="saintName" :show-bio="bioHours.has(mainHour.code)" :omit="leadFilter(Boolean(invHour) && (mainHour.code === 'mpc' || mainHour.code === 'mrch')).omit" :trim-end="msOn" />
       <!-- 接在本时辰结束祷词之后的圣人录 -->
-      <MartyrologyRite v-if="msOn" :reading-date="date" :form="hour === 'laudes' ? 'laudes' : 'minor'" :hour-zh="hourZh" :display="display" />
+      <MartyrologyRite v-if="msOn" :reading-date="date" :form="hour === 'laudes' || isMartyrology ? 'laudes' : 'minor'" :hour-zh="hourZh" :display="display" />
       </template>
     </article>
 
@@ -515,7 +529,7 @@ function selectCelebration(event: Event) {
           <p>拉丁文本为 Liturgia Horarum editio typica altera，© Libreria Editrice Vaticana；按 2014 年四卷本校对。每日装配由 Breviar 引擎（breviar.sk）完成，采用普世教会礼历，不含地方礼历。</p>
           <p>礼文在本站之外预先生成，页面只读取静态数据。<span v-if="manifest">当前提供 {{ manifest.from }} 至 {{ manifest.to }}。</span></p>
           <p>姿势提示依《时辰礼仪总论》263–265 条：开端、赞美诗、福音颂、祷文、天主经和结束祷词时站立；听读经时坐（福音除外）；念圣咏时按各地习惯坐或立。十字标记依 266 条：✠ 画十字，✙ 在口上画十字。</p>
-          <p>圣人录（Martyrologium Romanum, editio typica altera 2004）：拉丁文取自该书；中文是自译，并非法定文本，诵念要念拉丁文。位置在晨祷与午前祷之间，原是已取消的第一时辰经（Prima）之处，可单独诵读，也可接在晨祷或午前、午时、午后祷的结束祷词之后（《诵读程序》第 1、5、6 条）。宣报的是次日的赞辞；圣周星期四、五、六不诵读，复活主日先念复活纪念。书里没有圣人录与弥撒连接的规定，本页不提供。1–6 月的中文尚未译完，只显示拉丁文。</p>
+          <p>圣人录（Martyrologium Romanum, editio typica altera 2004）：拉丁文取自该书；中文是自译，并非法定文本，诵念要念拉丁文。位置在晨祷与午前祷之间，原是已取消的第一时辰经（Prima）之处，可单独诵读，也可接在晨祷或午前、午时、午后祷的结束祷词之后（《诵读程序》第 1、5、6 条）；诵读日课、晨祷、圣人录可连成一串（在诵读日课页选“加晨祷和圣人录”，晨祷页选“加诵读和圣人录”，圣人录页选“加诵读和晨祷”）。宣报的是次日的赞辞；圣周星期四、五、六不诵读，复活主日先念复活纪念。书里没有圣人录与弥撒连接的规定，本页不提供。1–6 月的中文尚未译完，只显示拉丁文。</p>
           <p>页面上的选择框对应礼规允许的替代：当日庆典、整时辰的替代形式（另一首赞美诗、另一组圣咏等），以及夜祷的忏悔式和圣母歌。</p>
         </div>
       </details>

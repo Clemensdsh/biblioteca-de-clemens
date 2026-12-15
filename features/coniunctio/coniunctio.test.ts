@@ -67,4 +67,9 @@ describe('诵读日课、晨祷与弥撒的连接', () => {
     const c = massWithHours(sections, { ol: false, opening: 'introitus', preces: false, inv: true })
     expect(c.some(s => s.id === 'hours-inv')).toBe(false)
   })
+  it('诵读日课、晨祷与圣人录相连：说明引 99 号与程序第 1、5、6 条；与弥撒连接时不出圣人录说明', () => {
+    expect(combinationNotes({ ol: true, laudes: true, missa: false, ms: true }).join('')).toContain('圣人录')
+    expect(combinationNotes({ ol: false, laudes: true, missa: false, ms: true }).join('')).toContain('程序第 1、5、6 条')
+    expect(combinationNotes({ ol: true, laudes: true, missa: true, ms: true }).join('')).not.toContain('晨祷之后接圣人录')
+  })
 })

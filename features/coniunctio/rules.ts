@@ -15,6 +15,8 @@ export interface HoursSelection {
   laudes: boolean
   /** 弥撒 */
   missa: boolean
+  /** 圣人录：接在晨祷结束祷词之后（《殉道圣人录》程序第 1、5、6 条）；不与弥撒连接 */
+  ms?: boolean
 }
 
 export type HourFilter = { only?: string[], omit?: string[] }
@@ -71,6 +73,11 @@ export function combinationNotes(sel: HoursSelection, inv = false): string[] {
     out.push('序经放在当天第一个祈祷之前（《时辰礼仪总论》35 号）；有序经时，其后第一个祈祷的引言“天主，求你快来救我”省略（41 号）。')
   if (sel.ol && sel.laudes && !sel.missa)
     out.push('诵读日课之后紧接晨祷（《时辰礼仪总论》99 号）：诵读日课结尾省略结束祷词与“Benedicamus Domino”；晨祷省略引言与“光荣颂”。序经先于第一个祈祷（35 号），请在“序经”分页念。')
+  if (sel.ms && sel.laudes && !sel.missa) {
+    out.push(sel.ol
+      ? '诵读日课、晨祷与圣人录相连：诵读日课接晨祷依 99 号；晨祷念完结束祷词，不念“Benedicamus Domino”与降福，紧接着诵读圣人录（《殉道圣人录》程序第 1、5、6 条）。'
+      : '晨祷之后接圣人录（《殉道圣人录》程序第 1、5、6 条）：晨祷念完结束祷词，不念“Benedicamus Domino”与降福，紧接着诵读圣人录。')
+  }
   if (sel.laudes && sel.missa) {
     out.push('晨祷接弥撒（《时辰礼仪总论》94 号）：开始时可择其一。（甲）念晨祷的开端词与赞美诗；（乙）依弥撒的方式，唱进堂咏并致候。其后念晨祷的圣咏吟唱，到短读经之前为止。接着省略悔罪礼，“垂怜经”视情形而定，需要时唱或念光荣颂，然后念集祷经。圣道礼仪照常进行，平日可用晨祷的祷词代替信友祷词。领圣体后先念撒加利亚赞歌及其对经，再邀请大家祈祷，念领圣体后经。晨祷的短读经、短答唱、结束祷词与降福都省略。')
     if (sel.ol)
