@@ -75,6 +75,7 @@ describe('martyrology bilingual data', () => {
         expect(entry.text, `${id} LaTeX leftover`).not.toMatch(/[$\\]|\{ /)
         expect(entry.text, `${id} footnote number glued to a word`).not.toMatch(/(?<=\p{L}),?\d{1,2}(?=\s)/u)
         expect(entry.text, `${id} "T Đúc" (should be Tự Đức)`).not.toMatch(/\bT Đúc\b/u)
+        expect(entry.text, `${id} next page's "##" month heading glued to the end`).not.toContain('##')
         if (i === 0 || entry.ocr?.startsWith('initial') || entry.ocr === 'manual') {
           // 装饰首字母的下半截被认成孤立大写字母；首条前 330 字符里不该有
           expect(entry.text.slice(0, 330), `${id} stray capital from the drop cap`).not.toMatch(/(?<=[\p{L},;.)-]) [CDHO] (?=\p{Ll})/u)

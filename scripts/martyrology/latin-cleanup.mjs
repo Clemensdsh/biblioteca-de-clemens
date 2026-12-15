@@ -82,6 +82,8 @@ export function cleanLatin(latin, warn, stats) {
         entry.text = entry.text.replaceAll(wrong, right)
       // 6. 朝鲜罗马字的短音符
       entry.text = koreanBreve(entry.text)
+      // 7. 月末最后一条后面粘着下一页的月份标题（“… occúbuit. ## IULIUS”“## Quolibet anno:”）：去掉
+      entry.text = entry.text.replace(/\s+##\s+[\p{L}: ]+$/u, () => { s.pageHeading = (s.pageHeading ?? 0) + 1; return '' })
     }
   }
   return s

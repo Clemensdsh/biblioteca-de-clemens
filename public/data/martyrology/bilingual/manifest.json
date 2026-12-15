@@ -27,49 +27,49 @@
     },
     "02": {
       "file": "02.json",
-      "bytes": 80519,
+      "bytes": 80501,
       "la": 29,
       "zh": 0
     },
     "03": {
       "file": "03.json",
-      "bytes": 77082,
+      "bytes": 77071,
       "la": 31,
       "zh": 0
     },
     "04": {
       "file": "04.json",
-      "bytes": 91813,
+      "bytes": 91805,
       "la": 30,
       "zh": 0
     },
     "05": {
       "file": "05.json",
-      "bytes": 93195,
+      "bytes": 93186,
       "la": 31,
       "zh": 0
     },
     "06": {
       "file": "06.json",
-      "bytes": 87357,
+      "bytes": 87347,
       "la": 30,
       "zh": 0
     },
     "07": {
       "file": "07.json",
-      "bytes": 332204,
+      "bytes": 332207,
       "la": 31,
       "zh": 31
     },
     "08": {
       "file": "08.json",
-      "bytes": 318831,
+      "bytes": 318833,
       "la": 31,
       "zh": 31
     },
     "09": {
       "file": "09.json",
-      "bytes": 344404,
+      "bytes": 344394,
       "la": 30,
       "zh": 30
     }
@@ -94,9 +94,10 @@
       "footnoteMarkers": 67,
       "dropCapResidue": 30,
       "initialS": 18,
-      "tuDuc": 34
+      "tuDuc": 34,
+      "pageHeading": 6
     },
-    "wordFixes": 277,
+    "wordFixes": 293,
     "notesAttached": 70,
     "notesUnplaced": 0
   },

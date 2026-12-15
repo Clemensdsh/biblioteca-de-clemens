@@ -2055,6 +2055,118 @@
       "from": "Fílium Dei Nicána Sýnodus acclamávit.",
       "to": "Fílium Dei Nicǽna Sýnodus acclamávit.",
       "why": "D3：页图第 1 行印作 Nicǽna（PDF 页 696）"
+    },
+    {
+      "key": "04-18",
+      "n": 7,
+      "from": "In Egína ínsula, sanctæ Athanásiæ,",
+      "to": "In Ægína ínsula, sanctæ Athanásiæ,",
+      "why": "C1：页图第 7 条印作 In Ægína ínsula（连字 Æ），入库误作 Egína（PDF 页 244）"
+    },
+    {
+      "key": "07-07",
+      "n": 6,
+      "from": "et ómnibus benígnum se præbuit.",
+      "to": "et ómnibus benígnum se prǽbuit.",
+      "why": "C3：页图第 6 条印作 prǽbuit（带重音连字 ǽ）（PDF 页 376）"
+    },
+    {
+      "key": "12-03",
+      "n": 7,
+      "from": "miríficum prébuit in suum gregem",
+      "to": "miríficum prǽbuit in suum gregem",
+      "why": "C3：页图第 7* 条印作 prǽbuit（带重音连字 ǽ）（PDF 页 658）"
+    },
+    {
+      "key": "03-21",
+      "n": 10,
+      "from": "beáti Matthæi Flathers, presbýteri",
+      "to": "beáti Matthǽi Flathers, presbýteri",
+      "why": "C4：页图第 10* 条印作 Matthǽi（带重音连字 ǽ）（PDF 页 202）"
+    },
+    {
+      "key": "06-01",
+      "n": 12,
+      "from": "quem mórtuum ipsi Iudái et Mauri",
+      "to": "quem mórtuum ipsi Iudǽi et Mauri",
+      "why": "C4：页图第 12 条印作 Iudǽi（带重音连字 ǽ）（PDF 页 318）"
+    },
+    {
+      "key": "07-07",
+      "n": 11,
+      "from": "Iphigeníæ a Sancto Mattháo",
+      "to": "Iphigeníæ a Sancto Matthǽo",
+      "why": "C4：页图第 11* 条印作 Matthǽo（带重音连字 ǽ）（PDF 页 377）"
+    },
+    {
+      "key": "04-18",
+      "n": 10,
+      "from": "abbátis, qui, in sæculo mox uxóre",
+      "to": "abbátis, qui, in sǽculo mox uxóre",
+      "why": "C5：页图第 10* 条印作 sǽculo（带重音连字 ǽ）（PDF 页 244）"
+    },
+    {
+      "key": "06-07",
+      "n": 4,
+      "from": "beátæ Annæ a Sancto Bartholomáo,",
+      "to": "beátæ Annæ a Sancto Bartholomǽo,",
+      "why": "C5：页图第 4* 条印作 Bartholomǽo（带重音连字 ǽ）（PDF 页 329）"
+    },
+    {
+      "key": "06-28",
+      "n": 7,
+      "from": "una cum sancta Bartholomáa Capitánio",
+      "to": "una cum sancta Bartholomǽa Capitánio",
+      "why": "C5：页图第 7 条印作 Bartholomǽa（带重音连字 ǽ）（PDF 页 360）"
+    },
+    {
+      "key": "08-12",
+      "n": 15,
+      "from": "sacerdótum operarióru diœcesanórum",
+      "to": "sacerdótum operariórum diœcesanórum",
+      "why": "C5：页图第 15* 条印作 operariórum，入库漏词尾 m（PDF 页 451）"
+    },
+    {
+      "key": "09-07",
+      "n": 1,
+      "from": "Alésiæ apud Eduos in Gállia,",
+      "to": "Alésiæ apud Æduos in Gállia,",
+      "why": "C5：页图第 1 条印作 Æduos（连字 Æ）（PDF 页 502）"
+    },
+    {
+      "key": "05-10",
+      "n": 12,
+      "from": "qui cunctam Báticam regiónem",
+      "to": "qui cunctam Bǽticam regiónem",
+      "why": "C6：页图第 12 条印作 Bǽticam（带重音连字 ǽ）（PDF 页 282）"
+    },
+    {
+      "key": "05-20",
+      "n": 5,
+      "from": "Egéis in Cilícia, sancti Thalalái,",
+      "to": "Ægéis in Cilícia, sancti Thalalǽi,",
+      "why": "C6：页图第 5 条印作 Ægéis in Cilícia, sancti Thalalǽi, mártyris（连字 Æ 及带重音连字 ǽ）（PDF 页 296）"
+    },
+    {
+      "key": "07-18",
+      "n": 3,
+      "from": "Doróstori in Mósia, sancti Emiliáni,",
+      "to": "Doróstori in Mœ́sia, sancti Æmiliáni,",
+      "why": "C6：页图第 3 条印作 Doróstori in Mœ́sia, sancti Æmiliáni（连字 œ́ 及 Æ）（PDF 页 400）"
+    },
+    {
+      "key": "08-24",
+      "n": 8,
+      "from": "Massíliæ in Gállia, sanctæ Emíliæ de Vialar,",
+      "to": "Massíliæ in Gállia, sanctæ Æmíliæ de Vialar,",
+      "why": "C7：页图第 8 条印作 Æmíliæ（连字 Æ）（PDF 页 476）"
+    },
+    {
+      "key": "11-26",
+      "n": 4,
+      "from": "Gráciam dein pæniténtiam prádicans",
+      "to": "Grǽciam dein pæniténtiam prǽdicans",
+      "why": "C7：页图第 4 条印作 Grǽciam dein pæniténtiam prǽdicans（两处带重音连字 ǽ）（PDF 页 645）"
     }
   ],
   "entries": [
