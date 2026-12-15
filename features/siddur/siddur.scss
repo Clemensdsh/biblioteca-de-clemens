@@ -1,75 +1,26 @@
-/* 每日读经页的外层版式。
-   结构照 features/martyrology/martyrology.scss：同样隐藏左栏/右栏/目录按钮、同样的居中宽度和上下边距、
-   同样的页眉（eyebrow + h1）和日期选择（.date-picker 的 label/span/input）。
-   不同处：整页（页眉和正文）放在站点自己的卡片底上，用 styles/index.scss 里 .yun-card / 文章卡片
-   用的同一组变量 --clemens-card-bg / --clemens-card-bg-dark 和同样的模糊，不另写背景色；
-   这一点和 pages/liturgia-horarum 的做法一致（它也把整页放在主题底 --va-c-bg-opacity 上）。 */
+/* 每日读经页的样式。
+   外层版式照普通文章页（valaxy-theme-yun 的 ValaxyMain：.yun-main > .content > YunCard），
+   所以左侧资料栏、右侧目录、卡片底都由主题和 styles/index.scss 提供，这里不设背景、不隐藏侧栏。
+   日期选择的样式照 features/martyrology/martyrology.scss 的 .date-picker。 */
 
-body:has(.siddur-page) .yun-layout-left,
-body:has(.siddur-page) .yun-aside,
-body:has(.siddur-page) .toc-btn {
-  display: none !important;
-}
-
-body:has(.siddur-page) .yun-layout-wrapper__content {
-  justify-content: center;
-}
-
-body:has(.siddur-page) .yun-main {
-  width: 100%;
-}
-
-.siddur-page {
-  width: min(920px, calc(100% - 2rem));
-  margin: 5rem auto 3rem;
-  padding: 1.5rem clamp(0.9rem, 3vw, 2rem) 2rem;
-  border: 1px solid var(--va-c-divider);
-  border-radius: 8px;
-  background: var(--clemens-card-bg);
-  backdrop-filter: blur(8px);
-  color: var(--va-c-text);
-  font-family: var(--va-font-serif);
-}
-
-html.dark .siddur-page {
-  background: var(--clemens-card-bg-dark);
-  backdrop-filter: blur(18px) saturate(0.6);
-}
-
-/* 站点 styles/index.scss 把所有 h1–h3 强制成 #FF8C00（!important）。
-   这个橙色在浅色卡片底上对比度约 2.3:1，不够；本页内的标题改用正文色 --va-c-text，
-   橙色（--va-c-primary）只作装饰线，不承载文字。 */
-.siddur-page h1,
-.siddur-page h2,
-.siddur-page h3 {
+/* 站点 styles/index.scss 把所有 h1–h3 强制成 #FF8C00（!important），
+   这个橙色在浅色卡片底上对比度约 2.3:1。正文里的小标题改用正文色 --va-c-text，
+   橙色（--va-c-primary）只作装饰线。页面大标题（YunPageHeader）保持站点统一样式，不改。 */
+.siddur-page .markdown-body h2,
+.siddur-page .markdown-body h3,
+.siddur-page .markdown-body h4 {
   color: var(--va-c-text) !important;
 }
 
-.siddur-header {
+.siddur-date-row {
   text-align: center;
-  margin-bottom: 1.5rem;
-  padding-bottom: 1rem;
-  border-bottom: 2px solid var(--va-c-primary);
-}
-
-.siddur-eyebrow {
-  color: var(--va-c-text);
-  font-family: var(--va-font-sans);
-  font-size: 0.9rem;
-  margin: 0;
-}
-
-.siddur-header h1 {
-  font-size: 2.4rem;
-  line-height: 1.2;
-  margin: 0.5rem 0;
+  margin: 0 0 1rem;
 }
 
 .siddur-page .date-picker {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  margin: 0.65rem 0;
   color: var(--va-c-text);
   font-family: var(--va-font-sans);
 }
@@ -81,16 +32,4 @@ html.dark .siddur-page {
   color: var(--va-c-text);
   background: var(--va-c-bg);
   font: inherit;
-}
-
-@media (max-width: 640px) {
-  .siddur-page {
-    width: min(100% - 1rem, 920px);
-    margin-top: 4rem;
-    padding: 1rem 0.75rem 1.5rem;
-  }
-
-  .siddur-header h1 {
-    font-size: 2rem;
-  }
 }

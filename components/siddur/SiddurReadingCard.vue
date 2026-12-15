@@ -1,11 +1,13 @@
 <script setup lang="ts">
 // 每日读经卡片。只依赖 Vue 与 features/siddur/readings.ts（不引用 Valaxy）。
 // 所有经文与版本信息都来自构建时生成的 JSON（Sefaria API）；这里不写任何经文。
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import type { SiddurDay, SiddurManifest, SiddurMonth, SiddurText } from '../../features/siddur/readings'
 import { loadDay } from '../../features/siddur/readings'
 
 const props = defineProps<{ date: string }>()
+// 每次内容画完发出，页面可据此刷新目录（组件本身不依赖 Valaxy）
+const emit = defineEmits<{ rendered: [] }>()
 
 const loading = ref(true)
 const error = ref('')
@@ -28,6 +30,8 @@ watch(() => props.date, async (date) => {
   }
   finally {
     loading.value = false
+    await nextTick()
+    emit('rendered')
   }
 }, { immediate: true })
 
@@ -40,9 +44,9 @@ function chanukahText(c: { day: number | null, candles: number | null }) {
 }
 
 const groups = (r: SiddurDay['readings'][number]) => [
-  { label: r.full ? '托拉（第 1 段）' : '托拉', refs: r.torah },
-  { label: '经卷', refs: r.megillah },
-  { label: '先知书（哈夫塔拉）', refs: r.haftara },
+  { key: 'torah', label: r.full ? '托拉（第 1 段）' : '托拉', refs: r.torah },
+  { key: 'megillah', label: '经卷', refs: r.megillah },
+  { key: 'haftara', label: '先知书（哈夫塔拉）', refs: r.haftara },
 ].filter(g => g.refs.length)
 
 const weekdayZh = ['日', '一', '二', '三', '四', '五', '六']
@@ -99,21 +103,21 @@ const attributions = computed(() => {
       </section>
 
       <section class="siddur-section">
-        <h2 class="siddur-h">
+        <h2 id="siddur-readings" class="siddur-h">
           {{ day.kind === 'today' ? '今日读经' : `本周安息日读经（${day.readings[0]?.date}）` }}
         </h2>
         <p v-if="!day.readings.length" class="siddur-note">
           没有读经。
         </p>
-        <article v-for="r in day.readings" :key="r.name.en" class="siddur-reading">
-          <h3 class="siddur-rname">
+        <article v-for="(r, ri) in day.readings" :key="r.name.en" class="siddur-reading">
+          <h3 :id="`siddur-r${ri + 1}`" class="siddur-rname">
             {{ r.name.en }} · <span class="siddur-he-inline" lang="he" dir="rtl">{{ r.name.he }}</span>
           </h3>
-          <div v-for="g in groups(r)" :key="g.label" class="siddur-group">
-            <p class="siddur-glabel">
+          <div v-for="g in groups(r)" :key="g.key" class="siddur-group">
+            <h4 :id="`siddur-r${ri + 1}-${g.key}`" class="siddur-glabel">
               {{ g.label }}
-            </p>
-            <details v-for="refName in g.refs" :key="refName" class="siddur-text">
+            </h4>
+            <details v-for="refName in g.refs" :key="refName" class="siddur-text" open>
               <summary>{{ text(refName)?.ref ?? refName }}</summary>
               <ol v-if="text(refName)" class="siddur-verses">
                 <li v-for="(v, i) in text(refName)!.he.verses" :key="v[0]">
@@ -137,7 +141,7 @@ const attributions = computed(() => {
       </section>
 
       <section class="siddur-section">
-        <h2 class="siddur-h">
+        <h2 id="siddur-psalm" class="siddur-h">
           当日诗篇（{{ psalmDay }}）
         </h2>
         <details class="siddur-text" open>
@@ -157,6 +161,9 @@ const attributions = computed(() => {
       </section>
 
       <footer class="siddur-section siddur-attrib">
+        <h2 id="siddur-sources" class="siddur-h">
+          出处
+        </h2>
         <p>经文 via <a href="https://www.sefaria.org" rel="noopener">Sefaria.org</a>：</p>
         <ul>
           <li v-for="a in attributions" :key="a.language + a.version">
@@ -216,9 +223,9 @@ const attributions = computed(() => {
 
 .siddur-glabel {
   font-family: var(--va-font-sans);
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 700;
-  margin: 0.6rem 0 0.2rem;
+  margin: 0.8rem 0 0.2rem;
 }
 
 .siddur-text {

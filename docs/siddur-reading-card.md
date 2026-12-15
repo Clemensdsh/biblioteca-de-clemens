@@ -20,8 +20,8 @@
 | `features/siddur/readings.ts` | 类型与读取（沿用 `utils/loadJson` 与殉道录 bilingual 的按月缓存写法） |
 | `features/siddur/readings.test.ts` | 用提交的数据检查几类日子 |
 | `components/siddur/SiddurReadingCard.vue` | 卡片组件，只依赖 Vue 与 `features/siddur/readings.ts`，不引用 Valaxy |
-| `pages/siddur/index.vue` | 薄页面：页眉 + 日期选择 + 卡片；`?date=YYYY-MM-DD` 可指定日期；暂设 noindex |
-| `features/siddur/siddur.scss` | 页面外层版式（照 `features/martyrology/martyrology.scss`） |
+| `pages/siddur/index.vue` | 薄页面：照普通文章页的结构，日期选择 + 卡片；`?date=YYYY-MM-DD` 可指定日期；暂设 noindex |
+| `features/siddur/siddur.scss` | 页面样式：正文小标题颜色、日期选择（外层版式由主题提供） |
 | `scripts/siddur/check-contrast.mjs` | 从构建产物的 CSS 取主题色，计算对比度 |
 
 ## 数据怎样来
@@ -51,15 +51,17 @@ pnpm siddur:check-bundle
 
 2026-12-15 结果：`pnpm run build` 通过；搜索了 190 个 JS 文件，未发现 hebcal 代码。页面自己的代码块是 `dist/assets/siddur.*.js`（约 5.5 KB）。
 
-## 版式与颜色（第三轮，2026-12-15；未在浏览器里看过）
-- 外层照殉道录页（`pages/martyrology/index.vue` + `features/martyrology/martyrology.scss`）：隐藏左栏、右栏和目录按钮；宽 `min(920px, 100% - 2rem)`，上下边距 5rem/3rem，640px 以下改 `100% - 1rem`、上边距 4rem；页眉居中（小字一行 + h1）；日期选择同样是 `label.date-picker > span + input[type=date]`。
-- 底色：殉道录的面板底是写死的 `rgba(255,255,255,0.78)` / `rgba(0,0,0,0.68)`，这里不照抄；整页（含页眉）用 `styles/index.scss` 里文章卡片 `.yun-card` 用的变量 `--clemens-card-bg` / `--clemens-card-bg-dark` 和同样的模糊。整页放在底上这一点与时辰礼仪页相同（`pages/liturgia-horarum`，它用 `--va-c-bg-opacity`）。
-- 日期只出现一次：页眉的日期输入；卡片里不再重复公历日期，只显示希伯来日期。
+## 版式与颜色（第三、四轮，2026-12-15；未在浏览器里看过）
+- 两种现有版式：殉道录页（`pages/martyrology/index.vue`）用 `body:has(.martyrology-page)` 隐藏左侧资料栏、右侧目录栏和目录按钮，没有侧栏；普通文章页（`pages/posts/*.md`，主题 `valaxy-theme-yun` 的 `post` 布局 + `components/ValaxyMain.vue`）左侧有资料栏（`YunLayoutLeft`），右侧有目录（`YunLayoutRight` → `YunAside` → `YunOutline`）。第四轮照普通文章页。
+- `pages/siddur/index.vue` 照 `ValaxyMain.vue` 的结构：`main.yun-main > .content > YunCard > YunPageHeader + 正文`，宽度、内边距的类名照抄；不再隐藏侧栏。卡片底由主题的 `YunCard`（`.yun-card`，站点在 `styles/index.scss` 设 `--clemens-card-bg`）提供，本页不设背景。
+- 目录：主题的 `useOutline` 取页面最后一个 `.markdown-body` 里带 id 的 h2–h4（`@valaxyjs/utils` 的 `getHeaders`，默认范围 2–4），并在 `runContentUpdated()` 时刷新。卡片放在 `article.markdown-body` 里；标题层级：h2 今日读经 / 本周安息日读经、当日诗篇、出处；h3 每项读经的名称；h4 托拉、经卷、先知书。卡片数据是异步读的，画完后发出 `rendered`，页面据此调用 `runContentUpdated()`（组件本身仍不引用 Valaxy）。
+- 托拉、经卷、先知书、当日诗篇的经文默认全部展开（`<details open>`，仍可点标题收起）。
+- 日期只出现一次：页面大标题下的日期输入（样式照殉道录的 `.date-picker`）；卡片里只显示希伯来日期。
 - 组件里的颜色只用主题变量：文字 `--va-c-text`，分隔线 `--va-c-divider`，装饰线与链接下划线 `--va-c-primary`，输入框底 `--va-c-bg`；不用透明度调淡文字。
-- 站点 `styles/index.scss` 把所有 h1–h3 强制设成橙色 #FF8C00；本页内 `.siddur-page h1/h2/h3` 改回 `--va-c-text`，橙色只作页眉下的横线和小标题左边的竖线。链接文字也用 `--va-c-text`，靠橙色下划线区分（站点默认链接色在浅色底上不够）。
-- 对比度检查办法：`pnpm run build` 后 `node scripts/siddur/check-contrast.mjs`。它从 `dist/assets/*.css` 读出 `:root` 与 `html.dark` 下各变量的实际值，把半透明卡片底分别叠在纯白、纯黑上（壁纸的两个极端），用 WCAG 2.x 公式算对比度。2026-12-15 结果：正文/标题/链接文字 浅色 6.87–12.63、暗色 10.96–17.47；日期输入框 12.63 / 15.51。作对照：站点默认链接色在浅色卡片上 1.55–2.86，橙色标题 1.27–2.33（所以本页不用）。这只是按 CSS 计算，没有在浏览器里看过。
-- 手机（≤640px）：每节先是节号一行，下面希伯来文（右对齐，1.3rem，行高 1.9），再下面英文；宽屏仍是三栏（节号 | 希伯来文 | 英文）。
-- 希伯来文字体：本站没有自带希伯来文网络字体。现按顺序列出 SBL Hebrew、Taamey Frank CLM、Ezra SIL、Noto Serif Hebrew、Noto Sans Hebrew、Times New Roman；设备上都没有带诵读符号的字体时，仍可能出现方框或虚线圈。我没法核对各系统字体是否包含诵读符号。见 `docs/siddur-todo.md` 第 7 项。
+- 站点 `styles/index.scss` 把所有 h1–h3 强制设成橙色 #FF8C00；正文里的 h2–h4 改回 `--va-c-text`，橙色只作小标题左边的竖线。页面大标题（`YunPageHeader`）保持站点统一的橙色，和其他文章一样，未改。链接文字用 `--va-c-text`，靠橙色下划线区分。
+- 对比度检查办法：`pnpm run build` 后 `pnpm siddur:check-contrast`。它从 `dist/assets/*.css` 读出 `:root` 与 `html.dark` 下各变量的实际值，把半透明卡片底分别叠在纯白、纯黑上（壁纸的两个极端），用 WCAG 2.x 公式算。结果：正文/小标题/链接文字 浅色 6.87–12.63、暗色 10.96–17.47；日期输入框 12.63 / 15.51；对照：站点橙色在浅色卡片上 1.27–2.33（页面大标题就是这个颜色）。只是计算，没有在浏览器里看过。
+- 手机（≤640px）：每节先是节号一行，下面希伯来文（右对齐），再下面英文；宽屏仍是三栏。
+- 希伯来文字体：本站没有自带希伯来文网络字体，按顺序列出 SBL Hebrew、Taamey Frank CLM、Ezra SIL、Noto Serif Hebrew、Noto Sans Hebrew、Times New Roman；设备上都没有带诵读符号的字体时，仍可能出现方框。见 `docs/siddur-todo.md` 第 7 项。
 
 ## 本地预览
 - 开发服务器：`pnpm dev`，打开 http://localhost:4859/siddur/ ，或 http://localhost:4859/siddur/?date=2027-06-19 看指定日期。
