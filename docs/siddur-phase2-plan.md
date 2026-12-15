@@ -1,6 +1,9 @@
 # 每日 siddur 第二阶段计划（Ashkenaz，海外）
 
-写于 2026-12-15，分支 `siddur-daily`。本文件只是计划，**没有写任何功能代码，也没有向 Sefaria 发新请求**。
+写于 2026-12-15，分支 `siddur-daily`。本文件只是计划，**没有写任何功能代码**。
+
+**2026-12-15 晚更新**：你已回答 D1–D20，记在第 7 节；按 D3 查了 Sefaria-Export，按 D4 向 Sefaria 发了 3 次请求，结果在第 8 节；由此新出的问题 D21–D24 在第 9 节。下面第 3 节的规则表已按这些结果改过。
+
 下文所有数字都来自已存的数据，用到的数据如下：
 
 - Sefaria「Siddur Ashkenaz」索引：今天上午调研时取回，副本在项目共享文件夹 `siddur/sa_index.json`，137,802 字节。
@@ -101,7 +104,7 @@
 | 每日文件 | 每天 0.3–0.9 KB | 400 天合计 0.12–0.36 MB，每月文件 9–27 KB |
 
 - 对照：若每天各存一份全文，400 天会是数百 MB。
-- 阶段一取回 106 个叶节点后，用实测数字替换本节的估计。
+- **2026-12-15 实测**〔实测，Export 文件〕：平日三祷两种语言的非空段落合计约 860 KB（英文 464 KB、希伯来文 396 KB，含脚注和 HTML 标记），在上表估计的上端。安息日和节日在 Metsudah 里大多没有文字，估计暂时无法核对（第 8.1 节）。
 
 ## 3. 分阶段顺序
 
@@ -109,30 +112,29 @@
 
 ### 3.1 各阶段数字汇总
 
-| 阶段 | 内容 | 新增叶节点 | 新增规则 | 其中来源已核实 | 待确认 | 需你决定 | 新的 Sefaria 请求 |
+| 阶段 | 内容 | 新增叶节点 | 新增规则 | 其中来源已核实 | 待确认 | 由你决定（均已定） | Metsudah 文本（Export 里两种语言都有文字的叶节点） |
 |---|---|---|---|---|---|---|---|
-| 1 | 普通平日 Shacharit | 106 | 15 | 4 | 8 | 3 | 106（如去掉以色列用的 4 个则 102） |
-| 2 | 平日 Minchah | 30 | 2 | 1 | 1 | 0 | 30 |
-| 3 | 平日 Maariv | 38 | 7 | 0 | 5 | 2 | 38 |
-| 4 | 安息日 | 208 | 12 | 2 | 6 | 4 | 208 |
-| 5 | 月朔 | 17 | 7 | 2 | 5 | 0 | 17 |
-| 6 | 全 Hallel 与光明节 | 3 | 6 | 2 | 4 | 0 | 3 |
-| 7 | 斋日 | 6 | 8 | 2 | 5 | 1 | 6 |
-| 8 | 节日、中间节日、普珥节 | 33 | 11 | 3 | 6 | 2 | 33 |
-| 9 | 十日悔罪期与以禄月 | 0 | 4 | 1 | 2 | 1 | 0 |
-| **合计** | | **441** | **72** | **17** | **42** | **13** | **441** |
+| 1 | 普通平日 Shacharit | 106 | 16 | 6 | 7 | 3 | 104 / 106 |
+| 2 | 平日 Minchah | 30 | 2 | 1 | 1 | 0 | 29 / 30 |
+| 3 | 平日 Maariv | 38 | 7 | 0 | 5 | 2 | 37 / 38 |
+| 4 | 安息日 | 208 | 12 | 2 | 6 | 4 | 英 47、希 50 / 208 |
+| 5 | 月朔 | 17 | 7 | 2 | 5 | 0 | 0 / 17 |
+| 6 | 全 Hallel 与光明节 | 3 | 6 | 2 | 4 | 0 | 0 / 3 |
+| 7 | 斋日 | 6 | 8 | 2 | 5 | 1 | 0 / 6 |
+| 8 | 节日、中间节日、普珥节 | 33 | 11 | 3 | 6 | 2 | 0 / 33 |
+| 9 | 十日悔罪期与以禄月 | 0 | 4 | 1 | 2 | 1 | — |
+| **合计** | | **441** | **73** | **19** | **41** | **13** | |
+
+阶段一至三的文本按 D3 从 Sefaria-Export 取，不再需要向 Sefaria API 发请求（第 8 节）。阶段四至八在 Metsudah 里大多没有文字，用什么文本见 D21。
 
 **读经经文无需新请求**〔本地核对〕。今天离线跑过 2026-12-01 至 2028-01-31 的 `getLeyningOnDate`：
 
 - 平日周一、周四的诵读共 150 个经文范围，节日、斋日等特殊诵读共 55 个；
 - 全部落在 `scripts/siddur/.cache` 已有的 231 个经文范围之内，可以从已缓存的整段经文里截取。
 
-**特别提醒**：
+**降雨、露水两句**（S1-10、S1-11）已在叶节点自带的礼规说明里找到来源（第 8.2 节）。只剩 S1-16 一处：2027 年 12 月 4 日还是 5 日晚起改说 v'ten tal umatar，没有来源前那三次祷告在该句显示占位提示。
 
-- 阶段一的 S1-10、S1-11 是降雨和露水的季节句，本地 hebcal 里没有对应函数。这两条有来源之前，**没有任何一天能显示完整的 Amidah**。
-- 所以建议先做 4.3 节的 3 次试取，读那几个叶节点自带的礼规说明。
-
-### 3.2 阶段一：普通平日 Shacharit（106 个叶节点，15 条规则）
+### 3.2 阶段一：普通平日 Shacharit（106 个叶节点，16 条规则）
 
 | 编号 | 规则 | 来源 / 状态 |
 |---|---|---|
@@ -145,12 +147,13 @@
 | S1-07 | 不念 Tachanun 的日子省略 Lamenatze'ach | 〔待确认〕 |
 | S1-08 | Song of the Day 按星期几取叶节点里对应的一段 | 叶节点内每天一个标签段〔实测〕 |
 | S1-09 | LeDavid（诗篇 27）念诵的季节 | 〔待确认〕 |
-| S1-10 | Divine Might 里降雨句与露水句的季节 | 〔待确认〕。本地 `node_modules/@hebcal` 里搜不到 matar、geshem、mashiv〔本地核对〕。候选出处是叶节点自带的礼规说明，还没取回 |
-| S1-11 | Prosperity 里 v'ten tal umatar 在海外的起止日 | 〔待确认〕，情况同上 |
-| S1-12 | Concluding Prayers 下「Korbanot (Israel)」4 个叶节点在海外是否省略 | 叶节点标题写着 Israel〔实测〕；〔需你决定〕D5 |
-| S1-13 | 段落分类表：106 个叶节点逐段标出正文 / 礼规说明 / 条件插入 | 〔待确认〕，要先取回文本 |
-| S1-14 | 需要十人会众才念的段落（Kaddish、Barchu、Kedushah、Birkat Kohanim、读经）怎样显示 | 〔需你决定〕D6 |
-| S1-15 | 个人场合才念的段落（Birkat Hagomel、Prayers for Welfare of the People）怎样显示 | 〔需你决定〕D7 |
+| S1-10 | Divine Might 里降雨句与露水句的季节 | **已有来源**：该叶节点第 1、3 段的礼规说明（英文）：“From the Musaf of the first day of Pesach until the Musaf of Shemini Atzeres one should say”（露水句），反之为降雨句〔实测：Export 与 API 两处文本一致〕。日期由 hebcal 算出逾越节第一天与圣会节。hebcal 本身没有此函数〔本地核对〕 |
+| S1-11 | Prosperity 里 v'ten tal umatar 在海外的起止日 | **已有来源**：该叶节点第 1、3 段礼规说明：从逾越节第一天到 12 月 4 日晚祷说“blessing”，从 12 月 4 日晚祷到逾越节第一天说“dew and rain for a blessing”〔实测〕。只有 S1-16 那一处待确认 |
+| S1-16 | 同一说明里“or, on a civil leap year, December 5”的理解 | 〔待确认〕。按字面（当年是公历闰年）还是按“次年 2 月有 29 天”，两种读法在 2027 年结果不同：前者 12 月 4 日晚起，后者 12 月 5 日晚起。数据范围内只影响 2027-12-04 晚祷、12-05 晨祷与午祷三次（2026 年两种读法都是 12 月 4 日）。没有来源前，这三次在该句显示占位提示 |
+| S1-12 | Concluding Prayers 下「Korbanot (Israel)」4 个叶节点在海外是否省略 | 已定 D5：海外页面省略 |
+| S1-13 | 段落分类表：106 个叶节点逐段标出正文 / 礼规说明 / 条件插入 | 〔待确认〕。文本已从 Export 取到，阶段一开始时逐段标注 |
+| S1-14 | 需要十人会众才念的段落（Kaddish、Barchu、Kedushah、Birkat Kohanim、读经）怎样显示 | 已定 D6：照常显示，默认收起，注“通常需十人会众” |
+| S1-15 | 个人场合才念的段落（Birkat Hagomel、Prayers for Welfare of the People）怎样显示 | 已定 D7：第一版隐藏 |
 
 ### 3.3 阶段二：平日 Minchah（30 个叶节点，2 条新规则）
 
@@ -165,12 +168,12 @@
 
 | 编号 | 规则 | 来源 / 状态 |
 |---|---|---|
-| S3-01 | 页面上日期 X 的晚祷属于哪个希伯来日期（希伯来日从傍晚开始） | 〔需你决定〕D8 |
+| S3-01 | 页面上日期 X 的晚祷属于哪个希伯来日期（希伯来日从傍晚开始） | 已定 D8：放在当天公历日期的页面，标“今晚”，规则按当晚开始的希伯来日求值 |
 | S3-02 | 安息日结束后的附加段（2 个叶节点）在星期六晚上念；下一周有节日时是否省略 | 星期六晚上取自叶节点标题〔实测〕；是否省略〔待确认〕 |
 | S3-03 | 星期六晚上 Knowledge 祝福里的 Atah Chonantanu | 〔待确认〕，属段落级 |
 | S3-04 | 数俄梅珥：当晚是第几天；叶节点里怎样只取当天那一段 | 天数用 hebcal 的 omer（`omer.d.ts` 存在，flag OMER_COUNT 4096）〔本地核对，d.ts〕；取段方法〔待确认〕 |
 | S3-05 | Birkat HaLevana（祝月）出现的时段与条件 | hebcal 有 `KiddushLevanaEvent.d.ts`〔本地核对，文件存在，未运行〕；具体条件〔待确认〕 |
-| S3-06 | 睡前 Shema（Keri'at Shema al Hamita）放不放进每日页 | 〔需你决定〕D9 |
+| S3-06 | 睡前 Shema（Keri'at Shema al Hamita）放不放进每日页 | 已定 D9：第一版不做，列入待办 |
 | S3-07 | 段落分类表，38 个叶节点 | 〔待确认〕 |
 
 ### 3.5 阶段四：安息日（208 个叶节点，12 条新规则）
@@ -191,16 +194,16 @@
 
 | 编号 | 规则 | 来源 / 状态 |
 |---|---|---|
-| S4-01 | 星期五晚上的 Kabbalat Shabbat 与安息日晚祷放在哪一天的页面 | 〔需你决定〕D8 |
+| S4-01 | 星期五晚上的 Kabbalat Shabbat 与安息日晚祷放在哪一天的页面 | 已定 D8：星期五的页面，标“今晚” |
 | S4-02 | 本周段落与哈夫塔拉 | 已有读经数据，用 `getLeyningOnDate`〔本地核对：2027-01-02 返回 Shemot，Exodus 1:1-6:1，哈夫塔拉 Isaiah 27:6-28:13, 29:22-23〕 |
 | S4-03 | 祝福新月的安息日念 Birkat HaChodesh | 有 flag SHABBAT_MEVARCHIM 32768 和 `MevarchimChodeshEvent.d.ts`〔本地核对，d.ts〕。但 2027-01-02 用默认选项调 `getHolidaysOnDate` 没给出该事件〔本地核对〕，要试选项。〔待确认〕 |
 | S4-04 | 哪些安息日省略 Av HaRachamim | 〔待确认〕 |
 | S4-05 | 安息日午祷的 Tzidkatcha 何时省略 | 〔待确认〕。hebcal 对 2027-01-02 安息日给出 `mincha: true`〔本地核对〕，这个值的含义还没查 |
-| S4-06 | 收不收 Yekum Purkan、Prayer of the State of Israel、Prayer for Israeli Soldiers、Prayer for Those Being Held in Captivity | 〔需你决定〕D10 |
+| S4-06 | 收不收 Yekum Purkan、Prayer of the State of Israel、Prayer for Israeli Soldiers、Prayer for Those Being Held in Captivity | 已定 D10：第一版不做，列入待办 |
 | S4-07 | 安息日前夕逢节日或中间节日时，Kabbalat Shabbat 的省略 | 〔待确认〕。在阶段八之前，这些日子由门槛规则挡住 |
-| S4-08 | 星期五晚餐、白天餐、第三餐，共 22 个叶节点，收不收 | 〔需你决定〕D11 |
+| S4-08 | 星期五晚餐、白天餐、第三餐，共 22 个叶节点，收不收 | 已定 D11：第一版不做，列入待办 |
 | S4-09 | Havdalah（1 个叶节点）在星期六晚上 | 〔待确认〕，叶节点标题不写时间；逢节日时另有变化 |
-| S4-10 | 各种 Mi Sheberach（为上台读经者、病人、生子、成年礼）怎样显示 | 〔需你决定〕D7 |
+| S4-10 | 各种 Mi Sheberach（为上台读经者、病人、生子、成年礼）怎样显示 | 已定 D7：第一版隐藏 |
 | S4-11 | 特殊安息日的补读与哈夫塔拉 | flag SPECIAL_SHABBAT 512〔本地核对，d.ts〕；经文由 `getLeyningOnDate` 给出，读经卡片已在用 |
 | S4-12 | 段落分类表，208 个叶节点 | 〔待确认〕 |
 
@@ -240,7 +243,7 @@
 | S7-03 | Response to Prayer 里的 Aneinu（谁念，哪次祷告念） | 〔待确认〕 |
 | S7-04 | 斋日念 Avinu Malkenu | 〔待确认〕 |
 | S7-05 | 每个斋日用哪个 Selichot 叶节点，放在祷文哪里 | 用哪个取自叶节点标题〔实测〕；放在哪里〔待确认〕 |
-| S7-06 | 收不收 Yom Kippur Katan | hebcal 给出该事件〔本地核对：2027-01-07 返回 Yom Kippur Katan Sh'vat〕；〔需你决定〕D12 |
+| S7-06 | 收不收 Yom Kippur Katan | hebcal 给出该事件〔本地核对：2027-01-07 返回 Yom Kippur Katan Sh'vat〕；已定 D12：第一版不做，列入待办 |
 | S7-07 | BaHaB 的日期 | 〔待确认〕，本地还没查 hebcal 有没有 |
 | S7-08 | 段落分类表，6 个叶节点 | 〔待确认〕 |
 
@@ -258,13 +261,13 @@
 |---|---|---|
 | S8-01 | 节日（Yom Tov）判定 | 有 `isYomTov.d.ts`〔本地核对，文件存在，未运行〕；〔待确认〕 |
 | S8-02 | 中间节日判定 | flag CHOL_HAMOED 2097152〔本地核对，d.ts〕 |
-| S8-03 | 中间节日戴不戴经文护符匣（tefillin） | 〔需你决定〕D13 |
+| S8-03 | 中间节日戴不戴经文护符匣（tefillin） | 已定 D13：照这部 siddur 自带的说明；各习俗有分歧时写成注释、标明习俗与来源，不替读者选 |
 | S8-04 | 节日 Amidah（9 个叶节点）与 Musaf（10 个叶节点）里随节日变化的段落 | 〔待确认〕 |
 | S8-05 | 节日的全 / 半 Hallel | `hallel()` 的说明列出了日子〔本地核对，d.ts〕 |
 | S8-06 | 节日诵读 | `getLeyningOnDate`，经文在已缓存范围内〔本地核对〕 |
 | S8-07 | 住棚节：持枝祝福哪几天念；Hosha'anot 8 个叶节点按天选 | 按天选取自叶节点标题〔实测〕；持枝祝福的日子〔待确认〕 |
 | S8-08 | 求露水、求雨两段祷文念在哪一天的哪次祷告 | 〔待确认〕 |
-| S8-09 | 这部书没有的内容（见第 1 节） | 〔需你决定〕D14 |
+| S8-09 | 这部书没有的内容（见第 1 节） | 已定 D14：第一版不做；遇到这些日子不显示祷文，只说明原因 |
 | S8-10 | 普珥节：Al HaNissim 的普珥节段落、Tachanun 等 | Tachanun 由 hebcal 给；其余〔待确认〕 |
 | S8-11 | 段落分类表，33 个叶节点 | 〔待确认〕 |
 
@@ -275,7 +278,7 @@
 | S9-01 | 提斯利月 1–10 日判定 | hebcal `HDate` 的月、日〔本地核对，构建脚本已在用 HDate〕 |
 | S9-02 | 这段时间平日 Amidah 里的插句与改句 | 〔待确认〕。凭记忆共约 6 处，未核实 |
 | S9-03 | 这段时间念 Avinu Malkenu | 〔待确认〕，与 S7-04 一并处理 |
-| S9-04 | 以禄月的 Selichot 与吹角：这部书没有 | 〔需你决定〕D15 |
+| S9-04 | 以禄月的 Selichot 与吹角：这部书没有 | 已定 D15：第一版不做 |
 
 ## 4. 规则来源的要求
 
@@ -283,7 +286,7 @@
 - `status` 为 `待确认` 的规则，构建脚本不求值，只把当天记进 `blocked`。
 - 凭记忆想到的礼法出处（例如《Shulchan Aruch》的条目号）不能直接填进 `source`。要等原文能被核对，或你认可某个出处。见 D17。
 
-## 5. 向 Sefaria 取新文本（等你同意前一律只用 `--offline` 和已有缓存）
+## 5. 向 Sefaria 取新文本（原计划；已按 D3 改用 Export，结果见第 8 节）
 
 ### 5.1 请求怎样计数
 
@@ -350,3 +353,99 @@ llms.txt 说超过“几十次”请求时，应改用 Sefaria-Export 或写信�
 | D18 | 现有读经数据每月各存一份经文（例如 2026/12.json 里经文占 341 KB），同一经文跨月重复。要不要也改成只存一份？ | — |
 | D19 | 希伯来文网络字体（`docs/siddur-todo.md` 第 7 项）。整篇祷文显示时更需要它 | — |
 | D20 | 完整祷文放在现在的“每日读经”页下面，还是另开一页？ | — |
+
+## 7. 你的决定（2026-12-15）
+
+| 编号 | 决定 |
+|---|---|
+| D1 | 用 Metsudah 希伯来文和英文（CC-BY）。页面和数据里都写明署名 |
+| D2 | 希伯来文和英文对照全文显示，与读经卡片一致 |
+| D3 | 优先用 Sefaria-Export，不走 API；只取需要的文件，不克隆整库。Export 里没有的，再退回 API 慢速分批取，间隔 2 秒 |
+| D4 | 同意试取 3 次，间隔 2 秒（已做，第 8.2 节） |
+| D5 | 海外页面省略「Korbanot (Israel)」4 个叶节点 |
+| D6 | 十人会众才念的段落照常显示，默认收起，注“通常需十人会众” |
+| D7 | 个人场合的段落（Birkat Hagomel、各种 Mi Sheberach）第一版隐藏 |
+| D8 | 晚祷和星期五晚上的安息日开始放在当天公历日期的页面，标“今晚”，与光明节“今晚点蜡烛”的写法一致 |
+| D9、D10、D11、D12、D16 | 第一版都不做，列入 `docs/siddur-todo.md`，放在最后几个阶段 |
+| D13 | 按这部 siddur 自带的说明显示；各习俗有分歧时写成注释、标明习俗，不替读者选，并写明来源 |
+| D14、D15 | 第一版不做；遇到这些日子按“不显示错误祷文”处理，以后另找来源 |
+| D17 | 待确认规则的来源只认两种：这部 siddur 自带的礼规说明，或 Sefaria 上可引用的礼法原典（带具体引用）。两者都没有就不实现。降雨句、露水句也一样，试取结果不能当来源时保持待确认，Amidah 在那两句显示明确的占位提示，不自己填 |
+| D18 | 先不动，以后改数据结构时再说 |
+| D19 | 做，但先列出候选字体的开源许可证和文件体积，等你选（第 8.3 节） |
+| D20 | 完整祷文另开一页，从读经卡片链接过去，沿用同样的版式和日期选择 |
+
+## 8. Export 与试取的结果（2026-12-15）
+
+### 8.1 Sefaria-Export
+
+- **仓库现状**：GitHub 上的 Sefaria/Sefaria-Export 现在只放索引 `books.json`（21,840,624 字节）和脚本，不再放文本。README 说文本在公开的 Google Cloud Storage 桶 `sefaria-export` 里，README 写的是全库约 26 GB、约 8.5 万个文件。我用无文件内容的浅克隆加稀疏检出，只检出了 README、LICENSE 和 books.json，本地 `.git` 只有 200 KB。
+- **有没有 Metsudah**：books.json 里「Siddur Ashkenaz」有我们要的两个版本，另有一个名称相近的希伯来文版本没有取：
+
+  | 文件 | 体积 | license 字段 |
+  |---|---|---|
+  | English / Translation based on the Metsudah linear siddur, by Avrohom Davis, 1981.json | 783,934 字节 | CC-BY |
+  | Hebrew / The Metsudah siddur, 1981.json | 710,696 字节 | CC-BY |
+  | Hebrew / The Metsudah siddur a new linear siddur with English translation by Avrohom Davis, 1981.json（未取） | 153,519 字节 | 未查 |
+
+- 两个文件已下载，各 1 次请求，打到 Google 的存储，不是 Sefaria API。存在项目共享文件夹 `siddur/export/`，不在仓库里。SHA-256：英文 `a0ca3b7f…85d1`，希伯来文 `0bc7b4d9…bb5d`。文件里的 `versionSource` 两者都是以色列国家图书馆的书目页，`status` 为 locked，存储上的修改时间是 2026-12-01。
+- **仓库的许可说明**（LICENSE.md）：整库没有统一许可，每个文本各自看 JSON 里的 `license` 字段。
+- **覆盖情况**（按索引逐个叶节点数，两种语言都有非空段落才算有）：
+
+  | 部分 | 叶节点 | 英文有 | 希伯来文有 | 英文体积 | 希伯来文体积 |
+  |---|---|---|---|---|---|
+  | 平日晨祷 | 106 | 104 | 104 | 307 KB | 248 KB |
+  | 平日午祷 | 30 | 29 | 29 | 64 KB | 51 KB |
+  | 平日晚祷 | 38 | 37 | 37 | 93 KB | 96 KB |
+  | 安息日 | 208 | 47 | 50 | 104 KB | 98 KB |
+  | 节日 | 59 | 0 | 0 | 0 | 0 |
+  | Berachot | 9 | 1 | 1 | 23 KB | 24 KB（我们的计划不收，D16） |
+  | Kaddish | 6 | 0 | 0 | 0 | 0 |
+
+- **平日缺文的 4 个叶节点**：晨祷 Prayers for Welfare of the People（按 D7 本来就隐藏）、晨祷 Ten Commandments、午祷 Vidui and 13 Middot、晚祷 Veyiten Lekha。见 D22。
+- 平日各叶节点里希伯来文和英文的段数逐个相等，可以按段号对齐；有 4 个叶节点里个别段只有一种语言有文字。
+- 平日英文有 147 个叶节点带脚注，共 906 条，是 Metsudah 引《Kuzari》、Avudraham 等的解说，以 HTML 夹在正文里。见 D23。
+- 实测体积写进了第 2.3 节。
+
+### 8.2 向 Sefaria API 的 3 次试取（D4）
+
+- 2026-12-15 做的，间隔 2 秒，每次在同一个请求里取两个版本。响应存在项目共享文件夹 `siddur/api-test/`。
+
+  | 次序 | ref | 结果 |
+  |---|---|---|
+  | 1 | Siddur Ashkenaz, Weekday, Shacharit, Amidah, Divine Might | 200；11 段；两种语言都与 Export 逐段相同 |
+  | 2 | Siddur Ashkenaz, Weekday, Shacharit, Amidah, Prosperity | 200；7 段；两种语言都与 Export 逐段相同 |
+  | 3 | Siddur Ashkenaz, Weekday, Shacharit, Amidah | 400：该书是 complex 结构，不接受这一层的 ref，要传更具体的 ref |
+
+- **降雨、露水的礼规说明**（英文原文；段号从 0 数；希伯来文同位置只写“夏季 / 冬季”或“热天 / 雨季”）：
+  - Divine Might 第 1 段：“From the Musaf of the first day of Pesach until the Musaf of Shemini Atzeres one should say:”，第 2 段为露水句；第 3 段：“From the Musaf of Shemini Atzeres until the Musaf of the first day of Pesach you should say:”，第 4 段为降雨句。
+  - Prosperity 第 1 段：“From the first day of Pesach until the evening service [Maariv] on December 4, or, on a civil leap year, December 5, we say the following line.”；第 3 段：“From the evening service [Maariv] on December 4, or, on a civil leap year, December 5, until the First day of Pesach, we say the following line.”
+- 按 D17，这是这部 siddur 自带的说明，可以作 S1-10、S1-11 的来源。“on a civil leap year”有两种读法，见 S1-16。
+- 两段里另有“十日悔罪期加念”“忘念时怎样做”的说明，分别留给阶段九和段落分类表。
+- 由第 3 次的结果：即使退回 API，也只能逐个叶节点请求。
+
+### 8.3 希伯来文字体候选（D19）
+
+- **核对方法**：
+  - 用 `npm pack` 只下载 @fontsource 的包文件（5.3.1 版）来量体积，没有装进项目。
+  - 再用一个小脚本读字体的字符表，核对两部分：现有读经数据和 Metsudah 希伯来文里实际出现的 81 个希伯来文区字符（含诵读符号与元音点），以及诵读符号区 U+0591–U+05AF 的 31 个字符。
+- **结果**：
+
+  | 字体 | 许可证 | 希伯来文子集 woff2（常规 / 粗体） | 诵读符号 U+0591–05AF | 数据里的 81 个字符 |
+  |---|---|---|---|---|
+  | Noto Serif Hebrew | OFL-1.1 | 7,808 / 8,104 字节 | 31 / 31 | 全有 |
+  | Noto Sans Hebrew | OFL-1.1 | 7,068 / 7,040 字节 | 31 / 31 | 全有 |
+  | Frank Ruhl Libre | OFL-1.1 | 6,684 / 6,864 字节 | 0 / 31 | 缺 32 个（诵读符号 30 个，另 U+05C4、U+05C6） |
+  | David Libre | OFL-1.1 | 12,156 / 12,852 字节 | 0 / 31 | 缺 31 个（诵读符号 30 个，另 meteg U+05BD） |
+
+- Metsudah 希伯来文用 `<b>` 加粗每段开头，所以列了粗体。
+- Taamey Frank CLM、Ezra SIL 不在 @fontsource 里，没有量。
+- 字体文件会作为静态文件随站点发出，不进 JS。
+
+## 9. 由第 8 节新出的问题
+
+| 编号 | 问题 |
+|---|---|
+| D21 | 安息日（208 个叶节点里约 160 个）和节日（59 个全部）在 Metsudah 里没有文字。阶段四至八用哪个版本？要比较候选版本的覆盖和许可证，需要再从 Export 下载它们的文件。希伯来文候选 4 个：Daat Siddur Ashkenaz、Torat Emet 357、Siddur Veshinantam、另一个 Metsudah 文件；英文候选 2 个：The Standard Prayer Book（Singer, 1915）、Sefaria Community Translation。共 6 次下载，同不同意？ |
+| D22 | 平日 Metsudah 缺文的 3 个叶节点（Ten Commandments、午祷 Vidui and 13 Middot、Veyiten Lekha）：显示“此版本没有这一段”的提示，还是暂时整段不列？ |
+| D23 | 英文里的 906 条脚注：保留并默认收起，还是不显示？ |
+| D24 | 字体从 8.3 节里选哪一个？ |
