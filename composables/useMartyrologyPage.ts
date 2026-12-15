@@ -1,5 +1,6 @@
 import { computed, ref, type Ref } from 'vue'
-import { addDays, detectMovableFeast, formatDateInput, formatMonthDay, loadLiturgicalData, parseDateInput, selectReadings, type LiturgicalDataSource } from '../features/martyrology/liturgicalCalendar'
+import { addDays, formatDateInput, formatMonthDay, loadLiturgicalData, parseDateInput, selectReadings, type LiturgicalDataSource } from '../features/martyrology/liturgicalCalendar'
+import { movableIdOf, riteForReadingDate } from '../features/martyrology/rite'
 import { parseMartyrologyDayFromTranslation, parseTranslationMarkdown, type MartyrologyDay, type Prayer, type Reading } from '../features/martyrology/parser'
 import { localDateFromDate } from '../features/prima1962/localDate'
 import { resolvePrima1962 } from '../features/prima1962/resolver'
@@ -26,6 +27,8 @@ export function useMartyrologyPage(martyrologyTranslationMarkdown: string, mode:
   const fixedDay = ref<MartyrologyDay | null>(null)
   const movableFeast = ref<MovableFeast | null>(null)
   const omitted = ref(false)
+  /** 圣周星期四、五、六：这一天根本不诵读（程序第 8 条），页面只显示说明 */
+  const excluded = ref(false)
   const readings = ref<Reading[]>([])
   const prayers = ref<Prayer[]>([])
   const primaResolution = ref<Prima1962Resolution | null>(null)
@@ -45,6 +48,7 @@ export function useMartyrologyPage(martyrologyTranslationMarkdown: string, mode:
     fixedDay.value = null
     movableFeast.value = null
     omitted.value = false
+    excluded.value = false
     readings.value = []
     prayers.value = []
     primaResolution.value = null
@@ -57,22 +61,25 @@ export function useMartyrologyPage(martyrologyTranslationMarkdown: string, mode:
 
       fixedDay.value = dayData
 
+      // 诵读当天的规则（features/martyrology/rite.ts）：圣周星期四、五、六不诵读；圣周星期三宣报日期后念“从略”；
+      // 复活主日先念复活纪念再宣报次日；其余移动庆节按被宣报的那一天。
+      const rite = riteForReadingDate(readingDate.value)
+      const movableId = movableIdOf(rite.movable)
+      movableFeast.value = movableData.find(item => item.id === movableId) || null
+      omitted.value = rite.mode !== 'normal'
+      excluded.value = rite.mode === 'excluded'
+
       if (mode.value === 'prima1962') {
         primaResolution.value = await resolvePrima1962(localDateFromDate(readingDate.value))
-        const movableId = detectMovableFeast(targetDate.value, {})
-        movableFeast.value = movableData.find(item => item.id === movableId) || null
-        omitted.value = movableId === 'holy-triduum'
         readings.value = parsedTranslation.readings
         prayers.value = parsedTranslation.prayers
         return
       }
 
-      const { data: liturgical, source } = await loadLiturgicalData(targetDate.value)
+      // 短读经属于诵读当天的礼仪日（不是被宣报的次日），所以季节与节日都按诵读日查
+      const { data: liturgical, source } = await loadLiturgicalData(readingDate.value)
       apiSource.value = source
-      const movableId = detectMovableFeast(targetDate.value, liturgical)
-      movableFeast.value = movableData.find(item => item.id === movableId) || null
-      omitted.value = movableId === 'holy-triduum'
-      const selectedReadings = selectReadings(parsedTranslation.readings, targetDate.value, liturgical?.season)
+      const selectedReadings = selectReadings(parsedTranslation.readings, readingDate.value, liturgical?.season)
       readings.value = selectedReadings.length ? selectedReadings : parsedTranslation.readings
       prayers.value = parsedTranslation.prayers
     }
@@ -101,6 +108,7 @@ export function useMartyrologyPage(martyrologyTranslationMarkdown: string, mode:
     fixedDay,
     movableFeast,
     omitted,
+    excluded,
     readings,
     prayers,
     primaResolution,

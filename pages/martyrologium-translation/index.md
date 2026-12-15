@@ -23,13 +23,15 @@ date: 2026-07-15
 
 **中国籍圣人姓名格式**：按香港教区档案处惯例，圣名（教名）置于中文姓名之后（如"圣陈金婕德兰"而非"圣德兰陈金婕"）。
 
-**术语对照**：殉道 *martyr*、司铎 *presbyter*、主教 *episcopus*、隐修士 *eremita*、女院长 *abbatissa*、童贞 *virgo*、平信徒 *laicus*、善终 *transitus*、安放圣髑 *depositio*、赞辞 *elogium*。
+**术语对照**：殉道 *martyr*、司铎 *presbyter*、主教 *episcopus*、隐修士 *eremita*、女院长 *abbatissa*、童贞 *virgo*、平信徒 *laicus*、善终 *transitus*、安放圣髑 *depositio*、赞辞 *elogium*、短句 *versiculus*（与《日课礼仪总论》中译作“短句”的 *versus* 同指一种东西：一领一答的短句，如诵读结束时的 *Pretiósa in conspéctu Dómini*；它不同于答唱词 *responsorium*，全稿统一称“短句”）。
 
 **关于"赞辞"（*elogium*）一词**：殉道圣人录中每位圣人或真福的简短礼仪性纪传，拉丁文称 *elogium*（复数 *elogia*），该词源于古罗马墓志铭及碑文赞语的传统。此术语在中文天主教文献中无既有译名，因《罗马殉道圣人录》此前从未被译为中文。本译取"赞辞"一词，兼顾其纪传功能与礼仪赞颂色彩。
 
 **罗马历日期**：每日条目首行的拉丁文日期采用古罗马历法。罗马人不按顺序数日期，而是从每月三个固定基准日倒数：初一（Kalendae）、初五或初七（Nonae，三、五、七、十月为初七，余月为初五）、十三或十五日（Idus，三、五、七、十月为十五日，余月为十三日）。日期表述为"某基准日前第几日"，含当日在内。换算方法：用基准日的日期减去序数再加一。例如七月的 Nonae 为初七，"Quarto Nonas iúlii"即"初七前第四日"，7−4+1=4，即七月四日。本译文已将各日的罗马历日期直接换算为中文。
 
 **月龄表（Luna）**：每日条目所附之字母-数字对照表为月龄推算工具，详见总论后"论自由选择举行的月龄宣报"一章。
+
+**关于"月龄"（*luna*）一词的来历**：拉丁文 *luna* 本义是"月亮"。宣报时念的"*Luna* ＋ 序数"（如 *Luna vicésima tértia*），意思是"今天是算定的太阴月的第几天"；书中把表里的数字称为 *dies lunationis*（朔望月的日数）。中文天主教文献中，译者暂未查得这句宣报的既有译法，故借用天文学通行的术语"月龄"（moon's age）译之，宣报句写作"月龄二十三。"；与之配套的 *epacta* 译作"闰余"，*numerus aureus* 译作"金数"，同样取自中国历法与天文学名词（"闰余"在中国古历里指岁首或冬至的月龄，天文学名词把它对应于 epact）。使用时须注意三点：（1）天文学的月龄从朔的时刻起算，朔时为 0，而本书的数字 1 是朔日、即太阴月的第一天，所以书中的数字是"第几日"，不是"已过几日"，与天文月龄名义上相差一天；（2）本书的月龄由金数、闰余推算而得，是教会历法的**算定**太阴月，不是实测月相，与天文月龄可能相差一两天；（3）它不是农历：农历以实际朔日为初一，两者的日数不可混同，所以译文不用"农历二十三"之类的说法。
 
 ---
 
@@ -344,14 +346,16 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 | 2017 | 4 | II | **b** | 2032 | 19 | XVII | **s** |
 | 2018 | 5 | XIII | **n** | 2033 | 1 | X | **N** |
 
+> **译者注**：此表 2015 年的闰余印作 IX、2033 年印作 X，原书印本即如此，但与上文字母-闰余对照表不合：字母 k 对应闰余 X，字母 N 对应闰余 XXIX。2015 年（金数 2）的闰余应为 X，2033 年（金数 1）应为 XXIX，应是原书的印刷笔误；推算月龄时以字母为准，两年的字母（k、N）无误。（核对：金数 g 的闰余为 11×(g−1)−1 对 30 取余，2004—2199 年适用，此表其余各年均相符。）
+
 ---
 
 ## 一、时辰颂祷礼仪内诵读殉道圣人录之程序
 
-**1.** 在歌咏团中，诵读照例在晨祷之后、该时辰结束词之后举行。诵读者径直从次日的纪事开始。诵读以下列唱答词结束：
+**1.** 在歌咏团中，诵读照例在晨祷之后、该时辰结束词之后举行。诵读者径直从次日的纪事开始。诵读以下列短句结束：
 
-> 领：在上主台前何其珍贵的，
-> 应：是祂圣徒们的死亡。
+> 领：上主所珍视的，
+> 应：是祂众圣人的辞世。
 
 **2.** 其后可接续一篇下文所列之短读经（原版第41-60页），诵读者以下列欢呼词作结：
 
@@ -376,7 +380,7 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 
 **5.** 若在晨祷中举行不甚相宜，亦可在任何一端小时辰经中以同样方式诵读殉道圣人录，并无妨碍。
 
-**6.** 在小时辰经中诵读时，于该时辰结束词之后立即进行，如上所述。末尾加唱答词"在上主台前何其珍贵"，继以欢呼词"请赞美上主"（*Benedicámus Dómino*）及惯常的应答，或如上第4条所列程式。
+**6.** 在小时辰经中诵读时，于该时辰结束词之后立即进行，如上所述。末尾加短句"上主所珍视的，是祂众圣人的辞世"，继以欢呼词"请赞美上主"（*Benedicámus Dómino*）及惯常的应答，或如上第4条所列程式。
 
 **7.** 诵读赞辞时，若有移动庆节，应先予宣报，使用下文所列之程式（原版第35-37页）。
 但在复活主日，在诵读次日赞辞之前，应先置入本日纪念。
@@ -398,10 +402,10 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 
 ## 二、时辰颂祷礼仪外诵读殉道圣人录之程序
 
-**13.** 会众聚集于歌咏席、议事厅或餐桌旁，诵读者径直从次日的纪事开始，逐一宣报各圣人及真福之赞辞，以下列唱答词作结：
+**13.** 会众聚集于歌咏席、议事厅或餐桌旁，诵读者径直从次日的纪事开始，逐一宣报各圣人及真福之赞辞，以下列短句作结：
 
-> 领：在上主台前何其珍贵的，
-> 应：是祂圣徒们的死亡。
+> 领：上主所珍视的，
+> 应：是祂众圣人的辞世。
 
 **14.** 其后可接续一篇下文所列之短读经（原版第41-60页），诵读者以下列欢呼词作结：
 
@@ -1088,10 +1092,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 
 在诵读殉道圣人录的礼仪结束时，司铎读经之后，合掌，不念"请众同祷"，众人答"阿们"，可任选念以下程式：
 
-圣母玛利亚及诸圣人，
-请在上主台前为我们转求，
-使我们堪当蒙他助佑拯救。
-他是永生永王者。
+愿圣母玛利亚及诸圣人在上主前为我们转求，
+使我们堪蒙祂的助佑与拯救。
+祂永生永王，直到世世代代。
 
 或任选以下祷词之一：
 
@@ -1361,7 +1364,7 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 > a b c d e f g h i k l m n p q r s t u
 > 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
 > A B C D E F F G H M N P
-> 25 26 27 28 29 30 30 1 2 3 4 5
+> 25 26 27 28 29 30 29 1 2 3 4 5
 
 **1\.** 纪念圣亚郎（Aaron），肋未支派人。他由兄长梅瑟以圣油傅抹，蒙立为旧约司祭，后安葬于曷尔山。
 
@@ -3063,7 +3066,7 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 > a b c d e f g h i k l m n p q r s t u
 > 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
 > A B C D E F F G H M N P
-> 25 26 27 28 29 30 30 1 2 3 4 5
+> 25 26 27 28 29 1 30 1 2 3 4 5
 
 **1\.** 纪念司铎圣依纳爵·罗耀拉（Ignátius de Loyola）。他生于西班牙巴斯克（Vascónia），早年在宫廷任侍从武士，负重伤后皈依天主；在巴黎完成神学学业并聚集最初的同伴后，他在罗马创立耶稣会（Sociétas Iesu），从事卓有成效的牧职，撰写著作、培育门生，一切为天主更大的光荣（1556年）。
 
@@ -3126,7 +3129,7 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 > a b c d e f g h i k l m n p q r s t u
 > 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
 > A B C D E F F G H M N P
-> 26 27 28 29 30 1 1 2 3 4 5 6
+> 26 27 28 29 1 2 1 2 3 4 5 6
 
 **1\.** 纪念主教、教会圣师圣亚丰索·玛利亚·德·利果里（Alphónsus María de Ligório）。他以生活表率卓著，致力于以宣讲和著述推进民众的基督徒生活，尤擅伦理神学，被尊为该学科的宗师。他历经重重困难，创立至圣救赎主会（Congregátio Sanctíssimi Redemptóris）以向乡村民众传播福音。当选为哥特人的圣亚加大（Sancta Agatha Gothórum）主教后，他不遗余力投身于此职务；十五年后因重病辞任，在坎帕尼亚的诺切拉·帕加诺鲁姆（Nucéria Paganórum）度过余生，承受巨大的劳苦与困难（1787年）。
 
@@ -3189,7 +3192,7 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 > a b c d e f g h i k l m n p q r s t u
 > 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26
 > A B C D E F F G H M N P
-> 27 28 29 30 1 2 2 3 4 5 6 7
+> 27 28 29 1 2 3 2 3 4 5 6 7
 
 **1\.** 纪念利古里亚韦尔切利（Vercéllæ in Ligúria）首任主教圣欧瑟伯（Eusébius）。他在整个阿尔卑斯山麓地区巩固了教会，因宣认尼西亚信经（*fides nicǽna*），遭君士坦提乌斯二世（Constántius II）流放至斯基托波利斯（Scythópolis），继而至卡帕多细雅（Cappadócia）及特拜德（Thebáis）。八年后他重返本座，奋力抵抗亚略派以恢复正统信仰（371年）。
 
@@ -3245,7 +3248,7 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 > a b c d e f g h i k l m n p q r s t u
 > 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
 > A B C D E F F G H M N P
-> 28 29 30 1 2 3 3 4 5 6 7 8
+> 28 29 1 2 3 4 3 4 5 6 7 8
 
 **1\.** 在坎帕尼亚的那不勒斯（Neápolis in Campánia），圣阿斯普雷纳托（Asprenátus），该城首任主教（二至三世纪）。
 
@@ -3278,7 +3281,7 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 > a b c d e f g h i k l m n p q r s t u
 > 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
 > A B C D E F F G H M N P
-> 29 30 1 2 3 4 4 5 6 7 8 9
+> 29 1 2 3 4 5 4 5 6 7 8 9
 
 **1\.** 纪念司铎圣若望·玛利亚·维雅内（Ioánnes María Vianney）。他在法国贝莱（Bellícium）附近的亚尔斯（Ars）乡村，四十余年以惊人的热忱服务所受托的堂区，每日教导儿童与成人教理，使忏悔者与天主和好。他自至圣圣体如同源泉般汲取炽热爱德，光照四方，致使教诲远近传布，以智慧引领众多灵魂归向天主（1859年）。
 
@@ -3331,7 +3334,7 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 > a b c d e f g h i k l m n p q r s t u
 > 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29
 > A B C D E F F G H M N P
-> 30 1 2 3 4 5 5 6 7 8 9 10
+> 1 2 3 4 5 6 5 6 7 8 9 10
 
 **1\.** 厄斯奎利诺山（Esquilínum）上的圣母大殿奉献日。教宗西斯笃三世（Xystus papa Tértius）为纪念厄弗所大公会议（在此会议上荣福童贞被尊为天主之母）而将此殿献给天主的子民（约434年）。
 
@@ -3374,9 +3377,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
+> 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 1
 > A B C D E F F G H M N P
-> 1 2 3 4 5 6 6 7 8 9 10 11
+> 2 3 4 5 6 7 6 7 8 9 10 11
 
 **1\.** 耶稣显圣容庆日。在大博尔山上，至高父所钟爱的独生子，在圣宗徒伯多禄、雅各伯与若望面前，在法律与先知的见证下，显示了自己的光荣。如此，他在与我们同取的卑微奴仆形象中，彰显了我们因恩宠而获得的光荣复兴，使天主的肖像（虽因亚当而败坏，却在基督内得以重整）传扬至天涯地角。
 
@@ -3417,9 +3420,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1
+> 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 1 2
 > A B C D E F F G H M N P
-> 2 3 4 5 6 7 7 8 9 10 11 12
+> 3 4 5 6 7 8 7 8 9 10 11 12
 
 **1\.** 纪念殉道的教宗圣西斯笃二世（Xystus papa Secúndus）及同伴。西斯笃教宗正在举行神圣礼仪、教导弟兄奉行天上的诫命时，士兵奉瓦勒良皇帝之诏突然闯入，将他当即逮捕斩首，时为八月六日。与教宗一同殉道的四位执事安葬于阿庇亚大道旁的加利斯多墓园。同日，他的执事圣阿加皮托（Agapítus）与圣斐理齐西莫（Felicíssimus）倒于普雷德斯塔托墓园（cœmetérium Prætextáti），同葬于此（258年）。
 
@@ -3478,9 +3481,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2
+> 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 1 2 3
 > A B C D E F F G H M N P
-> 3 4 5 6 7 8 8 9 10 11 12 13
+> 4 5 6 7 8 9 8 9 10 11 12 13
 
 **1\.** 纪念司铎圣多明我（Domínicus）。在阿尔比异端扰乱各地时，他甘愿度极度贫穷的隐退生活，或与天主交谈，或论及天主。他渴望以新方式传扬信仰，遂创立多明我会（Ordo Prædicatórum），使宗徒的生活方式在教会中得以更新，并嘱咐弟兄们以祈祷、研学与圣言的服务来服事近人。他在博洛尼亚于八月六日辞世（1221年）。
 
@@ -3543,9 +3546,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3
+> 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 1 2 3 4
 > A B C D E F F G H M N P
-> 4 5 6 7 8 9 9 10 11 12 13 14
+> 5 6 7 8 9 10 9 10 11 12 13 14
 
 **1\.** 十字架的圣德肋撒·本笃（依迪德·斯坦因）（Terésia Benedícta a Cruce [Edítha] Stein），加尔默罗赤足会童贞、殉道。她生于犹太教家庭并受其教育，多年在艰辛中教授哲学后，经圣洗重生于基督的新生命，继而披上修女的面纱。在一仇视人的尊严与信仰的邪恶政权下，她遭驱逐流亡并身陷囚禁，最终在波兰克拉科夫（Cracóvia）附近的奥斯维辛（Oświęcim/Auschwitz）灭绝营中被毒气杀害（1942年）。
 
@@ -3596,9 +3599,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4
+> 16 17 18 19 20 21 22 23 24 25 26 27 28 29 1 2 3 4 5
 > A B C D E F F G H M N P
-> 5 6 7 8 9 10 10 11 12 13 14 15
+> 6 7 8 9 10 11 10 11 12 13 14 15
 
 **1\.** 圣老楞佐（Lauréntius），执事、殉道的庆日。如圣大良所述，他渴望追随教宗西斯笃，甚至共享其殉道。当他受命交出教会的财宝时，便将穷人呈给暴君观看：他曾将教会的资财尽数用于供养和衣被穷人。三日后，他为基督信仰战胜了烈焰，为颂扬他的凯旋，连刑具也成为了光荣的标记。他的遗体安葬于罗马以其名命名的韦拉诺原野的墓园（cœmetérium in agro Veráno）（258年）。
 
@@ -3635,9 +3638,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5
+> 17 18 19 20 21 22 23 24 25 26 27 28 29 1 2 3 4 5 6
 > A B C D E F F G H M N P
-> 6 7 8 9 10 11 11 12 13 14 15 16
+> 7 8 9 10 11 12 11 12 13 14 15 16
 
 **1\.** 纪念童贞圣佳兰（Clara）。她追随圣方济各，在翁布里亚的亚西西（Asísium in Umbria）度严苦而富于爱德与虔诚善功的生活。她是贫穷的卓越爱好者，即使在极端的匮乏与病痛中，也绝不允许自己与贫穷分离（1253年）。
 
@@ -3690,9 +3693,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6
+> 18 19 20 21 22 23 24 25 26 27 28 29 1 2 3 4 5 6 7
 > A B C D E F F G H M N P
-> 7 8 9 10 11 12 12 13 14 15 16 17
+> 8 9 10 11 12 13 12 13 14 15 16 17
 
 **1\.** 纪念修女圣若翰纳·方济加·尚达尔（Ioánna Francísca Frémiot de Chantal）。她在基督徒婚姻中育有六名子女，以至虔之心加以教养。丈夫去世后，她在圣方济各·沙雷（Francíscus de Sales）的引导下热忱奔走成全道路，向穷人尤其向病人广施爱德善工，又创立圣母往见会（Ordo Visitatiónis Sanctæ Maríæ），并以智慧加以领导。她实于十二月十三日在法国讷韦尔（Nivérnum）附近阿利埃河（Eláver）畔的穆兰（Molínis）辞世（1641年）。
 
@@ -3749,9 +3752,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7
+> 19 20 21 22 23 24 25 26 27 28 29 1 2 3 4 5 6 7 8
 > A B C D E F F G H M N P
-> 8 9 10 11 12 13 13 14 15 16 17 18
+> 9 10 11 12 13 14 13 14 15 16 17 18
 
 **1\.** 纪念殉道的教宗圣彭谦（Pontiánus）与司铎圣依玻里多（Hippólytus）。二人同被流放至撒丁岛（Sardínia），同受判决，并似乎共获同一荣冠。遗体后被迁回罗马：依玻里多移至蒂布尔蒂纳大道的墓园，彭谦移至加利斯多墓园（约235年）。
 
@@ -3816,9 +3819,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8
+> 20 21 22 23 24 25 26 27 28 29 1 2 3 4 5 6 7 8 9
 > A B C D E F F G H M N P
-> 9 10 11 12 13 14 14 15 16 17 18 19
+> 10 11 12 13 14 15 14 15 16 17 18 19
 
 **1\.** 纪念方济各住院小兄弟会司铎、殉道者圣国柏（Maximiliánus María Kolbe）。他是圣母无玷军旅（Milítia Maríæ Immaculátæ）的创立者，先后被押往多处拘禁场所，最终在波兰克拉科夫附近的奥斯维辛（Oświęcim/Auschwitz）灭绝营中，为一位同囚者将自己交付于刽子手，将自己的生命奉献为爱德的全燔祭，成为忠于天主和世人的典范（1941年）。
 
@@ -3861,9 +3864,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9
+> 21 22 23 24 25 26 27 28 29 1 2 3 4 5 6 7 8 9 10
 > A B C D E F F G H M N P
-> 10 11 12 13 14 15 15 16 17 18 19 20
+> 11 12 13 14 15 16 15 16 17 18 19 20
 
 **1\.** 圣母升天节。天主之母、我们的主耶稣基督之母、荣福童贞玛利亚，在结束了尘世生命的旅程后，灵魂与肉身一同被提升至天上的光荣中。此信仰由教会传统所接受，经教宗庇护十二世（Pius papa Duodécimus）隆重定义。
 
@@ -3930,9 +3933,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10
+> 22 23 24 25 26 27 28 29 1 2 3 4 5 6 7 8 9 10 11
 > A B C D E F F G H M N P
-> 11 12 13 14 15 16 16 17 18 19 20 21
+> 12 13 14 15 16 17 16 17 18 19 20 21
 
 **1\.** 纪念匈牙利国王圣斯德望（Stéphanus）。他受洗重生后，从教宗西尔物斯德肋二世（Silvéster papa Secúndus）手中领受王国的冠冕。他致力于在匈牙利人中传播基督信仰，在国内建立并组织教会，以财富与修院加以充实；他为人公正、爱好和平，善治子民。最终在匈牙利的塞凯什白堡（Alba Regális），于圣母升天节将灵魂迁入天国（1038年）。
 
@@ -3987,9 +3990,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11
+> 23 24 25 26 27 28 29 1 2 3 4 5 6 7 8 9 10 11 12
 > A B C D E F F G H M N P
-> 12 13 14 15 16 17 17 18 19 20 21 22
+> 13 14 15 16 17 18 17 18 19 20 21 22
 
 **1\.** 在赫勒斯滂的基齐库斯（Cýzicus in Hellespónto），圣米隆（Myrón），司铎、殉道。相传他在德西乌斯皇帝与总督安提帕特罗（Antípater）治下，历经许多酷刑后被斩首（三世纪）。
 
@@ -4036,9 +4039,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12
+> 24 25 26 27 28 29 1 2 3 4 5 6 7 8 9 10 11 12 13
 > A B C D E F F G H M N P
-> 13 14 15 16 17 18 18 19 20 21 22 23
+> 14 15 16 17 18 19 18 19 20 21 22 23
 
 **1\.** 在拉齐奥的帕莱斯特里纳（Palestrina，拉丁文作 Prænéste），圣阿加皮托（Agapítus），殉道（年代不详）。
 
@@ -4093,9 +4096,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13
+> 25 26 27 28 29 1 2 3 4 5 6 7 8 9 10 11 12 13 14
 > A B C D E F F G H M N P
-> 14 15 16 17 18 19 19 20 21 22 23 24
+> 15 16 17 18 19 20 19 20 21 22 23 24
 
 **1\.** 圣若望·欧德（Ioánnes Eudes），司铎。他多年致力于在各堂区宣讲；后来为在修院培育司铎创立耶稣玛利亚会，又为巩固悔改妇女的基督徒生活创立仁爱圣母修女会。他尤其促进对耶稣与玛利亚圣心的敬礼，最终在法国诺曼底的卡昂（Cadómum in Normánnia）虔诚安息主怀（1680年）。
 
@@ -4166,9 +4169,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+> 26 27 28 29 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
 > A B C D E F F G H M N P
-> 15 16 17 18 19 20 20 21 22 23 24 25
+> 16 17 18 19 20 21 20 21 22 23 24 25
 
 **1\.** 圣伯尔纳铎（Bernárdus），院长、教会圣师。他与三十位同伴进入新建的熙笃修院，后来创立克莱武修院并任首任院长，以生活、教导和表率明智地引领修士走上遵行天主诫命的道路。他遍行欧洲，恢复和平与合一，又以著述和殷勤劝勉光照普世教会，最终在法国朗格勒地区安息主怀（1153年）。
 
@@ -4219,9 +4222,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+> 27 28 29 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
 > A B C D E F F G H M N P
-> 16 17 18 19 20 21 21 22 23 24 25 26
+> 17 18 19 20 21 22 21 22 23 24 25 26
 
 **1\.** 纪念教宗圣庇护十世。他先为堂区牧职司铎，继为曼托瓦主教，再为威尼斯宗主教，最后被选为罗马教宗。他采纳以在基督内重整一切为宗旨的治理方针，并以心地纯朴、贫穷与坚毅实行这一方针；又藉信友参与感恩祭、神圣礼仪的尊严及教义的完整，振兴信友的基督徒生活（1914年）。
 
@@ -4282,9 +4285,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+> 28 29 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
 > A B C D E F F G H M N P
-> 17 18 19 20 21 22 22 23 24 25 26 27
+> 18 19 20 21 22 23 22 23 24 25 26 27
 
 **1\.** 纪念圣母元后。她生下天主子、和平的王子，他的国度万世无疆；基督徒也向她致敬，称她为天上元后、仁慈之母。
 
@@ -4337,9 +4340,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
+> 29 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18
 > A B C D E F F G H M N P
-> 18 19 20 21 22 23 23 24 25 26 27 28
+> 19 20 21 22 23 24 23 24 25 26 27 28
 
 **1\.** 圣女罗撒（利马）（Rosa de Lima），童贞。她年少时已度极严厉的克苦生活；在秘鲁利马领受多明我会第三会修女会衣后，专务补赎与祈祷。她为罪人与原住民的得救而心火炽燃，渴望为他们献出生命，自愿承受一切苦难，为使他们归向基督。她于翌日辞世（1617年）。
 
@@ -4394,9 +4397,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18
+> 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19
 > A B C D E F F G H M N P
-> 19 20 21 22 23 24 24 25 26 27 28 29
+> 20 21 22 23 24 25 24 25 26 27 28 29
 
 **1\.** 圣巴尔多禄茂（Bartholomǽus）宗徒的庆日。他即纳塔乃耳，由斐理伯引到基督耶稣面前；后来主召叫他跟随自己，并将他列入十二宗徒。相传在主升天后，他亲自在印度宣讲福音，并在那里荣获殉道冠冕（一世纪）。
 
@@ -4451,9 +4454,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19
+> 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
 > A B C D E F F G H M N P
-> 20 21 22 23 24 25 25 26 27 28 29 30
+> 21 22 23 24 25 26 25 26 27 28 29 1
 
 **1\.** 圣路易（圣王类思，路易九世，Ludovícus Nonus），法国国王。他无论在国内，或在为保卫基督徒而进行的战争中，都以活跃的信德、治国的公义、对穷人的爱以及逆境中的坚忍而著称。他成婚后有十一名子女，并以极佳且虔敬的方式教育他们。他为敬礼主的十字架、荆冠与圣墓，耗尽财富、力量乃至自己的生命，直到在北非海岸突尼斯附近的军营中染疫去世（1270年）。
 
@@ -4508,9 +4511,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+> 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21
 > A B C D E F F G H M N P
-> 21 22 23 24 25 26 26 27 28 29 30 1
+> 22 23 24 25 26 27 26 27 28 29 1 2
 
 **1\.** 纪念圣默基瑟德（Melchísedech），撒冷王、至高天主的司祭。他向从胜利中归来的亚巴郎祝福致意，向上主奉献圣洁祭献、无玷牺牲；他作为基督的预像，被解释为和平与正义的君王，且虽无族谱，却为永远的司祭。
 
@@ -4571,9 +4574,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21
+> 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22
 > A B C D E F F G H M N P
-> 22 23 24 25 26 27 27 28 29 30 1 2
+> 23 24 25 26 27 28 27 28 29 1 2 3
 
 **1\.** 纪念圣莫尼加（Monica）。她年轻时嫁给巴特利修（Patricius），生育子女，其中包括奥斯定；她为奥斯定的皈依流了许多眼泪，并向天主献上祈祷。后来她启程前往非洲时，在台伯河口的奥斯提亚（Ostia Tiberína）极其渴望天上事物，遂离世迁往主前（387年）。
 
@@ -4644,9 +4647,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22
+> 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
 > A B C D E F F G H M N P
-> 23 24 25 26 27 28 28 29 30 1 2 3
+> 24 25 26 27 28 29 28 29 1 2 3 4
 
 **1\.** 纪念希波主教、教会杰出圣师圣奥斯定（Augustinus）。他经历在学说和生活习尚上躁动不安的青年时期后，皈依天主教信仰，由圣盎博罗削在米兰领洗；回到祖国后，他与几位朋友同度奉献于天主和圣经研究的苦修生活。后来，他被选为阿非利加行省希波主教，三十四年间成为羊群的榜样，以丰富的讲道和著作教导他们；又奋力驳斥其时代的谬误，并以渊博学识阐明正确信仰（430年）。
 
@@ -4719,9 +4722,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
+> 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
 > A B C D E F F G H M N P
-> 24 25 26 27 28 29 29 30 1 2 3 4
+> 25 26 27 28 29 30 29 1 2 3 4 5
 
 **1\.** 纪念圣若翰洗者蒙难。他在黑落德的生日上，应黑落狄雅女儿的请求，被黑落德下令斩首；因此，主的前驱如同一盏点着而发亮的灯，无论在死亡中或在生命中，都为真理作了见证（一世纪）。
 
@@ -4794,9 +4797,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
+> 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
 > A B C D E F F G H M N P
-> 25 26 27 28 29 30 30 1 2 3 4 5
+> 26 27 28 29 30 1 1 2 3 4 5 6
 
 **1\.** 在罗马奥斯提亚大道的科莫迪拉墓地，圣殉道者斐理斯（Felix）与亚祷多（Adauctus）。二人一同为了完整无损的信德宣认基督，也一同得胜，奔赴天乡（约304年）。
 
@@ -4857,9 +4860,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
+> 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26
 > A B C D E F F G H M N P
-> 26 27 28 29 30 1 1 2 3 4 5 6
+> 27 28 29 30 1 2 2 3 4 5 6 7
 
 **1\.** 在耶路撒冷，纪念阿黎玛特雅的圣若瑟（Ioseph de Arimathaea）与圣尼苛德摩（Nicodemus）。他们收殓从十字架上卸下的耶稣圣尸，用殓布裹好，安放在坟墓里。若瑟是显贵的议员和主的门徒，期待天主的国；尼苛德摩则出自法利塞人，是犹太人的首领，曾在夜间来到耶稣那里，询问他的使命；后来司祭长和法利塞人想要捉拿耶稣时，他在他们面前为耶稣辩护（一世纪）。
 
@@ -4902,9 +4905,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26
+> 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
 > A B C D E F F G H M N P
-> 27 28 29 30 1 2 2 3 4 5 6 7
+> 28 29 30 1 2 3 3 4 5 6 7 8
 
 **1\.** 纪念农的儿子圣若苏厄（Iosue），上主的仆人。他在梅瑟给他覆手后，充满了智慧之神；梅瑟死后，他奇妙地带领以色列子民渡过约但河，进入恩许之地。
 
@@ -4965,9 +4968,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
+> 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
 > A B C D E F F G H M N P
-> 28 29 30 1 2 3 3 4 5 6 7 8
+> 29 30 1 2 3 4 4 5 6 7 8 9
 
 **1\.** 在彼提尼雅的尼科米底亚（Nicomedia），圣则农（Zeno），殉道（三世纪）。
 
@@ -5026,9 +5029,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
+> 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29
 > A B C D E F F G H M N P
-> 29 30 1 2 3 4 4 5 6 7 8 9
+> 30 1 2 3 4 5 5 6 7 8 9 10
 
 **1\.** 纪念教会圣师教宗圣额我略一世（大额我略，Gregorius Magnus）。他先度修道生活，曾在君士坦丁堡担任宗座使节；终于在本日获选登上罗马宗座，既治理世事，也以众仆的仆人身份照料圣务。他善理政务，全力救助贫乏者，扶植修道生活，并在各处坚固、传播信仰，处处展现真正牧者的风范；他也写下许多关于伦理与牧灵事务的卓越著作。他于三月十二日安息（604年）。
 
@@ -5093,9 +5096,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29
+> 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
 > A B C D E F F G H M N P
-> 30 1 2 3 4 5 5 6 7 8 9 10
+> 1 2 3 4 5 6 6 7 8 9 10 11
 
 **1\.** 纪念圣梅瑟（Moyses），先知。天主拣选他，使他解救在埃及受压迫的子民，并带领他们进入恩许之地；又在西乃山向他启示自己说："我是自有者"，并颁给法律，以治理选民的生活。这位天主的仆人在摩阿布地的乃波山，面对恩许之地，年高寿终而安息。
 
@@ -5150,9 +5153,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
+> 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1
 > A B C D E F F G H M N P
-> 1 2 3 4 5 6 6 7 8 9 10 11
+> 2 3 4 5 6 7 7 8 9 10 11 12
 
 **1\.** 在罗马港（Portus Romanus），圣阿孔爵（Acontius）、农诺（Nonnus）、赫尔库拉诺（Herculanus）与陶里诺（Taurinus），殉道（年代不详）。
 
@@ -5197,9 +5200,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1
+> 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2
 > A B C D E F F G H M N P
-> 2 3 4 5 6 7 7 8 9 10 11 12
+> 3 4 5 6 7 8 8 9 10 11 12 13
 
 **1\.** 纪念圣匝加利亚（Zacharias），先知。他预言被掳的子民将返回恩许之地，并向他们传报一位和平君王的消息；主基督凯旋进入圣城耶路撒冷时，奇妙地满全了这预告。
 
@@ -5248,9 +5251,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2
+> 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3
 > A B C D E F F G H M N P
-> 3 4 5 6 7 8 8 9 10 11 12 13
+> 4 5 6 7 8 9 9 10 11 12 13 14
 
 **1\.** 在高卢爱杜伊人地区的阿莱西亚（Alesia），圣女雷日娜（Regina/Reine），殉道（年代不详）。
 
@@ -5323,9 +5326,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3
+> 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4
 > A B C D E F F G H M N P
-> 4 5 6 7 8 9 9 10 11 12 13 14
+> 5 6 7 8 9 10 10 11 12 13 14 15
 
 **1\.** 圣母诞辰庆日。荣福童贞玛利亚出自亚巴郎的后裔，生于犹大支派和达味君王的家族；天主子由她诞生，并因圣神降孕成人，为使人类摆脱罪恶的古老奴役。
 
@@ -5399,9 +5402,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4
+> 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5
 > A B C D E F F G H M N P
-> 5 6 7 8 9 10 10 11 12 13 14 15
+> 6 7 8 9 10 11 11 12 13 14 15 16
 
 **1\.** 圣伯多禄·格肋凡（Petrus Claver/Pedro Claver），耶稣会司铎。他在哥伦比亚的新卡塔赫纳（Carthago Nova，今 Cartagena de Indias），四十余年以奇妙的克己和卓越爱德，为被掳入奴役的黑人服务；他亲手以基督的洗礼使其中将近三十万人重生（1654年）。
 
@@ -5450,9 +5453,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5
+> 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6
 > A B C D E F F G H M N P
-> 6 7 8 9 10 11 11 12 13 14 15 16
+> 7 8 9 10 11 12 12 13 14 15 16 17
 
 **1\.** 在埃及亚历山大里亚，圣内梅西奥（Nemesius），殉道。他起初受诬为强盗，遭押至法官前，后洗脱该罪获释；不久，在德西乌斯皇帝迫害中，又因基督宗教之名在法官埃弥利亚诺（Aemilianus）前遭控告。法官以加倍酷刑折磨他，并命将他与强盗一同焚烧，使他肖似救主，因为救主也曾与强盗一同忍受十字架（251年）。
 
@@ -5505,9 +5508,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6
+> 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7
 > A B C D E F F G H M N P
-> 7 8 9 10 11 12 12 13 14 15 16 17
+> 8 9 10 11 12 13 13 14 15 16 17 18
 
 **1\.** 在罗马萨拉里亚旧道（via Salaria Vetus）的巴西拉墓园（coemeterium Basillae），圣殉道者普罗托（Protus）与亚钦多（Hyacinthus）安葬。圣达玛稣教宗寻回他们埋藏地下的坟墓后，以诗句加以装饰。又在同一地点，约十五世纪后，圣亚钦多完整无损的墓穴及其火化后的遗体再次被发现（三世纪）。
 
@@ -5568,9 +5571,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7
+> 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8
 > A B C D E F F G H M N P
-> 8 9 10 11 12 13 13 14 15 16 17 18
+> 9 10 11 12 13 14 14 15 16 17 18 19
 
 **1\.** 纪念圣母圣名。在本日，人们追念天主之母对她至圣圣子不可言喻的爱；救主母亲的形象也陈列在信友眼前，使人虔诚呼求。
 
@@ -5611,9 +5614,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8
+> 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9
 > A B C D E F F G H M N P
-> 9 10 11 12 13 14 14 15 16 17 18 19
+> 10 11 12 13 14 15 15 16 17 18 19 20
 
 **1\.** 纪念君士坦丁堡主教、教会圣师金口圣若望（Ioannes Chrysostomus）。他生于安提约基雅，晋铎后因金子般的口才赢得"金口"的称号；后来获选登上君士坦丁堡主教座，显出自己是杰出的牧者和信仰导师。其后，他遭敌人逐入流放；当他依教宗圣依诺增爵一世的命令获召回时，在途中受看守士兵诸多虐待，于九月十四日在本都的科马纳（Comana in Ponto）将灵魂交还天主（407年）。
 
@@ -5668,9 +5671,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9
+> 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10
 > A B C D E F F G H M N P
-> 10 11 12 13 14 15 15 16 17 18 19 20
+> 11 12 13 14 15 16 16 17 18 19 20 21
 
 **1\.** 光荣十字圣架庆日。十字圣架在基督圣墓上所建复活大殿奉献的翌日受举扬和尊崇，作为基督逾越胜利的凯旋标帜，也作为将要显现于天上的记号，已经向普世预告他的第二次来临。
 
@@ -5717,9 +5720,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10
+> 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11
 > A B C D E F F G H M N P
-> 11 12 13 14 15 16 16 17 18 19 20 21
+> 12 13 14 15 16 17 17 18 19 20 21 22
 
 **1\.** 纪念痛苦圣母。荣福童贞玛利亚站在她圣子耶稣的十字架旁，亲密而忠信地与他的救赎苦难相结合；她成为新厄娃，正如第一位女子的悖命导致死亡，她奇妙的服从也带来生命。
 
@@ -5784,9 +5787,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11
+> 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12
 > A B C D E F F G H M N P
-> 12 13 14 15 16 17 17 18 19 20 21 22
+> 13 14 15 16 17 18 18 19 20 21 22 23
 
 **1\.** 纪念圣高尔内略教宗与圣西彼廉主教，殉道者。前者的安葬与后者的受难已于九月十四日叙述；今日普世基督徒同声赞美二圣，因为他们在动乱时期，在天主的教会与世界面前，见证了对永不失落之真理的爱（252、258年）。
 
@@ -5851,9 +5854,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12
+> 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13
 > A B C D E F F G H M N P
-> 13 14 15 16 17 18 18 19 20 21 22 23
+> 14 15 16 17 18 19 19 20 21 22 23 24
 
 **1\.** 纪念主教、教会圣师、耶稣会士圣罗伯多·贝辣民（Robertus Bellarmino/Roberto Bellarmino）。他以卓越、独到而精微的方式，投入当时代神学争端的论辩；获擢升为枢机后，又在卡普亚教会尽心从事牧职，最后在罗马为护卫宗座与信仰道理，承受了许多劳苦（1621年）。
 
@@ -5912,9 +5915,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13
+> 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14
 > A B C D E F F G H M N P
-> 14 15 16 17 18 19 19 20 21 22 23 24
+> 15 16 17 18 19 20 20 21 22 23 24 25
 
 **1\.** 在彼提尼雅的尼科米底亚（Nicomedia，今土耳其伊兹密特附近），圣奥切亚诺（Oceanus），殉道者（年代不详）。
 
@@ -5973,9 +5976,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+> 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
 > A B C D E F F G H M N P
-> 15 16 17 18 19 20 20 21 22 23 24 25
+> 16 17 18 19 20 21 21 22 23 24 25 26
 
 **1\.** 圣雅纳略（Ianuarius/Gennaro），贝内文托主教、殉道者。他在信仰遭受迫害时期，于坎帕尼亚那不勒斯附近的波佐利（Puteoli/Pozzuoli）为基督蒙难（四世纪）。
 
@@ -6042,9 +6045,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+> 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
 > A B C D E F F G H M N P
-> 16 17 18 19 20 21 21 22 23 24 25 26
+> 17 18 19 20 21 22 22 23 24 25 26 27
 
 **1\.** 圣金大建安德肋、圣丁夏祥保禄及同伴殉道者纪念。在韩国，今日也以共同庆典敬礼全部一百零三位殉道者。他们勇敢见证基督信仰；这信仰最初由几位平信徒热切传入本国，后来经传教士宣讲并举行圣事而得到培育和坚固。这些基督的健儿中，有三位主教、八位司铎，其余为平信徒，或已婚或未婚，有老年人、青年人和儿童；他们受刑致命，以宝血祝圣韩国教会的初芽（1839-1867年）。
 
@@ -6091,9 +6094,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+> 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
 > A B C D E F F G H M N P
-> 17 18 19 20 21 22 22 23 24 25 26 27
+> 18 19 20 21 22 23 23 24 25 26 27 28
 
 **1\.** 圣玛窦宗徒兼圣史（Matthaeus）的庆日。他又名肋未，蒙耶稣召叫跟随，便离开税吏或收税员的职务；被选入宗徒团后，撰写福音，主要宣告耶稣基督，达味之子、亚巴郎之子，成全了旧约（第一世纪）。
 
@@ -6150,9 +6153,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
+> 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18
 > A B C D E F F G H M N P
-> 18 19 20 21 22 23 23 24 25 26 27 28
+> 19 20 21 22 23 24 24 25 26 27 28 29
 
 **1\.** 在罗马奥斯蒂亚大道（via Ostiensis）的科莫迪拉墓园（coemeterium Commodillae），纪念圣殉道者埃梅丽塔（Emerita）（年代不详）。
 
@@ -6215,9 +6218,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18
+> 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19
 > A B C D E F F G H M N P
-> 19 20 21 22 23 24 24 25 26 27 28 29
+> 20 21 22 23 24 25 25 26 27 28 29 30
 
 **1\.** 圣比约·庇特来（Pius de Pietrelcina/Pio da Pietrelcina，本名 Franciscus Forgione/Francesco Forgione），方济各嘉布遣小兄弟会司铎。他在阿普利亚圣若望罗通多小镇（San Giovanni Rotondo）的修院中，热切从事信友的灵修指导和忏悔者的修和；又以眷顾贫乏者和穷人的仁爱为怀，终在这一天真正肖似被钉十字架的基督，完成了尘世旅程（1968年）。
 
@@ -6280,9 +6283,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19
+> 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
 > A B C D E F F G H M N P
-> 20 21 22 23 24 25 25 26 27 28 29 30
+> 21 22 23 24 25 26 26 27 28 29 30 1
 
 **1\.** 在波河以北地区（Transpadana）的米兰，圣阿纳托利奥（Anatolius）；他被认为是本城第一任主教（第二世纪）。
 
@@ -6345,9 +6348,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+> 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21
 > A B C D E F F G H M N P
-> 21 22 23 24 25 26 26 27 28 29 30 1
+> 22 23 24 25 26 27 27 28 29 30 1 2
 
 **1\.** 纪念主的门徒圣克罗帕（Cleophas/Cleopas）。复活节傍晚，基督向他和另一位同行门徒显现，在路上给他们讲解圣经，使他的心火热起来；后来他在厄玛乌村，在擘饼时认出了救主。
 
@@ -6396,9 +6399,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21
+> 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22
 > A B C D E F F G H M N P
-> 22 23 24 25 26 27 27 28 29 30 1 2
+> 23 24 25 26 27 28 28 29 30 1 2 3
 
 **1\.** 圣葛斯默、圣达弥盎（Cosmas et Damianus），殉道者。据传他们在幼发拉底行省的基罗斯（Cyrrhus in Euphratesia，今叙利亚境内）行医，从不索取报酬，并以无偿治疗治愈了许多人（约三世纪）。
 
@@ -6459,9 +6462,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22
+> 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
 > A B C D E F F G H M N P
-> 23 24 25 26 27 28 28 29 30 1 2 3
+> 24 25 26 27 28 29 29 30 1 2 3 4
 
 **1\.** 纪念圣味增爵·德·保禄（Vincentius de Paul/Vincent de Paul），司铎。他充满司铎精神，在法国巴黎献身于穷人；在每一位受苦者的面容上，都认出自己主的面容。为按初期教会的风貌更新教会、圣善培育圣职人员并扶助穷人，他创立遣使会（Congregatio Missionis）；又与圣路易莎·德·玛利亚克（Ludovica de Marillac/Louise de Marillac）合作，创立仁爱女儿会（Congregatio Puellarum a Caritate）（1660年）。
 
@@ -6510,9 +6513,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
+> 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
 > A B C D E F F G H M N P
-> 24 25 26 27 28 29 29 30 1 2 3 4
+> 25 26 27 28 29 1 30 1 2 3 4 5
 
 **1\.** 圣文策老（Venceslaus/Wenceslas），殉道者。他是波希米亚公爵，由祖母圣路德米拉（Ludmila）教以天主的智慧和人间学问；他待己严厉，治国平和，对穷人慈悲，曾成批赎回在布拉格待售的异教奴隶，使他们领洗。他在治理臣民并以信德培育他们时忍受许多艰难，后遭弟弟博莱斯拉夫（Boleslaus/Boleslav）出卖，在波希米亚旧博莱斯拉夫（Vetus Boleslavia/Stará Boleslav）的圣堂中死于刺客之手（929或935年）。
 
@@ -6581,9 +6584,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
+> 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
 > A B C D E F F G H M N P
-> 25 26 27 28 29 30 30 1 2 3 4 5
+> 26 27 28 29 1 2 1 2 3 4 5 6
 
 **1\.** 圣弥额尔、圣加俾额尔、圣辣法厄尔，总领天使。在古时建于罗马城外萨拉里亚大道第六里、题名圣弥额尔的圣殿奉献日，三位总领天使同受庆祝；圣经启示他们各自独特的使命，他们日夜事奉天主，瞻仰他的面容，不停地光荣他。
 
@@ -6646,9 +6649,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
+> 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26
 > A B C D E F F G H M N P
-> 26 27 28 29 30 1 1 2 3 4 5 6
+> 27 28 29 1 2 3 2 3 4 5 6 7
 
 **1\.** 纪念圣热罗尼莫（Hieronymus），司铎、教会圣师。他生于达尔马提亚的斯特里多（Stridon），在罗马研习博雅学艺，勤于钻研各门学问，并在那里领受基督徒洗礼；后来受默观生活的德能吸引，投身苦修生活，前往东方并领受司铎圣秩。他回到罗马后，任教宗达玛稣的秘书；后来定居犹大的白冷，隐退度修道生活，致力翻译并阐释圣经，成为杰出的圣师。他以奇妙方式分担教会的多种需要；最后活到高龄，安息于平安中（420年）。
 
@@ -6703,9 +6706,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26
+> 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
 > A B C D E F F G H M N P
-> 27 28 29 30 1 2 2 3 4 5 6 7
+> 28 29 1 2 3 4 3 4 5 6 7 8
 
 **1\.** 纪念圣女婴孩耶稣德肋撒（Teresia a Iesu Infante/Thérèse de Lisieux），童贞、教会圣师。她尚为少女时，进入高卢利雪的加尔默罗赤足会修院；以生命的纯洁与简朴，在基督内成为圣德导师；又藉神婴小道教导基督徒成全的道路，并为灵魂得救与教会发展倾注全部奥秘关怀，二十五岁时完成一生。她于九月三十日安息（1897年）。
 
@@ -6762,9 +6765,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
+> 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
 > A B C D E F F G H M N P
-> 28 29 30 1 2 3 3 4 5 6 7 8
+> 29 1 2 3 4 5 4 5 6 7 8 9
 
 **1\.** 诸圣护守天使纪念。他们首先蒙召在光荣中瞻仰主的面容，也由主委派在人间服务；以看不见却殷勤的临在，扶助并劝导世人。
 
@@ -6823,9 +6826,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
+> 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29
 > A B C D E F F G H M N P
-> 29 30 1 2 3 4 4 5 6 7 8 9
+> 1 2 3 4 5 6 5 6 7 8 9 10
 
 **1\.** 纪念阿勒约帕哥人圣狄约尼削（Dionysius Areopagita）。保禄宗徒在阿勒约帕哥前宣讲基督时，他信从基督，并被立为雅典人的首任主教（一世纪）。
 
@@ -6874,9 +6877,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29
+> 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 1
 > A B C D E F F G H M N P
-> 30 1 2 3 4 5 5 6 7 8 9 10
+> 2 3 4 5 6 7 6 7 8 9 10 11
 
 **1\.** 圣五伤方济各（亚西西的圣方济各，Franciscus Assisiensis/Francesco d'Assisi）纪念。他度过轻率的青年生活后，在翁布里亚的亚西西皈依福音生活；在贫穷者，尤其在被遗弃者身上找到耶稣基督，自己也成为贫穷人来服事他们，并使小兄弟们与自己结为团体。他在旅途中向众人宣讲天主的爱，直至圣地；以言以行寻求完全追随基督，并愿意躺在赤裸土地上离世（1226年）。
 
@@ -6915,9 +6918,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
+> 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 1 2
 > A B C D E F F G H M N P
-> 1 2 3 4 5 6 6 7 8 9 10 11
+> 3 4 5 6 7 8 7 8 9 10 11 12
 
 **1\.** 在比利时高卢的特里尔，纪念诸圣殉道者。他们被认为在戴克里先皇帝迫害时期获得了殉道棕枝（四世纪）。
 
@@ -6984,9 +6987,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1
+> 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 1 2 3
 > A B C D E F F G H M N P
-> 2 3 4 5 6 7 7 8 9 10 11 12
+> 4 5 6 7 8 9 8 9 10 11 12 13
 
 **1\.** 纪念圣勃路诺（Bruno），司铎。他出身于洛塔林吉亚的科隆；在高卢教授神学后，渴望度独修生活，遂与少数弟子进入阿尔卑斯山加尔都西会的荒僻山谷，创立了一个修会，使隐修士的独居生活与某种团体共融结合起来。教宗真福乌尔巴诺二世召他前往罗马，协助处理教会事务；但他仍在卡拉布里亚的塔楼修院附近隐居，度过最后几年（1101年）。
 
@@ -7043,9 +7046,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2
+> 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 1 2 3 4
 > A B C D E F F G H M N P
-> 3 4 5 6 7 8 8 9 10 11 12 13
+> 5 6 7 8 9 10 9 10 11 12 13 14
 
 **1\.** 玫瑰圣母纪念。信友求天主之母护佑，并在她的引领下藉着玫瑰经默想基督的奥迹；她以独特方式参与天主子降生、受难与复活。
 
@@ -7090,9 +7093,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3
+> 16 17 18 19 20 21 22 23 24 25 26 27 28 29 1 2 3 4 5
 > A B C D E F F G H M N P
-> 4 5 6 7 8 9 9 10 11 12 13 14
+> 6 7 8 9 10 11 10 11 12 13 14 15
 
 **1\.** 在叙利亚的安提约基雅，圣女白兰佳（Pelagia），童贞、殉道者。金口圣若望曾以极高赞辞颂扬她（约302年）。
 
@@ -7129,9 +7132,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4
+> 17 18 19 20 21 22 23 24 25 26 27 28 29 1 2 3 4 5 6
 > A B C D E F F G H M N P
-> 5 6 7 8 9 10 10 11 12 13 14 15
+> 7 8 9 10 11 12 11 12 13 14 15 16
 
 **1\.** 纪念圣狄约尼削（Dionysius），主教，及其同伴殉道者。相传他受罗马教宗派遣前往高卢，成为巴黎首任主教；他与司铎圣鲁斯蒂科（Rusticus）及执事圣厄肋乌特里奥（Eleutherius）一同在卢泰提亚近郊殉道（三世纪）。
 
@@ -7180,9 +7183,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5
+> 18 19 20 21 22 23 24 25 26 27 28 29 1 2 3 4 5 6 7
 > A B C D E F F G H M N P
-> 6 7 8 9 10 11 11 12 13 14 15 16
+> 8 9 10 11 12 13 12 13 14 15 16 17
 
 **1\.** 纪念圣皮尼托（Pinytus），克里特岛克诺索斯主教。他在马可·奥勒留与康茂德皇帝治下，以论及信德的著作著称，也悉心关怀所托付羊群的成长（约180年）。
 
@@ -7237,9 +7240,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6
+> 19 20 21 22 23 24 25 26 27 28 29 1 2 3 4 5 6 7 8
 > A B C D E F F G H M N P
-> 7 8 9 10 11 12 12 13 14 15 16 17
+> 9 10 11 12 13 14 13 14 15 16 17 18
 
 **1\.** 纪念圣斐理伯，宗徒所选七位执事之一。他使撒马黎雅人归信基督，给埃提约丕雅女王坎达刻的太监施洗，所经各城都传扬福音；按传统，他最后到达凯撒勒雅，并在那里安息（一世纪）。
 
@@ -7296,9 +7299,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7
+> 20 21 22 23 24 25 26 27 28 29 1 2 3 4 5 6 7 8 9
 > A B C D E F F G H M N P
-> 8 9 10 11 12 13 13 14 15 16 17 18
+> 10 11 12 13 14 15 14 15 16 17 18 19
 
 **1\.** 在罗马劳伦提纳大道，圣赫迪斯托（Hedistus），殉道者（年代不详）。
 
@@ -7345,9 +7348,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8
+> 21 22 23 24 25 26 27 28 29 1 2 3 4 5 6 7 8 9 10
 > A B C D E F F G H M N P
-> 9 10 11 12 13 14 14 15 16 17 18 19
+> 11 12 13 14 15 16 15 16 17 18 19 20
 
 **1\.** 纪念安提约基雅主教圣德奥斐洛（Theophilus）。他学识渊博，继圣伯多禄宗徒之后为该教会第六任主教，并著书驳斥马西翁，以捍卫正统信仰（二世纪）。
 
@@ -7396,9 +7399,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9
+> 22 23 24 25 26 27 28 29 1 2 3 4 5 6 7 8 9 10 11
 > A B C D E F F G H M N P
-> 10 11 12 13 14 15 15 16 17 18 19 20
+> 12 13 14 15 16 17 16 17 18 19 20 21
 
 **1\.** 在罗马，教宗圣加利斯多一世（Callistus I），殉道者。他任执事时，自撒丁岛长期流放归来，照管阿庇亚大道上以他命名的墓园，在那里为后人保存可敬的殉道者纪念；当选教宗后，他推动正统教义，仁慈地使背教者重归教会，最后以殉道的更大光荣结束勤劳的牧职。今日纪念他的遗体安葬于罗马奥勒利亚大道卡利波狄奥墓园（约222年）。
 
@@ -7445,9 +7448,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10
+> 23 24 25 26 27 28 29 1 2 3 4 5 6 7 8 9 10 11 12
 > A B C D E F F G H M N P
-> 11 12 13 14 15 16 16 17 18 19 20 21
+> 13 14 15 16 17 18 17 18 19 20 21 22
 
 **1\.** 纪念圣女大德肋撒（Teresa de Jesús），童贞、教会圣师。她生于西班牙阿维拉，加入加尔默罗会后，成为严规生活的母亲和导师；她在心中规划灵修的进程，以灵魂逐级上升归向天主为喻。为改革修会，她历经艰难，却以不屈的精神一一克服；又著有充满崇高教义和自身经验的书籍（1582年）。
 
@@ -7484,9 +7487,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11
+> 24 25 26 27 28 29 1 2 3 4 5 6 7 8 9 10 11 12 13
 > A B C D E F F G H M N P
-> 12 13 14 15 16 17 17 18 19 20 21 22
+> 14 15 16 17 18 19 18 19 20 21 22 23
 
 **1\.** 纪念圣女赫德维（Hedwig），修女。她生于巴伐利亚，后为波兰公爵夫人，格外热心救助穷人，并为他们建立收容所；丈夫亨利公爵去世后，她进入自己创建、女儿日多德任女院长的熙笃会女修院，勤勉地度过余下岁月。她于十月十五日在波兰的特热布尼察安息（1243年）。
 
@@ -7543,9 +7546,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12
+> 25 26 27 28 29 1 2 3 4 5 6 7 8 9 10 11 12 13 14
 > A B C D E F F G H M N P
-> 13 14 15 16 17 18 18 19 20 21 22 23
+> 15 16 17 18 19 20 19 20 21 22 23 24
 
 **1\.** 纪念安提约基亚的圣依纳爵（Ignatius），主教、殉道者。他是圣若望宗徒的门徒，在圣伯多禄之后第二位治理安提约基亚教会；图拉真皇帝在位时，他被判受野兽噬杀，押送罗马后，获得光荣的殉道冠冕。旅途中，他经受如豹般凶暴的看守，写下七封书信给各地教会，劝勉弟兄与自己的主教合一事奉天主，且不要阻止他为基督奉献为祭（107年）。
 
@@ -7608,9 +7611,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13
+> 26 27 28 29 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
 > A B C D E F F G H M N P
-> 14 15 16 17 18 19 19 20 21 22 23 24
+> 16 17 18 19 20 21 20 21 22 23 24 25
 
 **1\.** 圣史路加（Lucas）的庆日。相传他在安提约基亚归信，成为真福保禄宗徒最亲爱的同伴；他在《福音》中，作为基督温良的记述者，详细有序地叙述耶稣所行所教的一切；又在《宗徒大事录》中记载教会生活的开端，直到保禄首次居于罗马（一世纪）。
 
@@ -7649,9 +7652,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+> 27 28 29 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
 > A B C D E F F G H M N P
-> 15 16 17 18 19 20 20 21 22 23 24 25
+> 17 18 19 20 21 22 21 22 23 24 25 26
 
 **1\.** 纪念圣若翰·德·布雷伯夫（Ioannes de Brébeuf）、圣依撒格·若格（Isaac Jogues），司铎，及耶稣会同伴殉道者。在圣若望·德·拉朗德（Ioannes de la Lande）会士被当地异教徒杀害的日子，他们同受纪念；此事发生于当时称为加拿大地区的奥塞尔嫩农村，数年前圣勒内·古皮尔也在同地获殉道棕枝。本日也以同一敬礼纪念他们的会士同伴圣加俾额尔·拉勒芒（Gabriel Lalemant）、圣安多尼·达尼埃尔（Antonius Daniel）、圣嘉禄·加尼耶（Carolus Garnier）与圣诺埃尔·沙巴内尔（Natalis Chabanel）；他们在加拿大地区为向休伦人传布基督福音历尽劳苦，分别殉道而死（1642至1649年）。
 
@@ -7706,9 +7709,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+> 28 29 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
 > A B C D E F F G H M N P
-> 16 17 18 19 20 21 21 22 23 24 25 26
+> 18 19 20 21 22 23 22 23 24 25 26 27
 
 **1\.** 纪念圣科尔乃略（Cornelius），百夫长。宗徒圣伯多禄曾在巴勒斯坦的凯撒勒雅为他施洗，他遂成为出自外邦人的教会初果（一世纪）。
 
@@ -7751,9 +7754,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+> 29 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18
 > A B C D E F F G H M N P
-> 17 18 19 20 21 22 22 23 24 25 26 27
+> 19 20 21 22 23 24 23 24 25 26 27 28
 
 **1\.** 在彼提尼雅的尼科米底亚，圣达西奥（Dasius）、圣左蒂科（Zoticus）与圣加约（Caius）。他们原为戴克里先的宫廷侍从，遭诬告纵火焚烧皇宫，遂被处死，颈系磨石沉入海中（303年）。
 
@@ -7802,9 +7805,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
+> 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19
 > A B C D E F F G H M N P
-> 18 19 20 21 22 23 23 24 25 26 27 28
+> 20 21 22 23 24 25 24 25 26 27 28 29
 
 **1\.** 纪念圣马尔谷（Marcus），耶路撒冷主教。他是首位受托治理圣城教会的外邦人，以信德与热忱开始召集因战祸离散的信众（二世纪）。
 
@@ -7849,9 +7852,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18
+> 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
 > A B C D E F F G H M N P
-> 19 20 21 22 23 24 24 25 26 27 28 29
+> 21 22 23 24 25 26 25 26 27 28 29 1
 
 **1\.** 卡佩斯特拉诺的圣若望（Ioannes de Capestrano），方济各小兄弟会司铎。他维护修会纪律，几乎走遍欧洲，致力巩固天主教信仰和生活风尚；又以热切的劝导和祈祷扶持信友，投身捍卫基督徒的自由。最后在匈牙利王国多瑙河岸的伊洛克（Ujlak，今克罗地亚）安息（1456年）。
 
@@ -7922,9 +7925,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19
+> 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21
 > A B C D E F F G H M N P
-> 20 21 22 23 24 25 25 26 27 28 29 30
+> 22 23 24 25 26 27 26 27 28 29 1 2
 
 **1\.** 圣安多尼·玛利亚·克拉雷（Antonius Maria Claret），主教。他晋铎后，多年走遍西班牙加泰罗尼亚各地向民众宣讲；创立圣母无玷圣心传教士会，受祝圣为古巴圣地亚哥主教后，致力于灵魂得救，卓有成效。返回西班牙后，他仍为教会忍受许多苦难，最后被流放至法国南部纳博讷附近丰弗鲁瓦的熙笃会修院而卒（1870年）。
 
@@ -7973,9 +7976,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+> 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22
 > A B C D E F F G H M N P
-> 21 22 23 24 25 26 26 27 28 29 30 1
+> 23 24 25 26 27 28 27 28 29 1 2 3
 
 **1\.** 在罗马萨拉里亚新道的特拉索墓园，圣克里桑托（Chrysanthus）与圣达利亚（Daria），殉道者。教宗圣达马稣曾以赞辞称颂他们（约253年）。
 
@@ -8022,9 +8025,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21
+> 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
 > A B C D E F F G H M N P
-> 22 23 24 25 26 27 27 28 29 30 1 2
+> 24 25 26 27 28 29 28 29 1 2 3 4
 
 **1\.** 在彼提尼雅的尼科默狄亚，圣路齐亚诺（Lucianus）与圣马尔齐亚诺（Marcianus），殉道者。据传他们在德西乌斯皇帝治下，奉萨比诺总督之命被火烧死（约250年）。
 
@@ -8073,9 +8076,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22
+> 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
 > A B C D E F F G H M N P
-> 23 24 25 26 27 28 28 29 30 1 2 3
+> 25 26 27 28 29 30 29 1 2 3 4 5
 
 **1\.** 在罗马，圣厄瓦利多（Evaristus），教宗。他是继圣伯多禄之后第四位治理罗马教会者，时在图拉真皇帝治下（108年）。
 
@@ -8112,9 +8115,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
+> 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
 > A B C D E F F G H M N P
-> 24 25 26 27 28 29 29 30 1 2 3 4
+> 26 27 28 29 30 1 1 2 3 4 5 6
 
 **1\.** 圣西满及圣犹达，宗徒庆日。前者称加纳人或“热诚者”；后者又称达陡，是雅各伯的儿子。他在最后晚餐时问主如何显现自己，主回答说：“谁爱我，必遵守我的话，我父也必爱他，我们要到他那里去，并要在他那里作我们的住所。”
 
@@ -8165,9 +8168,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
+> 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26
 > A B C D E F F G H M N P
-> 25 26 27 28 29 30 30 1 2 3 4 5
+> 27 28 29 30 1 2 2 3 4 5 6 7
 
 **1\.** 在迦太基，圣斐利齐亚诺（Felicianus），殉道者（约三世纪）。
 
@@ -8206,9 +8209,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
+> 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
 > A B C D E F F G H M N P
-> 26 27 28 29 30 1 1 2 3 4 5 6
+> 28 29 30 1 2 3 3 4 5 6 7 8
 
 **1\.** 在西西里的叙拉古，圣马尔齐亚诺（Marcianus），据信为该城首任主教（二世纪）。
 
@@ -8257,9 +8260,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26
+> 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
 > A B C D E F F G H M N P
-> 27 28 29 30 1 2 2 3 4 5 6 7
+> 29 30 1 2 3 4 4 5 6 7 8 9
 
 **1\.** 在埃及亚历山大里亚，圣厄皮马科（Epimachus Pelusiota），殉道者。相传在德西乌斯皇帝迫害时，他看见总督强迫基督徒向偶像献祭，便试图推倒祭坛；随即被捕，遭受酷刑，最终遭剑斩首（约250年）。
 
@@ -8300,9 +8303,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
+> 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29
 > A B C D E F F G H M N P
-> 28 29 30 1 2 3 3 4 5 6 7 8
+> 30 1 2 3 4 5 5 6 7 8 9 10
 
 **1\.** 诸圣节。在此唯一庆节的喜乐中，仍在尘世旅途上的神圣教会敬礼所有与基督同享光荣的圣人。天上因他们的团聚而欢跃；教会纪念他们，为受其表率激励，因其护佑喜乐，并在天主威严的永恒临在前获得凯旋的冠冕。
 
@@ -8359,9 +8362,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
+> 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
 > A B C D E F F G H M N P
-> 29 30 1 2 3 4 4 5 6 7 8 9
+> 1 2 3 4 5 6 6 7 8 9 10 11
 
 **1\.** 追思已亡诸信者。教会既以相称的颂赞庆祝天上一切真福子女，便为所有带着信德标记先我们而去、在复活希望中安眠的信众，以及自创世以来唯独天主知晓其信德的亡者，向天主转求。愿他们洗净罪污，进入天上子民的团体，得享永福的圣容。
 
@@ -8410,9 +8413,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29
+> 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1
 > A B C D E F F G H M N P
-> 30 1 2 3 4 5 5 6 7 8 9 10
+> 2 3 4 5 6 7 7 8 9 10 11 12
 
 **1\.** 圣玛尔定·包瑞斯（Martinus de Porres），多明我会会士。他由一位西班牙男子和一位非裔女子所生，虽因非婚生和混血的身分自幼受尽困苦，仍学习医术；入会后，在秘鲁利马慷慨为穷人行医。他献身禁食、补赎和祈祷，度过严苦、谦卑而洋溢爱德的一生（1639年）。
 
@@ -8467,9 +8470,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
+> 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2
 > A B C D E F F G H M N P
-> 1 2 3 4 5 6 6 7 8 9 10 11
+> 3 4 5 6 7 8 8 9 10 11 12 13
 
 **1\.** 纪念圣嘉禄·鲍荣茂（Carolus Borromeo），米兰主教。他蒙教宗庇护四世列入枢机团并当选米兰主教后，成为忠信的牧者，殷勤照料当时教会的需要。他为培育圣职人员召开教区会议、设立修院，又多次巡视全体羊群以促进基督徒生活，并颁布许多有益于灵魂得救的法令。他于昨日迁往天乡（1584年）。
 
@@ -8512,9 +8515,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1
+> 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3
 > A B C D E F F G H M N P
-> 2 3 4 5 6 7 7 8 9 10 11 12
+> 4 5 6 7 8 9 9 10 11 12 13 14
 
 **1\.** 在巴勒斯坦凯撒勒雅，圣多姆尼诺（Domninus），殉道者。他年轻时行医，在戴克里先皇帝迫害开始时被判流放到法埃诺矿场，受尽残酷苦楚；因坚守所宣认的信仰，于迫害第五年奉乌尔巴诺总督之命被投入火中（307年）。
 
@@ -8563,9 +8566,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2
+> 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4
 > A B C D E F F G H M N P
-> 3 4 5 6 7 8 8 9 10 11 12 13
+> 5 6 7 8 9 10 10 11 12 13 14 15
 
 **1\.** 在努米底亚的提尼萨，圣斐理斯，殉道者。圣奥斯定似乎曾向信众论及他说：“他实在名为斐理斯，冠冕亦然。他既宣认信仰，便被带去受刑；次日，人们在狱中发现他的尸身。”（四世纪）
 
@@ -8610,9 +8613,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3
+> 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5
 > A B C D E F F G H M N P
-> 4 5 6 7 8 9 9 10 11 12 13 14
+> 6 7 8 9 10 11 11 12 13 14 15 16
 
 **1\.** 在威尼托的帕多瓦，圣普罗斯多基莫（Prosdocimus），人们认为他是该教会的首任主教（100年）。
 
@@ -8665,9 +8668,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4
+> 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6
 > A B C D E F F G H M N P
-> 5 6 7 8 9 10 10 11 12 13 14 15
+> 7 8 9 10 11 12 12 13 14 15 16 17
 
 **1\.** 纪念圣四冠殉道者：辛普罗尼亚诺（Simpronianus）、克劳狄（Claudius）、尼各斯特拉托（Nicostratus）、卡斯托里奥（Castorius）与辛普利齐奥（Simplicius）。依传统，他们是潘诺尼亚锡尔米乌姆的石匠，因忠于耶稣基督的圣名，拒绝雕刻医神埃斯库拉庇乌斯的像，奉戴克里先皇帝之命被投入河中，蒙天主赐以殉道恩宠的冠冕；他们的敬礼自古在罗马塞利奥山的圣四冠大殿中兴盛（306年）。
 
@@ -8708,9 +8711,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5
+> 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7
 > A B C D E F F G H M N P
-> 6 7 8 9 10 11 11 12 13 14 15 16
+> 8 9 10 11 12 13 13 14 15 16 17 18
 
 **1\.** 拉特朗大殿奉献日。这座纪念至圣救主的大殿由君士坦丁皇帝兴建，作为罗马主教的座堂，称为“全城与全球众教堂的母亲与首领”。其周年庆典在整个拉丁教会举行，作为对罗马教宗的爱与合一的永久标记（四世纪）。
 
@@ -8763,9 +8766,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6
+> 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8
 > A B C D E F F G H M N P
-> 7 8 9 10 11 12 12 13 14 15 16 17
+> 9 10 11 12 13 14 14 15 16 17 18 19
 
 **1\.** 纪念圣良一世，教宗、教会圣师。他生于伊特鲁里亚，先在罗马担任勤勉的执事，后登伯多禄座，实当称为“大”。他以精湛明智的讲道牧养羊群，又由使节在加采东大公会议上勇敢确认天主降生奥迹的正统教义；最后安息于罗马，其遗体于本日安葬在梵蒂冈圣伯多禄大殿（461年）。
 
@@ -8806,9 +8809,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7
+> 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9
 > A B C D E F F G H M N P
-> 8 9 10 11 12 13 13 14 15 16 17 18
+> 10 11 12 13 14 15 15 16 17 18 19 20
 
 **1\.** 纪念图尔主教圣玛尔定。他生于潘诺尼亚，父母尚未信主；在高卢从军时，还是慕道者，曾把自己的斗篷给一名穷人披上，以此遮盖基督。领洗后，他弃绝军职，在圣希拉略的指导下，于自己创设的利古热修院度修道生活。后来晋铎并被选为图尔主教。他效法善牧，在乡村建立其他修院和堂区，教导并使神职人员重归和好，又向农民传福音，直到在康达特归向上主（397年）。
 
@@ -8855,9 +8858,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8
+> 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10
 > A B C D E F F G H M N P
-> 9 10 11 12 13 14 14 15 16 17 18 19
+> 11 12 13 14 15 16 16 17 18 19 20 21
 
 **1\.** 纪念圣若撒法，鲁塞尼亚波洛茨克主教、殉道者。他以不懈的热忱引导自己的羊群归于天主教会的合一，在白俄罗斯维捷布斯克，以虔敬的爱护守拜占庭-斯拉夫礼；当时该地属波兰管辖，他遭敌对暴民残酷杀害，为教会合一和捍卫天主教真理而殉道（1623年）。
 
@@ -8906,9 +8909,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9
+> 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11
 > A B C D E F F G H M N P
-> 10 11 12 13 14 15 15 16 17 18 19 20
+> 12 13 14 15 16 17 17 18 19 20 21 22
 
 **1\.** 在巴勒斯坦的凯撒勒雅，纪念诸圣殉道者安多尼诺（Antoninus）、尼赛福禄（Nicephorus）、泽比纳（Zebina）、格尔曼诺（Germanus）与童贞玛纳塔（Manatha）。在伽列略·马克西米努斯皇帝治下，玛纳塔先遭鞭打，后被火焚；其余四人则因无畏直言，斥责行祭偶像的费尔米利亚诺总督不敬虔，均被斩首（297年）。
 
@@ -8971,9 +8974,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10
+> 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12
 > A B C D E F F G H M N P
-> 11 12 13 14 15 16 16 17 18 19 20 21
+> 13 14 15 16 17 18 18 19 20 21 22 23
 
 **1\.** 在色雷斯的赫拉克利亚，圣狄奥多托（Theodotus），殉道者（约三世纪）。
 
@@ -9022,9 +9025,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11
+> 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13
 > A B C D E F F G H M N P
-> 12 13 14 15 16 17 17 18 19 20 21 22
+> 14 15 16 17 18 19 19 20 21 22 23 24
 
 **1\.** 纪念圣大亚尔伯，主教、教会圣师。他在巴黎加入多明我会，以口笔讲授哲学与神学，又是圣多玛斯·阿奎那的老师，奇妙地将圣人智慧与人文、自然科学融为一体。后来他勉强接受雷根斯堡主教座，竭力促进各民族之间的和平；一年后却宁愿选择修会的贫穷，胜过一切荣誉，在日耳曼洛塔林吉亚的科隆安息主怀（1280年）。
 
@@ -9089,9 +9092,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12
+> 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14
 > A B C D E F F G H M N P
-> 13 14 15 16 17 18 18 19 20 21 22 23
+> 15 16 17 18 19 20 20 21 22 23 24 25
 
 **1\.** 纪念圣玛加利大。她生于匈牙利，嫁给苏格兰国王马尔科姆三世，生育八个孩子。她十分关心王国和教会的福祉，在祈祷和禁食之外又慷慨救济穷人，为妻子、母亲和王后树立了极好的榜样（1093年）。
 
@@ -9136,9 +9139,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13
+> 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
 > A B C D E F F G H M N P
-> 14 15 16 17 18 19 19 20 21 22 23 24
+> 16 17 18 19 20 21 21 22 23 24 25 26
 
 **1\.** 纪念匈牙利的圣依撒伯尔。她年纪尚幼时嫁给图林根伯爵路德维希，生育三个孩子；守寡后勇敢承受种种重大的苦难。她早已专心默想天上的事，便前往日耳曼马尔堡她所创办的医院，拥抱神贫，献身照顾病人和穷人，直到生命的最后一息，时年二十四岁（1231年）。
 
@@ -9201,9 +9204,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+> 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
 > A B C D E F F G H M N P
-> 15 16 17 18 19 20 20 21 22 23 24 25
+> 17 18 19 20 21 22 22 23 24 25 26 27
 
 **1\.** 圣伯多禄圣保禄大殿奉献日。前者由君士坦丁皇帝在梵蒂冈山圣伯多禄的墓上建造，后来因年久失修，重新扩建，并在本日再次祝圣；后者由狄奥多西与瓦伦提尼安皇帝在奥斯蒂亚大道建造，后来不幸毁于火灾，经全面重建，于十二月十日奉献。两座大殿的共同纪念，在某种意义上象征两位宗徒的兄弟情谊与教会的合一（1626年；1854年）。
 
@@ -9252,9 +9255,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+> 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
 > A B C D E F F G H M N P
-> 16 17 18 19 20 21 21 22 23 24 25 26
+> 18 19 20 21 22 23 23 24 25 26 27 28
 
 **1\.** 纪念圣亚北底亚（Abdias）先知。他在以色列人民充军之后，向敌对民族宣告上主的愤怒。
 
@@ -9297,9 +9300,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+> 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18
 > A B C D E F F G H M N P
-> 17 18 19 20 21 22 22 23 24 25 26 27
+> 19 20 21 22 23 24 24 25 26 27 28 29
 
 **1\.** 在叙利亚的安提约基雅，圣巴西略（Basilius），殉道者（三世纪）。
 
@@ -9356,9 +9359,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
+> 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19
 > A B C D E F F G H M N P
-> 18 19 20 21 22 23 23 24 25 26 27 28
+> 20 21 22 23 24 25 25 26 27 28 29 30
 
 **1\.** 圣母奉献日。耶路撒冷旧圣殿城墙附近建有新圣母大殿，在其奉献日的次日，教会庆祝未来的天主之母自幼在圣神推动下将自己奉献于天主。她从无染原罪始胎之时便充满圣神的恩宠。
 
@@ -9395,9 +9398,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18
+> 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
 > A B C D E F F G H M N P
-> 19 20 21 22 23 24 24 25 26 27 28 29
+> 21 22 23 24 25 26 26 27 28 29 30 1
 
 **1\.** 纪念童贞、殉道者圣女则济利亚（Caecilia）。相传她因爱基督，在罗马阿皮亚大道的加利斯多墓园获得童贞与殉道的双重棕枝；台伯河对岸一座教堂自古以她为名。
 
@@ -9438,9 +9441,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19
+> 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21
 > A B C D E F F G H M N P
-> 20 21 22 23 24 25 25 26 27 28 29 30
+> 22 23 24 25 26 27 27 28 29 30 1 2
 
 **1\.** 教宗圣克肋孟一世（Clemens I），殉道者。他是圣伯多禄宗徒之后第三位罗马主教，曾致书格林多人，以精妙的言辞巩固他们之间的和平与和睦。本日纪念其圣身在罗马安葬（一世纪）。
 
@@ -9499,9 +9502,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+> 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22
 > A B C D E F F G H M N P
-> 21 22 23 24 25 26 26 27 28 29 30 1
+> 23 24 25 26 27 28 28 29 30 1 2 3
 
 **1\.** 纪念司铎圣陈安勇乐（Andreas Dũng Lạc）及同伴殉道者。在这共同庆节中，人们敬礼在亚洲东京、安南及交趾支那地区殉道的一百一十七位圣人。他们中有八位主教、许多司铎，以及为数众多的平信徒，男女皆有，年龄和身份各不相同。他们宁愿遭受流放、监禁、酷刑，最后以性命受罚，也不肯践踏十字架，背弃基督信仰。
 
@@ -9554,9 +9557,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21
+> 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
 > A B C D E F F G H M N P
-> 22 23 24 25 26 27 27 28 29 30 1 2
+> 24 25 26 27 28 29 29 30 1 2 3 4
 
 **1\.** 亚历山大的圣加大利纳（Catharina Alexandrina），童贞、殉道者。相传她是亚历山大人，不仅才思敏捷、智慧过人，而且具有坚强的意志。她的圣髑在西奈山著名的修院中受到虔敬的敬礼。
 
@@ -9601,9 +9604,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22
+> 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
 > A B C D E F F G H M N P
-> 23 24 25 26 27 28 28 29 30 1 2 3
+> 25 26 27 28 29 1 30 1 2 3 4 5
 
 **1\.** 在罗马萨拉里亚新道（via Salaria Nova）的普里西拉墓园，教宗圣西理（Siricius）。圣盎博罗削称赞他是真正的导师，因为他承担所有主教的重任，向他们传授教父的教导，并以宗徒权威加以确认（399年）。
 
@@ -9660,9 +9663,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
+> 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
 > A B C D E F F G H M N P
-> 24 25 26 27 28 29 29 30 1 2 3 4
+> 26 27 28 29 1 2 1 2 3 4 5 6
 
 **1\.** 在加莱西亚（Gallaecia）的塞亚河（Cea）畔，圣法昆多（Facundus）与圣普里米蒂沃（Primitivus），殉道者（四世纪）。
 
@@ -9721,9 +9724,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
+> 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26
 > A B C D E F F G H M N P
-> 25 26 27 28 29 30 30 1 2 3 4 5
+> 27 28 29 1 2 3 2 3 4 5 6 7
 
 **1\.** 在亚美尼亚的塞巴斯特，圣依雷纳尔科（Irenarchus），殉道者。相传他原是执行刑罚的人，因见基督徒妇女的坚毅而归向基督，在戴克里先皇帝和总督马克西穆斯治下被斧击杀（四世纪）。
 
@@ -9768,9 +9771,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
+> 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
 > A B C D E F F G H M N P
-> 26 27 28 29 30 1 1 2 3 4 5 6
+> 28 29 1 2 3 4 3 4 5 6 7 8
 
 **1\.** 在罗马萨拉里亚新道（via Salaria Nova）的特拉索墓园，迦太基的圣撒图尔尼诺（Saturninus Carthaginensis），殉道者。据教宗圣达玛苏（Damasus）记载，德西乌斯皇帝治下，他在祖国因基督而受刑架酷刑，随后被放逐到罗马。他在那里忍受其他惨烈的酷刑，使暴虐的格拉提安（Gratianus）归信基督，最后被斩首，获得殉道的冠冕。
 
@@ -9817,9 +9820,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26
+> 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
 > A B C D E F F G H M N P
-> 27 28 29 30 1 2 2 3 4 5 6 7
+> 29 1 2 3 4 5 4 5 6 7 8 9
 
 **1\.** 圣安德肋宗徒庆日。他出生于贝特赛达，是西满伯多禄的兄弟，与他同为渔夫。他是洗者若翰门徒中首先在约但河畔蒙主耶稣召叫的人，随从了耶稣，又把自己的兄弟领到耶稣跟前。相传圣神降临后，他在阿哈雅宣讲福音，在帕特雷被钉死在十字架上。君士坦丁堡教会敬礼他，奉他为卓越的主保。
 
@@ -9874,9 +9877,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
+> 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29
 > A B C D E F F G H M N P
-> 28 29 30 1 2 3 3 4 5 6 7 8
+> 1 2 3 4 5 6 5 6 7 8 9 10
 
 **1\.** 纪念圣纳鸿先知。他宣讲天主掌管时代的进程，以正义审判万民。
 
@@ -9935,9 +9938,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
+> 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 1
 > A B C D E F F G H M N P
-> 29 30 1 2 3 4 4 5 6 7 8 9
+> 2 3 4 5 6 7 6 7 8 9 10 11
 
 **1\.** 纪念圣哈巴谷先知。面对人的不义和暴行，他宣告上主的审判，也宣告他的仁慈，说："义人必因他的信赖而生活。"（哈二4）
 
@@ -9982,9 +9985,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29
+> 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 1 2
 > A B C D E F F G H M N P
-> 30 1 2 3 4 5 5 6 7 8 9 10
+> 3 4 5 6 7 8 7 8 9 10 11 12
 
 **1\.** 圣方济各·沙勿略（Franciscus Xavier）司铎纪念日。他是耶稣会士，印度的福音宣讲者，生于纳瓦拉，是圣依纳爵最初的同伴之一。他满怀传播福音的热忱，竭力向印度、摩鹿加群岛及其他岛屿，后来又向日本的众多民族宣讲基督，使许多人归向信仰。最后他在中国上川岛（Sanciana）因疾病和劳苦耗尽而去世（1552年）。
 
@@ -10027,9 +10030,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
+> 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 1 2 3
 > A B C D E F F G H M N P
-> 1 2 3 4 5 6 6 7 8 9 10 11
+> 4 5 6 7 8 9 8 9 10 11 12 13
 
 **1\.** 圣若望·达玛森（Ioannes Damascenus），司铎、教会圣师，以圣德和学识著称。他以言论和著作奋力反对伊苏里亚人利奥三世皇帝，维护对圣像的敬礼；后来在耶路撒冷附近的圣沙巴修院成为修士，创作了神圣的赞美诗，并在那里安息。他的遗体于本日安葬（约750年）。
 
@@ -10092,9 +10095,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1
+> 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 1 2 3 4
 > A B C D E F F G H M N P
-> 2 3 4 5 6 7 7 8 9 10 11 12
+> 5 6 7 8 9 10 9 10 11 12 13 14
 
 **1\.** 在努米底亚的特贝萨，塔戈拉的圣克利斯比诺（Crispina Thagorensis）蒙难。她是一位母亲，在戴克里先和马克西米安统治时期，因不愿向偶像献祭，奉总督阿诺利努斯之命被斩首（304年）。
 
@@ -10141,9 +10144,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2
+> 16 17 18 19 20 21 22 23 24 25 26 27 28 29 1 2 3 4 5
 > A B C D E F F G H M N P
-> 3 4 5 6 7 8 8 9 10 11 12 13
+> 6 7 8 9 10 11 10 11 12 13 14 15
 
 **1\.** 圣尼各老（Nicolaus），里基雅的米辣主教，因圣德卓著，又在天主恩宠的宝座前为人代祷而闻名（四世纪）。
 
@@ -10184,9 +10187,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3
+> 17 18 19 20 21 22 23 24 25 26 27 28 29 1 2 3 4 5 6
 > A B C D E F F G H M N P
-> 4 5 6 7 8 9 9 10 11 12 13 14
+> 7 8 9 10 11 12 11 12 13 14 15 16
 
 **1\.** 纪念米兰主教、教会圣师圣盎博罗削（Ambrosius）。他于四月四日在主内安息，但特别在本日受敬礼，因为他在担任地方长官时，尚为慕道者就接受了治理这著名主教座的重任。他是信友真正的牧者和导师，特别向众人广施爱德；他勇敢捍卫教会的自由和正确信仰的教义，抵御亚略派，又撰写释经著作及赞美诗，虔诚地教导民众（397年）。
 
@@ -10229,9 +10232,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4
+> 18 19 20 21 22 23 24 25 26 27 28 29 1 2 3 4 5 6 7
 > A B C D E F F G H M N P
-> 5 6 7 8 9 10 10 11 12 13 14 15
+> 8 9 10 11 12 13 12 13 14 15 16 17
 
 **1\.** 圣母无原罪始胎节。荣福童贞玛利亚确实充满恩宠，在妇女中蒙受祝福。天主预见自己的圣子降生及为救恩而受的死亡，以独特的恩典使她从始胎的第一瞬间便蒙受保全，免染原罪的任何玷污。这一由古老教导传下的道理，教宗庇护九世于本日郑重宣定为确定的信条（1854年）。
 
@@ -10282,9 +10285,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5
+> 19 20 21 22 23 24 25 26 27 28 29 1 2 3 4 5 6 7 8
 > A B C D E F F G H M N P
-> 6 7 8 9 10 11 11 12 13 14 15 16
+> 9 10 11 12 13 14 13 14 15 16 17 18
 
 **1\.** 圣若望·狄雅哥（Ioannes Didacus Cuauhtlatoatzin / Juan Diego Cuauhtlatoatzin），出身美洲原住民，具有纯洁的信德。他以谦逊和热忱促成在墨西哥城附近的特佩亚克山上修建朝圣地，以尊荣瓜达卢佩圣母。圣母曾在那里向他显现，他也在那里安息于主（1548年）。
 
@@ -10331,9 +10334,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6
+> 20 21 22 23 24 25 26 27 28 29 1 2 3 4 5 6 7 8 9
 > A B C D E F F G H M N P
-> 7 8 9 10 11 12 12 13 14 15 16 17
+> 10 11 12 13 14 15 14 15 16 17 18 19
 
 **1\.** 在卢西塔尼亚的梅里达，圣女欧拉利亚（Eulalia），童贞、殉道者。相传她年纪尚轻时，毫不犹豫地为宣认基督献出生命（304年）。
 
@@ -10378,9 +10381,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7
+> 21 22 23 24 25 26 27 28 29 1 2 3 4 5 6 7 8 9 10
 > A B C D E F F G H M N P
-> 8 9 10 11 12 13 13 14 15 16 17 18
+> 11 12 13 14 15 16 15 16 17 18 19 20
 
 **1\.** 教宗圣达玛稣一世（Damasus I）。他在艰难的时代多次召开会议，反对分裂和异端，捍卫尼西亚大公会议所宣认的信仰；他又请圣热罗尼莫将圣经译成拉丁文，虔诚地照料殉道者的坟墓，以诗文加以装饰（384年）。
 
@@ -10431,9 +10434,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8
+> 22 23 24 25 26 27 28 29 1 2 3 4 5 6 7 8 9 10 11
 > A B C D E F F G H M N P
-> 9 10 11 12 13 14 14 15 16 17 18 19
+> 12 13 14 15 16 17 16 17 18 19 20 21
 
 **1\.** 墨西哥的瓜达卢佩圣母。众多信友在墨西哥城附近的特佩亚克山谦恭地恳求她以慈母之心施予援助，并信赖地称颂她为照耀万民福传的星辰，以及原住民和穷人的庇护。
 
@@ -10484,9 +10487,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9
+> 23 24 25 26 27 28 29 1 2 3 4 5 6 7 8 9 10 11 12
 > A B C D E F F G H M N P
-> 10 11 12 13 14 15 15 16 17 18 19 20
+> 13 14 15 16 17 18 17 18 19 20 21 22
 
 **1\.** 圣女路济亚（Lucia），童贞、殉道者。她在世时保持灯火明亮，等待迎接新郎；她在西西里的叙拉古为基督被处死，得以与他进入婚宴，享有不灭的光明（303或304年）。
 
@@ -10535,9 +10538,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10
+> 24 25 26 27 28 29 1 2 3 4 5 6 7 8 9 10 11 12 13
 > A B C D E F F G H M N P
-> 11 12 13 14 15 16 16 17 18 19 20 21
+> 14 15 16 17 18 19 18 19 20 21 22 23
 
 **1\.** 圣若望“由十字架者”（Ioannes a Cruce），加尔默罗会司铎、教会圣师。他听从圣女大德肋撒的劝告，在会内弟兄中率先着手革新修会，为此承受了无数辛劳与事业，以及严酷的磨难。正如他的著作所见证，他在内心寻求那隐藏在基督内的生命，为天主之爱的火焰所焚烧，穿过幽暗的黑夜登上天主的山。最后在西班牙汪达尔地区（Vandalícia，今安达卢西亚）的乌韦达（Ubéda）安息于主（1591年）。
 
@@ -10600,9 +10603,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11
+> 25 26 27 28 29 1 2 3 4 5 6 7 8 9 10 11 12 13 14
 > A B C D E F F G H M N P
-> 12 13 14 15 16 17 17 18 19 20 21 22
+> 15 16 17 18 19 20 19 20 21 22 23 24
 
 **1\.** 纪念圣瓦莱里亚诺（Valeriánus），阿非利加行省的阿文萨（Avensa）主教。他年逾八旬，在汪达尔人的迫害中，受亚略派国王盖萨里克（Genséricus）逼迫交出教会器皿；他坚决拒绝，便被下令孤身逐出城外。又有命令规定，任何人不得容他住在自己家中或田间，他于是在公共大道上无遮无蔽地躺卧极久，就这样作为正统真理的宣信者，走完了蒙福的一生（约460年）。
 
@@ -10641,9 +10644,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12
+> 26 27 28 29 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
 > A B C D E F F G H M N P
-> 13 14 15 16 17 18 18 19 20 21 22 23
+> 16 17 18 19 20 21 20 21 22 23 24 25
 
 **1\.** 纪念圣哈盖先知（Aggæus）。在犹大省长则鲁巴贝耳（Zorobabel）的时代，他劝勉人民重建上主的殿宇；万民的珍宝将来到这殿宇中。
 
@@ -10696,9 +10699,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13
+> 27 28 29 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
 > A B C D E F F G H M N P
-> 14 15 16 17 18 19 19 20 21 22 23 24
+> 17 18 19 20 21 22 21 22 23 24 25 26
 
 **1\.** 在耶路撒冷，圣莫德斯托（Modestus），主教。圣城被波斯人攻占并洗劫后，他重建修院，召集修士入住，又历经辛劳修复被火焚毁的圣所（约634年）。
 
@@ -10749,9 +10752,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+> 28 29 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
 > A B C D E F F G H M N P
-> 15 16 17 18 19 20 20 21 22 23 24 25
+> 18 19 20 21 22 23 22 23 24 25 26 27
 
 **1\.** 纪念圣玛拉基亚先知（Malachias）。百姓被迁徙至巴比伦之后，他宣告上主伟大的日子和上主莅临圣殿，并预言人们将在各时各地向上主的名献上纯洁的祭品。
 
@@ -10790,9 +10793,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+> 29 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18
 > A B C D E F F G H M N P
-> 16 17 18 19 20 21 21 22 23 24 25 26
+> 19 20 21 22 23 24 23 24 25 26 27 28
 
 **1\.** 在罗马波尔图大道（via Portuensis）旁的庞提亚诺墓园，安葬了教宗圣达西一世（Anastasius I）。他一生极为清贫，满怀宗徒般的关怀，坚决抵制异端学说（401年）。
 
@@ -10831,9 +10834,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+> 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19
 > A B C D E F F G H M N P
-> 17 18 19 20 21 22 22 23 24 25 26 27
+> 20 21 22 23 24 25 24 25 26 27 28 29
 
 **1\.** 在罗马阿庇亚大道（via Appia）的加利斯多墓园旁，安葬了教宗圣才斐（Zephyrinus）。他治理罗马教会十八年，曾委任自己的执事圣加利斯多在阿庇亚大道为罗马教会兴建墓园（217或218年）。
 
@@ -10869,9 +10872,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
+> 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
 > A B C D E F F G H M N P
-> 18 19 20 21 22 23 23 24 25 26 27 28
+> 21 22 23 24 25 26 25 26 27 28 29 1
 
 **1\.** 圣伯多禄·加尼削（Petrus Canisius），耶稣会司铎、教会圣师。他奉派前往德意志，多年来以宣讲与著作竭力捍卫并坚固公教信仰，其中尤以《要理问答》一书最为著名；最终在海尔维第人地区（约今瑞士）的弗里堡（Friburgum）安息劳苦（1597年）。
 
@@ -10904,9 +10907,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18
+> 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21
 > A B C D E F F G H M N P
-> 19 20 21 22 23 24 24 25 26 27 28 29
+> 22 23 24 25 26 27 26 27 28 29 1 2
 
 **1\.** 纪念圣凯雷蒙（Chærémon），尼罗波利斯（Nilopolis）主教，及埃及的许多其他殉道者。德西乌斯皇帝迫害肆虐之际，他们当中有的四散逃亡，流落荒野而丧身兽口；有的为饥寒与疾病耗尽而亡；还有的终遭蛮族与盗匪杀害；他们虽死法各异，却同获殉道的荣冠（250年）。
 
@@ -10942,9 +10945,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19
+> 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22
 > A B C D E F F G H M N P
-> 20 21 22 23 24 25 25 26 27 28 29 30
+> 23 24 25 26 27 28 27 28 29 1 2 3
 
 **1\.** 圣若望·根地（Ioánnes de Kęty / Jan Kanty），司铎。他晋铎后，多年在克拉科夫大学（Academia Cracoviénsis）执教，其后接任奥尔库什（Olkusium）堂区的牧灵职务；在那里，他以德行充实正信，为同工与弟子树立了虔敬爱人的榜样，并于翌日在波兰克拉科夫进入天上的喜乐（1473年）。
 
@@ -10995,9 +10998,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+> 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
 > A B C D E F F G H M N P
-> 21 22 23 24 25 26 26 27 28 29 30 1
+> 24 25 26 27 28 29 28 29 1 2 3 4
 
 **1\.** 纪念耶稣基督的一切圣祖先：基督是达味之子，亚巴郎之子，亚当之子。这些列祖蒙天主悦纳，被称为义人，怀着信德去世；他们虽未领受所应许的，却远远望见而欢喜迎接。按肉身，基督由他们而生，他是超越万有、世世受赞美的天主。
 
@@ -11036,9 +11039,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21
+> 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
 > A B C D E F F G H M N P
-> 22 23 24 25 26 27 27 28 29 30 1 2
+> 25 26 27 28 29 30 29 1 2 3 4 5
 
 **1\.** 自创世以来，历经无数世代，在起初天主创造天地、按自己的肖像造人之时；又经许多世代，洪水之后至高者在云间设立虹弧，作为盟约与和平的标记；自我等信德之父亚巴郎从加色丁的乌尔出行，在第二十一世纪；自天主子民以色列在梅瑟率领下出离埃及，在第十三世纪；自达味受傅为王，约在第一千年，按达尼尔先知的预言，在第六十五个七之时；在第一百九十四届奥林匹亚竞技会时；自罗马建城第七百五十二年；凯撒屋大维·奥古斯都在位第四十二年；举世共享太平之际：耶稣基督，永生天主，永恒圣父之子，愿以至仁的降临祝圣世界，因圣神受孕，怀胎九月期满，在犹大白冷，由童贞玛利亚降生成人：**我等主耶稣基督按肉身而诞生。**（附乐谱之文本见下，第71-74页。）
 
@@ -11080,9 +11083,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22
+> 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
 > A B C D E F F G H M N P
-> 23 24 25 26 27 28 28 29 30 1 2 3
+> 26 27 28 29 30 1 1 2 3 4 5 6
 
 **1\.** 圣斯德望（Stephanus），满被信德与圣神，是宗徒们拣选来协助职务的七位执事中的第一位，也是主的门徒中第一位在耶路撒冷倾流鲜血的人。他为基督耶稣作证，宣称看见基督在荣耀中立于父的右边，在遭乱石砸死之际仍为迫害者祈求（一世纪）。
 
@@ -11121,9 +11124,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
+> 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26
 > A B C D E F F G H M N P
-> 24 25 26 27 28 29 29 30 1 2 3 4
+> 27 28 29 30 1 2 2 3 4 5 6 7
 
 **1\.** 圣若望宗徒兼圣史庆日。他是载伯德的儿子，与其兄弟雅各伯及伯多禄同为显圣容与主受难的见证人，并在十字架旁从主手中领受玛利亚为母亲。他在福音与其他著作中展现神学家的风范：他蒙恩默观降生圣言的荣耀，并将所见宣扬于世（一世纪）。
 
@@ -11153,9 +11156,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
+> 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
 > A B C D E F F G H M N P
-> 25 26 27 28 29 30 30 1 2 3 4 5
+> 28 29 30 1 2 3 3 4 5 6 7 8
 
 **1\.** 诸圣婴孩殉道者庆日。他们是在犹大白冷遭不虔的黑落德王杀害的孩童，王妄图借此使贤士们所朝拜的婴孩耶稣一同丧命；自教会最初的世纪起，他们便获尊为殉道者，成为一切为天主与羔羊流血者的初果。
 
@@ -11194,9 +11197,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
+> 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
 > A B C D E F F G H M N P
-> 26 27 28 29 30 1 1 2 3 4 5 6
+> 29 30 1 2 3 4 4 5 6 7 8 9
 
 **1\.** 圣多默·贝凯（Thomas Becket），主教、殉道者。他为捍卫正义与教会，被迫离开坎特伯雷主教座流亡英格兰之外；六年后返国，仍饱受磨难，最终在主教座堂内遭国王亨利二世的侍从持剑杀害，归向基督（1170年）。
 
@@ -11250,9 +11253,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26
+> 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29
 > A B C D E F F G H M N P
-> 27 28 29 30 1 2 2 3 4 5 6 7
+> 30 1 2 3 4 5 5 6 7 8 9 10
 
 **1\.** 在罗马阿庇亚大道的加利斯多墓园（cœmetérium Callísti via Appia），教宗圣斐理斯一世（Felix I）安放圣髑（depositio）。他在奥勒良皇帝时期治理罗马教会（274年）。
 
@@ -11306,9 +11309,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
+> 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
 > A B C D E F F G H M N P
-> 28 29 30 1 2 3 3 4 5 6 7 8
+> 1 2 3 4 5 6 6 7 8 9 10 11
 
 **1\.** 圣西尔物斯德肋一世（Silvester I），教宗。他多年虔诚治理教会；任内君士坦丁奥古斯都兴建了庄严的诸大殿，尼西亚大公会议宣认基督为天主之子。这一日，他的遗体安葬于罗马普里西拉墓园（cœmetérium Priscíllæ）（335年）。
 

@@ -671,3 +671,137 @@ un-readings-zh-codex.ps1，脚本已支持逗号分隔组名）。1–346 共 12
 
 > **2026-12-12 新增文章（未提交、未构建验证）**：pages/posts/memoria-bmv-de-guadalupe/index.md，12.12 瓜达卢佩圣母自由纪念，西中对照（序言自撰、诵读二两式、对答咏、结束祷词），格式仿 memoria-bmv-de-loreto。
 
+
+#### 2026-12-14 殉道圣人录拉中数据库（按日期配对，未接入页面）
+- **脚本**：`scripts/martyrology/build-bilingual.mjs`（参数 `--la <latin_ocr.md> --zh <index.md> --out <dir>`）。只按“日期”配对，不做条目级对齐（中文参考西语版，条数可不同）。输出每月 `MM.json` 与 `manifest.json`（告警汇总）。当前输出在 `.tmp-martyrology-bilingual/`（临时目录，未放进 public，未提交）。
+- **结果**：拉丁 366 日全部解析；中文 184 日（7–12 月）全部配上；1–6 月只有拉丁。7–12 月仅 3 天条数拉丁≠中文（7/12、7/24 拉丁 OCR 少一条；12/4 拉丁 14 条、中文 17 条，待查是 OCR 丢条还是西语版差异）。
+- **已处理的 OCR 问题**：编号写成标题（`## 2. …`）、`4.Vint…` 无空格、首条编号和装饰首字母丢失（217 天，首字母 *ancti*、*estum* 等未补）、行末连字符断词、12/31 吞进书末索引。
+- **未解决**：1–6 月及 7/12、7/24、12/4 共 13 处拉丁条目编号跳号（如 1/27 缺第 2 条、7/24 缺第 6 条），属 OCR 丢条，需重新 OCR 相应页；11/24 第 1 条（117 位越南殉道者名单）OCR 缺损，长 2729 字符。装饰首字母缺失与变音符缺损未修。
+- **未做**：框架经文（短对答咏、短读经、祷词、结束词、移动庆节赞辞）的拉丁对照；时辰礼仪页内嵌；拉丁 OCR 的版权/公开发布决定；未做浏览器或单元测试验证。
+
+#### 2026-12-14 续：用 PaddleOCR 重新识别 PDF 并补缺（拉中数据库）
+- **来源**：`Q:\下载\Martyrologium Romanum (2004).pdf`（850 页，PDF 页 = 书页 + 2；自带文字层很差，不用）。日常条目部分 PDF 第 79–697 页，已用 PaddleOCR 3.3.2（`PP-OCRv5_server_det` + `latin_PP-OCRv5_mobile_rec`，GPU，200dpi）全部重识别，约 8 分钟；结果在 `Q:\Temp\martyrologium-ocr\paddle\pNNNN.txt`（临时，未入库）。`sources/latin_ocr.md` 按项目规定未改动。
+- **脚本**（`scripts/martyrology/`）：`ocr-paddle-batch.py`（批量重识别，可断点续跑）、`compare-ocr.mjs`（把 paddle 页文本切成按日条目，并与现有 OCR 比对条目编号；`--out` 输出 paddle-parsed.json）、`build-bilingual.mjs --paddle <paddle-parsed.json>`（以现有 OCR 为底补缺）。`ocr-find-pages.py`、`ocr-paddle-page.py` 是试点用的单页工具。
+- **两份 OCR 互补**：paddle 重音符基本准、能认出装饰首字母，但会丢条目编号（把条目并进上一条）、偶有 æ→x（如 Aquiléix）；现有 OCR 编号全但丢整条、首字母。合并规则：现有 OCR 为底；paddle 独有的编号插入（标 `src:'paddle'`，共 13 条：1/27 #2、1/30 #17、3/6 #10、4/15 #7、5/1 #16、5/29 #11、6/1 #15、6/11 #4、6/16 #10、7/24 #6、12/4 #6 #7 #16）；首条用 paddle 补回装饰首字母或丢失的开头行（161 天，`ocr:'initial-restored'`）。
+- **结果**：7–12 月拉丁与中文条数除 7/12 外全部一致（12/4 现 17=17）；拉丁 366 天条目编号只剩 7/12 一处跳号。**7/12 第 1 条在 PDF 页面（书页 384）上本来就没有**，不是 OCR 问题，需对照西语版决定。
+- **未解决**：33 天首条仍缺首字母/开头行（`manifest.json` 的 `la-first-entry-initial`：01-01 01-21 02-02 02-06 02-11 03-25 04-11 05-02 05-12 05-26 05-27 06-01 06-13 06-21 06-24 06-29 07-03 07-15 08-27 08-28 09-14 09-15 09-16 09-17 09-26 10-15 11-02 11-10 11-15 12-13 12-14 12-26 12-28），两份 OCR 都没识别好，需对照页图人工补；src:'paddle' 的 13 条和 161 处首条补回只靠单一 OCR，未逐字核对；11/24 第 1 条（越南殉道者名单）未复核；其余条目的重音符、连字（æ/œ）两份 OCR 之间的差异未做全面比对。
+- **7/12 第 1 条结论（2026-12-14）**：西语版有“安基拉的圣普罗科洛与圣依拉里翁”（中文第 1 条据此译出）；但拉丁 2004 版印本（书页 384）从 `2.` 起，societaslaudis.org 的 2004 拉丁文 7/12 宣报也以阿奎莱亚（Fortunátus 与 Hermágoras）为首条，查不到该条的 2004 拉丁原文。cinerecilicio.com 把它标作“primo 2004”，但引的措辞与 1956 版相同，不可靠。处理建议：拉丁侧保持缺该条，中文第 1 条在数据里标“仅西语版”，并在校注说明。尚未改脚本。
+
+#### 2026-12-14 拉中数据库完成并入库（仍未接入页面，未提交、未部署）
+- **位置**：`public/data/martyrology/bilingual/`（`01.json`–`12.json` + `manifest.json`，共约 2.3MB）。每月一个文件，键 `MM-DD`；每天 `la`（`roman`、`entries[{n,star?,text,src?,ocr?}]`、`absent?`）和 `zh`（`heading`、`roman`、`luna`、`entries`、`notes?`）。**注意：`public/` 下的文件会随下次构建发布；拉丁文是 LEV 版权文本，是否公开发布尚待用户决定。**
+- **测试**：`features/martyrology/bilingualData.test.ts`（7 项）+ 既有 martyrology 测试，共 14 项通过：366 天齐全；中文仅 7–12 月 184 天；拉丁条目编号连续（7/12 第 1 条除外）；7–12 月拉丁与中文条数逐日一致；每天首条以大写字母开头；无“- 小写”断词残留。页面渲染未做。
+- **7/12 第 1 条**：按用户决定保留拉丁从第 2 条起；数据中 `la.absent=[{n:1,note}]`，中文第 1 条标  sOnly:true。
+- **最终合并结果**：拉丁以 `latin_ocr.md` 为底；PaddleOCR 补回 13 条丢失条目（`src:'paddle'`）；首条 168 天补回首字母或丢失的开头行（`ocr:'initial-restored'`）；18 天首条整条改用 paddle（`ocr:'replaced-by-paddle'`，其中用 200/300dpi 两遍对照，11/10 取 300dpi 那遍）；8 天（1/1、2/6、6/24、6/29、9/14、10/15、11/2、11/15）对照 PDF 页图人工校对（`scripts/martyrology/manual-fixes.json`，`ocr:'manual'`）；paddle 内容里把 æ 认成 x 的词按全书词表自动改回（3 处）。
+- **重新生成**：`node scripts/martyrology/build-bilingual.mjs --la <latin_ocr.md> --zh pages/martyrologium-translation/index.md --paddle <paddle300-parsed.json>,<paddle-parsed.json> --fixes scripts/martyrology/manual-fixes.json --out public/data/martyrology/bilingual`。paddle-parsed 由 `ocr-paddle-batch.py`（PDF 79–697 页，200dpi）和 `compare-ocr.mjs --out` 生成，300dpi 版只含 33 页；它们在 `Q:\Temp\martyrologium-ocr\`（临时，丢失可按脚本重跑，约 10 分钟）。中文每推完一批后重跑即可补入新月份。
+- **已知遗留**：`src:'paddle'`、`replaced-by-paddle`、`initial-restored` 的文字只经一遍（或两遍一致的）OCR，未逐字人工核对；11/24 第 1 条（越南殉道者名单，2729 字符）变音符未复核；条目内部其它 OCR 差错（如 tropáum/tropǽum 之类的细节）未做全面核校；`doc-tóris` 这类无空格的残留连字符可能还有；框架经文（短对答咏、短读经、祷词、结束词、移动庆节赞辞）的拉丁部分未做；时辰礼仪页内嵌未做。
+
+#### 2026-12-14 框架经文拉中数据完成（未接入页面，未提交、未部署）
+- **位置**：`public/data/martyrology/bilingual/frame.json`（约 98KB）。内容：`luna`（月龄宣报说明，拉/中段落各自按序，**不一一对应**）、`ordo`（诵读程序 `intra` 1–12 / `extra` 13–17，每条是块数组，领答句各占一块）、`movable`（移动庆节赞辞 1–15，第 9、12 条带两种语言的脚注 `note`）、`readings`（短读经 1–58，共 66 个版本，含 `group`/`date`/`title`/`variants[{cit,la,zh}]`，圣周三日第 12 条正文为“从略”）、`prayers`（开场程式 `head` + 祷词 1–36）。
+- **脚本**：`scripts/martyrology/build-frame.mjs --la <latin_ocr.md> --zh pages/martyrologium-translation/index.md --fixes scripts/martyrology/frame-fixes.json --out public/data/martyrology/bilingual/frame.json`；`check-frame-ocr.mjs` 用 PaddleOCR 重识别 PDF（第 24–72 页，目录 `Q:\Temp\martyrologium-ocr\paddle-front`）抽查 frame.json 拉丁文首尾。
+- **OCR 损坏的修补**（`frame-fixes.json`，只有现有值与预期相符才改）：短读经 16 标题和引文丢失、21 第二版本丢了引文与开头半段（Rom 11, 16-18）、56 引文丢失；移动庆节第 9、12 条拉丁脚注整段丢失。程序第 17 条原先混进下一章标题行，祷词第 36 条原先混进唱谱音节文字，均已截断。
+- **验证**：`features/martyrology/frameData.test.ts` 7 项 + 既有共 21 项通过；PDF 抽查 173 段拉丁文，168 段首尾与重识别一致，其余 5 段是 æ/œ 写法差异（如 fœdus/fædus、obœdiens/obædiens，现有 OCR 对），不是缺字。页面渲染未做。
+- **未做/遗留**：咏唱调式（谱面与圣诞宣报唱谱，`CANTUS MARTYROLOGII`）不收；短读经里“æ 带重音”的写法（原书 ǽ）在两份 OCR 中不统一（sáculum/sæculum 之类），未统一；月龄表（金数/闰余对照表）是图，没做；时辰礼仪页内嵌未做。
+
+#### 2026-12-15 时辰礼仪页接入“圣人录”；修复旧圣人录页的日期规则（未提交、未部署）
+- **规则依据**（拉丁原文，`sources/latin_ocr.md` 的《诵读程序》与总论第四章；二手资料互相印证）：宣报次日（总论 35）；接在晨祷结束祷词之后，或任一小时辰结束祷词之后（程序 1、5、6）；圣周星期四、五、六**当天**不诵读（程序 8：`lectio Martyrologii omnino excludatur, elogiis Sanctorum hac vice omissis`）；复活主日当天先念复活纪念再念次日赞辞（程序 7：`Die tamen Resurrectionis Domini…`）。**圣人录与弥撒：** 总论、程序全文（拉丁与中文）、梵蒂冈 2001 年新闻发布会稿都没有任何圣人录与弥撒连接的说法；总论 36 只说“宜在歌咏团中诵读，也可在团外”。网上唯一的“总在弥撒之外”出自葡语评注 liturgia.pt（403，没能读到原文），不当依据。圣诞前夜的宣报词可在夜间弥撒前咏唱，出自 Adoremus 转述的弥撒经书附录，不在本书程序里。按用户决定，本站不做圣人录与弥撒的连接。
+- **新增/修改文件：** `features/martyrology/rite.ts`（日期规则：`riteForReadingDate`、`defaultReadingNumbers`，12 项测试）、`features/martyrology/bilingual.ts`（数据类型与加载）、`features/martyrology/liturgicalCalendar.ts`（导出 getEaster 等；新增 `movableNumberOnDate` 纯日期推算移动庆节 1–15，不再依赖联网名称）、`components/martyrology/{MartyrologyRite,MrPair,MartyrologyNotice}.vue`、`components/liturgiaHorarum/LhHour.vue`（新 prop `trimEnd`：结束祷词块显示到第一个 Amen）、`pages/liturgia-horarum/index.vue`、`composables/useMartyrologyPage.ts`、`pages/martyrology/index.vue`。
+- **时辰礼仪页：** 导航在晨祷与午前祷之间新增“圣人录”标签（原第一时辰经位置，单独诵读，用《程序》13–17 的形式）；晨祷、午前祷、午时祷、午后祷页有“加圣人录”勾选项（网址参数 `ms=1`），勾上后上方时辰只显示到结束祷词的“Amen”，后面接圣人录；晨祷之后可选短读经、祷词，以降福遣散结束，小时辰之后以“请赞美上主/感谢天主”或降福程式结束。选了“加弥撒”（晨祷页）时不提供，并说明原因；诵读日课、晚祷、夜祷页不提供。每日赞辞拉丁与中文各成一列（只按日期配对）；1–6 月中文栏提示“尚未译出”。
+- **醒目提醒：** 标签栏上方一条红框“圣人录中文是自译，并非法定文本，诵念要念拉丁文”（`MartyrologyNotice`，页面第一处出现“圣人录”之前），圣人录内容开头再放一条（打印时也保留）。
+- **旧页面修复：** `useMartyrologyPage` 原先按“被宣报的次日”判断圣周三日与复活主日，提前了一天。现按诵读当天：星期四、五、六显示“不诵读”；星期三宣报星期四的日期后念“从略”；复活主日先念复活纪念；短读经与季节也改按诵读当天（我对书的理解：短读经属于诵读那天的礼仪，未另找旁证）。
+- **验证：** vitest `features/martyrology`、`features/coniunctio` 共 40 项通过；纯 TS 文件 `tsc --strict` 通过；6 个 Vue 组件用 compiler-sfc 编译通过；本机 Edge 无头截图看过圣人录标签（2026-12-14）、接在午前祷后（结束祷词截到 Amen）、圣周五（不诵读）、复活主日（复活纪念+周一）、1 月（仅拉丁）、晨祷加弥撒（选项消失）共 6 个场景。**未验证：** 项目的 `vue-tsc` 配置本身跑不通（缺类型包），Vue 组件没做类型检查；手机窄屏、浅色主题、打印没看；晨祷后接圣人录（含诵读+晨祷组合）没截图。全量 `vitest run` 里 officium1962、rubricsZh 等套件失败、`artifacts/scratch/vue-render` 缺 vue 包，均不在本次改动范围，未逐个查原因。工作区另有他人的未提交改动（missale 数据、MissaleMass.vue、LhHour.vue 里的 showOwn 等），不是本次所改。
+- **已知取舍/待定：** 圣家节若圣诞节是主日，书里（程序移动庆节第 2 项，中文译本同）写“十二月二十九日”，我按《通用罗马日历》取 12 月 30 日，书与日历不一致，待核；升天节、圣体圣血节默认按周四（复活后第 39、60 日），不区分“移到主日”的地区（`movableNumberOnDate` 有选项，页面没提供开关）；月龄宣报（任选）本版不提供；圣诞宣报词的咏唱谱不收；短读经默认候选按礼仪日推算，随时可改选全部 57 篇（第 12 篇“从略”除外）。
+
+> **殉道圣人录交接文档：** `docs/MARTYROLOGY_HANDOFF.md`（文件地图、数据格式、重新生成命令、规则依据、待办、验证方法）。新 agent 接手先读它。
+
+#### 2026-12-15（续）圣人录：窄屏/浅色/打印与“诵读+晨祷+圣人录”组合的检查（未提交、未部署）
+- **检查结果：** 圣人录标签在 390px 窄屏（深色、浅色）无横向溢出，提醒框与拉丁/中文上下叠放正常；打印媒体（794px）两栏正常。“诵读日课+晨祷+圣人录”（hour=laudes&plus=ol&ms=1）看过截图。
+- **修了两处：** ①打印时顶部工具区（含提醒）被 `no-print` 隐藏，页头标题“Martyrologium · 圣人录”排在提醒之前：pages/liturgia-horarum/index.vue 在圣人录标签的文章最前加仅打印时显示的 `MartyrologyNotice`（类 `mr-print-only`）。②	rimEnd 只截了拉丁，中文译本把“阿们。领：请赞美上主。答：感谢天主。”写在同一行，中文栏仍显示结束语：components/liturgiaHorarum/LhHour.vue 的 `rowsThroughAmen` 同时删去 Amen 行中文末尾的“领：…”（`ZH_DISMISSAL`）。晨祷、午前祷已核对，午时、午后祷未逐个看。
+- **验证：** vitest `features/martyrology`、`features/coniunctio` 40 项通过（这两处是 Vue 组件改动，没有新增自动测试）。**未验证：** 圣周、复活主日等其他场景的窄屏与打印；真实浏览器的打印预览/PDF 分页；午时、午后祷的中文截断；Vue 组件类型检查（`vue-tsc` 仍跑不通）。
+- **踩坑：** 无头 Edge 窗口最小约 500px，窄屏要用 CDP 的 `Emulation.setDeviceMetricsOverride`；valaxy 开发服务器没有热更新 `LhHour.vue` 的改动，需重启。详见 `docs/MARTYROLOGY_HANDOFF.md` 第 7 节。开发服务器已关闭。
+
+#### 2026-12-15（再续）圣家节日期核定；升天节、圣体圣血节地区开关（未提交、未部署）
+- **圣家节：** 用户依书确认——圣家节是圣诞八日庆期内的主日，八日庆期内无主日时在 12 月 30 日；圣人录提前一天，故在 12 月 29 日宣报（书里的“29 日”即宣报日）。代码本来就是这样，只改了注释和测试名，没改逻辑。
+- **地区开关：** `components/martyrology/MartyrologyRite.vue` 新增折叠区“地区习惯：升天节、圣体圣血节”，两个勾选项（移到主日），默认关，记在 localStorage，打印隐藏；`rite.test.ts` 新增 1 项（共 41 项通过）。浏览器验证：2026-05-16 默认无移动庆节，勾选升天节后出现“耶稣升天节”，localStorage 写入正确。旧页面 `/martyrology/` 未加。
+- **未验证：** 圣体圣血节开关只有单元测试，没在页面上点；开关区在窄屏/浅色下的外观没看。开发服务器已关。
+
+#### 2026-12-15（三续）月龄宣报（任选，程序第 10 条）已做（未提交、未部署）
+- **做了：** `features/martyrology/luna.ts`（金数→闰余→字母→查表；金数 1 年份与双 F 的规则；2004–2199 年）、`public/data/martyrology/bilingual/luna.json`（366 天字母-数字表，约 42KB）、`scripts/martyrology/extract-luna.mjs` + `luna-fixes.json`、`luna.test.ts`（8 项）、`bilingual.ts` 的 `loadLuna`；`MartyrologyRite.vue` 折叠区“任选项与地区习惯”里加“加月龄宣报”（默认关，localStorage），月龄显示在宣报日期之后（被宣报那天的月龄）。
+- **发现：** 中文译本手录的月龄行（`index.md` 和每月 JSON 的 `zh.luna`）从 7 月 31 日起几乎全错，与原书（PDF）不符；因此改从 PaddleOCR 页面文本提取，366 天全取到，并用相邻日连续性检查 + 对 PDF 抽查（8/5、10/15、11/5、12/31、1/7、1/19–20、2/23–24、2/29）。原书 1 月 20 日的表印成了 1 月 13 日的表（印刷错误），已补正。译本的 2004–2033 对照表有两处闰余笔误（2015、2033）。
+- **验证：** 49 项测试通过；`luna.test.ts` 用高斯公式验证 2004–2099 每年的教会满月日月龄为 14，并逐年核对书里 2004–2033 的字母表，复现总论的例子（2005 年 1 月 1 日 20、8 月 2 日 26；2011 年 4 月 13 日取黑 F 得 10）；浏览器：2026-12-15 月龄六、12-20 月龄十一、2031-12-31 → 2032-01-01 月龄十八。
+- **未验证：** 宣报的拉丁、中文句式是我定的，书里没有固定句式，待用户核；金数为 1 的年份（2033、2052…）只有单元测试；2200 年后不支持；窄屏/浅色下折叠区外观没看；红 F（金数 ≤11 且闰余 XXV）在 2004–2199 年间不出现，只有逻辑没有实例。开发服务器已关。
+
+#### 2026-12-15（四续）按用户授权改正译本里的月龄行（未提交、未部署）
+- 用户说译本月龄行没检查过、出错正常，让我按逻辑改掉。新增 `scripts/martyrology/fix-zh-luna.mjs`（按 `luna.json` 重写 `index.md` 里每天月龄表的两行数字），对**网站仓库副本** `pages/martyrologium-translation/index.md` 改了 155 天（改前备份在 `Q:\Temp\index.md.before-luna-fix`；diff 确认只有月龄数字行变化）；用 `build-bilingual.mjs` 重新生成后，7–12 月 JSON 只有 `zh.luna` 变了，已覆盖入库。`luna.test.ts` 新增 1 项：每月 JSON 的 `zh.luna` 必须等于 `luna.json`（共 50 项通过）。
+- **未动：** 权威源 `Q:\文库\罗马殉道圣人录翻译计划\index.md`（用户在那边继续翻译，避免冲突）；译本里 2015、2033 年的闰余笔误。
+
+#### 2026-12-15（五续）权威源译本的月龄行也已改正；月龄宣报用语讨论（未提交、未部署）
+- 用户同意并要求：把 `Q:\文库\罗马殉道圣人录翻译计划\index.md` 的月龄行也改好（月龄表本来就是随便复制的，有问题就改）。已用 `fix-zh-luna.mjs` 改 155 天，只动月龄数字行（diff 确认），改后与仓库副本哈希相同；改前备份 `Q:\Temp\index.md.src-before-luna-fix`。
+- 用户问中文有没有“Luna N”的既成用法，并认为“农历二十三”意思对、语境错。站内没有现成译法（旧第一时辰经数据里没有月龄宣报；译本只把这套做法叫“月龄”，把数字称“太阴月的日数”）。尚未改页面用语（现为“月龄二十三。”），待用户定。
+- 2026-12-15 广泛网搜“Luna 宣报”的中文既成用法（简繁中文、日文各数轮）：没有找到任何旧式或近代的中文天主教译本译过这句宣报；命中的只有用户自己的译稿站（clemensdsh.xyz）。中文天文术语里“闰余”即 epact（岁首月龄），“月龄”是通行术语。老书影印本（徐家汇藏书楼、archive.org 等）网搜覆盖不到，不等于没有。页面用语仍为“月龄二十三。”，待用户定（建议“太阴月第二十三日。”）。
+
+#### 2026-12-15（六续）月龄宣报用语定稿；译稿加术语来历注释；纠正一处说法（未提交、未部署）
+- 用户定：保留“月龄二十三。”（天文学通行术语），并要求在总译稿前面介绍这部分的地方加注释讲清术语来历。已在两份 `index.md`（仓库副本与 `Q:\文库\罗马殉道圣人录翻译计划\index.md`）前言“月龄表（Luna）”一段后加“关于‘月龄’（luna）一词的来历”：luna 本义、宣报句含义（dies lunationis）、中文无既有译法（译者暂未查得）、借用“月龄/闰余/金数”及依据、三点注意（数字 1 是朔日故与天文月龄名义差一天；算定月可能差一两天；不是农历）。页面用语不变。
+- **纠正：** 此前我说译本“2004–2033 对照表”的 2015、2033 年闰余是译本笔误——对 PDF 第 28 页核对后，原书印本就是 IX、X（字母 k、N 应对 X、XXIX），是**原书印刷笔误**，译本照抄。故没改译文，改为在表后加“译者注”（两份文件都加），并更正了 `luna.test.ts` 和交接文档里的说法。
+- 因译者注在“月龄宣报”章内，`frame.json` 的 `luna.zh` 多了一条（页面不用），已重新生成覆盖；其余 12 个月文件重新生成后逐字节不变。两份 `index.md` 逐字节相同。50 项测试通过。
+- 窄屏（390px）浅色主题下看过圣人录开头的“任选项与地区习惯”折叠区和月龄行：无横向溢出，版式正常。开发服务器已关。
+
+#### 2026-12-15（七续）拉丁文二次核对一轮：修了系统性 OCR 问题（未提交、未部署）
+- **做法：** 新增 `scripts/martyrology/qa-latin.mjs`（入库拉丁与 PaddleOCR 整天逐词比对，一致率 99.11%）和 `latin-cleanup.mjs`（确定性清理，由 `build-bilingual.mjs` 调用）；`manual-fixes.json` 新增 6 条首条改写（对 PDF 确认）和 `words` 词级修正 20 处。
+- **修了：** 首字大写残留（孤立 C/D/H/O 30 处、丢失的 S 18 条、行序错乱/首行丢失 5 条、12-11 混进月龄字母行）；带星号编号被识别成 LaTeX 公式导致的文字重复 12 处；脚注编号 44 处；“T Đúc”→“Tự Đức” 35 处；8 处错字、11 处断词、11-18 第 1 条整句乱码。共 147+ 条改动（110 天），条目数、中文数据都不变。
+- **验证：** 53 项测试通过（新增“已知 OCR 坏法不能再出现”“已修条目内容”“词级修正”3 项）；对 PDF 页图核对了 1/20、2/14、2/23、3/7、6/3、9/23、12/11 的原文；扫描确认引入的新词只有 Tự、Đức、Perpétuæ、Lwanga。
+- **未做/未验证：** 977 个“只出现一次且与高频词差一字符”的词（临时文件 `Q:\Temp\martyrologium-ocr\typo-candidates.json`）没逐个看；脚注正文（同伴名单约 45 处）入库数据里没有（是否收待用户定）；越南殉道者名字的变音符；æ/œ 写法不统一；`src:'paddle'` 13 条、`replaced-by-paddle` 18 条、`initial-restored` 168 条只过 OCR 没逐字对 PDF。
+
+#### 2026-12-15（八续）脚注正文入库并在页面按书里的版式呈现；逐词核对子任务已启动（未提交、未部署）
+- **用户决定：** 脚注正文（不是译者注）要入库，最终按 PDF 里原本的书面和诵读格式呈现；977 个存疑词、越南殉道者名字、未对 PDF 的条目都允许逐个/逐词核对；æ/œ 写法照 PDF，不强行统一。
+- **脚注入库：** `scripts/martyrology/extract-footnotes.mjs` 从 Paddle 页文本提取 70 条（`scripts/martyrology/footnotes.json`，每月从 1 起连续编号）。脚注号在入库文字里被 OCR 成各种样子（数字、上标 ² ³、º、撇号），之前只认普通数字所以漏了一批；现在按“每月出现的先后”一一对应脚注，能读出数字的核对：**70 条脚注号读出的数字与按顺序对应的编号全部一致**。2 条脚注号在人工重抄首行时丢了、1 条 OCR 完全丢了（09-03 第 14 条）、11-24 第 1 条整条重抄（原条目把 117 位越南殉道者的脚注名单整段粘进了正文，PDF 上正文只有三行）：在 `manual-fixes.json` 的 `footnotes`/`entries` 里指定。数据：每条 `entry.notes[{n, at, la}]`。
+- **页面：** `MrPair.vue` 把脚注号渲染为红色上标，脚注排成小字附注（左侧竖线）紧跟在该条之后；`MartyrologyRite.vue` 用 `entryNoteLines`。浏览器看过 2026-09-27（宣报 9 月 28 日第 2 条，脚注 13）。中文侧没有脚注译文。
+- **测试：** 56 项通过（新增：70 条脚注的编号/位置/格式、`entryLine`/`entryNoteLines`、11-24 第 1 条重抄）。词级修正（`words`）现在在清理之后应用。
+- **脚注文字本身是 Paddle OCR，还没对 PDF 核对**（外语人名变音符等），正在做。
+- **已启动的逐词核对（都对着 PDF 页图，只产出带证据的修正清单，由我校验后用 `merge-verified.mjs` 合并）：** A1–A3 脚注全文 70 条（越南人名那条归 B2）；B1–B2 含越南人名的 90 条赞辞 + 11 月脚注 4；D1–D3 只过 OCR 的 225 条（`initial-restored` 161、`replaced-by-paddle` 18、`initial-s-restored` 18、`glue-split` 12、`manual` 15、`paddle` 1）。共用规范 `Q:\Temp\mr-verify\BRIEF.md`，辅助工具 `Q:\Temp\mr-tools\render-page.py`、`where.cjs`（临时目录，可能丢）。**977 个存疑词（`typo-candidates.json`）还没开始核对**，等这一批做完。
+- 2026-12-15 用户嫌子任务耗额度太快，叫停。8 个 Claude 子任务中 A1、A2（脚注 1–8 月，各有完整输出 `Q:\Temp\mr-verify\out-A1.json`、`out-A2.json`，共 10 处修正，**尚未合并**）完成，其余因额度中断，只留下图片、没有结果文件。剩余核对（A3、B1、B2、D1–D3、977 个存疑词）的自包含提示词在 `docs/GEMINI_VERIFY_PROMPT.md`，交给 Gemini 做；做完把输出 JSON 交回，用 `scripts/martyrology/merge-verified.mjs` 校验合并。我刚核对 PDF p128：朝鲜罗马字 ŏ 确为短音符（breve），入库用的 caron（ǒ）是 OCR 之误，合并时要统一。
+
+#### 2026-12-15（九续）Vue 组件类型检查可用了（与核对无关，趁 Gemini 在做核对时做）
+- 新增 `tsconfig.typecheck.json` + `tsconfig-shims.d.ts`，`npx vue-tsc -p tsconfig.typecheck.json` 可跑；圣人录/时辰礼仪相关文件全部通过。修了两处：`pages/liturgia-horarum/index.vue` 的 `TABS`（`flatMap<Tab>`）、`components/martyrology/BilingualPsalm.vue` 的 `toChineseNumber` 返回类型。56 项测试通过。
+- **未做：** 剩余 20 个类型错误在 `features/prima1962/resolver.ts`、`components/missale/OrdoItems.vue`、`MissaleMass.vue`（别人的并行改动，不碰）；没把 vue-tsc 加进 package.json（会动锁文件），没写 npm script。
+- 2026-12-15 用户决定：圣诞宣报词谱和每天通用的赞辞诵读调（原书 “CANTUS MARTYROLOGII” 一章，书页 69–74）**一律不做**——时辰礼仪页本身都没放唱调，圣人录不开特例。交接文档已改。附：书页 70 的通用调谱面印着 “Quarto Nonas ianuárii. Luna …………”（月龄留空，说明宣报句式是 “Luna + 数字”）。
+
+#### 2026-12-15（十续）合并 A1–A3 的脚注核对结果；朝鲜罗马字统一为短音符；旧页面核查（未提交、未部署）
+- **合并：** `merge-verified.mjs` 采纳 A1–A3 共 20 条脚注修正（0 拒绝），记 49 条为已逐词对过 PDF（`scripts/martyrology/verified.json`，脚注另在 `footnotes.json` 里带 `verified` 字段）。修正主要是：朝鲜名丢了连字符、caron→breve、Æ 写成 E、跨页续文缺失（9 月脚注 2、5 月脚注 1 等）。
+- **朝鲜罗马字：** 书里 ŏ ŭ 是短音符（breve），OCR 全识成抑扬符（caron）。`latin-cleanup.mjs` 新增 `koreanBreve`，条目（34 处）和脚注（113 处）全部统一，重新生成后全书 caron 为 0、breve 150。A3 报告的 `Öbi→Ŏ-bi`、`Sžngim→Sŏng-im` 等也已入库。
+- **旧页面 `/martyrology/`：** 走另一条数据线（直接解析 `pages/martyrologium-translation/index.md`，只覆盖已译的 7–12 月），不读 `bilingual` 数据，所以没有脚注、月龄宣报、地区开关；与新页面互不影响，是否对齐是设计问题，没动。
+- **验证：** 56 项测试通过。**未做：** 其余核对（B1、B2、D1–D3、977 个存疑词）等 agy 的 Gemini 交回；正文条目里朝鲜名的连字符是否丢失要等 D/C 任务核对。
+
+#### 2026-12-15（十一续）按用户看了前端后的意见改页面（未提交、未部署）
+- **提醒只出现一次：** 去掉标签栏上方和打印专用的两条，只留圣人录内容开头那条。
+- **标签栏一行：** `.lh-hour-tabs` 改为不换行（`flex-wrap: nowrap`，按钮 `flex: 1 0 5.6rem`，字号 0.82rem），窄屏整行可横向滑动。8 个标签宽屏一行放下。
+- **地区选项只在可能受影响的日子出现：** 升天节选项只在诵读日是复活后第 38、41 日（宣报周四或主日）出现，圣体圣血节选项只在第 59、62 日出现；折叠区标题随之变化（“任选项：月龄宣报、升天节”）。已选的设置仍然生效，只是平时不显示。浏览器看过 2026-05-13/16（升天节）、06-03（圣体圣血节）、05-20（都没有）。
+- **“宣报日期”→“日期宣报”。**
+- **赞辞一条一条对齐：** `MartyrologyRite.vue` 的 `entryRows` 按条号把拉丁与中文配成一行（拉丁条的脚注跟在该条后）；拉丁 2004 版没有、只见于西语版的条（7/12 第 1 条）拉丁栏写“〔拉丁 2004 版印本没有此条〕”。中文未译的月份，只在第一行的中文栏提示“尚未译出”。以前说“中文译本参考西语版、条目不逐条对齐”——现在每月 JSON 已保证拉中条数一致（含 `esOnly`），按条号配对；内容是否逐条对应仍需用户译 1–6 月时留意。
+- **小标题版式与时辰礼仪一致（新组件 `MrTitle.vue`）：** 拉丁标题（大写、小型大写、粗体）在拉丁栏，中文标题（红色粗体）在中文栏，只显示一种语言时只出那一种：移动庆节（取 `frame.movable[].title` 的拉丁/中文）、DIEI ENUNTIATIO/日期宣报、ELOGIA/赞辞、VERSICULUS/领答句、DIMISSIO/遣散（小时辰之后）、LECTIO BREVIS/短读经、ORATIO/祷词、BENEDICTIO ET DIMISSIO/降福与遣散。**拉丁小标题是我按书里的用词拟的：** “Diei enuntiatio” 出自程序第 10 条 “post diei enuntiationem”，“Benedictio et dimissio” 出自程序第 4 条，“Lectio brevis”“Oratio” 是时辰礼仪里的叫法；“Versiculus/领答句” 书里没有名字，是我拟的（原来叫“唱答词”，不对：答唱词是 responsorium，另一种东西），待用户核。
+- **“程序第 11 条”：** 查证后，星号规则在书里确是《诵读程序》（Ordo lectionis）第 11 条，星号的含义在总论第 29 条；页面现写“（《诵读程序》第 11 条；星号的含义见总论第 29 条）”。译稿里“程序”只出现 3 次，都是真正的“程序”（总论 37 “应遵守下文所列之程序”、Ordo 一章标题），没有把“总论”误译成“程序”，译稿没改。
+- 56 项测试通过；`vue-tsc` 对我这边的文件无报错。
+
+#### 2026-12-15（十二续）选项简化；领答句与祝祷程式的中文定稿（未提交、未部署）
+- **选项：** 去掉折叠，平时只有一个“加月龄宣报”复选框；升天节/圣体圣血节选项只在相关日子多出一个复选框。
+- **显示：** “圣母玛利亚及诸圣人……”那段中文原来被译稿拆成四行、拉丁是一行，现接成一段；降福程式 “Dóminus nos benedícat…” 同理（中文三行接成一行，仅当拉丁 7 行/中文 9 行时触发）。
+- **译稿（两份 `index.md`，逐字节相同）：** 领答句改为“领：上主所珍视的，／应：是祂众圣人的辞世。”（总论程序第 1、13 条各一处，第 6 条引文一处）：去掉了生硬的“何其珍贵的”（与后面的“是……”接不上）、“台前”改说法、“死亡”改“辞世”（稿里已有 27 处）、“圣徒”改“圣人”。祝祷程式改为“愿圣母玛利亚及诸圣人在上主前为我们转求，使我们堪蒙祂的助佑与拯救。祂永生永王，直到世世代代。”（拉丁 intercédant 是祈愿式，去掉了“请”；统一用“祂”）。已重新生成 `frame.json`，每月数据不变，56 项测试通过。
+- **“圣人”统一：** 全稿“圣人”385 处、“诸圣”88、“圣人们”8，“圣徒”只有 4 处：2 处是上面的领答句（已改），2 处是圣经引文（弗 3:18、智 18，跟随思高译法，保留）；“圣者”10 处指天主或“封圣者”，不属于同一个译名。
+- 页面小标题 VERSICULUS/“领答句” 用户同意暂用。译稿正文里的“唱答词”一词没改（总论原话），待用户定。
+
+#### 2026-12-15（十三续）“唱答词”统一为“领答句”（未提交、未部署）
+- 查证：“唱答词”不是中文天主教的既有译法（站内时辰礼仪数据 0 处，网上无此写法；responsorium 的通行译法是“答唱词/答唱咏”）。**versiculus 的既有译法是“短句”**（《日课礼仪总论》里 Versus 译“短句”；词典有“启应短句”）。用户的条件是“不是既有译法就统一用领答句”，已照办：两份 `index.md`（仓库副本与 `Q:\文库\…\index.md`，逐字节相同）里 3 处“唱答词”→“领答句”，前言“术语对照”加一条（领答句 *versiculus*，不是答唱词 *responsorium*），页面和交接文档同步；`frame.json` 已重新生成，每月数据不变，56 项测试通过。是否改用既有的“短句”待用户定。
+
+#### 2026-12-15（十四续）合并 B1、B2（越南人名）（未提交、未部署）
+- agy 的 Gemini 交回 B1、B2：148 处词级修正 + 11-24 第 10 条整条重写（原条目末尾粘着脚注 4 名单残片）+ 11 月脚注 4（117 位名单全文，2651 字符，补上了 p642 页底 3 行续文）；全部 high 置信度，1 处（08-01#15）`from` 对不上被拒。合并后重新生成，168 处词级修正全部生效、无告警。我抽查了 PDF：地名人名（Nam Định、Minh Mạng、Chợ Quán、Nguyễn Khắc Tự、Vũ Văn Truật）与规范写法一致；p642 页顶印证了 11-24 第 1 条的重抄。**名单里长串的名字我没有逐个对 PDF**，靠 Gemini 的逐词核对。
+- 清单之外还有 3 个固定的越南专名被 OCR 吃了元音，没有被 B 的人名清单抓到：Minh Mng→Minh Mạng（5 处）、Ngh An→Nghệ An、Trnh Sâm→Trịnh Sâm：加进 `latin-cleanup.mjs`（`VIETNAMESE_NAMES`）。新增测试（57 项通过）。
+- **未做：** 08-01#15 的 “Bernárdi Vǔ Văn Du, presbyterórum”（拒绝项，需看 PDF）；D1–D3、977 个存疑词仍在 agy。
+
+#### 2026-12-15（十五续）“领答句”统一改为“短句”（未提交、未部署）
+- 用户决定：与《日课礼仪总论》对齐，versiculus/versus 全稿统一叫“短句”，包括上游。两份 `index.md`（仓库副本与 `Q:\文库\…\index.md`，逐字节相同）里 3 处“领答句”→“短句”（程序第 1、6、13 条）；前言“术语对照”那一条重写为统一说明：短句 *versiculus*（与《日课礼仪总论》中译作“短句”的 *versus* 同指一领一答的短句，如 *Pretiósa in conspéctu Dómini*；不同于答唱词 *responsorium*）。页面小标题 VERSICULUS / 短句、位置说明、交接文档同步；拉丁小标题保留 VERSICULUS（本书程序第 6 条的用词）。`frame.json` 已重新生成，每月数据不变，57 项测试通过。
+- 注意：“短句”本身较泛（日课里很多短句），页面上靠拉丁小标题和上下文区分；我没有查到《日课礼仪总论》里 *versus* 的具体号数（凭记忆在 63、79 号附近），没有当证据。
+
+#### 2026-12-15（十六续）提醒措辞；合并 D1（1–4 月只过 OCR 的条目）（未提交、未部署）
+- **提醒：** 后半句改为“诵念须用拉丁文”（`MartyrologyNotice.vue`、交接文档同步）。
+- **D1：** Gemini 对 PDF 逐词核对 59 条：30 条共 40 处修正，29 条无差异，已合并（186 处词级修正生效、无告警）。三类系统性问题：装饰首字母行序错漏/首行丢失（7 条补回）、孤立 D（4 条）、**带重音连字 ǽ 被识成 á/é（16 处，如 hǽresi、prǽmium、prǽditus、Matthǽi）**；另有断词、Œcuménicum（OCR 作 Ecuménicum）。
+- **两处与我之前判断相反，我对 PDF 看过，Gemini 对：** ①02-23 第 1 条书里印的是 “Polýcárpi”（带 ý）——我之前凭“全书其他处都是 Polycárpi”改成无 ý，是错的，已改回（`manual-fixes.json` 里那条人工修正本身也改了）；②01-22 第 1 条书里自己印成 “imperatórisæ”（印刷错误，页图上清楚可见），照印保留。教训：不要凭全书一致性去“纠正”原书的写法。
+- 删掉了 21 条冗余的 “Minh Mng” 词级修正（固定规则 `VIETNAMESE_NAMES` 已覆盖）。57 项测试通过。

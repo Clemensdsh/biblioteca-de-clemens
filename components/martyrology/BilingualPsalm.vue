@@ -18,7 +18,7 @@ function chinesePsalmTitle(number?: string, verses?: string) {
   return verses ? `${title}（${formatVerses(verses)}节）` : title
 }
 
-function toChineseNumber(value: number) {
+function toChineseNumber(value: number): string {
   const digits = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九']
   if (value <= 10)
     return value === 10 ? '十' : digits[value]

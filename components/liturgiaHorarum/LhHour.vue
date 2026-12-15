@@ -25,6 +25,12 @@ const props = defineProps<{
   noSelect?: boolean
   /** 显示时从后往前裁掉块末尾的“Et nunc oratiónem… Pater noster”（晨祷祷词代替弥撒的信友祷词时，天主经只在弥撒里念一次）；只裁显示，不动数据 */
   noPater?: boolean
+  /**
+   * 后面接圣人录时：结束祷词块只显示到第一个“Amen”（祷词本体），不显示后面的结束语
+   * （晨祷的“Dóminus nos benedícat…”、小时辰的“Benedicámus Dómino”），那些改由圣人录的结尾承担
+   * （《殉道圣人录》程序第 1、4、6 条）。只裁显示，不动数据。
+   */
+  trimEnd?: boolean
 }>()
 
 /** the book prints "聖○○" in a hymn for any martyr, and the sources print one saint's name in other commons' texts (nameSlots.ts); the page names the day's saint there */
@@ -129,14 +135,43 @@ function altLabel(row: ZhRow, block: string, n: number) {
   return showOwn.has(altKey(block, n)) ? `改看${other}的对应译文` : `改看${mine}自己的文本（文本不对应）`
 }
 
+const AMEN_ROW = /class="respR"[^>]*>\s*Amen\.?\s*</
+const ZH_DISMISSAL = /(阿们[。！.]?)\s*领[：:][\s\S]*$/
+const ORATIO_BLOCK = /class="section-title"[^>]*>\s*ORATIO/
+/** 结束祷词块：到第一个 Amen 为止（含）；不是结束祷词块或找不到 Amen 则原样（trimEnd） */
+function rowsThroughAmen(rows: ZhRow[]): ZhRow[] {
+  if (!rows.slice(0, 3).some(row => ORATIO_BLOCK.test(row.la)))
+    return rows
+  const k = rows.findIndex(row => AMEN_ROW.test(row.la))
+  if (k < 0)
+    return rows
+  const kept = rows.slice(0, k + 1)
+  // 中文译本把“阿们。领：…答：…”（结束语）写在祷词同一行里，拉丁则分开：这一行的中文也要截到“阿们”
+  const last = kept[k]
+  if (last.zh?.[1]) {
+    const text = last.zh[1].replace(ZH_DISMISSAL, '$1')
+    if (text !== last.zh[1])
+      kept[k] = { ...last, zh: [last.zh[0], text, last.zh[2]] as ZhText }
+  }
+  return kept
+}
+function htmlThroughAmen(html: string): string {
+  if (!ORATIO_BLOCK.test(html))
+    return html
+  const m = /<p class="respR">\s*Amen\.?\s*<\/p>/.exec(html)
+  return m ? html.slice(0, m.index + m[0].length) : html
+}
+
 function texts(block: string) {
   const rows = (props.zhBlocks[block] || []).map((row, n) => row.alt && !showOwn.has(altKey(block, n)) ? { ...row, zh: row.alt } : row)
-  return props.noPater ? rowsWithoutPater(rows) : rows
+  const trimmed = props.trimEnd ? rowsThroughAmen(rows) : rows
+  return props.noPater ? rowsWithoutPater(trimmed) : trimmed
 }
 
 function latinHtml(part: Part, index: number) {
   const raw = props.blocks[blockId(part)] ?? ''
-  const html = props.noPater ? htmlWithoutPater(raw) : raw
+  const cut = props.trimEnd ? htmlThroughAmen(raw) : raw
+  const html = props.noPater ? htmlWithoutPater(cut) : cut
   return index === 0 && !props.showBio ? withoutBio(html) : html
 }
 

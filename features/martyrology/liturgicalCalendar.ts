@@ -206,6 +206,53 @@ async function fetchWithTimeout(url: string, timeoutMs: number) {
   }
 }
 
+/** 移动庆节赞辞的 15 项（《殉道圣人录》第 35–37 页），顺序与 frame.json 的 movable[].n、movable-feasts.json 一致 */
+export const MOVABLE_IDS = [
+  'advent-1', 'holy-family', 'baptism-of-the-lord', 'ash-wednesday', 'lent-1', 'palm-sunday', 'holy-triduum',
+  'easter-sunday', 'ascension', 'pentecost', 'trinity-sunday', 'corpus-christi', 'sacred-heart', 'immaculate-heart', 'christ-king',
+] as const
+
+/**
+ * 这一天（作为“被宣报的那一天”）是移动庆节的哪一项（1–15），纯日期推算，不联网、不看名称。
+ * 第 7 项（圣周四五六）与第 8 项（复活主日）不在此列：它们按“诵读当天”判断，见 rite.ts。
+ * 升天节取复活后第 40 日，圣体圣血节取三主日后星期四（有的地区移到主日，书里的脚注 46、47 说明了这一点；
+ * 本函数不区分地区，可用 options 指定）。
+ */
+export function movableNumberOnDate(date: Date, options: { ascensionOnSunday?: boolean, corpusChristiOnSunday?: boolean } = {}): number | null {
+  const easter = getEaster(date.getFullYear())
+  const diff = diffDays(date, easter)
+  const fixed: Record<number, number> = {
+    [-46]: 4,
+    [-42]: 5,
+    [-7]: 6,
+    [options.ascensionOnSunday ? 42 : 39]: 9,
+    49: 10,
+    56: 11,
+    [options.corpusChristiOnSunday ? 63 : 60]: 12,
+    68: 13,
+    69: 14,
+  }
+  if (fixed[diff])
+    return fixed[diff]
+
+  const month = date.getMonth() + 1
+  const day = date.getDate()
+  const sunday = date.getDay() === 0
+  if (sunday && formatMonthDay(date) === adventFirstSunday(date))
+    return 1
+  if (sunday && formatMonthDay(addDays(date, 7)) === adventFirstSunday(addDays(date, 7)) && month === 11)
+    return 15 // 常年期最末主日：降临期第一主日的前一个主日
+  // 圣家节：圣诞八日庆期内的主日（12 月 26–31 日）；八日庆期内没有主日（圣诞节本身是主日）时在 12 月 30 日。
+  // 这里的 date 是被宣报的日子；书里写的“12 月 29 日”是宣报日（诵读日），与此一致。
+  if (month === 12 && day >= 26 && sunday)
+    return 2
+  if (month === 12 && day === 30 && new Date(date.getFullYear(), 11, 25).getDay() === 0)
+    return 2
+  if (month === 1 && day >= 7 && day <= 13 && sunday)
+    return 3
+  return null
+}
+
 export function detectMovableFeast(date: Date, liturgical: LiturgicalData) {
   const name = String(liturgical?.celebration?.name || '').toLowerCase()
   const easter = getEaster(date.getFullYear())
@@ -249,7 +296,9 @@ export function detectMovableFeast(date: Date, liturgical: LiturgicalData) {
   if (monthDay === '12-28')
     return '12-28'
 
-  return ''
+  // 没有联网得到的名称时（或名称对不上），按日期推算兜底：普世君王节、圣家节、主受洗节等
+  const computed = movableNumberOnDate(date)
+  return computed ? MOVABLE_IDS[computed - 1] : ''
 }
 
 export function selectReadings(all: Reading[], date: Date, season?: string) {
@@ -305,11 +354,11 @@ export function parseDateInput(value: string) {
   return new Date(year, month - 1, day)
 }
 
-function diffDays(date: Date, base: Date) {
+export function diffDays(date: Date, base: Date) {
   return Math.round((clearTime(date).getTime() - clearTime(base).getTime()) / 86400000)
 }
 
-function getEaster(year: number) {
+export function getEaster(year: number) {
   const a = year % 19
   const b = Math.floor(year / 100)
   const c = year % 100
@@ -388,7 +437,7 @@ function parseMonthDay(year: number, monthDay: string) {
   return new Date(year, month - 1, day)
 }
 
-function adventFirstSunday(date: Date) {
+export function adventFirstSunday(date: Date) {
   const christmas = new Date(date.getFullYear(), 11, 25)
   const fourthAdvent = addDays(christmas, -((christmas.getDay() || 7) - 1) - 1)
   const firstAdvent = addDays(fourthAdvent, -21)

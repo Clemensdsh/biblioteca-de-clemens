@@ -1,0 +1,14 @@
+{
+  "_说明": "短读经里 OCR 丢失的标题、引文和被页尾切掉的开头，对照 PDF（PaddleOCR 重识别 PDF 第 48–50、61–62 页）补上。expectStart：该字段现有值必须以它开头（空串表示现有为空），否则脚本告警不改。",
+  "movableNotes": [
+    { "n": 9, "la": "Ubi sollemnitas Ascensionis Domini non est de praecepto servanda, assignatur, tamquam diei proprio, dominicae VII Paschae.", "pdfPage": 38 },
+    { "n": 12, "la": "Ubi sollemnitas sanctissimi Corporis et Sanguinis Christi non est de praecepto servanda, assignatur, tamquam diei proprio, dominicae post Ss.mam Trinitatem.", "pdfPage": 39 }
+  ],
+  "readings": [
+    { "n": 16, "set": { "title.la": "Dominica Pentecostes" }, "expectStart": { "title.la": "" }, "pdfPage": 48 },
+    { "n": 16, "variant": 0, "set": { "cit.la": "Act 2, 2-4" }, "expectStart": { "cit.la": "" }, "pdfPage": 48 },
+    { "n": 21, "variant": 1, "set": { "cit.la": "Rom 11, 16-18" }, "expectStart": { "cit.la": "" }, "pdfPage": 49 },
+    { "n": 21, "variant": 1, "prefixLa": "Quod si primítiæ sanctæ sunt, et massa; et si radix sancta, et rami. Quod si áliqui ex ramis fracti sunt, tu autem, cum oleáster esses, insértus es in ", "expectStart": { "la": "illis et consócius" }, "pdfPage": 49 },
+    { "n": 56, "variant": 0, "set": { "cit.la": "Sap 4, 1-2" }, "expectStart": { "cit.la": "" }, "pdfPage": 61 }
+  ]
+}

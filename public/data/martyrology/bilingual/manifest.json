@@ -1,0 +1,104 @@
+{
+  "generated": "2026-12-15",
+  "months": {
+    "10": {
+      "file": "10.json",
+      "bytes": 259620,
+      "la": 31,
+      "zh": 31
+    },
+    "11": {
+      "file": "11.json",
+      "bytes": 269491,
+      "la": 30,
+      "zh": 30
+    },
+    "12": {
+      "file": "12.json",
+      "bytes": 266802,
+      "la": 31,
+      "zh": 31
+    },
+    "01": {
+      "file": "01.json",
+      "bytes": 91306,
+      "la": 31,
+      "zh": 0
+    },
+    "02": {
+      "file": "02.json",
+      "bytes": 80519,
+      "la": 29,
+      "zh": 0
+    },
+    "03": {
+      "file": "03.json",
+      "bytes": 77082,
+      "la": 31,
+      "zh": 0
+    },
+    "04": {
+      "file": "04.json",
+      "bytes": 91813,
+      "la": 30,
+      "zh": 0
+    },
+    "05": {
+      "file": "05.json",
+      "bytes": 93142,
+      "la": 31,
+      "zh": 0
+    },
+    "06": {
+      "file": "06.json",
+      "bytes": 87369,
+      "la": 30,
+      "zh": 0
+    },
+    "07": {
+      "file": "07.json",
+      "bytes": 332174,
+      "la": 31,
+      "zh": 31
+    },
+    "08": {
+      "file": "08.json",
+      "bytes": 318714,
+      "la": 31,
+      "zh": 31
+    },
+    "09": {
+      "file": "09.json",
+      "bytes": 344357,
+      "la": 30,
+      "zh": 30
+    }
+  },
+  "totals": {
+    "la": 366,
+    "zh": 184,
+    "both": 184
+  },
+  "warnings": [],
+  "countDiffers": [],
+  "paddle": {
+    "inserted": 13,
+    "initialRestored": 168,
+    "initialUnverified": 0,
+    "initialReplaced": 18,
+    "manual": 16,
+    "xFixed": 3,
+    "cleanup": {
+      "glueCut": 12,
+      "glueTailUsed": 12,
+      "footnoteMarkers": 67,
+      "dropCapResidue": 30,
+      "initialS": 18,
+      "tuDuc": 34
+    },
+    "wordFixes": 186,
+    "notesAttached": 70,
+    "notesUnplaced": 0
+  },
+  "hyphenDays": 341
+}

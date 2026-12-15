@@ -1,0 +1,1471 @@
+{
+  "_说明": "对照 PDF 页图人工校对的首条开头修正。只有当条目现有文字以 from 开头时才替换为 to，否则脚本告警。页码是 PDF 页（书页 + 2）。",
+  "absent": [
+    {
+      "key": "07-12",
+      "n": 1,
+      "note": "2004 拉丁版印本（书页 384）从第 2 条起，无此条；西语版有“安基拉的普罗科洛与依拉里翁”，中文第 1 条据西语版译出（仅西语版）"
+    }
+  ],
+  "fixes": [
+    {
+      "key": "01-01",
+      "n": 1,
+      "from": "n octáva Nativitátis",
+      "to": "In octáva Nativitátis",
+      "pdfPage": 79
+    },
+    {
+      "key": "02-06",
+      "n": 1,
+      "from": "MNa ac christiános",
+      "to": "Memória sanctórum Pauli Miki et sociórum, mártyrum, Nagasákii in Iapónia. Ingravescénte persecutióne contra christiános",
+      "pdfPage": 138
+    },
+    {
+      "key": "06-24",
+      "n": 1,
+      "from": "ollémnitas Nativitátis sancti Ioánnis Baptístæ, Præcursóris D Dómini",
+      "to": "Sollémnitas Nativitátis sancti Ioánnis Baptístæ, Præcursóris Dómini",
+      "pdfPage": 353
+    },
+    {
+      "key": "06-29",
+      "n": 1,
+      "from": "ollémnitas sanctórum",
+      "to": "Sollémnitas sanctórum",
+      "pdfPage": 361
+    },
+    {
+      "key": "09-14",
+      "n": 1,
+      "from": "nis basílicæ Resurrectiónis",
+      "to": "Festum exaltatiónis Sanctæ Crucis, quæ, postrídie dedicatiónis basílicæ Resurrectiónis",
+      "pdfPage": 516
+    },
+    {
+      "key": "10-15",
+      "n": 1,
+      "from": "aggregáta, arctióris",
+      "to": "Memória sanctæ Terésiæ a Iesu, vírginis et Ecclésiæ doctóris, quæ, Abulæ in Hispánia ad Ordinem Carmelitárum aggregáta, arctióris",
+      "pdfPage": 573
+    },
+    {
+      "key": "11-02",
+      "n": 1,
+      "from": "ter Ecclésia, iam",
+      "to": "Commemorátio ómnium fidélium defunctórum, qua pia Mater Ecclésia, iam",
+      "pdfPage": 604
+    },
+    {
+      "key": "11-15",
+      "n": 1,
+      "from": "ancti Albérti, cognoménto Magni, epíscopi et Ecclésiæ doc-tóris",
+      "to": "Sancti Albérti, cognoménto Magni, epíscopi et Ecclésiæ doctóris",
+      "pdfPage": 625
+    },
+    {
+      "key": "02-14",
+      "n": 1,
+      "from": "M  Hi fratres Thessalonicénses a Phótio epíscopo Constan emória sanctórum Cyrílli, mónachi, et Methódii, epíscopi. tinopolitáno",
+      "to": "Memória sanctórum Cyrílli, mónachi, et Methódii, epíscopi. Hi fratres Thessalonicénses a Phótio epíscopo Constantinopolitáno",
+      "pdfPage": 151,
+      "note": "首字大写占两行，OCR 把第二行排到了第一行前面"
+    },
+    {
+      "key": "02-23",
+      "n": 1,
+      "from": "M Ioánnis discípulus et últimus témporis apostólici testis emória sancti Polýcárpi, epíscopi et mártyris, qui beáti cólitur",
+      "to": "Memória sancti Polýcárpi, epíscopi et mártyris, qui beáti Ioánnis discípulus et últimus témporis apostólici testis cólitur",
+      "pdfPage": 163,
+      "note": "同上；PDF 页 163 第 1 行印的是 “Polýcárpi”（带 ý，与全书其他处写法不同，照印）"
+    },
+    {
+      "key": "03-07",
+      "n": 1,
+      "from": "M  Sep timio Severo imperatore apud Cathaginem apprehensárum",
+      "to": "Memória sanctárum mártyrum Perpétuæ et Felicitátis, sub Septímio Sevéro imperatóre apud Cartháginem apprehensárum",
+      "pdfPage": 181,
+      "note": "同上"
+    },
+    {
+      "key": "06-03",
+      "n": 1,
+      "from": "M qui inter quattuórdecim",
+      "to": "Memória sanctórum Cároli Lwanga et duódecim sociórum, qui inter quattuórdecim",
+      "pdfPage": 321,
+      "note": "首行整行丢失；脚注编号 2 不收"
+    },
+    {
+      "key": "09-23",
+      "n": 1,
+      "from": "S Ordine Fratrum Minórum Capuccinórum, qui in convéntu ancti Pii de Pietrelcína (Francísci) Forgione, presbýteri ex D Ordine Fratrum Minórum Capuccinórum, qui in convéntu oppíduli",
+      "to": "Sancti Pii de Pietrelcína (Francísci) Forgione, presbýteri ex Ordine Fratrum Minórum Capuccinórum, qui in convéntu oppíduli",
+      "pdfPage": 534,
+      "note": "首行被识别成重复片段"
+    },
+    {
+      "key": "12-11",
+      "n": 1,
+      "from": "A B C 'D E F F G H M N P S ancti",
+      "to": "Sancti",
+      "pdfPage": 668,
+      "note": "混进了月龄表的字母行"
+    }
+  ],
+  "words": [
+    {
+      "_说明": "词级修正：from 必须在该条里恰好出现一次才替换。依据：两份 OCR 互相印证（入库的词全书只出现一次、Paddle 写成高频的正确词，且只差一个字符），或首条装饰首字母处的断词。"
+    },
+    {
+      "key": "02-27",
+      "n": 8,
+      "from": "Londíni in Anglia",
+      "to": "Londínii in Anglia",
+      "why": "丢了一个 i（全书 Londínii 73 处）"
+    },
+    {
+      "key": "04-28",
+      "n": 2,
+      "from": "partes Gállix",
+      "to": "partes Gálliæ",
+      "why": "æ 认成 x，Paddle 作 Gálliæ"
+    },
+    {
+      "key": "05-15",
+      "n": 6,
+      "from": "mionásticam",
+      "to": "monásticam",
+      "why": "多了一个 i，Paddle 作 monásticam"
+    },
+    {
+      "key": "06-05",
+      "n": 4,
+      "from": "cu redíret",
+      "to": "cum redíret",
+      "why": "丢了 m，Paddle 作 cum"
+    },
+    {
+      "key": "08-14",
+      "n": 11,
+      "from": "Vincénti Rubiols",
+      "to": "Vincéntii Rubiols",
+      "why": "丢了一个 i，Paddle 作 Vincéntii"
+    },
+    {
+      "key": "08-25",
+      "n": 2,
+      "from": "Evangéli scholas",
+      "to": "Evangélii scholas",
+      "why": "丢了一个 i，Paddle 作 Evangélii"
+    },
+    {
+      "key": "10-16",
+      "n": 13,
+      "from": "sancti Anastási,",
+      "to": "sancti Anastásii,",
+      "why": "丢了一个 i，Paddle 作 Anastásii"
+    },
+    {
+      "key": "11-16",
+      "n": 5,
+      "from": "família primm in",
+      "to": "família primum in",
+      "why": "丢了 u，Paddle 作 primum"
+    },
+    {
+      "key": "11-18",
+      "n": 1,
+      "from": "Apostoló rum, quarum pror, a Contatio imperatre i colle",
+      "to": "Apostolórum, quarum prior, a Constantíno imperatóre in colle",
+      "why": "整句乱码；Paddle（置信度 0.99）整句通顺"
+    },
+    {
+      "key": "01-31",
+      "n": 1,
+      "from": "insti tutiónem",
+      "to": "institutiónem",
+      "why": "首条装饰首字母旁的断词"
+    },
+    {
+      "key": "02-10",
+      "n": 1,
+      "from": "so ror",
+      "to": "soror",
+      "why": "同上"
+    },
+    {
+      "key": "04-11",
+      "n": 1,
+      "from": "mo rum",
+      "to": "morum",
+      "why": "同上（Paddle 作 morum）"
+    },
+    {
+      "key": "05-14",
+      "n": 1,
+      "from": "secú tus",
+      "to": "secútus",
+      "why": "同上"
+    },
+    {
+      "key": "06-28",
+      "n": 1,
+      "from": "Hie rónymus",
+      "to": "Hierónymus",
+      "why": "同上"
+    },
+    {
+      "key": "07-31",
+      "n": 1,
+      "from": "do nec",
+      "to": "donec",
+      "why": "同上"
+    },
+    {
+      "key": "08-14",
+      "n": 1,
+      "from": "pre sbýteri",
+      "to": "presbýteri",
+      "why": "同上"
+    },
+    {
+      "key": "08-20",
+      "n": 1,
+      "from": "ingrés sus",
+      "to": "ingréssus",
+      "why": "同上"
+    },
+    {
+      "key": "09-13",
+      "n": 1,
+      "from": "ini tiátus",
+      "to": "initiátus",
+      "why": "同上"
+    },
+    {
+      "key": "11-12",
+      "n": 1,
+      "from": "epí scopi",
+      "to": "epíscopi",
+      "why": "同上"
+    },
+    {
+      "key": "12-07",
+      "n": 1,
+      "from": "Ecclé siæ",
+      "to": "Ecclésiæ",
+      "why": "同上"
+    },
+    {
+      "key": "01-13",
+      "n": 11,
+      "from": "In urbe Nam Đinh",
+      "to": "In urbe Nam Định",
+      "why": "B1：书上斜体印 “Nam Định”（ị 带下点）；OCR 漏下点。（PDF 页 100）"
+    },
+    {
+      "key": "01-13",
+      "n": 11,
+      "from": "Domínici Phm Trng (An) Khåm",
+      "to": "Domínici Phạm Trọng (Án) Khảm",
+      "why": "B1：书上印 “Phạm Trọng (Án) Khảm”；OCR 漏掉 ạ、ọ、Á 重音并将 ả 误为 å。（PDF 页 100）"
+    },
+    {
+      "key": "01-13",
+      "n": 11,
+      "from": "Ioséphi Phm Trong (Cai) Tå",
+      "to": "Ioséphi Phạm Trọng (Cai) Tả",
+      "why": "B1：书上印 “Phạm Trọng (Cai) Tả”；OCR 漏掉 ạ、ọ 下点并将 ả 误为 å。（PDF 页 100）"
+    },
+    {
+      "key": "02-13",
+      "n": 14,
+      "from": "In civitáte Thi-Nghè",
+      "to": "In civitáte Thị-Nghè",
+      "why": "B1：书上斜体印 “Thị-Nghè”（ị 带下点）；OCR 漏下点。（PDF 页 150）"
+    },
+    {
+      "key": "02-13",
+      "n": 14,
+      "from": "Pauli Lê-Văn-Lc, presbýteri",
+      "to": "Pauli Lê-Văn-Lộc, presbýteri",
+      "why": "B1：书上印 “Lê-Văn-Lộc”；OCR 吃掉 ộ。（PDF 页 150）"
+    },
+    {
+      "key": "03-11",
+      "n": 12,
+      "from": "In urbe Hung Yên",
+      "to": "In urbe Hưng Yên",
+      "why": "B1：书上斜体印 “Hưng Yên”（ư 带角）；OCR 漏角。（PDF 页 188）"
+    },
+    {
+      "key": "03-11",
+      "n": 12,
+      "from": "sancti Domínici Cm, presbýteri",
+      "to": "sancti Domínici Cẩm, presbýteri",
+      "why": "B1：书上印 “Domínici Cẩm”；OCR 吃掉 ẩ。（PDF 页 188）"
+    },
+    {
+      "key": "04-02",
+      "n": 11,
+      "from": "In vico Xuong Điên",
+      "to": "In vico Xương Điền",
+      "why": "B1：书上斜体印 “Xương Điền”；OCR 漏掉 ươ 角及 ề 抑音符。（PDF 页 218）"
+    },
+    {
+      "key": "04-02",
+      "n": 11,
+      "from": "sancti Domínici Tuóc, presbýteri",
+      "to": "sancti Domínici Tước, presbýteri",
+      "why": "B1：书上印 “Domínici Tước”；OCR 漏掉 ướ 两处角。（PDF 页 218）"
+    },
+    {
+      "key": "04-06",
+      "n": 12,
+      "from": "In urbe Vīnh Tri",
+      "to": "In urbe Vĩnh Trị",
+      "why": "B1：书上斜体印 “Vĩnh Trị”；OCR 将 ĩ 误为 ī 并漏掉 ị 下点。（PDF 页 225）"
+    },
+    {
+      "key": "04-06",
+      "n": 12,
+      "from": "Pauli Lê Båo Tinh",
+      "to": "Pauli Lê Bảo Tịnh",
+      "why": "B1：书上印 “Pauli Lê Bảo Tịnh”；OCR 将 ả 误为 å 并漏掉 ị 下点。（PDF 页 225）"
+    },
+    {
+      "key": "04-06",
+      "n": 12,
+      "from": "librum doctrináque christiánæ",
+      "to": "librum doctrinæque christiánæ",
+      "why": "B1：书上第 4 行印 “doctrinæque”（连字 æ）；OCR 误为 doctrináque。（PDF 页 225）"
+    },
+    {
+      "key": "04-07",
+      "n": 12,
+      "from": "Petri Nguyn Văn Lu, presbýteri",
+      "to": "Petri Nguyễn Văn Lựu, presbýteri",
+      "why": "B1：书上印 “Petri Nguyễn Văn Lựu”；OCR 吃掉 ễ 与 ự。（PDF 页 227）"
+    },
+    {
+      "key": "04-27",
+      "n": 12,
+      "from": "In urbe Ninh-Binh",
+      "to": "In urbe Ninh-Bình",
+      "why": "B1：书上斜体印 “Ninh-Bình”（ì 带抑音符）；OCR 漏抑音符。（PDF 页 259）"
+    },
+    {
+      "key": "04-27",
+      "n": 12,
+      "from": "Lauréntii Nguyn Văn Hung, presbýteri",
+      "to": "Lauréntii Nguyễn Văn Hưởng, presbýteri",
+      "why": "B1：书上印 “Lauréntii Nguyễn Văn Hưởng”；OCR 吃掉 ễ 与 ưở。（PDF 页 259）"
+    },
+    {
+      "key": "04-28",
+      "n": 11,
+      "from": "In urbe Ninh-Binh",
+      "to": "In urbe Ninh-Bình",
+      "why": "B1：书上斜体印 “Ninh-Bình”（ì 带抑音符）；OCR 漏抑音符。（PDF 页 261）"
+    },
+    {
+      "key": "04-28",
+      "n": 11,
+      "from": "Pauli Phąm Khåc Khoan",
+      "to": "Pauli Phạm Khắc Khoan",
+      "why": "B1：书上印 “Pauli Phạm Khắc Khoan”；OCR 将 ạ 误为 ą、将 ắ 误为 å。（PDF 页 261）"
+    },
+    {
+      "key": "04-28",
+      "n": 11,
+      "from": "Petri Nguyn Văn Hiu",
+      "to": "Petri Nguyễn Văn Hiếu",
+      "why": "B1：书上印 “Petri Nguyễn Văn Hiếu”；OCR 吃掉 ễ 与 ế。（PDF 页 261）"
+    },
+    {
+      "key": "04-28",
+      "n": 11,
+      "from": "imperatóre Minh Mąng cápitis",
+      "to": "imperatóre Minh Mạng cápitis",
+      "why": "B1：书上印 “Minh Mạng”；OCR 将 ạ 误为 ą。（PDF 页 261）"
+    },
+    {
+      "key": "04-30",
+      "n": 20,
+      "from": "sancti Ioséphi Tun, presbýteri",
+      "to": "sancti Ioséphi Tuấn, presbýteri",
+      "why": "B1：书上印 “Ioséphi Tuấn”；OCR 吃掉 ấ。（PDF 页 264）"
+    },
+    {
+      "key": "05-01",
+      "n": 20,
+      "from": "Apud arcem Søn-Tây",
+      "to": "Apud arcem Sơn-Tây",
+      "why": "B1：书上斜体印 “Sơn-Tây”（ơ 带角）；OCR 误作 ø。（PDF 页 267）"
+    },
+    {
+      "key": "05-01",
+      "n": 21,
+      "from": "Prope urbem Nam-Đinh",
+      "to": "Prope urbem Nam-Định",
+      "why": "B1：书上斜体印 “Nam-Định”（ị 带下点）；OCR 漏下点。（PDF 页 267）"
+    },
+    {
+      "key": "05-02",
+      "n": 10,
+      "from": "Ioséphi Nguyn Văn Lu, mártyris",
+      "to": "Ioséphi Nguyễn Văn Lựu, mártyris",
+      "why": "B1：书上印 “Ioséphi Nguyễn Văn Lựu”；OCR 吃掉 ễ 与 ự。（PDF 页 269）"
+    },
+    {
+      "key": "05-02",
+      "n": 10,
+      "from": "pro presbýtero Petro Lu a",
+      "to": "pro presbýtero Petro Lựu a",
+      "why": "B1：书上印 “pro presbýtero Petro Lựu a”；OCR 吃掉 ự。（PDF 页 269）"
+    },
+    {
+      "key": "05-09",
+      "n": 11,
+      "from": "In urbe Nam-Đinh",
+      "to": "In urbe Nam-Định",
+      "why": "B1：书上斜体印 “Nam-Định”（ị 带下点）；OCR 漏下点。（PDF 页 280）"
+    },
+    {
+      "key": "05-09",
+      "n": 11,
+      "from": "Ioséphi Đð Quang Hin",
+      "to": "Ioséphi Đỗ Quang Hiền",
+      "why": "B1：书上印 “Ioséphi Đỗ Quang Hiền”（Hiền 为 ề 抑音符）；OCR 将 ỗ 误为 ð 并吃掉 ề。（PDF 页 280）"
+    },
+    {
+      "key": "05-09",
+      "n": 11,
+      "from": "imperatóris Thiu Tri decollátus",
+      "to": "imperatóris Thiệu Trị decollátus",
+      "why": "B1：书上印 “Thiệu Trị”；OCR 吃掉 ệ 并漏掉 ị 下点。（PDF 页 280）"
+    },
+    {
+      "key": "05-11",
+      "n": 12,
+      "from": "sancti Matthái Lê Văn Gm, mártyris",
+      "to": "sancti Matthæi Lê Văn Gẫm, mártyris",
+      "why": "B1：书上印 “sancti Matthæi Lê Văn Gẫm”；OCR 将 æ 误为 á 并吃掉 ẫ。（PDF 页 283）"
+    },
+    {
+      "key": "05-11",
+      "n": 12,
+      "from": "imperatóris Thiu Tri decollátus",
+      "to": "imperatóris Thiệu Trị decollátus",
+      "why": "B1：书上印 “Thiệu Trị”；OCR 吃掉 ệ 并漏掉 ị 下点。（PDF 页 283）"
+    },
+    {
+      "key": "05-25",
+      "n": 13,
+      "from": "curátor parciæ Bu N, sub",
+      "to": "curátor parœciæ Bầu Nọ, sub",
+      "why": "B1：书上印 “curátor parœciæ Bầu Nọ, sub”；OCR 吃掉 œ、ầ、ọ。（PDF 页 305）"
+    },
+    {
+      "key": "05-26",
+      "n": 15,
+      "from": "In urbe Đồng Hi in",
+      "to": "In urbe Đồng Hới in",
+      "why": "B1：书上斜体印 “Đồng Hới”；OCR 吃掉 ớ。（PDF 页 307）"
+    },
+    {
+      "key": "05-26",
+      "n": 15,
+      "from": "et Matthái Nguyn Văn Phung,",
+      "to": "et Matthæi Nguyễn Văn Phượng,",
+      "why": "B1：书上印 “et Matthæi Nguyễn Văn Phượng,”；OCR 将 æ 误为 á 并吃掉 ễ、ượ。（PDF 页 307）"
+    },
+    {
+      "key": "05-28",
+      "n": 12,
+      "from": "In loco Ch Quán",
+      "to": "In loco Chợ Quán",
+      "why": "B1：书上斜体印 “Chợ Quán”；OCR 吃掉 ợ。（PDF 页 311）"
+    },
+    {
+      "key": "05-28",
+      "n": 12,
+      "from": "sancti Pauli Hnh, mártyris",
+      "to": "sancti Pauli Hạnh, mártyris",
+      "why": "B1：书上印 “Pauli Hạnh”；OCR 吃掉 ạ。（PDF 页 311）"
+    },
+    {
+      "key": "06-01",
+      "n": 18,
+      "from": "In urbe Hung Yên",
+      "to": "In urbe Hưng Yên",
+      "why": "B1：书上斜体印 “Hưng Yên”（ư 带角）；OCR 漏角。（PDF 页 319）"
+    },
+    {
+      "key": "06-02",
+      "n": 8,
+      "from": "canébant «Salve Regína »",
+      "to": "canébant « Salve Regína »",
+      "why": "B1：书上第 3 行印 “« Salve Regína »”，左书名号后有空格；OCR 漏空格。（PDF 页 321）"
+    },
+    {
+      "key": "06-03",
+      "n": 17,
+      "from": "illa «vera relígio »",
+      "to": "illa « vera relígio »",
+      "why": "B1：书上第 3 行印 “illa « vera relígio »”，左书名号后有空格（与前文 « falsa relígio » 一致）；OCR 漏空格。（PDF 页 323）"
+    },
+    {
+      "key": "06-05",
+      "n": 11,
+      "from": "sanctórum Domínici Toi et",
+      "to": "sanctórum Domínici Toại et",
+      "why": "B1：书上印 “Domínici Toại”；OCR 吃掉 ạ。（PDF 页 326）"
+    },
+    {
+      "key": "06-06",
+      "n": 17,
+      "from": "In urbe Luong My",
+      "to": "In urbe Lương Mỹ",
+      "why": "B1：书上斜体印 “Lương Mỹ”；OCR 漏掉 ươ 角及 ỹ 波浪符。（PDF 页 328）"
+    },
+    {
+      "key": "06-06",
+      "n": 17,
+      "from": "Petri Thuân, piscatórum",
+      "to": "Petri Thuần, piscatórum",
+      "why": "B1：书上印 “Petri Thuần”（ầ 带抑音符）；OCR 误作 Thuân。（PDF 页 328）"
+    },
+    {
+      "key": "06-06",
+      "n": 17,
+      "from": "Vincéntii Đuong, agrícolæ",
+      "to": "Vincéntii Đương, agrícolæ",
+      "why": "B1：书上印 “Vincéntii Đương”（Đ 带横划，ươ 带角）；OCR 漏掉 ươ 角。（PDF 页 328）"
+    },
+    {
+      "key": "06-13",
+      "n": 12,
+      "from": "Augustíni Phan Vit Huy",
+      "to": "Augustíni Phan Viết Huy",
+      "why": "B1：书上印 “Augustíni Phan Viết Huy”；OCR 吃掉 ế。（PDF 页 339）"
+    },
+    {
+      "key": "06-13",
+      "n": 12,
+      "from": "Nicolái Bùi Vit Th, mártyrum",
+      "to": "Nicolái Bùi Viết Thể, mártyrum",
+      "why": "B1：书上印 “Nicolái Bùi Viết Thể”；OCR 吃掉 ế 与 ể。（PDF 页 339）"
+    },
+    {
+      "key": "06-16",
+      "n": 12,
+      "from": "In urbe Lăng Cc",
+      "to": "In urbe Lăng Cốc",
+      "why": "B1：书上斜体印 “Lăng Cốc”；OCR 吃掉 ố。（PDF 页 343）"
+    },
+    {
+      "key": "06-16",
+      "n": 12,
+      "from": "Domínici Mąo, Vincéntii",
+      "to": "Domínici Mạo, Vincéntii",
+      "why": "B1：书上印 “Domínici Mạo”；OCR 将 ạ 误为 ą。（PDF 页 343）"
+    },
+    {
+      "key": "06-16",
+      "n": 12,
+      "from": "Andréæ Tưðng, agricolárum",
+      "to": "Andréæ Tường, agricolárum",
+      "why": "B1：书上印 “Andréæ Tường”；OCR 将 ờ 误为 ð。（PDF 页 343）"
+    },
+    {
+      "key": "06-25",
+      "n": 13,
+      "from": "In urbe Nam Đinh",
+      "to": "In urbe Nam Định",
+      "why": "B1：书上斜体印 “Nam Định”（ị 带下点）；OCR 漏下点。（PDF 页 355）"
+    },
+    {
+      "key": "06-25",
+      "n": 13,
+      "from": "Francísci Đð Minh Chiu, mártyrum",
+      "to": "Francísci Đỗ Minh Chiểu, mártyrum",
+      "why": "B1：书上印 “Francísci Đỗ Minh Chiểu”；OCR 将 ỗ 误为 ð 并吃掉 ể。（PDF 页 355）"
+    },
+    {
+      "key": "06-27",
+      "n": 8,
+      "from": "In urbe Nam Đinh",
+      "to": "In urbe Nam Định",
+      "why": "B1：书上斜体印 “Nam Định”（ị 带下点）；OCR 漏下点。（PDF 页 359）"
+    },
+    {
+      "key": "06-30",
+      "n": 12,
+      "from": "In urbe Hi Duong",
+      "to": "In urbe Hải Dương",
+      "why": "B1：书上斜体印 “Hải Dương”；OCR 吃掉 ả 并漏掉 ươ 角。（PDF 页 364）"
+    },
+    {
+      "key": "06-30",
+      "n": 12,
+      "from": "Vincéntii Đð Yn, presbýteri",
+      "to": "Vincéntii Đỗ Yến, presbýteri",
+      "why": "B1：书上印 “Vincéntii Đỗ Yến”；OCR 将 ỗ 误为 ð 并吃掉 ế。（PDF 页 364）"
+    },
+    {
+      "key": "07-03",
+      "n": 9,
+      "from": "In urbe Hung Yên",
+      "to": "In urbe Hưng Yên",
+      "why": "B2：书上斜体印 “Hưng Yên”（ư 带角）；OCR 漏角。（PDF 页 369）"
+    },
+    {
+      "key": "07-03",
+      "n": 9,
+      "from": "Ioséphi Nguyn Đình Uyn, mártyris",
+      "to": "Ioséphi Nguyễn Đình Uyển, mártyris",
+      "why": "B2：书上印 “Ioséphi Nguyễn Đình Uyển”；OCR 吃掉 ễ 与 ể。（PDF 页 369）"
+    },
+    {
+      "key": "07-10",
+      "n": 13,
+      "from": "In urbe Đồng Hi in",
+      "to": "In urbe Đồng Hới in",
+      "why": "B2：书上斜体印 “Đồng Hới”；OCR 吃掉 ớ。（PDF 页 383）"
+    },
+    {
+      "key": "07-10",
+      "n": 13,
+      "from": "Antónii Nguyn Hůu (Nam) Quònh",
+      "to": "Antónii Nguyễn Hữu (Nam) Quỳnh",
+      "why": "B2：书上印 “Antónii Nguyễn Hữu (Nam) Quỳnh”；OCR 吃掉 ễ、将 ữ 误为 ů、将 ỳ 误为 ò。（PDF 页 383）"
+    },
+    {
+      "key": "07-10",
+      "n": 13,
+      "from": "Petri Nguyn Khc T, mártyrum",
+      "to": "Petri Nguyễn Khắc Tự, mártyrum",
+      "why": "B2：书上印 “Petri Nguyễn Khắc Tự”；OCR 吃掉 ễ、ắ、ự。（PDF 页 383）"
+    },
+    {
+      "key": "07-12",
+      "n": 12,
+      "from": "In urbe Nam Đinh",
+      "to": "In urbe Nam Định",
+      "why": "B2：书上斜体印 “Nam Định”（ị 带下点）；OCR 漏下点。（PDF 页 387）"
+    },
+    {
+      "key": "07-12",
+      "n": 13,
+      "from": "In província Ninh Binh",
+      "to": "In província Ninh Bình",
+      "why": "B2：书上斜体印 “Ninh Bình”（ì 带抑音符）；OCR 漏抑音符。（PDF 页 387）"
+    },
+    {
+      "key": "07-12",
+      "n": 13,
+      "from": "Agnétis Lê Thi Thành",
+      "to": "Agnétis Lê Thị Thành",
+      "why": "B2：书上印 “Lê Thị Thành”（ị 带下点）；OCR 漏下点。（PDF 页 387）"
+    },
+    {
+      "key": "07-12",
+      "n": 13,
+      "from": "imperatóre Thiu Tr vexáta",
+      "to": "imperatóre Thiệu Trị vexáta",
+      "why": "B2：书上印 “Thiệu Trị”；OCR 吃掉 ệ 与 ị。（PDF 页 387）"
+    },
+    {
+      "key": "07-13",
+      "n": 13,
+      "from": "In urbe Châu Đc",
+      "to": "In urbe Châu Đốc",
+      "why": "B2：书上斜体印 “Châu Đốc”；OCR 吃掉 ố。（PDF 页 389）"
+    },
+    {
+      "key": "07-13",
+      "n": 13,
+      "from": "Emmanuélis Lê Văn Phng, mártyris",
+      "to": "Emmanuélis Lê Văn Phụng, mártyris",
+      "why": "B2：书上印 “Lê Văn Phụng”；OCR 吃掉 ụ。（PDF 页 389）"
+    },
+    {
+      "key": "07-15",
+      "n": 20,
+      "from": "In urbe Nam Đinh",
+      "to": "In urbe Nam Định",
+      "why": "B2：书上斜体印 “Nam Định”；OCR 漏 ị 下点。（PDF 页 394）"
+    },
+    {
+      "key": "07-15",
+      "n": 20,
+      "from": "Petri Nguyn Bá Tuân",
+      "to": "Petri Nguyễn Bá Tuân",
+      "why": "B2：书上印 “Petri Nguyễn Bá Tuân”；OCR 吃掉 ễ。（PDF 页 394）"
+    },
+    {
+      "key": "07-15",
+      "n": 22,
+      "from": "In província My Tho",
+      "to": "In província Mỹ Tho",
+      "why": "B2：书上斜体印 “Mỹ Tho”（ỹ 带波浪符）；OCR 漏波浪符。（PDF 页 394）"
+    },
+    {
+      "key": "07-15",
+      "n": 22,
+      "from": "Andréæ Nguyn Kim Thông",
+      "to": "Andréæ Nguyễn Kim Thông",
+      "why": "B2：书上印 “Andréæ Nguyễn Kim Thông”；OCR 吃掉 ễ。（PDF 页 394）"
+    },
+    {
+      "key": "07-18",
+      "n": 12,
+      "from": "In urbe Nam Đinh",
+      "to": "In urbe Nam Định",
+      "why": "B2：书上斜体印 “Nam Định”；OCR 漏 ị 下点。（PDF 页 400）"
+    },
+    {
+      "key": "07-18",
+      "n": 12,
+      "from": "Nicolái Đinh Đt, mártyris",
+      "to": "Nicolái Đinh Đạt, mártyris",
+      "why": "B2：书上印 “Nicolái Đinh Đạt”；OCR 吃掉 ạ。（PDF 页 400）"
+    },
+    {
+      "key": "07-18",
+      "n": 12,
+      "from": "de re pánitens, prétio",
+      "to": "de re pænitens, prétio",
+      "why": "B2：书上 p401 页顶印 “de re pænitens”（连字 æ）；OCR 误为 pánitens。（PDF 页 401）"
+    },
+    {
+      "key": "07-20",
+      "n": 11,
+      "from": "In urbe Nam Đinh",
+      "to": "In urbe Nam Định",
+      "why": "B2：书上斜体印 “Nam Định”；OCR 漏 ị 下点。（PDF 页 404）"
+    },
+    {
+      "key": "07-24",
+      "n": 19,
+      "from": "In urbe Nam Đinh",
+      "to": "In urbe Nam Định",
+      "why": "B2：书上斜体印 “Nam Định”；OCR 漏 ị 下点。（PDF 页 412）"
+    },
+    {
+      "key": "07-28",
+      "n": 9,
+      "from": "In urbe Nam Đinh",
+      "to": "In urbe Nam Định",
+      "why": "B2：书上斜体印 “Nam Định”；OCR 漏 ị 下点。（PDF 页 421）"
+    },
+    {
+      "key": "07-31",
+      "n": 12,
+      "from": "Emmanuélis Phng, mártyrum",
+      "to": "Emmanuélis Phụng, mártyrum",
+      "why": "B2：书上印 “Emmanuélis Phụng”；OCR 吃掉 ụ。（PDF 页 428）"
+    },
+    {
+      "key": "08-01",
+      "n": 15,
+      "from": "In urbe Nam Đinh",
+      "to": "In urbe Nam Định",
+      "why": "B2：书上斜体印 “Nam Định”；OCR 漏 ị 下点。（PDF 页 430）"
+    },
+    {
+      "key": "08-01",
+      "n": 15,
+      "from": "Domínici Nguyn Văn Hnh (Diêu)",
+      "to": "Domínici Nguyễn Văn Hạnh (Diêu)",
+      "why": "B2：书上印 “Domínici Nguyễn Văn Hạnh (Diêu)”；OCR 吃掉 ễ 与 ạ。（PDF 页 430）"
+    },
+    {
+      "key": "08-12",
+      "n": 11,
+      "from": "In urbe Nam Đinh",
+      "to": "In urbe Nam Định",
+      "why": "B2：书上斜体印 “Nam Định”；OCR 漏 ị 下点。（PDF 页 450）"
+    },
+    {
+      "key": "08-12",
+      "n": 11,
+      "from": "Iacóbi Đð Mai Năm",
+      "to": "Iacóbi Đỗ Mai Năm",
+      "why": "B2：书上印 “Iacóbi Đỗ Mai Năm”；OCR 将 ỗ 误为 ð。（PDF 页 450）"
+    },
+    {
+      "key": "08-12",
+      "n": 11,
+      "from": "Antónii Nguyn Đích, agrícolæ",
+      "to": "Antónii Nguyễn Đích, agrícolæ",
+      "why": "B2：书上印 “Antónii Nguyễn Đích”；OCR 吃掉 ễ。（PDF 页 450）"
+    },
+    {
+      "key": "08-12",
+      "n": 11,
+      "from": "Michaélis Nguyn Huy My, médici",
+      "to": "Michaélis Nguyễn Huy Mỹ, médici",
+      "why": "B2：书上印 “Michaélis Nguyễn Huy Mỹ”；OCR 吃掉 ễ 并漏 ỹ 波浪符。（PDF 页 450）"
+    },
+    {
+      "key": "08-21",
+      "n": 11,
+      "from": "In urbe Hung Yên",
+      "to": "In urbe Hưng Yên",
+      "why": "B2：书上斜体印 “Hưng Yên”（ư 带角）；OCR 漏角。（PDF 页 470）"
+    },
+    {
+      "key": "08-21",
+      "n": 11,
+      "from": "Ioséphi Đng Đinh (Niên) Viên",
+      "to": "Ioséphi Đặng Đình (Niên) Viên",
+      "why": "B2：书上印 “Ioséphi Đặng Đình (Niên) Viên”；OCR 吃掉 ặ 并漏 ì 抑音符。（PDF 页 470）"
+    },
+    {
+      "key": "09-05",
+      "n": 9,
+      "from": "Petri Nguyn Văn T, presbýteri",
+      "to": "Petri Nguyễn Văn Tự, presbýteri",
+      "why": "B2：书上印 “Petri Nguyễn Văn Tự”；OCR 吃掉 ễ 与 ự。（PDF 页 501）"
+    },
+    {
+      "key": "09-05",
+      "n": 9,
+      "from": "Ioséphi Hoàng Lung Cånh, médici",
+      "to": "Ioséphi Hoàng Lưởng Cảnh, médici",
+      "why": "B2：书上明确印 “Hoàng Lưởng Cảnh”（Lưởng 带 ư 角与 ở 问号调；规范越南语常作 Lương，此处照页图）；OCR 吃掉 ở 并将 ả 误为 å。（PDF 页 501）"
+    },
+    {
+      "key": "09-17",
+      "n": 10,
+      "from": "Emmanuélis Nguyn Văn Triu, presbýteri",
+      "to": "Emmanuélis Nguyễn Văn Triệu, presbýteri",
+      "why": "B2：书上印 “Emmanuélis Nguyễn Văn Triệu”；OCR 吃掉 ễ 与 ệ。（PDF 页 523）"
+    },
+    {
+      "key": "09-17",
+      "n": 10,
+      "from": "dómini Cånh Thnh.",
+      "to": "dómini Cảnh Thịnh.",
+      "why": "B2：书上印 “dómini Cảnh Thịnh.”；OCR 将 ả 误为 å 并吃掉 ị。（PDF 页 523）"
+    },
+    {
+      "key": "09-18",
+      "n": 10,
+      "from": "In urbe Nam Đinh",
+      "to": "In urbe Nam Định",
+      "why": "B2：书上斜体印 “Nam Định”；OCR 漏 ị 下点。（PDF 页 524）"
+    },
+    {
+      "key": "09-18",
+      "n": 10,
+      "from": "sancti Domínici Trąch, presbýteri",
+      "to": "sancti Domínici Trạch, presbýteri",
+      "why": "B2：书上印 “Domínici Trạch”；OCR 将 ạ 误为 ą。（PDF 页 524）"
+    },
+    {
+      "key": "09-21",
+      "n": 13,
+      "from": "Apud arcem Qung-Tri",
+      "to": "Apud arcem Quảng-Trị",
+      "why": "B2：书上斜体印 “Quảng-Trị”；OCR 吃掉 ả 并漏 ị 下点。（PDF 页 531）"
+    },
+    {
+      "key": "09-21",
+      "n": 13,
+      "from": "Thomæ Trân Văn Thin, mártyrum",
+      "to": "Thomæ Trần Văn Thiện, mártyrum",
+      "why": "B2：书上印 “Thomæ Trần Văn Thiện”；OCR 漏 ầ 抑音符并吃掉 ệ。（PDF 页 531）"
+    },
+    {
+      "key": "10-06",
+      "n": 15,
+      "from": "Francísci Trân Văn Trung",
+      "to": "Francísci Trần Văn Trung",
+      "why": "B2：书上印 “Francísci Trần Văn Trung”；OCR 漏 ầ 抑音符。（PDF 页 561）"
+    },
+    {
+      "key": "10-20",
+      "n": 4,
+      "from": "vigiliarúmque ámulus; ab",
+      "to": "vigiliarúmque æmulus; ab",
+      "why": "B2：书上第 3 行印 “vigiliarúmque æmulus;”（连字 æ）；OCR 误为 ámulus。（PDF 页 583）"
+    },
+    {
+      "key": "10-23",
+      "n": 17,
+      "from": "In urbe Tho-Dúc",
+      "to": "In urbe Thọ-Đức",
+      "why": "B2：书上斜体印 “Thọ-Đức”；OCR 漏 ọ 下点、Đ 横划及 ứ 角。（PDF 页 589）"
+    },
+    {
+      "key": "10-23",
+      "n": 17,
+      "from": "Pauli Tőng Vit Buðng, mártyris",
+      "to": "Pauli Tống Viết Bường, mártyris",
+      "why": "B2：书上印 “Pauli Tống Viết Bường”；OCR 将 ố 误为 ő、吃掉 ế、将 ườ 误为 uð。（PDF 页 589）"
+    },
+    {
+      "key": "10-24",
+      "n": 10,
+      "from": "Ioséphi Lê Đăng Thi, mártyris",
+      "to": "Ioséphi Lê Đăng Thị, mártyris",
+      "why": "B2：书上印 “Lê Đăng Thị”（ị 带下点）；OCR 漏下点。（PDF 页 591）"
+    },
+    {
+      "key": "10-28",
+      "n": 10,
+      "from": "In pago Ch-R",
+      "to": "In pago Chợ-Rạ",
+      "why": "B2：书上斜体印 “Chợ-Rạ”；OCR 吃掉 ợ 与 ạ。（PDF 页 597）"
+    },
+    {
+      "key": "10-28",
+      "n": 10,
+      "from": "Ioánnis Đt, presbýteri",
+      "to": "Ioánnis Đạt, presbýteri",
+      "why": "B2：书上印 “Ioánnis Đạt”；OCR 吃掉 ạ。（PDF 页 597）"
+    },
+    {
+      "key": "11-01",
+      "n": 16,
+      "from": "In urbe Håi Duong",
+      "to": "In urbe Hải Dương",
+      "why": "B2：书上斜体印 “Hải Dương”；OCR 将 ả 误为 å 并漏 ươ 角。（PDF 页 603）"
+    },
+    {
+      "key": "11-04",
+      "n": 2,
+      "from": "Bonóniæ in AEmília,",
+      "to": "Bonóniæ in Æmília,",
+      "why": "B2：书上印连字 “Æmília”；OCR 拆作 AEmília。（PDF 页 608）"
+    },
+    {
+      "key": "11-05",
+      "n": 9,
+      "from": "Prope flumen Hung Yên",
+      "to": "Prope flumen Hưng Yên",
+      "why": "B2：书上斜体印 “Hưng Yên”（ư 带角）；OCR 漏角。（PDF 页 610）"
+    },
+    {
+      "key": "11-05",
+      "n": 9,
+      "from": "sancti Domínici Mu presbýteri",
+      "to": "sancti Domínici Mậu, presbýteri",
+      "why": "B2：书上印 “Domínici Mậu, presbýteri”；OCR 吃掉 ậ 并漏逗号。（PDF 页 610）"
+    },
+    {
+      "key": "11-08",
+      "n": 8,
+      "from": "In urbe Nam Đinh",
+      "to": "In urbe Nam Định",
+      "why": "B2：书上斜体印 “Nam Định”；OCR 漏 ị 下点。（PDF 页 615）"
+    },
+    {
+      "key": "11-08",
+      "n": 8,
+      "from": "Ioséphi Nguyn Đình Nghi, Pauli Nguyn Ngân,",
+      "to": "Ioséphi Nguyễn Đình Nghi, Pauli Nguyễn Ngân,",
+      "why": "B2：书上印 “Nguyễn Đình Nghi, Pauli Nguyễn Ngân”；OCR 两处吃掉 ễ。（PDF 页 615）"
+    },
+    {
+      "key": "11-08",
+      "n": 8,
+      "from": "Martíni Tą Đúc Thinh, presbyterórum",
+      "to": "Martíni Tạ Đức Thịnh, presbyterórum",
+      "why": "B2：书上印 “Martíni Tạ Đức Thịnh”；OCR 将 ạ 误为 ą、漏 ứ 角及 ị 下点。（PDF 页 615）"
+    },
+    {
+      "key": "11-08",
+      "n": 8,
+      "from": "Martíni Th et Ioánnis Baptístæ Con,",
+      "to": "Martíni Thọ et Ioánnis Baptístæ Cỏn,",
+      "why": "B2：书上印 “Martíni Thọ et Ioánnis Baptístæ Cỏn,”（Cỏn 带问号调 ỏ）；OCR 吃掉 ọ 并漏 ỏ 问号调。（PDF 页 615）"
+    },
+    {
+      "key": "11-08",
+      "n": 8,
+      "from": "imperatóre Thiu Tri pro",
+      "to": "imperatóre Thiệu Trị pro",
+      "why": "B2：书上印 “Thiệu Trị”；OCR 吃掉 ệ 并漏 ị 下点。（PDF 页 615）"
+    },
+    {
+      "key": "11-24",
+      "n": 11,
+      "from": "In urbe Đồng Hi in",
+      "to": "In urbe Đồng Hới in",
+      "why": "B2：书上斜体印 “Đồng Hới”；OCR 吃掉 ớ。（PDF 页 643）"
+    },
+    {
+      "key": "11-24",
+      "n": 11,
+      "from": "Vincéntii Nguyn Th Đim, presbyterórum",
+      "to": "Vincéntii Nguyễn Thế Điểm, presbyterórum",
+      "why": "B2：书上印 “Vincéntii Nguyễn Thế Điểm”；OCR 吃掉 ễ、ế、ể。（PDF 页 643）"
+    },
+    {
+      "key": "11-26",
+      "n": 12,
+      "from": "In urbe Nam Đinh",
+      "to": "In urbe Nam Định",
+      "why": "B2：书上斜体印 “Nam Định”；OCR 漏 ị 下点。（PDF 页 646）"
+    },
+    {
+      "key": "11-26",
+      "n": 12,
+      "from": "Thomæ Đinh Vit D et",
+      "to": "Thomæ Đinh Viết Dụ et",
+      "why": "B2：书上印 “Thomæ Đinh Viết Dụ”；OCR 吃掉 ế 与 ụ。（PDF 页 646）"
+    },
+    {
+      "key": "11-26",
+      "n": 12,
+      "from": "Domínici Nguyn Văn (Đoàn)",
+      "to": "Domínici Nguyễn Văn (Đoàn)",
+      "why": "B2：书上印 “Domínici Nguyễn Văn (Đoàn)”；OCR 吃掉 ễ。（PDF 页 646）"
+    },
+    {
+      "key": "11-26",
+      "n": 12,
+      "from": "imperatóris Minh Mąng simul",
+      "to": "imperatóris Minh Mạng simul",
+      "why": "B2：书上印 “Minh Mạng”；OCR 将 ạ 误为 ą。（PDF 页 646）"
+    },
+    {
+      "key": "11-28",
+      "n": 7,
+      "from": "In pago Khám Đuðng",
+      "to": "In pago Khám Đường",
+      "why": "B2：书上斜体印 “Khám Đường”；OCR 将 ườ 误为 uð。（PDF 页 650）"
+    },
+    {
+      "key": "11-28",
+      "n": 7,
+      "from": "Andréæ Trân Văn Trông",
+      "to": "Andréæ Trần Văn Trông",
+      "why": "B2：书上印 “Andréæ Trần Văn Trông”；OCR 漏 ầ 抑音符。（PDF 页 650）"
+    },
+    {
+      "key": "11-28",
+      "n": 7,
+      "from": "imperatóre Minh Mąng cápite",
+      "to": "imperatóre Minh Mạng cápite",
+      "why": "B2：书上印 “Minh Mạng”；OCR 将 ạ 误为 ą。（PDF 页 650）"
+    },
+    {
+      "key": "12-06",
+      "n": 6,
+      "from": "In civitáte Håi Duong",
+      "to": "In civitáte Hải Dương",
+      "why": "B2：书上斜体印 “Hải Dương”；OCR 将 ả 误为 å 并漏 ươ 角。（PDF 页 662）"
+    },
+    {
+      "key": "12-06",
+      "n": 6,
+      "from": "Ioséphi Nguyn Duy Khang",
+      "to": "Ioséphi Nguyễn Duy Khang",
+      "why": "B2：书上印 “Ioséphi Nguyễn Duy Khang”；OCR 吃掉 ễ。（PDF 页 662）"
+    },
+    {
+      "key": "12-06",
+      "n": 6,
+      "from": "persecutióne T Đc imperatóris",
+      "to": "persecutióne Tự Đức imperatóris",
+      "why": "B2：书上印 “Tự Đức”；OCR 吃掉 ự 与 ứ。（PDF 页 662）"
+    },
+    {
+      "key": "12-12",
+      "n": 11,
+      "from": "Simónis Phan Đc Hòa",
+      "to": "Simónis Phan Đắc Hòa",
+      "why": "B2：书上印 “Simónis Phan Đắc Hòa”；OCR 吃掉 ắ。（PDF 页 671）"
+    },
+    {
+      "key": "12-18",
+      "n": 6,
+      "from": "Pauli Nguyn Văn Mý,",
+      "to": "Pauli Nguyễn Văn Mỹ,",
+      "why": "B2：书上印 “Pauli Nguyễn Văn Mỹ,”；OCR 吃掉 ễ 并将 ỹ 误为 ý。（PDF 页 680）"
+    },
+    {
+      "key": "12-18",
+      "n": 6,
+      "from": "Petri Trung Văn Đuðng",
+      "to": "Petri Trưởng Văn Đường",
+      "why": "B2：书上明确印 “Petri Trưởng Văn Đường”（Trưởng 带 ư 角与 ở 问号调；规范越南语常作 Trương，此处照页图）；OCR 吃掉 ở 并将 ườ 误为 uð。（PDF 页 680）"
+    },
+    {
+      "key": "12-18",
+      "n": 6,
+      "from": "Petri Vū Văn Trut, mártyrum",
+      "to": "Petri Vũ Văn Truật, mártyrum",
+      "why": "B2：书上印 “Petri Vũ Văn Truật”；OCR 将 ũ 误为 ū 并吃掉 ậ。（PDF 页 680）"
+    },
+    {
+      "key": "12-19",
+      "n": 5,
+      "from": "In loco Băc-Ninh",
+      "to": "In loco Bắc-Ninh",
+      "why": "B2：书上斜体印 “Bắc-Ninh”（ắ 带短音+锐音）；OCR 漏锐音符。（PDF 页 681）"
+    },
+    {
+      "key": "12-19",
+      "n": 5,
+      "from": "Xavérii Hà Trng Mu,",
+      "to": "Xavérii Hà Trọng Mậu,",
+      "why": "B2：书上印 “Xavérii Hà Trọng Mậu,”；OCR 吃掉 ọ 与 ậ。（PDF 页 681）"
+    },
+    {
+      "key": "12-19",
+      "n": 5,
+      "from": "Thomæ Nguyn Văn Đ, sartóris",
+      "to": "Thomæ Nguyễn Văn Đệ, sartóris",
+      "why": "B2：书上印 “Thomæ Nguyễn Văn Đệ”；OCR 吃掉 ễ 与 ệ。（PDF 页 681）"
+    },
+    {
+      "key": "12-19",
+      "n": 5,
+      "from": "Augustíni Nguyn Văn Mi et Stéphani Nguyn Văn Vinh,",
+      "to": "Augustíni Nguyễn Văn Mới et Stéphani Nguyễn Văn Vinh,",
+      "why": "B2：书上印 “Augustíni Nguyễn Văn Mới et Stéphani Nguyễn Văn Vinh,”；OCR 吃掉两处 ễ 及 ớ。（PDF 页 681）"
+    },
+    {
+      "key": "12-21",
+      "n": 5,
+      "from": "Andréæ Důng Lc et",
+      "to": "Andréæ Dũng Lạc et",
+      "why": "B2：书上印 “Andréæ Dũng Lạc”；OCR 将 ũ 误为 ů 并吃掉 ạ。（PDF 页 683）"
+    },
+    {
+      "key": "12-21",
+      "n": 5,
+      "from": "Petri Trung Văn Thi, presbyterórum",
+      "to": "Petri Trưởng Văn Thi, presbyterórum",
+      "why": "B2：书上明确印 “Petri Trưởng Văn Thi”（Trưởng 带 ư 角与 ở 问号调；规范越南语常作 Trương，此处照页图）；OCR 吃掉 ở。（PDF 页 683）"
+    },
+    {
+      "key": "01-02",
+      "n": 1,
+      "from": "laborémque in obœædiéntia et",
+      "to": "laborémque in obœdiéntia et",
+      "why": "D1：书上第 4 行印 “in obœdiéntia et”；OCR 多出一个 æ。（PDF 页 81）"
+    },
+    {
+      "key": "01-06",
+      "n": 1,
+      "from": "in Cana Galiláæ ad",
+      "to": "in Cana Galilǽæ ad",
+      "why": "D1：书上 p88 第 3 行印 “in Cana Galilǽæ ad”（带重音连字 ǽ）；OCR 误为 á。（PDF 页 88）"
+    },
+    {
+      "key": "01-07",
+      "n": 1,
+      "from": "ex Ordine Prædi-catórum, qui",
+      "to": "ex Ordine Prædicatórum, qui",
+      "why": "D1：书上第 1–2 行行末断词 “Prædi-/catórum”，应合并为一个词。（PDF 页 89）"
+    },
+    {
+      "key": "01-13",
+      "n": 1,
+      "from": "ariánæ héresi addícto",
+      "to": "ariánæ hǽresi addícto",
+      "why": "D1：书上第 3 行印 “ariánæ hǽresi addícto”（带重音连字 ǽ）；OCR 误为 é。（PDF 页 99）"
+    },
+    {
+      "key": "01-13",
+      "n": 1,
+      "from": "scriptis fidem nicánam de",
+      "to": "scriptis fidem nicǽnam de",
+      "why": "D1：书上第 3 行印 “fidem nicǽnam”（带重音连字 ǽ）；OCR 误为 á。（PDF 页 99）"
+    },
+    {
+      "key": "01-13",
+      "n": 1,
+      "from": "in Matthái Evangélium",
+      "to": "in Matthǽi Evangélium",
+      "why": "D1：书上第 6 行印 “in Matthǽi Evangélium”（带重音连字 ǽ）；OCR 误为 á。（PDF 页 99）"
+    },
+    {
+      "key": "01-17",
+      "n": 1,
+      "from": "apud Thebáidem in AEgýpto",
+      "to": "apud Thebáidem in Ægýpto",
+      "why": "D1：书上第 3 行印连字 “Ægýpto”；OCR 拆作 AEgýpto。（PDF 页 105）"
+    },
+    {
+      "key": "01-21",
+      "n": 1,
+      "from": "títulum castitátis martyrio consecrávit;",
+      "to": "títulum castitátis martýrio consecrávit;",
+      "why": "D1：书上第 3 行印 “martýrio”（带重音 ý）；OCR 漏重音。（PDF 页 111）"
+    },
+    {
+      "key": "01-22",
+      "n": 1,
+      "from": "Diocletiáni imperatórisć cárceres,",
+      "to": "Diocletiáni imperatórisæ cárceres,",
+      "why": "D1：书上 p113 第 2 行原印即误作 “imperatórisæ”（多出连字 æ）；OCR 误识为 imperatórisć。按页图照录。（PDF 页 113）"
+    },
+    {
+      "key": "01-22",
+      "n": 1,
+      "from": "ad martýrii prámium evolávit",
+      "to": "ad martýrii prǽmium evolávit",
+      "why": "D1：书上第 4 行印 “prǽmium”（带重音连字 ǽ）；OCR 误为 á。（PDF 页 113）"
+    },
+    {
+      "key": "01-24",
+      "n": 1,
+      "from": "Mdoctóris Ecclésiæ, qui",
+      "to": "Memória sancti Francísci de Sales, epíscopi Genevénsis et doctóris Ecclésiæ, qui",
+      "why": "D1：书上第 1 行装饰首字母 M 后整行 “emória sancti Francísci de Sales, epíscopi Genevénsis et” 被 OCR 漏掉。（PDF 页 116）"
+    },
+    {
+      "key": "01-25",
+      "n": 1,
+      "from": "apud Damádiscípulos Dómini,",
+      "to": "apud Damáscum cum iter fáceret, adhuc spirans minis et cæde in discípulos Dómini,",
+      "why": "D1：书上第 2 行 “scum cum iter fáceret, adhuc spirans minis et cæde in” 整行被 OCR 漏掉。（PDF 页 117）"
+    },
+    {
+      "key": "01-26",
+      "n": 1,
+      "from": "episcopórum, qui, stolátu,",
+      "to": "episcopórum, qui, discípuli sancti Pauli Apóstoli et adiutóres eius in apostolátu,",
+      "why": "D1：书上第 2 行 “discípuli sancti Pauli Apóstoli et adiutóres eius in apo-” 整行被 OCR 漏掉。（PDF 页 119）"
+    },
+    {
+      "key": "01-26",
+      "n": 1,
+      "from": "alter vero Creténsi práfuit;",
+      "to": "alter vero Creténsi prǽfuit;",
+      "why": "D1：书上第 3 行印 “prǽfuit;”（带重音连字 ǽ）；OCR 误为 á。（PDF 页 119）"
+    },
+    {
+      "key": "01-27",
+      "n": 1,
+      "from": "Tértii Ordinis D Sancti Francísci",
+      "to": "Tértii Ordinis Sancti Francísci",
+      "why": "D1：书上第 1–2 行并无孤立字母 D，OCR 误将两行高首字母 S 下半误识为 D 插入。（PDF 页 120）"
+    },
+    {
+      "key": "01-28",
+      "n": 1,
+      "from": "MPrædicatórum et Ecclésiæ",
+      "to": "Memória sancti Thomæ de Aquíno, presbýteri ex Ordine Prædicatórum et Ecclésiæ",
+      "why": "D1：书上第 1 行装饰首字母 M 后整行 “emória sancti Thomæ de Aquíno, presbýteri ex Ordine” 被 OCR 漏掉。（PDF 页 122）"
+    },
+    {
+      "key": "01-28",
+      "n": 1,
+      "from": "intelléctus donis práditus,",
+      "to": "intelléctus donis prǽditus,",
+      "why": "D1：书上第 3 行印 “prǽditus,”（带重音连字 ǽ）；OCR 误为 á。（PDF 页 122）"
+    },
+    {
+      "key": "01-28",
+      "n": 1,
+      "from": "Ad Concílium Ecuménicum Lugdunénse",
+      "to": "Ad Concílium Œcuménicum Lugdunénse",
+      "why": "D1：书上第 4 行印连字 “Œcuménicum”；OCR 误为 Ecuménicum。（PDF 页 122）"
+    },
+    {
+      "key": "02-03",
+      "n": 2,
+      "from": "ac póstea ínsimul D Breménsis",
+      "to": "ac póstea ínsimul Breménsis",
+      "why": "D1：书上第 1–2 行并无孤立字母 D，OCR 误将两行高首字母 S 残影识为 D。（PDF 页 133）"
+    },
+    {
+      "key": "02-05",
+      "n": 1,
+      "from": "quæ Cátanæ incontaminátum et",
+      "to": "quæ Cátanæ in Sicília, adhuc puélla, sæviénte persecutióne, corpus incontaminátum et",
+      "why": "D1：书上第 2 行 “in Sicília, adhuc puélla, sæviénte persecutióne, corpus” 整行被 OCR 漏掉。（PDF 页 136）"
+    },
+    {
+      "key": "02-08",
+      "n": 1,
+      "from": "iracúnde luxurio-séque transácta,",
+      "to": "iracúnde luxurioséque transácta,",
+      "why": "D1：书上第 1–2 行行末断词 “luxurio-/séque”，应合并为一个词。（PDF 页 142）"
+    },
+    {
+      "key": "02-08",
+      "n": 2,
+      "from": "in regióne Darfur D Sudániæ",
+      "to": "in regióne Darfur Sudániæ",
+      "why": "D1：书上第 1–2 行并无孤立字母 D，OCR 误插。（PDF 页 142）"
+    },
+    {
+      "key": "02-11",
+      "n": 1,
+      "from": "in móntibus Pyrenáis ad",
+      "to": "in móntibus Pyrenǽis ad",
+      "why": "D1：书上第 3 行印 “Pyrenǽis”（带重音连字 ǽ）；OCR 误为 á。（PDF 页 147）"
+    },
+    {
+      "key": "02-11",
+      "n": 1,
+      "from": "Massabielle sinu sápius conspéxerat.",
+      "to": "Massabielle sinu sǽpius conspéxerat.",
+      "why": "D1：书上第 5 行印 “sǽpius”（带重音连字 ǽ）；OCR 误为 á。（PDF 页 147）"
+    },
+    {
+      "key": "02-17",
+      "n": 1,
+      "from": "Ordinis Servórum Maríæ scílicet Bonfílii, Bartholomái,",
+      "to": "Ordinis Servórum Maríæ, scílicet Bonfílii, Bartholomǽi,",
+      "why": "D1：书上第 1 行 “Maríæ,” 后有逗号，第 2 行印 “Bartholomǽi”（带重音连字 ǽ）；OCR 漏逗号并将 ǽ 误为 á。（PDF 页 154）"
+    },
+    {
+      "key": "02-22",
+      "n": 1,
+      "from": "cui dixit Dóminus: meam».",
+      "to": "cui dixit Dóminus: « Tu es Petrus et super hanc petram ædificábo Ecclésiam meam ».",
+      "why": "D1：书上第 2 行 “« Tu es Petrus et super hanc petram ædificábo Ecclésiam” 整行被 OCR 漏掉，且第 3 行 “meam ».” 有空格。（PDF 页 162）"
+    },
+    {
+      "key": "02-22",
+      "n": 1,
+      "from": "quæ eius tropáo in",
+      "to": "quæ eius tropǽo in",
+      "why": "D1：书上第 5 行印 “tropǽo”（带重音连字 ǽ）；OCR 误为 á。（PDF 页 162）"
+    },
+    {
+      "key": "03-08",
+      "n": 1,
+      "from": "a se ædificáto prábuit et",
+      "to": "a se ædificáto prǽbuit et",
+      "why": "D1：书上第 4 行印 “prǽbuit”（带重音连字 ǽ）；OCR 误为 á。（PDF 页 183）"
+    },
+    {
+      "key": "03-25",
+      "n": 1,
+      "from": "qui erat ante sácula Unigénitus",
+      "to": "qui erat ante sǽcula Unigénitus",
+      "why": "D1：书上第 5 行印 “sǽcula”（带重音连字 ǽ）；OCR 误为 á。（PDF 页 206）"
+    },
+    {
+      "key": "04-04",
+      "n": 1,
+      "from": "fratris sui D Leándri discípulus",
+      "to": "fratris sui Leándri discípulus",
+      "why": "D1：书上第 1–2 行并无孤立字母 D，OCR 误插。（PDF 页 221）"
+    },
+    {
+      "key": "04-04",
+      "n": 1,
+      "from": "in Hispánia Bática, multa",
+      "to": "in Hispánia Bǽtica, multa",
+      "why": "D1：书上第 3 行印 “Bǽtica”（带重音连字 ǽ）；OCR 误为 á。（PDF 页 221）"
+    },
+    {
+      "key": "04-05",
+      "n": 1,
+      "from": "unitáte sollícitus, prádicans pópulis",
+      "to": "unitáte sollícitus, prǽdicans pópulis",
+      "why": "D1：书上第 4 行印 “prǽdicans”（带重音连字 ǽ）；OCR 误为 á。（PDF 页 222）"
+    },
+    {
+      "key": "04-07",
+      "n": 1,
+      "from": "MRothómagi in Normánnia",
+      "to": "Memória sancti Ioánnis Baptístæ de la Salle, presbýteri, qui Rothómagi in Normánnia",
+      "why": "D1：书上第 1 行装饰首字母 M 后整行 “emória sancti Ioánnis Baptístæ de la Salle, presbýteri, qui” 被 OCR 漏掉。（PDF 页 226）"
+    },
+    {
+      "key": "04-13",
+      "n": 1,
+      "from": "qui háresim monothe-litárum in",
+      "to": "qui hǽresim monothelitárum in",
+      "why": "D1：书上第 1–2 行印 “hǽresim monothe-/litárum”（带重音连字 ǽ 且行末断词应合并）。（PDF 页 235）"
+    },
+    {
+      "key": "04-13",
+      "n": 1,
+      "from": "annos, tribulatióņum finem",
+      "to": "annos, tribulatiónum finem",
+      "why": "D1：书上第 6 行印 “tribulatiónum”；OCR 将 n 误识为带尾形符 ņ。（PDF 页 235）"
+    },
+    {
+      "key": "04-15",
+      "n": 7,
+      "from": "beáti Cásaris de Bus",
+      "to": "beáti Cǽsaris de Bus",
+      "why": "D1：书上第 1 行印 “Cǽsaris”（带重音连字 ǽ）；OCR 误为 á。（PDF 页 239）"
+    },
+    {
+      "key": "04-21",
+      "n": 1,
+      "from": "intelléctu fídei quárere; póstea",
+      "to": "intelléctu fídei quǽrere; póstea",
+      "why": "D1：书上第 4 行印 “quǽrere;”（带重音连字 ǽ）；OCR 误为 á。（PDF 页 249）"
+    },
+    {
+      "key": "04-25",
+      "n": 1,
+      "from": "dein gréssibus adhásit beáti Petri",
+      "to": "dein gréssibus adhǽsit beáti Petri",
+      "why": "D1：书上第 3 行印 “adhǽsit”（带重音连字 ǽ）；OCR 误为 á。（PDF 页 255）"
+    },
+    {
+      "key": "04-28",
+      "n": 1,
+      "from": "Societáte Maríæ et márty-ris, qui",
+      "to": "Societáte Maríæ et mártyris, qui",
+      "why": "D1：书上第 1–2 行行末断词 “márty-/ris”，应合并为一个词。（PDF 页 259）"
+    }
+  ],
+  "entries": [
+    {
+      "_说明": "整条替换（对 PDF 页图重抄）。text 里的上标脚注号（⁴）会被识别成脚注位置。"
+    },
+    {
+      "key": "11-24",
+      "n": 1,
+      "pdfPage": 641,
+      "text": "Memória sanctórum Andréæ Dũng Lạc, presbýteri, et sociórum,⁴ mártyrum. Commúni enim celebratióne centum decem et septem honorántur mártyres in Tunquinénsi, Annamiénsi et Cocinchinénsi Asiæ regiónibus, inter quos octo epíscopi, permúlti presbýteri atque ingens turba christifidélium laicórum utriúsque sexus et omnis condiciónis ac ætátis, qui omnes exsília, cárceres, cruciátus, extréma dénique supplícia pati maluérunt quam crucem calcáre et a christiána fide labi.",
+      "why": "原条目把页底脚注 4（117 位名单）整段粘进了正文，开头三行也被装饰首字母打乱；PDF 上正文只有这几行，名单是脚注 4"
+    },
+    {
+      "key": "11-24",
+      "n": 10,
+      "pdfPage": 642,
+      "text": "In monastério Cavénsi in Campánia, beáti Bálsami, abbátis, qui inter túrbida et conflictiónes ætátis suæ cum sapiéntia et prudéntia múnere suo functus est.",
+      "why": "B2：书上 p642 第 10 条在 “functus est.” 结束，conflictiónes 前仅为纸面污点（OCR 误识为单引号 '）；其后黏连的 “Paulus Tőng Vit Buðng, ... Vincentius Tưðng.” 实为 p642 页底 11 月脚注 4 的续文。"
+    }
+  ],
+  "footnotes": [
+    {
+      "_说明": "正文里完全找不到脚注号的脚注，手工指定位置：after 是该条正文里恰好出现一次的短语，脚注号放在它后面。"
+    },
+    {
+      "month": 9,
+      "n": 4,
+      "key": "09-03",
+      "entry": 14,
+      "after": "et quinque sociórum,",
+      "why": "脚注 4（PDF 页 496）“beati presbyteri Vincentius Carvalho et Franciscus Terrero, ex Ordine eremitarum Sancti Augustini; …” 属于 09-03 第 14 条（Bartholomæi Gutiérrez 及五位同伴，奥斯定会）"
+    },
+    {
+      "month": 2,
+      "n": 2,
+      "key": "02-06",
+      "entry": 1,
+      "after": "et sociórum,",
+      "why": "脚注 2（PDF 页 138）是日本二十六圣人的名单；该条是 02-06 第 1 条（Pauli Miki et sociórum），首条开头是人工重抄的，抄时没带上脚注号"
+    },
+    {
+      "month": 6,
+      "n": 2,
+      "key": "06-03",
+      "entry": 1,
+      "after": "duódecim sociórum,",
+      "why": "脚注 2（PDF 页 321）是乌干达殉道者名单；PDF 上 “sociórum,²” 有上标 2，人工重抄首行时没带上"
+    }
+  ]
+}

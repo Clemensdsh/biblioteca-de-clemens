@@ -1,0 +1,25 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "ignoreDeprecations": "6.0",
+    "types": [],
+    "noUnusedLocals": false,
+    "paths": {
+      "~/*": ["./*"],
+      "vue": ["./node_modules/.pnpm/vue@3.5.39_typescript@5.9.3/node_modules/vue"]
+    }
+  },
+  "include": [
+    "tsconfig-shims.d.ts",
+    "components/martyrology/**/*",
+    "components/liturgiaHorarum/**/*",
+    "features/martyrology/**/*",
+    "features/coniunctio/**/*",
+    "composables/useMartyrologyPage.ts",
+    "pages/martyrology/**/*",
+    "pages/liturgia-horarum/**/*"
+  ],
+  "exclude": ["dist", "node_modules", "**/*.test.ts"]
+}
+

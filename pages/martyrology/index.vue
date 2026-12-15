@@ -17,6 +17,7 @@ const {
   fixedDay,
   movableFeast,
   omitted,
+  excluded,
   readings,
   prayers,
   primaResolution,
@@ -82,6 +83,10 @@ watch(mode, () => {
 
     <section v-else-if="error" class="martyrology-panel martyrology-warning">
       {{ error }}
+    </section>
+
+    <section v-else-if="excluded" class="martyrology-panel martyrology-warning">
+      圣周星期四、主受难日（圣周星期五）及圣周六，殉道圣人录之诵读一律省略，当日不诵读（《诵读程序》第 8 条）。
     </section>
 
     <template v-else-if="mode === 'current'">

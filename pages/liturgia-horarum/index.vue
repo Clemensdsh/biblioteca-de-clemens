@@ -3,6 +3,7 @@ import { useHead } from '@unhead/vue'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import LhHour from '../../components/liturgiaHorarum/LhHour.vue'
 import MissaleMass from '../../components/missale/MissaleMass.vue'
+import MartyrologyRite from '../../components/martyrology/MartyrologyRite.vue'
 import { seasonDay } from '../../features/missale/calendar'
 import { combinationNotes, LAUDES_AFTER_OL, leadFilter, olFilter, unavailableReason } from '../../features/coniunctio/rules'
 import { defaultHourSlug } from '../../features/liturgiaHorarum/defaultHour'
@@ -31,7 +32,22 @@ const eve = ref<Eve | null>(null)
 const date = ref('')
 /** 序经不单列时辰：并入后面的诵读日课或晨祷，由“含序经”勾选项控制（总论 35 号） */
 const PAGE_HOURS = HOURS.filter(item => item.slug !== 'invitatorium')
-const hour = ref<HourSlug>('laudes')
+/**
+ * “圣人录”不是一个时辰，而是附在时辰结束祷词之后的礼仪（《殉道圣人录》程序第 1、5、6 条）；
+ * 它原来的位置是已取消的第一时辰经（Prima），所以在导航里排在晨祷与午前祷之间，可以单独诵读。
+ * code 为空：它没有时辰数据（currentHour 为空），页面按 isMartyrology 单独处理。
+ */
+const MARTYROLOGY = 'martyrologium' as const
+type TabSlug = HourSlug | typeof MARTYROLOGY
+type Tab = { slug: TabSlug, code: string, la: string, zh: string }
+const TABS: Tab[] = PAGE_HOURS.flatMap<Tab>(item => item.slug === 'laudes'
+  ? [item, { slug: MARTYROLOGY, code: '', la: 'Martyrologium', zh: '圣人录' }]
+  : [item])
+/** 圣人录可以接在这些时辰的结束祷词之后（程序第 1、5、6 条：晨祷，或任一小时辰） */
+const MARTYROLOGY_AFTER: HourSlug[] = ['laudes', 'tertia', 'sexta', 'nona']
+const hour = ref<TabSlug>('laudes')
+/** 勾选“加圣人录”：接在当前时辰之后（只在 MARTYROLOGY_AFTER 的时辰、且没选“加弥撒”时有效） */
+const ms = ref(false)
 const inv = ref(false)
 const celebration = ref(0)
 const loading = ref(false)
@@ -47,19 +63,20 @@ let loader: LiturgiaHorarumLoader | undefined
 let sequence = 0
 let chineseSequence = 0
 
-const hourIndex = computed(() => PAGE_HOURS.findIndex(item => item.slug === hour.value))
-const prevHour = computed(() => PAGE_HOURS[hourIndex.value - 1])
-const nextHour = computed(() => PAGE_HOURS[hourIndex.value + 1])
+const hourIndex = computed(() => TABS.findIndex(item => item.slug === hour.value))
+const prevHour = computed(() => TABS[hourIndex.value - 1])
+const nextHour = computed(() => TABS[hourIndex.value + 1])
+const isMartyrology = computed(() => hour.value === MARTYROLOGY)
 const atFirst = computed(() => !manifest.value || date.value <= manifest.value.from)
 const atLast = computed(() => !manifest.value || date.value >= manifest.value.to)
 // 晚祷、夜祷若属后一天的主日/节日（第一晚祷），不论用户在“当日可选庆典”里选了什么，一律取当日默认庆典的这两个时辰
 // （数据里默认庆典的晚祷已是后一天的经文；周六的自由纪念日等不可能比主日大，见 eve.ts）
 const defaultCelebration = computed(() => day.value?.celebrations[day.value.defaultCelebration])
-const eveHour = computed(() => ['mv', 'mk'].includes(PAGE_HOURS[hourIndex.value]?.code ?? ''))
+const eveHour = computed(() => ['mv', 'mk'].includes(TABS[hourIndex.value]?.code ?? ''))
 const firstVespers = computed(() => !!defaultCelebration.value && !!eve.value && eveHour.value
   && hasFirstVespersOfNextDay(defaultCelebration.value.rank, defaultCelebration.value.title_la, eve.value, collectBlocks(defaultCelebration.value, ['mv'])))
 const current = computed(() => firstVespers.value ? defaultCelebration.value : day.value?.celebrations[celebration.value])
-const currentHour = computed(() => current.value?.hours.find(item => item.code === PAGE_HOURS[hourIndex.value].code))
+const currentHour = computed(() => current.value?.hours.find(item => item.code === TABS[hourIndex.value].code))
 // a saint's biographical note is shown once, in the first hour of the celebration that has it
 const bioHours = computed(() => current.value && day.value ? bioHourCodes(current.value, day.value.blocks) : new Set<string>())
 // The rank (or, on a weekday, the psalter week) at the end of a title goes on its own line
@@ -89,7 +106,7 @@ const titleZhParts = computed(() => {
   const [, rank] = titleParts.value
   return [chineseName(shownTitle.value, shownDate.value), RANK_ZH[rank] ?? psalterWeekZh(rank) ?? '']
 })
-const hourZh = computed(() => PAGE_HOURS[hourIndex.value].zh)
+const hourZh = computed(() => TABS[hourIndex.value].zh)
 // the book's hymns "for a martyr" print 聖○○; the day's saint goes there (香港本 view: traditional forms)
 const saintName = computed(() => saintNameZh(mainOf(shownTitle.value), chineseVersion.value === 'hkdlc', true))
 
@@ -186,6 +203,16 @@ function setPlus(value: string, on: boolean) {
   plus.value = on ? value : ''
   pushUrl()
 }
+
+// ---- 圣人录接在时辰之后（《殉道圣人录》程序第 1、5、6 条）：只接晨祷或小时辰的结束祷词。
+// 不做“圣人录与弥撒”的任何连接：书里对此没有规定（也没有圣人录嵌入弥撒的说法），所以选了“加弥撒”时一律不提供。
+const msBlockedByMass = computed(() => combo.value.missa)
+const msAllowed = computed(() => !isMartyrology.value && MARTYROLOGY_AFTER.includes(hour.value as HourSlug) && !msBlockedByMass.value)
+const msOn = computed(() => ms.value && msAllowed.value)
+function setMs(on: boolean) {
+  ms.value = on
+  pushUrl()
+}
 function fromUrl() {
   const params = new URLSearchParams(window.location.search)
   const requested = params.get('hour')
@@ -196,13 +223,14 @@ function fromUrl() {
     invTouched = true
   }
   else {
-    hour.value = PAGE_HOURS.some(item => item.slug === requested) ? requested as HourSlug : defaultHourSlug()
+    hour.value = TABS.some(item => item.slug === requested) ? requested as TabSlug : defaultHourSlug()
     // 诵读日课页的“含序经”默认勾选（网址 inv=0 表示取消）；其他页默认不勾
     const invParam = params.get('inv')
     inv.value = invParam === null ? hour.value === 'officium-lectionis' : invParam === '1'
     invTouched = invParam !== null
   }
   plus.value = params.get('plus') ?? ''
+  ms.value = params.get('ms') === '1'
   const wanted = params.get('date')
   const celebrationParam = params.get('c')
   load(wanted && isDate(wanted) ? wanted : localDate(), celebrationParam === null ? undefined : Number(celebrationParam))
@@ -271,6 +299,8 @@ function pushUrl() {
   // 只在与该页默认值（诵读日课勾、其余不勾）不同时才写进网址，否则刷新后会被当成手动设置
   if (comboOptions.value.length && inv.value !== (hour.value === 'officium-lectionis'))
     params.set('inv', inv.value ? '1' : '0')
+  if (msOn.value)
+    params.set('ms', '1')
   window.history.pushState({}, '', `${window.location.pathname}?${params}`)
 }
 
@@ -279,7 +309,7 @@ async function goDate(next: string) {
   pushUrl()
 }
 
-function selectHour(slug: HourSlug) {
+function selectHour(slug: TabSlug) {
   hour.value = slug
   // 没有手动改过“含序经”时，切到诵读日课默认勾上，切到别的时辰默认不勾
   if (!invTouched)
@@ -291,7 +321,7 @@ function selectHour(slug: HourSlug) {
 }
 
 function moveHour(amount: number) {
-  const next = PAGE_HOURS[hourIndex.value + amount]
+  const next = TABS[hourIndex.value + amount]
   if (next)
     selectHour(next.slug)
 }
@@ -327,7 +357,7 @@ function selectCelebration(event: Event) {
 
       <nav class="lh-hour-tabs" aria-label="选择时辰">
         <button
-          v-for="item in PAGE_HOURS"
+          v-for="item in TABS"
           :key="item.slug"
           type="button"
           :class="{ 'is-current': hour === item.slug }"
@@ -351,11 +381,23 @@ function selectCelebration(event: Event) {
       </div>
       <p v-if="comboOptions.length && comboBlocked" class="lh-combo-note no-print" lang="zh-CN">{{ comboBlocked }}</p>
 
+      <!-- 圣人录接在晨祷或小时辰的结束祷词之后（程序第 1、5、6 条）；与弥撒的连接书里没有规定，不提供 -->
+      <div v-if="msAllowed" class="lh-row lh-combo no-print" lang="zh-CN">
+        <span class="lh-combo-label">连接</span>
+        <label class="lh-toggle" title="圣人录接在本时辰结束祷词之后诵读（《殉道圣人录》程序第 1、5、6 条）">
+          <input type="checkbox" :checked="ms" @change="setMs(($event.target as HTMLInputElement).checked)">
+          <span>加圣人录</span>
+        </label>
+      </div>
+      <p v-else-if="ms && msBlockedByMass && !isMartyrology" class="lh-combo-note no-print" lang="zh-CN">
+        选了“加弥撒”时不提供圣人录：《殉道圣人录》的程序只规定接在晨祷或小时辰的结束祷词之后，没有圣人录与弥撒连接的说法。
+      </p>
+
       <div class="lh-row">
         <button class="lh-icon-button" type="button" :disabled="hourIndex === 0" aria-label="上一时辰" title="上一时辰" @click="moveHour(-1)">
           <span class="i-ri-arrow-left-line" aria-hidden="true" />
         </button>
-        <button class="lh-icon-button" type="button" :disabled="hourIndex === PAGE_HOURS.length - 1" aria-label="下一时辰" title="下一时辰" @click="moveHour(1)">
+        <button class="lh-icon-button" type="button" :disabled="hourIndex === TABS.length - 1" aria-label="下一时辰" title="下一时辰" @click="moveHour(1)">
           <span class="i-ri-arrow-right-line" aria-hidden="true" />
         </button>
         <label class="lh-toggle">
@@ -399,7 +441,7 @@ function selectCelebration(event: Event) {
       {{ message }}
     </section>
 
-    <article v-if="day && current && currentHour && !loading" class="lh-office" :style="{ '--lh-font-scale': fontScale, '--lh-zh-font-scale': zhFontScale, '--lh-column-width': `${columnWidth}%` }">
+    <article v-if="day && current && (currentHour || isMartyrology) && !loading" class="lh-office" :style="{ '--lh-font-scale': fontScale, '--lh-zh-font-scale': zhFontScale, '--lh-column-width': `${columnWidth}%` }">
       <header class="lh-office-header">
         <p class="lh-date">{{ day.date }}</p>
         <label v-if="day.celebrations.length > 1 && !firstVespers" class="lh-celebration no-print">
@@ -414,8 +456,11 @@ function selectCelebration(event: Event) {
         <p v-if="display !== 'latin' && (titleZhParts[0] || titleZhParts[1])" class="lh-title-zh" lang="zh-CN">
           {{ titleZhParts[0] }}<small v-if="titleZhParts[1]">{{ titleZhParts[1] }}</small>
         </p>
-        <p class="lh-hour-title" lang="la">{{ currentHour.name_la }}<span v-if="display !== 'latin'" class="lh-hour-zh" lang="zh-CN"> · {{ hourZh }}</span><span v-if="firstVespers" class="lh-eve-note">  ·  {{ eveLabel.la }}<span v-if="display !== 'latin'" lang="zh-CN"> · {{ eveLabel.zh }}</span></span></p>
+        <p class="lh-hour-title" lang="la">{{ currentHour?.name_la ?? 'Martyrologium' }}<span v-if="display !== 'latin'" class="lh-hour-zh" lang="zh-CN"> · {{ hourZh }}</span><span v-if="firstVespers" class="lh-eve-note">  ·  {{ eveLabel.la }}<span v-if="display !== 'latin'" lang="zh-CN"> · {{ eveLabel.zh }}</span></span></p>
       </header>
+      <!-- “圣人录”标签：时辰礼仪之外单独诵读（原第一时辰经的位置） -->
+      <MartyrologyRite v-if="isMartyrology" :reading-date="date" form="standalone" :display="display" />
+      <template v-else-if="currentHour">
       <template v-if="invHour && !combo.missa">
         <h3 class="lh-combo-title" lang="la">{{ invHour.name_la }}<span v-if="display !== 'latin'" lang="zh-CN"> · {{ invHour.name_zh }}</span></h3>
         <LhHour :key="`${day.date}-${celebration}-inv`" :hour="invHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :show-posture="showPosture" :saint-name="saintName" :show-bio="false" />
@@ -428,12 +473,15 @@ function selectCelebration(event: Event) {
         <h3 class="lh-combo-title" lang="la">{{ olHour.name_la }}<span v-if="display !== 'latin'" lang="zh-CN"> · {{ olHour.name_zh }}</span></h3>
         <LhHour :key="`${day.date}-${celebration}-ol`" :hour="olHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :show-posture="showPosture" :saint-name="saintName" :show-bio="false" :omit="olFilter({ inv: Boolean(invHour), followed: true }).omit" />
         <h3 class="lh-combo-title" lang="la">{{ laudesHour.name_la }}<span v-if="display !== 'latin'" lang="zh-CN"> · {{ laudesHour.name_zh }}</span></h3>
-        <LhHour :key="`${day.date}-${celebration}-laudes`" :hour="laudesHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :show-posture="showPosture" :saint-name="saintName" :show-bio="bioHours.has('mrch')" :omit="LAUDES_AFTER_OL.omit" />
+        <LhHour :key="`${day.date}-${celebration}-laudes`" :hour="laudesHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :show-posture="showPosture" :saint-name="saintName" :show-bio="bioHours.has('mrch')" :omit="LAUDES_AFTER_OL.omit" :trim-end="msOn" />
       </template>
-      <LhHour v-else :key="`${day.date}-${celebration}-${hour}`" :hour="currentHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :show-posture="showPosture" :saint-name="saintName" :show-bio="bioHours.has(currentHour.code)" :omit="leadFilter(Boolean(invHour) && (currentHour.code === 'mpc' || currentHour.code === 'mrch')).omit" />
+      <LhHour v-else :key="`${day.date}-${celebration}-${hour}`" :hour="currentHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :show-posture="showPosture" :saint-name="saintName" :show-bio="bioHours.has(currentHour.code)" :omit="leadFilter(Boolean(invHour) && (currentHour.code === 'mpc' || currentHour.code === 'mrch')).omit" :trim-end="msOn" />
+      <!-- 接在本时辰结束祷词之后的圣人录 -->
+      <MartyrologyRite v-if="msOn" :reading-date="date" :form="hour === 'laudes' ? 'laudes' : 'minor'" :hour-zh="hourZh" :display="display" />
+      </template>
     </article>
 
-    <nav v-if="day && current && currentHour && !loading" class="lh-bottom-nav no-print" aria-label="底部时辰切换">
+    <nav v-if="day && current && (currentHour || isMartyrology) && !loading" class="lh-bottom-nav no-print" aria-label="底部时辰切换">
       <button
         class="lh-bottom-btn is-prev"
         type="button"
@@ -467,6 +515,7 @@ function selectCelebration(event: Event) {
           <p>拉丁文本为 Liturgia Horarum editio typica altera，© Libreria Editrice Vaticana；按 2014 年四卷本校对。每日装配由 Breviar 引擎（breviar.sk）完成，采用普世教会礼历，不含地方礼历。</p>
           <p>礼文在本站之外预先生成，页面只读取静态数据。<span v-if="manifest">当前提供 {{ manifest.from }} 至 {{ manifest.to }}。</span></p>
           <p>姿势提示依《时辰礼仪总论》263–265 条：开端、赞美诗、福音颂、祷文、天主经和结束祷词时站立；听读经时坐（福音除外）；念圣咏时按各地习惯坐或立。十字标记依 266 条：✠ 画十字，✙ 在口上画十字。</p>
+          <p>圣人录（Martyrologium Romanum, editio typica altera 2004）：拉丁文取自该书；中文是自译，并非法定文本，诵念要念拉丁文。位置在晨祷与午前祷之间，原是已取消的第一时辰经（Prima）之处，可单独诵读，也可接在晨祷或午前、午时、午后祷的结束祷词之后（《诵读程序》第 1、5、6 条）。宣报的是次日的赞辞；圣周星期四、五、六不诵读，复活主日先念复活纪念。书里没有圣人录与弥撒连接的规定，本页不提供。1–6 月的中文尚未译完，只显示拉丁文。</p>
           <p>页面上的选择框对应礼规允许的替代：当日庆典、整时辰的替代形式（另一首赞美诗、另一组圣咏等），以及夜祷的忏悔式和圣母歌。</p>
         </div>
       </details>
@@ -650,23 +699,26 @@ function selectCelebration(event: Event) {
   outline-offset: 2px;
 }
 
+/* 标签始终排成一行（现在有 8 个，含“圣人录”）：宽屏均分，窄屏时整行可横向滑动，不换行 */
 .lh-hour-tabs {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
   gap: 0.3rem;
   margin-block: 0.75rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
 }
 
 .lh-hour-tabs button {
-  flex: 1 1 8rem;
-  max-width: 10.5rem;
+  flex: 1 0 5.6rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   min-width: 0;
-  padding: 0.4rem 0.25rem;
-  overflow-wrap: break-word;
+  padding: 0.4rem 0.15rem;
+  font-size: 0.82rem;
+  white-space: nowrap;
 }
 
 .lh-hour-tabs small {
