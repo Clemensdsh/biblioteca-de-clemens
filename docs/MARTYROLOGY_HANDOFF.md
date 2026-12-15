@@ -2,6 +2,35 @@
 
 更新：2026-12-15。写给接手的新 agent。先读 `CLAUDE.md`，再读本文；`progress.md` 很大（16 万字符以上），只读末尾带“殉道圣人录”的几节，不要整本读。**不要擅自提交、合并、推送、部署**（用户的既定规则）。
 
+## 0. 当前状态与恢复步骤（2026-12-15 收工）
+
+**状态：** 圣人录功能已上线（`main`），**在圣人录译稿本身翻完之前，圣人录组件和时辰礼仪页里的圣人录部分到此为止**（用户决定），不再扩展。下面第 1–8 节是详细资料；其中第 6 节的“已知问题与待办”有不少已经做完，**以本节为准**。
+
+**已完成并上线：** 时辰礼仪页“圣人录”标签（单独诵读）与晨祷/午前祷/午时祷/午后祷之后加圣人录；日期规则（圣周三日不诵读、复活主日、移动庆节、圣家节 12/29 宣报 12/30）；日期宣报、赞辞（拉中逐条对齐）、短句、短读经、祷词、降福与遣散，小标题拉丁/中文并列；月龄宣报（任选）；升天节/圣体圣血节地区选项（只在相关日子出现）；70 条页脚脚注（上标 + 小字附注，仅拉丁）；拉丁文对 PDF 的逐词核对（脚注、含越南人名的条目、所有只过 OCR 的条目、977 个存疑词）；译稿术语统一（短句 *versiculus*、辞世、圣人）；`vue-tsc` 类型检查可用；手机上 8 个时辰标签一行全显（只显示中文名，“诵读日课”折两行）。
+
+**已决定不做：** 咏唱谱和调式（时辰礼仪页本身都没有）；圣人录与弥撒的任何连接；统一 æ/œ 写法（照 PDF）。
+
+**译稿翻完（1–6 月）后再做，按顺序：**
+1. `node scripts/martyrology/fix-zh-luna.mjs <index.md> public/data/martyrology/bilingual/luna.json`：译稿里手抄的月龄表一律按原书改（`luna.test.ts` 会校验），再同步两份 `index.md`（仓库副本 `pages/martyrologium-translation/index.md` 与 `Q:\文库\罗马殉道圣人录翻译计划\index.md`，目前逐字节相同）。
+2. 重新生成数据（第 4 节的命令，**要带 `--footnotes scripts/martyrology/footnotes.json`**）：`build-bilingual.mjs` 然后 `build-frame.mjs`；看 `manifest.json` 的 warnings（尤其 `count-differs`：页面按条号逐条对齐拉丁与中文，条数或编号对不上会错位）。
+3. 改 `features/martyrology/bilingualData.test.ts` 里“中文只有 7–12 月、共 184 天”的断言（译完后应为 366 天），跑 `npx vitest run features/martyrology features/coniunctio`。
+4. 看页面：1–6 月中文栏的“〔此部分中文尚未译出〕”提示会自动消失；抽几天看逐条对齐。
+5. 提交推送前只暂存自己的文件（`public/data/martyrology`、`scripts/martyrology`、`features/martyrology`、`components/martyrology`、`pages/liturgia-horarum/index.vue`、`components/liturgiaHorarum/LhHour.vue`、译稿、文档）；工作区里别人并行的改动（`missale`、`scripts/liturgia-horarum` 等）不要碰；线上由 Cloudflare 从 `main` 构建，**用户明确说推才推**。
+
+**可选/待用户定：**
+- **脚注的中文译文**：70 条脚注页面只显示拉丁。要译的话，数据模型要给 `entry.notes[]` 加 `zh` 字段，`MartyrologyRite.vue` 的 `entryRows` 把中文脚注放进中文栏（现在 `zh` 行只有赞辞）。
+- 约 4000 条正文（两份 OCR 一致、也没被上面抓到的）**没有逐字对 PDF**；错误应该很少。工具：`scripts/martyrology/qa-latin.mjs`、`docs/GEMINI_VERIFY_PROMPT.md`（对 Gemini 的自包含提示词）、`merge-verified.mjs`。
+- 页面上我拟的拉丁小标题（DIEI ENUNTIATIO、VERSICULUS 等）和月龄宣报的拉丁序数写法（décima tértia 等）书里没有例句，没有核对。
+- 旧页面 `/martyrology/`（直接解析译稿 markdown，只覆盖已译月份）没有脚注、月龄、地区选项；与新页面互不影响，倾向不动。
+- 2200 年以后的月龄表（书里说要另编）不支持。
+- `vue-tsc` 还剩 20 个别人文件里的类型错误（`features/prima1962`、`components/missale`），没碰。
+
+**经验（踩过的坑）：**
+- 开发服务器（`npx valaxy --port 4859`）有时不热更新 `.vue` 的改动，页面一直跑旧代码；怀疑时先重启。
+- 修正词级文字（`manual-fixes.json` 的 `words`）在清理之后、脚注挂接之前应用；**跨脚注号的修正要用 `entries` 整条替换**（保留上标，如 ¹⁰）。
+- 不要凭“全书其他处都这样”去纠正原书写法（Polýcárpi、imperatórisæ、Memóriaa 都是书里如此）；以页图为准。
+- 不要在命令里结束 `msedge` 进程：可能误关用户自己的浏览器。
+
 ## 1. 目标与现状
 
 在时辰礼仪页（`/liturgia-horarum/`）里加入“圣人录”：原第一时辰经（Prima）的位置，单独诵读，也可接在晨祷或小时辰（午前、午时、午后祷）的结束祷词之后。拉丁与中文对照。
@@ -78,7 +107,7 @@
 ```
 python -I scripts/martyrology/ocr-paddle-batch.py "Q:\下载\Martyrologium Romanum (2004).pdf" Q:\Temp\martyrologium-ocr\paddle 79-697 200
 node scripts/martyrology/compare-ocr.mjs --paddle Q:\Temp\martyrologium-ocr\paddle --json <旧输出目录> --out Q:\Temp\martyrologium-ocr\paddle-parsed.json
-node scripts/martyrology/build-bilingual.mjs --la "Q:\文库\罗马殉道圣人录翻译计划\sources\latin_ocr.md" --zh pages/martyrologium-translation/index.md --paddle Q:\Temp\martyrologium-ocr\paddle300-parsed.json,Q:\Temp\martyrologium-ocr\paddle-parsed.json --fixes scripts/martyrology/manual-fixes.json --out public/data/martyrology/bilingual
+node scripts/martyrology/build-bilingual.mjs --la "Q:\文库\罗马殉道圣人录翻译计划\sources\latin_ocr.md" --zh pages/martyrologium-translation/index.md --paddle Q:\Temp\martyrologium-ocr\paddle300-parsed.json,Q:\Temp\martyrologium-ocr\paddle-parsed.json --fixes scripts/martyrology/manual-fixes.json --footnotes scripts/martyrology/footnotes.json --out public/data/martyrology/bilingual
 node scripts/martyrology/build-frame.mjs --la "Q:\文库\罗马殉道圣人录翻译计划\sources\latin_ocr.md" --zh pages/martyrologium-translation/index.md --fixes scripts/martyrology/frame-fixes.json --out public/data/martyrology/bilingual/frame.json
 ```
 

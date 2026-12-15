@@ -364,7 +364,7 @@ function selectCelebration(event: Event) {
           :aria-current="hour === item.slug ? 'page' : undefined"
           @click="selectHour(item.slug)"
         >
-          {{ item.la }}<small>{{ item.zh }}</small>
+          <span class="lh-tab-la">{{ item.la }}</span><small>{{ item.zh }}</small>
         </button>
       </nav>
 
@@ -862,9 +862,29 @@ html.dark .lh-page {
     overflow-x: clip;
   }
 
+  /* 手机：8 个标签排成一行、全部可见——只显示中文名（拉丁名放不下），均分宽度 */
+  .lh-hour-tabs {
+    gap: 0.15rem;
+  }
+
   .lh-hour-tabs button {
-    flex-basis: calc(50% - 0.3rem);
+    flex: 1 1 0;
     max-width: none;
+    padding: 0.4rem 0.05rem;
+    white-space: normal;
+  }
+
+  .lh-hour-tabs .lh-tab-la {
+    display: none;
+  }
+
+  /* 四个字的“诵读日课”在窄屏放不下一行：均衡折成两行（诵读／日课），其余按钮等高 */
+  .lh-hour-tabs small {
+    color: inherit;
+    font-size: 0.74rem;
+    line-height: 1.2;
+    text-align: center;
+    text-wrap: balance;
   }
 
   .lh-date-field {
