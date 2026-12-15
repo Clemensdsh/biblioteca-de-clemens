@@ -33,8 +33,14 @@ watch(() => props.date, async (date) => {
 
 const text = (ref: string): SiddurText | undefined => month.value?.texts[ref]
 
+// 依据 @hebcal/core：“Chanukah: N Candles”标在当天，N 支蜡烛在当天傍晚点，chanukahDay = N - 1
+function chanukahText(c: { day: number | null, candles: number | null }) {
+  const today = c.day === null ? '光明节前夕' : `光明节第 ${c.day} 天`
+  return c.candles === null ? today : `${today}；今晚点 ${c.candles} 支蜡烛`
+}
+
 const groups = (r: SiddurDay['readings'][number]) => [
-  { label: '托拉', refs: r.torah },
+  { label: r.full ? '托拉（第 1 段）' : '托拉', refs: r.torah },
   { label: '经卷', refs: r.megillah },
   { label: '先知书（哈夫塔拉）', refs: r.haftara },
 ].filter(g => g.refs.length)
@@ -82,6 +88,9 @@ const attributions = computed(() => {
         <ul v-if="day.holidays.length" class="siddur-holidays">
           <li v-for="h in day.holidays" :key="h.en">
             {{ h.en }} · <span lang="he" dir="rtl">{{ h.he }}</span>
+            <template v-if="h.chanukah">
+              （{{ chanukahText(h.chanukah) }}）
+            </template>
           </li>
         </ul>
       </header>
@@ -115,6 +124,11 @@ const attributions = computed(() => {
             </ol>
           </details>
         </div>
+        <p v-if="r.full" class="siddur-full">
+          全段：<template v-for="(f, i) in r.full" :key="f.ref">
+            <template v-if="i">、</template><a :href="f.url" rel="noopener">{{ f.ref }}（Sefaria）</a>
+          </template>
+        </p>
       </article>
 
       <h3 class="siddur-h">
@@ -166,6 +180,7 @@ const attributions = computed(() => {
 .siddur-he { font-family: 'SBL Hebrew', 'Ezra SIL', 'Taamey Frank CLM', 'Noto Serif Hebrew', serif; font-size: 1.2rem; text-align: right; }
 .siddur-attrib { margin-top: 1.5rem; font-size: 0.85rem; opacity: 0.8; }
 .siddur-note { opacity: 0.8; }
+.siddur-full { font-size: 0.9rem; margin: 0.4rem 0; }
 @media (max-width: 640px) {
   .siddur-verses li { grid-template-columns: 1fr; gap: 0.2rem; }
 }

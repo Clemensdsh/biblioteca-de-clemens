@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // 每日读经卡片数据（public/data/siddur/）。构建前手动运行，生成的 JSON 提交进仓库；网页运行时只读这些 JSON。
 //
-//   node scripts/siddur/build-readings.mjs [--from=YYYY-MM-DD] [--days=400]
+//   node scripts/siddur/build-readings.mjs [--from=YYYY-MM-DD] [--days=400] [--offline]
+//
+// --offline：只用 scripts/siddur/.cache/ 里已有的 Sefaria 结果，缺哪段就报错退出，不发请求。
 //
 // 日期范围：从 --from 所在月的 1 日起，到 from+days 所在月的月末止（整月成文件）。默认 from = 今天。
 // 规则与来源：
@@ -11,10 +13,13 @@
 //  - 经文：Sefaria /api/v3/texts，希伯来 Tanach with Ta'amei Hamikra（公有领域）、英文 JPS 1917（公有领域）。
 //    请求串行、间隔 1.5 秒；结果缓存在 scripts/siddur/.cache/（不提交），重跑不再请求。
 // 每项读经分 torah / haftara / megillah（普珥节前夕的以斯帖记、阿布月九日前夕的耶利米哀歌）三组引用。
-// 当天有读经（安息日、节日、月朔、斋日、周一/四等）就用当天的；没有就用本周安息日的段落（kind = 'week'）。
+// 当天有读经（安息日、节日、月朔、斋日、周一/四等）就用当天的；没有就用本周安息日的读经（kind = 'week'），
+// 其中托拉只放 @hebcal/leyning 分段的第 1 段（aliyah 1），文本从已取到的全段里截出，另给全段在 Sefaria 的链接。
+// 光明节：hebcal 的事件名“Chanukah: N Candles”不直接显示，改存 day（光明节第几天）与 candles（当晚点几支蜡烛），
+// 依据见 docs/siddur-reading-card.md。
 import fs from 'node:fs'
 import path from 'node:path'
-import { HDate, HebrewCalendar } from '@hebcal/core'
+import { ChanukahEvent, flags, HDate, HebrewCalendar, Locale } from '@hebcal/core'
 import { getLeyningOnDate } from '@hebcal/leyning'
 
 const SEFARIA = 'https://www.sefaria.org'
@@ -31,6 +36,7 @@ const DELAY_MS = 1500
 const args = Object.fromEntries(process.argv.slice(2).map(a => a.replace(/^--/, '').split('=')))
 const from = args.from ? parseIso(args.from) : new Date()
 const days = Number(args.days || 400)
+const offline = 'offline' in args
 
 const pkg = name => JSON.parse(fs.readFileSync(path.resolve('node_modules', name, 'package.json'), 'utf8')).version
 const CALENDAR_SOURCE = `@hebcal/core ${pkg('@hebcal/core')}, @hebcal/leyning ${pkg('@hebcal/leyning')} (diaspora)`
@@ -42,6 +48,8 @@ async function sefaria(apiPath) {
   const file = path.join(CACHE, `${encodeURIComponent(apiPath).slice(0, 200)}.json`)
   if (fs.existsSync(file))
     return JSON.parse(fs.readFileSync(file, 'utf8'))
+  if (offline)
+    throw new Error(`--offline：缓存里没有 ${apiPath}`)
   const wait = lastRequest + DELAY_MS - Date.now()
   if (wait > 0)
     await new Promise(r => setTimeout(r, wait))
@@ -55,6 +63,8 @@ async function sefaria(apiPath) {
 }
 
 const linksOf = ref => sefaria(`/api/links/${encodeURIComponent(ref)}?with_text=0`)
+
+const sefariaUrl = ref => `${SEFARIA}/${encodeURIComponent(ref.replace(/ /g, '_'))}`
 
 async function fetchText(ref) {
   const q = `version=${encodeURIComponent(`hebrew|${HE_VERSION}`)}&version=${encodeURIComponent(`english|${EN_VERSION}`)}&return_format=text_only`
@@ -75,7 +85,7 @@ async function fetchText(ref) {
   return {
     ref: d.ref,
     source: 'Sefaria',
-    url: `${SEFARIA}/${encodeURIComponent(d.ref.replace(/ /g, '_'))}`,
+    url: sefariaUrl(d.ref),
     he: lang('he'),
     en: lang('en'),
   }
@@ -155,7 +165,47 @@ function readingsOn(hd) {
     torah: torahParts(l),
     haftara: haftaraParts(l),
     megillah: l.megillah ? rangeOf(l.megillah) : [],
+    first: (l.fullkriyah || l.weekday)?.['1'],
   }))
+}
+
+// 本周安息日读经 → 只留托拉第 1 段；全段的引用留在 full（链接用）
+function weekReading(r, shabbat) {
+  const { first, ...rest } = r
+  const out = { ...rest, date: iso(shabbat), full: r.torah, torah: [] }
+  if (first) {
+    const ref = partRef(first)
+    out.torah = [ref]
+    slices.set(ref, { from: r.torah, b: first.b, e: first.e, k: first.k })
+  }
+  return out
+}
+
+// 从已取到的全段文本里截出 b–e 节（不另向 Sefaria 请求）
+const slices = new Map()
+const cv = s => s.split(':').map(Number)
+const inRange = (label, b, e) => {
+  const [c, v] = cv(label)
+  const [cb, vb] = cv(b)
+  const [ce, ve] = cv(e)
+  return (c > cb || (c === cb && v >= vb)) && (c < ce || (c === ce && v <= ve))
+}
+function sliceText(ref, texts) {
+  const { from, b, e, k } = slices.get(ref)
+  const src = from.map(r => texts[r]).find(t => t.ref.startsWith(`${k} `) && t.en.verses.some(v => v[0] === b) && t.en.verses.some(v => v[0] === e))
+  if (!src)
+    throw new Error(`截取 ${ref}：全段文本里找不到起讫节`)
+  const cut = lang => ({ ...src[lang], verses: src[lang].verses.filter(v => inRange(v[0], b, e)) })
+  return { ref: `${k} ${b}-${e}`, source: src.source, url: sefariaUrl(`${k} ${b}-${e}`), excerptOf: src.ref, he: cut('he'), en: cut('en') }
+}
+
+function holidaysOn(hd) {
+  return (HebrewCalendar.getHolidaysOnDate(hd, IL) || []).map((e) => {
+    if (!(e instanceof ChanukahEvent))
+      return { en: e.render('en'), he: e.render('he') }
+    const candles = e.getFlags() & flags.CHANUKAH_CANDLES ? (e.chanukahDay ?? 0) + 1 : null
+    return { en: e.basename(), he: Locale.gettext(e.basename(), 'he'), chanukah: { day: e.chanukahDay ?? null, candles } }
+  })
 }
 
 // ---- 日期 ----
@@ -177,16 +227,16 @@ async function main() {
 
   for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
     const hd = new HDate(d)
-    let readings = readingsOn(hd)
+    let readings = readingsOn(hd).map(({ first, ...r }) => r)
     let kind = 'today'
     if (!readings.length) {
       const shabbat = new Date(d)
       shabbat.setDate(d.getDate() + (6 - d.getDay()))
-      readings = readingsOn(new HDate(shabbat)).map(r => ({ ...r, date: iso(shabbat) }))
+      readings = readingsOn(new HDate(shabbat)).map(r => weekReading(r, shabbat))
       kind = 'week'
     }
     for (const r of readings)
-      [...r.torah, ...r.haftara, ...r.megillah].forEach(ref => refs.add(ref))
+      [...r.torah, ...r.haftara, ...r.megillah, ...(r.full || [])].forEach(ref => refs.add(ref))
 
     const monthKey = `${d.getFullYear()}/${pad(d.getMonth() + 1)}`
     if (!months.has(monthKey))
@@ -195,7 +245,7 @@ async function main() {
     const psalm = psalms[d.getDay()]
     month.days[`${pad(d.getMonth() + 1)}-${pad(d.getDate())}`] = {
       hebrewDate: { en: hd.render('en'), he: hd.renderGematriya() },
-      holidays: (HebrewCalendar.getHolidaysOnDate(hd, IL) || []).map(e => ({ en: e.render('en'), he: e.render('he') })),
+      holidays: holidaysOn(hd),
       kind,
       readings,
       psalm,
@@ -205,13 +255,25 @@ async function main() {
     month.refs.add(psalm.ref)
   }
 
-  console.log(`${iso(start)} – ${iso(end)}：${refs.size} 段文本`)
+  console.log(`${iso(start)} – ${iso(end)}：${refs.size} 段文本（其中 ${slices.size} 段从全段截取）`)
   const texts = {}
   let n = 0
-  for (const ref of refs) {
+  const fetchRefs = [...refs].filter(r => !slices.has(r))
+  for (const ref of fetchRefs) {
     texts[ref] = await fetchText(ref)
     if (++n % 20 === 0)
-      console.log(`  已取 ${n}/${refs.size}`)
+      console.log(`  已取 ${n}/${fetchRefs.length}`)
+  }
+  for (const ref of slices.keys())
+    texts[ref] = sliceText(ref, texts)
+  // 全段只给链接：{ref, url}
+  for (const month of months.values()) {
+    for (const day of Object.values(month.days)) {
+      for (const r of day.readings) {
+        if (r.full)
+          r.full = r.full.map(f => ({ ref: texts[f].ref, url: texts[f].url }))
+      }
+    }
   }
 
   fs.mkdirSync(OUT, { recursive: true })

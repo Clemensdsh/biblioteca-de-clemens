@@ -17,6 +17,8 @@ export interface SiddurText {
   ref: string
   source: 'Sefaria'
   url: string
+  /** 从哪段全文截出（本周段落的第 1 段） */
+  excerptOf?: string
   he: LangText
   en: LangText
 }
@@ -26,14 +28,18 @@ export interface Reading {
   type: string
   /** kind = 'week' 时为该安息日的日期 */
   date?: string
+  /** kind = 'week' 时只有 @hebcal/leyning 分段的第 1 段 */
   torah: string[]
+  /** kind = 'week' 时：全段在 Sefaria 的链接 */
+  full?: Array<{ ref: string, url: string }>
   haftara: string[]
   megillah: string[]
 }
 
 export interface SiddurDay {
   hebrewDate: { en: string, he: string }
-  holidays: Array<{ en: string, he: string }>
+  /** 光明节另有 chanukah：day = 光明节第几天（前夕为 null），candles = 当晚点几支蜡烛（第 8 天为 null） */
+  holidays: Array<{ en: string, he: string, chanukah?: { day: number | null, candles: number | null } }>
   /** today = 当天有读经；week = 当天没有，显示本周安息日的段落 */
   kind: 'today' | 'week'
   readings: Reading[]

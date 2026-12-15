@@ -49,3 +49,21 @@ In most cases, you only need to work in the `pages` folder.
 - `.github`: GitHub Actions to auto build & deploy to GitHub Pages
 - `netlify.toml`: for [netlify](https://www.netlify.com/)
 - `vercel.json`: for [vercel](https://vercel.com/)
+
+## 每日读经数据（siddur）
+
+`public/data/siddur/` 是构建前生成、提交进仓库的数据，网站构建时不会重新生成。数据目前到 `public/data/siddur/manifest.json` 的 `to` 为止，过期前重跑：
+
+```bash
+pnpm install
+pnpm siddur:build-data -- --from=YYYY-MM-DD --days=400
+```
+
+从 `--from` 所在月的 1 日起，生成到 from+400 天所在月的月末。脚本会向 Sefaria 请求缓存里没有的文本（串行，间隔 1.5 秒）；加 `--offline` 则只用 `scripts/siddur/.cache/` 里已有的结果，缺了就报错，不发请求。生成后检查打包产物里没有 hebcal：
+
+```bash
+pnpm run build
+pnpm siddur:check-bundle
+```
+
+说明见 `docs/siddur-reading-card.md`，暂不做的事项见 `docs/siddur-todo.md`。

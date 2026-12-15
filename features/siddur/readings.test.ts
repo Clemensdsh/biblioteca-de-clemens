@@ -27,6 +27,24 @@ describe('siddur 每日读经数据', () => {
     expect(month?.texts['Genesis 44:18-47:27'].en.license).toBe('Public Domain')
   })
 
+  it('没有读经的平日只放本周段落的第 1 段（leyning 分段），另给全段链接', async () => {
+    const { day, month } = await loadDay('2026-12-15')
+    const r = day!.readings[0]
+    expect(r.torah).toEqual(['Genesis 44:18-44:30'])
+    expect(r.full).toEqual([{ ref: 'Genesis 44:18-47:27', url: 'https://www.sefaria.org/Genesis_44%3A18-47%3A27' }])
+    const t = month!.texts['Genesis 44:18-44:30']
+    expect(t.excerptOf).toBe('Genesis 44:18-47:27')
+    expect(t.he.verses.map(v => v[0])).toEqual(t.en.verses.map(v => v[0]))
+    expect(t.en.verses.at(-1)?.[0]).toBe('44:30')
+  })
+
+  it('光明节：存第几天与当晚蜡烛数，不用 hebcal 的“N Candles”名', async () => {
+    const day = async (d: string) => (await loadDay(d)).day!.holidays.find(h => h.chanukah)?.chanukah
+    expect(await day('2026-12-04')).toEqual({ day: null, candles: 1 })
+    expect(await day('2026-12-08')).toEqual({ day: 4, candles: 5 })
+    expect(await day('2026-12-12')).toEqual({ day: 8, candles: null })
+  })
+
   it('斋日读出埃及记两段', async () => {
     const { day } = await loadDay('2026-12-20')
     expect(day?.readings[0].torah).toEqual(['Exodus 32:11-32:14', 'Exodus 34:1-34:10'])
