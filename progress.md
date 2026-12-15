@@ -805,3 +805,15 @@ un-readings-zh-codex.ps1，脚本已支持逗号分隔组名）。1–346 共 12
 - **D1：** Gemini 对 PDF 逐词核对 59 条：30 条共 40 处修正，29 条无差异，已合并（186 处词级修正生效、无告警）。三类系统性问题：装饰首字母行序错漏/首行丢失（7 条补回）、孤立 D（4 条）、**带重音连字 ǽ 被识成 á/é（16 处，如 hǽresi、prǽmium、prǽditus、Matthǽi）**；另有断词、Œcuménicum（OCR 作 Ecuménicum）。
 - **两处与我之前判断相反，我对 PDF 看过，Gemini 对：** ①02-23 第 1 条书里印的是 “Polýcárpi”（带 ý）——我之前凭“全书其他处都是 Polycárpi”改成无 ý，是错的，已改回（`manual-fixes.json` 里那条人工修正本身也改了）；②01-22 第 1 条书里自己印成 “imperatórisæ”（印刷错误，页图上清楚可见），照印保留。教训：不要凭全书一致性去“纠正”原书的写法。
 - 删掉了 21 条冗余的 “Minh Mng” 词级修正（固定规则 `VIETNAMESE_NAMES` 已覆盖）。57 项测试通过。
+
+#### 2026-12-15（十七续）已提交并推送到 main（commit 357ee2b5）
+- 用户要求“先推送上线，之后慢慢改”。只提交了圣人录相关的 59 个文件（`public/data/martyrology`、`scripts/martyrology`、`features/martyrology`、`components/martyrology`、`pages/liturgia-horarum/index.vue`、`LhHour.vue`、译稿、文档、类型检查配置）；工作区里别人并行的 111 项改动（`missale`、`scripts/liturgia-horarum`、`artifacts`、`cross-lotus.svg` 等）没有碰。已推送到 origin/main，线上由 Cloudflare Pages 从 main 构建发布；我没法看到 Cloudflare 的构建结果，没有在本机跑完整的 `valaxy build --ssg`（只跑了 57 项测试和 vue-tsc）。
+- 之后的核对（D2、D3、977 个存疑词）合并后需要再次提交推送。
+
+#### 2026-12-15（十八续）合并 D2（5–8 月只过 OCR 的条目）（未提交）
+- Gemini 对 PDF 逐词核对 88 条：40 条共 44 处修正（43 词级 + 1 整条）、48 条无差异，已合并。系统性问题与 D1 相同：装饰首字母处行序错乱/整行漏录、孤立 D（11 条）、带重音连字 ǽ/œ́ 漏认、断词。**原书印刷错误照印保留（我对 PDF 看过两处）：** 08-11 第 1 条首词 “Memóriaa”、07-26 第 1 条 “æserváta”；Gemini 还报告 07-24 第 1 条 “Makhlūūf”“vicèsima” 是书里如此。
+
+#### 2026-12-15（十九续）合并 D3（9–12 月只过 OCR 的条目），D2+D3 一起提交推送
+- Gemini 对 PDF 逐词核对 77 条（11-24#1 已人工重抄，跳过）：39 条共 49 处修正、38 条无差异，已合并。问题类型同 D1/D2；另有 12-12 第 1 条连串漏字（“matér num auxilium iens populus…” → “matérnum auxílium ingens pópulus in colle Tepeyac”）、12-21 第 1 条纸面墨点致误。**书里印刷如此、照印保留：** 11-12 第 1 条 “Memóriapassiónis”（无空格，我对 PDF 看过）、10-18 第 1 条 “Evangélistæ”。
+- **一处被拒的修正是真修复：** 09-20 第 1 条开头乱码的修复，因 `from` 里写 ǒ 而入库已统一成 ŏ 对不上；且它跨着脚注 10 的位置，词级修正（在脚注挂接之前应用）匹配不了——改成 `entries` 整条替换，保留上标 ¹⁰，脚注 10 挂在 “sociórum,” 之后。**教训：跨脚注号的修正要用整条替换。**
+- 至此 A、B、D 系列核对全部完成；**977 个存疑词（C）还没做**。57 项测试通过。

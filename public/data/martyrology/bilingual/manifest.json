@@ -3,19 +3,19 @@
   "months": {
     "10": {
       "file": "10.json",
-      "bytes": 259620,
+      "bytes": 259788,
       "la": 31,
       "zh": 31
     },
     "11": {
       "file": "11.json",
-      "bytes": 269491,
+      "bytes": 269551,
       "la": 30,
       "zh": 30
     },
     "12": {
       "file": "12.json",
-      "bytes": 266802,
+      "bytes": 266859,
       "la": 31,
       "zh": 31
     },
@@ -45,31 +45,31 @@
     },
     "05": {
       "file": "05.json",
-      "bytes": 93142,
+      "bytes": 93195,
       "la": 31,
       "zh": 0
     },
     "06": {
       "file": "06.json",
-      "bytes": 87369,
+      "bytes": 87357,
       "la": 30,
       "zh": 0
     },
     "07": {
       "file": "07.json",
-      "bytes": 332174,
+      "bytes": 332204,
       "la": 31,
       "zh": 31
     },
     "08": {
       "file": "08.json",
-      "bytes": 318714,
+      "bytes": 318831,
       "la": 31,
       "zh": 31
     },
     "09": {
       "file": "09.json",
-      "bytes": 344357,
+      "bytes": 344404,
       "la": 30,
       "zh": 30
     }
@@ -86,7 +86,7 @@
     "initialRestored": 168,
     "initialUnverified": 0,
     "initialReplaced": 18,
-    "manual": 16,
+    "manual": 18,
     "xFixed": 3,
     "cleanup": {
       "glueCut": 12,
@@ -96,7 +96,7 @@
       "initialS": 18,
       "tuDuc": 34
     },
-    "wordFixes": 186,
+    "wordFixes": 277,
     "notesAttached": 70,
     "notesUnplaced": 0
   },

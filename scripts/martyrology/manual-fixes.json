@@ -1418,6 +1418,643 @@
       "from": "Societáte Maríæ et márty-ris, qui",
       "to": "Societáte Maríæ et mártyris, qui",
       "why": "D1：书上第 1–2 行行末断词 “márty-/ris”，应合并为一个词。（PDF 页 259）"
+    },
+    {
+      "key": "05-01",
+      "n": 1,
+      "from": "labóre suo Ma-D ríæ et",
+      "to": "labóre suo Maríæ et",
+      "why": "D2：书上第 1–2 行断词 “Ma-/ríæ”，无孤立字母 D；OCR 误插 D 且未合并连字符。（PDF 页 265）"
+    },
+    {
+      "key": "05-03",
+      "n": 1,
+      "from": "Apostolórum. Ex his Ioánnis Baptístæ",
+      "to": "Apostolórum. Ex his Philíppus, sicut Petrus et Andréas Bethsáidæ natus et Ioánnis Baptístæ",
+      "why": "D2：书上 p269 第 2 行 “Philíppus, sicut Petrus et Andréas Bethsáidæ natus et” 整行被 OCR 漏掉。（PDF 页 269）"
+    },
+    {
+      "key": "05-03",
+      "n": 1,
+      "from": "Iacóbus vero, fílius Alphái, apud",
+      "to": "Iacóbus vero, fílius Alphǽi, apud",
+      "why": "D2：书上 p270 第 1 行印 “Alphǽi”（带重音连字 ǽ）；OCR 误为 á。（PDF 页 270）"
+    },
+    {
+      "key": "05-13",
+      "n": 1,
+      "from": "in loco Aljustrel,  instánter",
+      "to": "in loco Aljustrel, instánter",
+      "why": "D2：OCR 在 Aljustrel, 后多了一个空格，书上正常单空格。（PDF 页 285）"
+    },
+    {
+      "key": "05-25",
+      "n": 3,
+      "from": "ex Ordine Car-melitárum, quæ",
+      "to": "ex Ordine Carmelitárum, quæ",
+      "why": "D2：书上第 1–2 行行末断词 “Car-/melitárum”，应合并为一个词。（PDF 页 304）"
+    },
+    {
+      "key": "05-27",
+      "n": 1,
+      "from": "ab AEdilbérto rege Cántiæ",
+      "to": "ab Ædilbérto rege Cántiæ",
+      "why": "D2：书上第 3 行印连字 “Ædilbérto”；OCR 拆作 AEdilbérto。（PDF 页 308）"
+    },
+    {
+      "key": "06-03",
+      "n": 1,
+      "from": "in colle Namu gongo in Ugánda",
+      "to": "in colle Namugongo in Ugánda",
+      "why": "D2：第 3 行 Namugongo 为一词，无空格（PDF 页 321）"
+    },
+    {
+      "key": "06-05",
+      "n": 1,
+      "from": "Mchus esset, nómine Winfrídus, ex Anglia Romam advécemória sancti Bonifátii, epíscopi et mártyris. Cum móna tus a sancto",
+      "to": "Memória sancti Bonifátii, epíscopi et mártyris. Cum mónachus esset, nómine Winfrídus, ex Anglia Romam advéctus a sancto",
+      "why": "D2：首字母 M 处第 1-2 行 OCR 行序错乱，按页图还原（PDF 页 325）"
+    },
+    {
+      "key": "06-09",
+      "n": 1,
+      "from": "qui primum D Nísibi in",
+      "to": "qui primum Nísibi in",
+      "why": "D2：首字母处多出孤立字母 D（PDF 页 331）"
+    },
+    {
+      "key": "06-16",
+      "n": 10,
+      "from": "unitáti Ecclésiæ fírmiter adhásit,",
+      "to": "unitáti Ecclésiæ fírmiter adhǽsit,",
+      "why": "D2：页图印作 adhǽsit（带重音连字 ǽ）（PDF 页 343）"
+    },
+    {
+      "key": "06-19",
+      "n": 1,
+      "from": "monachórum Camaldulén-sium patris,",
+      "to": "monachórum Camaldulénsium patris,",
+      "why": "D2：行末连字符断词 Camaldulén-/sium 应接为一词（PDF 页 346）"
+    },
+    {
+      "key": "06-22",
+      "n": 2,
+      "from": "Thomæ More, márty-D rum, qui",
+      "to": "Thomæ More, mártyrum, qui",
+      "why": "D2：行末断词 márty-/rum 并多出孤立字母 D（PDF 页 350）"
+    },
+    {
+      "key": "06-27",
+      "n": 1,
+      "from": "ad sedem D Alexandrínam in AEgýpto",
+      "to": "ad sedem Alexandrínam in Ægýpto",
+      "why": "D2：首字母处多出 D，且页图印作连字 Ægýpto（PDF 页 358）"
+    },
+    {
+      "key": "06-28",
+      "n": 1,
+      "from": "sancti Irenái, epíscopi",
+      "to": "sancti Irenǽi, epíscopi",
+      "why": "D2：页图印作 Irenǽi（PDF 页 359）"
+    },
+    {
+      "key": "06-28",
+      "n": 1,
+      "from": "advérsus háreses præcláros",
+      "to": "advérsus hǽreses præcláros",
+      "why": "D2：页图印作 hǽreses（PDF 页 359）"
+    },
+    {
+      "key": "06-29",
+      "n": 1,
+      "from": "géntium, Iudáis et Græcis",
+      "to": "géntium, Iudǽis et Græcis",
+      "why": "D2：页图第 4 行印作 Iudǽis（PDF 页 361）"
+    },
+    {
+      "key": "06-30",
+      "n": 1,
+      "from": "qui de D Urbis incéndio",
+      "to": "qui de Urbis incéndio",
+      "why": "D2：首字母处多出孤立字母 D（PDF 页 362）"
+    },
+    {
+      "key": "07-03",
+      "n": 1,
+      "from": "cum Iesus ipse ei prábuit latus",
+      "to": "cum Iesus ipse ei prǽbuit latus",
+      "why": "D2：页图印作 prǽbuit（带重音连字 ǽ）（PDF 页 368）"
+    },
+    {
+      "key": "07-04",
+      "n": 1,
+      "from": "in regum discór-diis componéndis",
+      "to": "in regum discórdiis componéndis",
+      "why": "D2：行末连字符断词 discór-/diis 应接为一词（PDF 页 370）"
+    },
+    {
+      "key": "07-05",
+      "n": 1,
+      "from": "qui ad reformán-D dos fidélium",
+      "to": "qui ad reformándos fidélium",
+      "why": "D2：行末断词 reformán-/dos 并多出孤立字母 D（PDF 页 372）"
+    },
+    {
+      "key": "07-09",
+      "n": 1,
+      "from": "Petri Sans i D Jordá, epíscopi,",
+      "to": "Petri Sans i Jordá, epíscopi,",
+      "why": "D2：首字母处多出孤立字母 D（PDF 页 379）"
+    },
+    {
+      "key": "07-14",
+      "n": 1,
+      "from": "prope Theánum in D Aprútio natus,",
+      "to": "prope Theánum in Aprútio natus,",
+      "why": "D2：首字母处多出孤立字母 D（PDF 页 390）"
+    },
+    {
+      "key": "07-14",
+      "n": 1,
+      "from": "et ad sáculi vítia pronus,",
+      "to": "et ad sǽculi vítia pronus,",
+      "why": "D2：页图第 3 行印作 sǽculi（PDF 页 390）"
+    },
+    {
+      "key": "07-15",
+      "n": 1,
+      "from": "miníster generális práfuit, in spíritu",
+      "to": "miníster generális prǽfuit, in spíritu",
+      "why": "D2：页图第 4 行印作 prǽfuit（PDF 页 392）"
+    },
+    {
+      "key": "07-15",
+      "n": 1,
+      "from": "rebus Concílii Ecuménici Lugdunénsis",
+      "to": "rebus Concílii Œcuménici Lugdunénsis",
+      "why": "D2：页图第 6-7 行印作 Œcumé-/nici（大写连字 Œ）（PDF 页 392）"
+    },
+    {
+      "key": "07-20",
+      "n": 1,
+      "from": "divítias Chri-sti inter gentes",
+      "to": "divítias Christi inter gentes",
+      "why": "D2：行末连字符断词 Chri-/sti 应接为一词（PDF 页 403）"
+    },
+    {
+      "key": "07-24",
+      "n": 1,
+      "from": "ex Ordine Li-D banénsium Maronitárum,",
+      "to": "ex Ordine Libanénsium Maronitárum,",
+      "why": "D2：行末断词 Li-/banénsium 并多出孤立字母 D（原书 Makhlūūf、vicèsima 均照印保留）（PDF 页 410）"
+    },
+    {
+      "key": "07-25",
+      "n": 1,
+      "from": "qui, fílius Zebedái et beáti",
+      "to": "qui, fílius Zebedǽi et beáti",
+      "why": "D2：页图第 1 行印作 Zebedǽi（PDF 页 413）"
+    },
+    {
+      "key": "07-29",
+      "n": 1,
+      "from": "prope Hierosólymórtuo, conféssa est:",
+      "to": "prope Hierosólymam in domum suam Dóminum Iesum excépit et, fratre mórtuo, conféssa est:",
+      "why": "D2：首字母 M 处第 2 行整行漏录，按页图补全（PDF 页 422）"
+    },
+    {
+      "key": "07-31",
+      "n": 1,
+      "from": "qui, hispánus  in Vascónia natus,",
+      "to": "qui, hispánus in Vascónia natus,",
+      "why": "D2：hispánus 后多余空格（PDF 页 426）"
+    },
+    {
+      "key": "08-02",
+      "n": 1,
+      "from": "ob confessiónem nicánæ fídei a",
+      "to": "ob confessiónem nicǽnæ fídei a",
+      "why": "D2：页图第 3 行印作 nicǽnæ（PDF 页 431）"
+    },
+    {
+      "key": "08-04",
+      "n": 1,
+      "from": "ámplius annos paróciæ ipsi commíssæ",
+      "to": "ámplius annos parœ́ciæ ipsi commíssæ",
+      "why": "D2：页图第 2 行印作 parœ́ciæ（带重音连字 œ́）（PDF 页 434）"
+    },
+    {
+      "key": "08-07",
+      "n": 1,
+      "from": "mártyrum. Xy-stus Póntifex,",
+      "to": "mártyrum. Xystus Póntifex,",
+      "why": "D2：行末连字符断词 Xy-/stus 应接为一词（PDF 页 439）"
+    },
+    {
+      "key": "08-07",
+      "n": 2,
+      "from": "Sancti Caietáni Thienæi, presbýteri,",
+      "to": "Sancti Caietáni Thienǽi, presbýteri,",
+      "why": "D2：页图第 1 行印作 Thienǽi（带重音连字 ǽ）（PDF 页 439）"
+    },
+    {
+      "key": "08-08",
+      "n": 1,
+      "from": "in regiónibus háresi Albigénsi",
+      "to": "in regiónibus hǽresi Albigénsi",
+      "why": "D2：页图第 3 行印作 hǽresi（PDF 页 441）"
+    },
+    {
+      "key": "08-09",
+      "n": 1,
+      "from": "vírginis ex D Ordine Carmelitárum",
+      "to": "vírginis ex Ordine Carmelitárum",
+      "why": "D2：首字母处多出孤立字母 D（PDF 页 443）"
+    },
+    {
+      "key": "08-11",
+      "n": 1,
+      "from": "sanctum Francí scum secúta est,",
+      "to": "sanctum Francíscum secúta est,",
+      "why": "D2：行末断词 Francí-/scum 误拆为空格；另：首词 Memóriaa 原书 2004 版确实如此排印，照书保留（PDF 页 447）"
+    },
+    {
+      "key": "08-13",
+      "n": 1,
+      "from": "Hippólyti, presbýte-ri, qui simul",
+      "to": "Hippólyti, presbýteri, qui simul",
+      "why": "D2：行末连字符断词 presbýte-/ri 应接为一词（PDF 页 451）"
+    },
+    {
+      "key": "08-19",
+      "n": 1,
+      "from": "annos ad prædi-catiónem in paróciis incúbuit,",
+      "to": "annos ad prædicatiónem in parœ́ciis incúbuit,",
+      "why": "D2：行末断词 prædi-/catiónem 应接为一词，且页图第 2 行印作 parœ́ciis（PDF 页 465）"
+    },
+    {
+      "key": "08-21",
+      "n": 1,
+      "from": "sacérdos in cura paræ ciáli, Mantuánus",
+      "to": "sacérdos in cura parœciáli, Mantuánus",
+      "why": "D2：行末断词 pa-/rœciáli 误拆为空格且连字应为 œ（PDF 页 469）"
+    },
+    {
+      "key": "08-23",
+      "n": 1,
+      "from": "exímiæ austeritátis, D Limæ in Perúvia",
+      "to": "exímiæ austeritátis, Limæ in Perúvia",
+      "why": "D2：首字母处多出孤立字母 D（PDF 页 473）"
+    },
+    {
+      "key": "08-24",
+      "n": 1,
+      "from": "Lestum sancti Bartholomái, Apóstoli, qui idem ac Nathánael Philíppo",
+      "to": "Festum sancti Bartholomǽi, Apóstoli, qui idem ac Nathánael plerúmque créditus, Canæ Galilǽæ ortus, apud Iordánem a Philíppo",
+      "why": "D2：首字母 F 误作 L、Bartholomǽi 漏连字、且第 2 行整行（plerúmque créditus, Canæ Galilǽæ ortus, apud Iordánem a）被 OCR 漏录（PDF 页 475）"
+    },
+    {
+      "key": "08-29",
+      "n": 1,
+      "from": "Baptístæ, quem Heródes anniversário suo,",
+      "to": "Baptístæ, quem Heródes Antípas rex in arce Macheróntis in cárcere ténuit et in anniversário suo,",
+      "why": "D2：首字母 M 处第 2 行整行（Antípas rex in arce Macheróntis in cárcere ténuit et in）被 OCR 漏录（PDF 页 485）"
+    },
+    {
+      "key": "09-08",
+      "n": 1,
+      "from": "ex sémine Abrahæ, Dei natus est,",
+      "to": "ex sémine Abrahæ, de tribu Iuda ortæ, ex progénie regis David, e qua Fílius Dei natus est,",
+      "why": "D3：首字母 F 处第 2 行整行（de tribu Iuda ortæ, ex progénie regis David, e qua Fílius）被 OCR 漏录（PDF 页 505）"
+    },
+    {
+      "key": "09-13",
+      "n": 1,
+      "from": "óptimum se prábuit pastórem",
+      "to": "óptimum se prǽbuit pastórem",
+      "why": "D3：页图第 4 行印作 prǽbuit（PDF 页 514）"
+    },
+    {
+      "key": "09-14",
+      "n": 1,
+      "from": "paschális tropáum et signum",
+      "to": "paschális tropǽum et signum",
+      "why": "D3：页图第 3 行印作 tropǽum（PDF 页 516）"
+    },
+    {
+      "key": "09-15",
+      "n": 1,
+      "from": "quemádmodum prima mulíeris inobædiéntia ad mortem cóntulit, ita mira eius obædiéntia ad vitam",
+      "to": "quemádmodum primæ mulíeris inobœdiéntia ad mortem cóntulit, ita mira eius obœdiéntia ad vitam",
+      "why": "D3：页图第 3-5 行印作 primæ、inobœdiéntia、obœ-/diéntia（PDF 页 517）"
+    },
+    {
+      "key": "09-19",
+      "n": 1,
+      "from": "mártyris, qui témpo-re persecutiónum",
+      "to": "mártyris, qui témpore persecutiónum",
+      "why": "D3：行末连字符断词 témpo-/re 应接为一词（PDF 页 525）"
+    },
+    {
+      "key": "09-21",
+      "n": 1,
+      "from": "Festum sancti Matthái, Apóstoli",
+      "to": "Festum sancti Matthǽi, Apóstoli",
+      "why": "D3：页图第 1 行印作 Matthǽi（PDF 页 530）"
+    },
+    {
+      "key": "09-26",
+      "n": 1,
+      "from": "qui nullam mer-cédem peténtes",
+      "to": "qui nullam mercédem peténtes",
+      "why": "D3：行末连字符断词 mer-/cédem 应接为一词（PDF 页 539）"
+    },
+    {
+      "key": "09-29",
+      "n": 1,
+      "from": "et Raphaélis, archan gelórum.",
+      "to": "et Raphaélis, archangelórum.",
+      "why": "D3：行末断词 archan-/gelórum 误拆为空格（PDF 页 546）"
+    },
+    {
+      "key": "09-30",
+      "n": 1,
+      "from": "ómnium litterárum stúdi a cultor",
+      "to": "ómnium litterárum stúdia cultor",
+      "why": "D3：页图第 2 行印作 stúdia，无空格（PDF 页 548）"
+    },
+    {
+      "key": "10-02",
+      "n": 1,
+      "from": "qui, primum ad no étiam apud",
+      "to": "qui, primum ad contemplándam in splendóre fáciem Dei vocáti, a Dómino étiam apud",
+      "why": "D3：首字母 M 处第 2 行整行（contemplándam in splendóre fáciem Dei vocáti, a Dómi-）被 OCR 漏录（PDF 页 552）"
+    },
+    {
+      "key": "10-06",
+      "n": 1,
+      "from": "Colónia Agrippína in Lo-tharíngia oriúndus,",
+      "to": "Colónia Agrippína in Lotharíngia oriúndus,",
+      "why": "D3：行末连字符断词 Lo-/tharíngia 应接为一词（PDF 页 559）"
+    },
+    {
+      "key": "10-07",
+      "n": 1,
+      "from": "die quo per Genetrícis præsídium",
+      "to": "die quo per Rosárii seu mariális corónæ precatiónem sanctæ Dei Genetrícis præsídium",
+      "why": "D3：首字母 M 处第 2 行整行（Rosárii seu mariális corónæ precatiónem sanctæ Dei）被 OCR 漏录（PDF 页 561）"
+    },
+    {
+      "key": "10-09",
+      "n": 1,
+      "from": "mártyrum, quo-D rum ille a",
+      "to": "mártyrum, quorum ille a",
+      "why": "D3：行末断词 quo-/rum 并多出孤立字母 D（PDF 页 563）"
+    },
+    {
+      "key": "10-14",
+      "n": 1,
+      "from": "diáconus, post diu-D túrnum in Sardínia",
+      "to": "diáconus, post diutúrnum in Sardínia",
+      "why": "D3：行末断词 diu-/túrnum 并多出孤立字母 D（PDF 页 572）"
+    },
+    {
+      "key": "10-16",
+      "n": 1,
+      "from": "eius Gertrúdis práerat abbatíssa,",
+      "to": "eius Gertrúdis prǽerat abbatíssa,",
+      "why": "D3：页图第 5 行印作 prǽerat（PDF 页 575）"
+    },
+    {
+      "key": "10-16",
+      "n": 2,
+      "from": "mýsticis donis prádita, præsértim",
+      "to": "mýsticis donis prǽdita, præsértim",
+      "why": "D3：页图第 3 行印作 prǽdita（PDF 页 575）"
+    },
+    {
+      "key": "10-18",
+      "n": 1,
+      "from": "ut fertur, Antiochíæ convérsus et comes",
+      "to": "ut fertur, Antiochíæ ex éthnica família natus et arte médicus, ad Christi fidem convérsus et comes",
+      "why": "D3：首字母 F 处第 2 行整行（ex éthnica família natus et arte médicus, ad Christi fidem）被 OCR 漏录（PDF 页 580）"
+    },
+    {
+      "key": "10-19",
+      "n": 1,
+      "from": "Isaac Jogues, pre-sbyterórum, et sociórum",
+      "to": "Isaac Jogues, presbyterórum, et sociórum",
+      "why": "D3：行末连字符断词 pre-/sbyterórum 应接为一词（PDF 页 581）"
+    },
+    {
+      "key": "10-24",
+      "n": 1,
+      "from": "peragrávit pópulo prádicans; Societátem",
+      "to": "peragrávit pópulo prǽdicans; Societátem",
+      "why": "D3：页图第 3 行印作 prǽdicans（PDF 页 590）"
+    },
+    {
+      "key": "10-28",
+      "n": 1,
+      "from": "quorum prior Cananáus seu",
+      "to": "quorum prior Cananǽus seu",
+      "why": "D3：页图第 2 行印作 Cananǽus（PDF 页 596）"
+    },
+    {
+      "key": "10-28",
+      "n": 1,
+      "from": "alter vero, et Thaddáus vocátus,",
+      "to": "alter vero, et Thaddǽus vocátus,",
+      "why": "D3：页图第 3 行印作 Thaddǽus（PDF 页 596）"
+    },
+    {
+      "key": "11-01",
+      "n": 1,
+      "from": "maiestátis ad ætérna sácula coronétur.",
+      "to": "maiestátis ad ætérna sǽcula coronétur.",
+      "why": "D3：页图第 6 行印作 sǽcula（PDF 页 602）"
+    },
+    {
+      "key": "11-09",
+      "n": 1,
+      "from": "exstrúctæ ut Ro manórum episcopórum",
+      "to": "exstrúctæ ut Romanórum episcopórum",
+      "why": "D3：行末断词 Ro-/manórum 误拆为空格（PDF 页 615）"
+    },
+    {
+      "key": "11-10",
+      "n": 1,
+      "from": "in Chalcedonénsi Ecuménico Concílio",
+      "to": "in Chalcedonénsi Œcuménico Concílio",
+      "why": "D3：页图第 6 行印作 Œcuménico（大写连字 Œ）（PDF 页 617）"
+    },
+    {
+      "key": "11-11",
+      "n": 1,
+      "from": "natus et in Gállia  sub vexíllis",
+      "to": "natus et in Gállia sub vexíllis",
+      "why": "D3：Gállia 后多余空格（PDF 页 618）"
+    },
+    {
+      "key": "11-16",
+      "n": 1,
+      "from": "et Malcólmo regi D Scótiæ Tértio nupta,",
+      "to": "et Malcólmo regi Scótiæ Tértio nupta,",
+      "why": "D3：首字母处多出孤立字母 D（PDF 页 628）"
+    },
+    {
+      "key": "11-21",
+      "n": 1,
+      "from": "Mdedicatiónis basílicæ Sanctæ",
+      "to": "Memória Præsentatiónis beátæ Maríæ Vírginis. Postrídie dedicatiónis basílicæ Sanctæ",
+      "why": "D3：首字母 M 处第 1 行其余文字（emória Præsentatiónis beátæ Maríæ Vírginis. Postrídie）被 OCR 漏录（PDF 页 637）"
+    },
+    {
+      "key": "11-22",
+      "n": 1,
+      "from": "Millam palmam Romæ in cœmetério Callísti via Appia pro emória sanctæ Cæcíliæ, vírginis et mártyris, quæ dúplicem Christi",
+      "to": "Memória sanctæ Cæcíliæ, vírginis et mártyris, quæ dúplicem illam palmam Romæ in cœmetério Callísti via Appia pro Christi",
+      "why": "D3：首字母 M 处第 1-2 行 OCR 行序错乱，按页图还原（PDF 页 638）"
+    },
+    {
+      "key": "12-06",
+      "n": 1,
+      "from": "sanctitáte et in-D tercéssione apud",
+      "to": "sanctitáte et intercéssione apud",
+      "why": "D3：行末断词 in-/tercéssione 并多出孤立字母 D（PDF 页 661）"
+    },
+    {
+      "key": "12-09",
+      "n": 1,
+      "from": "ex Indórum na-D tivórum stirpe,",
+      "to": "ex Indórum nativórum stirpe,",
+      "why": "D3：行末断词 na-/tivórum 并多出孤立字母 D（PDF 页 666）"
+    },
+    {
+      "key": "12-09",
+      "n": 1,
+      "from": "fide puríssima práditus, humilitáte",
+      "to": "fide puríssima prǽditus, humilitáte",
+      "why": "D3：页图第 2 行印作 prǽditus（PDF 页 666）"
+    },
+    {
+      "key": "12-11",
+      "n": 1,
+      "from": "contra schísmata et háreses complúres",
+      "to": "contra schísmata et hǽreses complúres",
+      "why": "D3：页图第 2 行印作 hǽreses（PDF 页 668）"
+    },
+    {
+      "key": "12-11",
+      "n": 1,
+      "from": "sýnodos ad nicánam fidem defendéndam,",
+      "to": "sýnodos ad nicǽnam fidem defendéndam,",
+      "why": "D3：页图第 1 行印作 nicǽnam（PDF 页 669）"
+    },
+    {
+      "key": "12-12",
+      "n": 1,
+      "from": "cuius matér num auxilium iens populus in colle Teeyac prope",
+      "to": "cuius matérnum auxílium ingens pópulus in colle Tepeyac prope",
+      "why": "D3：页图第 1-2 行印作 matér-/num auxílium ingens pópulus in colle Tepeyac（OCR 多处漏字/漏重音）（PDF 页 670）"
+    },
+    {
+      "key": "12-21",
+      "n": 1,
+      "from": "et scriptis óperam ņavávit, inter quæ",
+      "to": "et scriptis óperam navávit, inter quæ",
+      "why": "D3：页图第 4 行印作 navávit，n 下方系纸面墨点误识为 ņ（PDF 页 682）"
+    },
+    {
+      "key": "12-23",
+      "n": 1,
+      "from": "Olkusiénsis deínde paráciæ curam pastorálem",
+      "to": "Olkusiénsis deínde parœ́ciæ curam pastorálem",
+      "why": "D3：页图第 3 行印作 parœ́ciæ（带重音连字 œ́）（PDF 页 684）"
+    },
+    {
+      "key": "12-25",
+      "n": 1,
+      "from": "Innúmeris transáctis sáculis a",
+      "to": "Innúmeris transáctis sǽculis a",
+      "why": "D3：页图第 1 行印作 sǽculis（PDF 页 687）"
+    },
+    {
+      "key": "12-25",
+      "n": 1,
+      "from": "permúltis étiam sáculis, ex quo",
+      "to": "permúltis étiam sǽculis, ex quo",
+      "why": "D3：页图第 3 行印作 sǽculis（PDF 页 687）"
+    },
+    {
+      "key": "12-25",
+      "n": 1,
+      "from": "posúerat, signum fáderis et pacis;",
+      "to": "posúerat, signum fœ́deris et pacis;",
+      "why": "D3：页图第 4 行印作 fœ́deris（带重音连字 œ́）（PDF 页 687）"
+    },
+    {
+      "key": "12-25",
+      "n": 1,
+      "from": "de Ur Chaldæórum sáculo vigésimo",
+      "to": "de Ur Chaldæórum sǽculo vigésimo",
+      "why": "D3：页图第 6 行印作 sǽculo（PDF 页 687）"
+    },
+    {
+      "key": "12-25",
+      "n": 1,
+      "from": "pópuli Israel de AEgýpto, Móyse duce, sáculo décimo",
+      "to": "pópuli Israel de Ægýpto, Móyse duce, sǽculo décimo",
+      "why": "D3：页图第 6-7 行印作 Ægýpto、sǽculo（PDF 页 687）"
+    },
+    {
+      "key": "12-25",
+      "n": 1,
+      "from": "anno impérii Cásaris Octaviáni",
+      "to": "anno impérii Cǽsaris Octaviáni",
+      "why": "D3：页图第 11 行印作 Cǽsaris（PDF 页 687）"
+    },
+    {
+      "key": "12-27",
+      "n": 1,
+      "from": "Fe estum sancti Ioánnis,",
+      "to": "Festum sancti Ioánnis,",
+      "why": "D3：首字母处误重印作 Fe estum，页图印作 Festum（PDF 页 690）"
+    },
+    {
+      "key": "12-27",
+      "n": 1,
+      "from": "qui, fílius Zebedái, cum fratre",
+      "to": "qui, fílius Zebedǽi, cum fratre",
+      "why": "D3：页图第 2 行印作 Zebedǽi（PDF 页 690）"
+    },
+    {
+      "key": "12-28",
+      "n": 1,
+      "from": "Púeri, qui Béthiis Iesus infans",
+      "to": "Púeri, qui Béthlehem Iudæ ab Heróde ímpio rege interfécti sunt, ut cum iis Iesus infans",
+      "why": "D3：首字母 F 处第 2 行整行（lehem Iudæ ab Heróde ímpio rege interfécti sunt, ut cum）被 OCR 漏录（PDF 页 691）"
+    },
+    {
+      "key": "12-28",
+      "n": 1,
+      "from": "a primis Ecclésiæ sáculis, primítiæ",
+      "to": "a primis Ecclésiæ sǽculis, primítiæ",
+      "why": "D3：页图第 4 行印作 sǽculis（PDF 页 691）"
+    },
+    {
+      "key": "12-29",
+      "n": 1,
+      "from": "ob iustítiæ et D Ecclésiæ defensiónem",
+      "to": "ob iustítiæ et Ecclésiæ defensiónem",
+      "why": "D3：首字母处多出孤立字母 D（PDF 页 692）"
+    },
+    {
+      "key": "12-31",
+      "n": 1,
+      "from": "Fílium Dei Nicána Sýnodus acclamávit.",
+      "to": "Fílium Dei Nicǽna Sýnodus acclamávit.",
+      "why": "D3：页图第 1 行印作 Nicǽna（PDF 页 696）"
     }
   ],
   "entries": [
@@ -1437,6 +2074,20 @@
       "pdfPage": 642,
       "text": "In monastério Cavénsi in Campánia, beáti Bálsami, abbátis, qui inter túrbida et conflictiónes ætátis suæ cum sapiéntia et prudéntia múnere suo functus est.",
       "why": "B2：书上 p642 第 10 条在 “functus est.” 结束，conflictiónes 前仅为纸面污点（OCR 误识为单引号 '）；其后黏连的 “Paulus Tőng Vit Buðng, ... Vincentius Tưðng.” 实为 p642 页底 11 月脚注 4 的续文。"
+    },
+    {
+      "key": "07-26",
+      "n": 1,
+      "pdfPage": 415,
+      "text": "Memória sanctórum Ióachim et Annæ, paréntum immaculátæ Vírginis Dei Genetrícis Maríæ, quorum nómina ab antíquis traditiónibus christianórum æserváta sunt.",
+      "why": "D2：首字母 M 处第 1-2 行 OCR 行序错乱，按页图还原；第 3 行原书确实印作 æserváta（原书排印讹字，照印保留）"
+    },
+    {
+      "key": "09-20",
+      "n": 1,
+      "pdfPage": 528,
+      "text": "Memória sanctórum Andréæ Kim Tae-gŏn, presbýteri, Pauli Chŏng Ha-sang et sociórum,¹⁰ mártyrum in Coréa. Hac die commúni vero celebratióne omnes centum et tres mártyres étiam colúntur, qui in Coréa fidem christiánam, a quibúsdam láicis primum hoc in regnum fervénter introdúctam, missionariórum deínde prædicatióne et sacramentórum celebratióne enutrítam et firmátam impávide testificáti sunt. Omnes hi Christi athlétæ, quorum tres epíscopi, octo presbýteri et céteri láici, sive matrimónio iuncti sive non, senes, iúvenes ac púeri, supplício affécti, pretióso sánguine suo primórdia Ecclésiæ in Coréa consecrárunt.",
+      "why": "D3：首字母 M 处第 1-2 行行序错乱，按页图还原（并用短音符 ŏ）；上标 ¹⁰ 是脚注 10 的位置（跨脚注号，不能用词级修正）"
     }
   ],
   "footnotes": [
