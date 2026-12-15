@@ -31,6 +31,7 @@
     "rss": "valaxy rss",
     "siddur:build-data": "node scripts/siddur/build-readings.mjs",
     "siddur:check-bundle": "node scripts/siddur/check-bundle.mjs",
+    "siddur:check-contrast": "node scripts/siddur/check-contrast.mjs",
     "serve": "vite preview",
     "test": "vitest run"
   },

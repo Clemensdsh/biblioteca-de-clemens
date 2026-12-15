@@ -64,6 +64,9 @@ pnpm siddur:build-data -- --from=YYYY-MM-DD --days=400
 ```bash
 pnpm run build
 pnpm siddur:check-bundle
+pnpm siddur:check-contrast
 ```
+
+最后一条从构建产物的 CSS 读出主题色，计算页面文字在卡片底上的对比度（只是计算）。
 
 说明见 `docs/siddur-reading-card.md`，暂不做的事项见 `docs/siddur-todo.md`。

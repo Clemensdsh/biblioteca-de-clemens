@@ -67,89 +67,96 @@ const attributions = computed(() => {
 </script>
 
 <template>
-  <section class="siddur-card">
-    <p v-if="loading" class="siddur-note">
-      正在读取……
-    </p>
-    <p v-else-if="error" class="siddur-note">
-      读取失败：{{ error }}
-    </p>
-    <p v-else-if="!day" class="siddur-note">
-      {{ date }} 不在已生成的数据范围内<template v-if="manifest">（{{ manifest.from }} 至 {{ manifest.to }}）</template>。
-    </p>
+  <div class="siddur-card">
+    <section v-if="loading" class="siddur-section">
+      <p class="siddur-note">
+        正在读取……
+      </p>
+    </section>
+    <section v-else-if="error" class="siddur-section">
+      <p class="siddur-note">
+        读取失败：{{ error }}
+      </p>
+    </section>
+    <section v-else-if="!day" class="siddur-section">
+      <p class="siddur-note">
+        所选日期不在已生成的数据范围内<template v-if="manifest">（{{ manifest.from }} 至 {{ manifest.to }}）</template>。
+      </p>
+    </section>
     <template v-else>
-      <header class="siddur-head">
-        <p class="siddur-date">
-          {{ date }}
-        </p>
+      <section class="siddur-section siddur-day">
         <p class="siddur-hdate">
-          {{ day.hebrewDate.en }} · <span lang="he" dir="rtl">{{ day.hebrewDate.he }}</span>
+          {{ day.hebrewDate.en }} · <span class="siddur-he-inline" lang="he" dir="rtl">{{ day.hebrewDate.he }}</span>
         </p>
         <ul v-if="day.holidays.length" class="siddur-holidays">
           <li v-for="h in day.holidays" :key="h.en">
-            {{ h.en }} · <span lang="he" dir="rtl">{{ h.he }}</span>
+            {{ h.en }} · <span class="siddur-he-inline" lang="he" dir="rtl">{{ h.he }}</span>
             <template v-if="h.chanukah">
               （{{ chanukahText(h.chanukah) }}）
             </template>
           </li>
         </ul>
-      </header>
+      </section>
 
-      <h3 class="siddur-h">
-        {{ day.kind === 'today' ? '今日读经' : `本周安息日读经（${day.readings[0]?.date}）` }}
-      </h3>
-      <p v-if="!day.readings.length" class="siddur-note">
-        没有读经。
-      </p>
-      <article v-for="r in day.readings" :key="r.name.en" class="siddur-reading">
-        <h4 class="siddur-rname">
-          {{ r.name.en }} · <span lang="he" dir="rtl">{{ r.name.he }}</span>
-        </h4>
-        <div v-for="g in groups(r)" :key="g.label" class="siddur-group">
-          <p class="siddur-glabel">
-            {{ g.label }}
-          </p>
-          <details v-for="refName in g.refs" :key="refName" class="siddur-text">
-            <summary>{{ text(refName)?.ref ?? refName }}</summary>
-            <ol v-if="text(refName)" class="siddur-verses">
-              <li v-for="(v, i) in text(refName)!.he.verses" :key="v[0]">
-                <span class="siddur-vno">{{ v[0] }}</span>
-                <p class="siddur-he" lang="he" dir="rtl">
-                  {{ v[1] }}
-                </p>
-                <p class="siddur-en" lang="en">
-                  {{ text(refName)!.en.verses[i]?.[1] }}
-                </p>
-              </li>
-            </ol>
-          </details>
-        </div>
-        <p v-if="r.full" class="siddur-full">
-          全段：<template v-for="(f, i) in r.full" :key="f.ref">
-            <template v-if="i">、</template><a :href="f.url" rel="noopener">{{ f.ref }}（Sefaria）</a>
-          </template>
+      <section class="siddur-section">
+        <h2 class="siddur-h">
+          {{ day.kind === 'today' ? '今日读经' : `本周安息日读经（${day.readings[0]?.date}）` }}
+        </h2>
+        <p v-if="!day.readings.length" class="siddur-note">
+          没有读经。
         </p>
-      </article>
-
-      <h3 class="siddur-h">
-        当日诗篇（{{ psalmDay }}）
-      </h3>
-      <details class="siddur-text" open>
-        <summary>{{ text(day.psalm.ref)?.ref ?? day.psalm.ref }}</summary>
-        <ol v-if="text(day.psalm.ref)" class="siddur-verses">
-          <li v-for="(v, i) in text(day.psalm.ref)!.he.verses" :key="v[0]">
-            <span class="siddur-vno">{{ v[0] }}</span>
-            <p class="siddur-he" lang="he" dir="rtl">
-              {{ v[1] }}
+        <article v-for="r in day.readings" :key="r.name.en" class="siddur-reading">
+          <h3 class="siddur-rname">
+            {{ r.name.en }} · <span class="siddur-he-inline" lang="he" dir="rtl">{{ r.name.he }}</span>
+          </h3>
+          <div v-for="g in groups(r)" :key="g.label" class="siddur-group">
+            <p class="siddur-glabel">
+              {{ g.label }}
             </p>
-            <p class="siddur-en" lang="en">
-              {{ text(day.psalm.ref)!.en.verses[i]?.[1] }}
-            </p>
-          </li>
-        </ol>
-      </details>
+            <details v-for="refName in g.refs" :key="refName" class="siddur-text">
+              <summary>{{ text(refName)?.ref ?? refName }}</summary>
+              <ol v-if="text(refName)" class="siddur-verses">
+                <li v-for="(v, i) in text(refName)!.he.verses" :key="v[0]">
+                  <span class="siddur-vno">{{ v[0] }}</span>
+                  <p class="siddur-he" lang="he" dir="rtl">
+                    {{ v[1] }}
+                  </p>
+                  <p class="siddur-en" lang="en">
+                    {{ text(refName)!.en.verses[i]?.[1] }}
+                  </p>
+                </li>
+              </ol>
+            </details>
+          </div>
+          <p v-if="r.full" class="siddur-full">
+            全段：<template v-for="(f, i) in r.full" :key="f.ref">
+              <template v-if="i">、</template><a :href="f.url" rel="noopener">{{ f.ref }}（Sefaria）</a>
+            </template>
+          </p>
+        </article>
+      </section>
 
-      <footer class="siddur-attrib">
+      <section class="siddur-section">
+        <h2 class="siddur-h">
+          当日诗篇（{{ psalmDay }}）
+        </h2>
+        <details class="siddur-text" open>
+          <summary>{{ text(day.psalm.ref)?.ref ?? day.psalm.ref }}</summary>
+          <ol v-if="text(day.psalm.ref)" class="siddur-verses">
+            <li v-for="(v, i) in text(day.psalm.ref)!.he.verses" :key="v[0]">
+              <span class="siddur-vno">{{ v[0] }}</span>
+              <p class="siddur-he" lang="he" dir="rtl">
+                {{ v[1] }}
+              </p>
+              <p class="siddur-en" lang="en">
+                {{ text(day.psalm.ref)!.en.verses[i]?.[1] }}
+              </p>
+            </li>
+          </ol>
+        </details>
+      </section>
+
+      <footer class="siddur-section siddur-attrib">
         <p>经文 via <a href="https://www.sefaria.org" rel="noopener">Sefaria.org</a>：</p>
         <ul>
           <li v-for="a in attributions" :key="a.language + a.version">
@@ -160,28 +167,159 @@ const attributions = computed(() => {
         <p>希伯来日期、节日与读经段落：{{ month?.calendar }}，构建时计算。</p>
       </footer>
     </template>
-  </section>
+  </div>
 </template>
 
 <style scoped>
-.siddur-card { max-width: 52rem; margin: 0 auto; line-height: 1.6; }
-.siddur-head { margin-bottom: 1rem; }
-.siddur-date { font-size: 0.9rem; opacity: 0.7; margin: 0; }
-.siddur-hdate { font-size: 1.25rem; margin: 0.2rem 0; }
-.siddur-holidays { margin: 0.3rem 0; padding-left: 1.2rem; }
-.siddur-h { margin: 1.2rem 0 0.5rem; }
-.siddur-rname { margin: 0.6rem 0 0.3rem; }
-.siddur-glabel { font-size: 0.9rem; opacity: 0.75; margin: 0.4rem 0 0.2rem; }
-.siddur-text summary { cursor: pointer; }
-.siddur-verses { list-style: none; padding: 0; margin: 0.5rem 0; }
-.siddur-verses li { display: grid; grid-template-columns: 3.2rem 1fr 1fr; gap: 0.8rem; padding: 0.3rem 0; border-bottom: 1px solid rgba(128, 128, 128, 0.15); }
-.siddur-vno { font-size: 0.8rem; opacity: 0.6; }
-.siddur-he, .siddur-en { margin: 0; }
-.siddur-he { font-family: 'SBL Hebrew', 'Ezra SIL', 'Taamey Frank CLM', 'Noto Serif Hebrew', serif; font-size: 1.2rem; text-align: right; }
-.siddur-attrib { margin-top: 1.5rem; font-size: 0.85rem; opacity: 0.8; }
-.siddur-note { opacity: 0.8; }
-.siddur-full { font-size: 0.9rem; margin: 0.4rem 0; }
+/* 颜色全部取站点主题变量（--va-c-text / --va-c-divider / --va-c-primary / --va-c-bg），不写死颜色、不用透明度调淡文字。
+   背景不在这里设：组件放在页面的卡片底上（见 features/siddur/siddur.scss）。 */
+.siddur-card {
+  color: var(--va-c-text);
+  line-height: 1.7;
+}
+
+.siddur-section {
+  padding: 1rem 0;
+  border-top: 1px solid var(--va-c-divider);
+}
+
+.siddur-section:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.siddur-hdate {
+  font-size: 1.25rem;
+  margin: 0;
+  text-align: center;
+}
+
+.siddur-holidays {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  text-align: center;
+}
+
+.siddur-h {
+  font-size: 1.45rem;
+  line-height: 1.3;
+  margin: 0 0 0.6rem;
+  padding-left: 0.6rem;
+  border-left: 3px solid var(--va-c-primary);
+}
+
+.siddur-rname {
+  font-size: 1.15rem;
+  margin: 0.8rem 0 0.3rem;
+}
+
+.siddur-glabel {
+  font-family: var(--va-font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0.6rem 0 0.2rem;
+}
+
+.siddur-text {
+  margin: 0.3rem 0;
+}
+
+.siddur-text summary {
+  cursor: pointer;
+  font-family: var(--va-font-sans);
+  font-weight: 600;
+  padding: 0.2rem 0;
+}
+
+.siddur-verses {
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0 0.8rem;
+}
+
+/* 宽屏：节号 | 希伯来文 | 英文 */
+.siddur-verses li {
+  display: grid;
+  grid-template-columns: 3.2rem 1fr 1fr;
+  gap: 0.8rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--va-c-divider);
+}
+
+.siddur-vno {
+  font-family: var(--va-font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.siddur-he,
+.siddur-en {
+  margin: 0;
+}
+
+/* 希伯来文字体：带元音点和诵读符号（te'amim）。本站没有自带希伯来文网络字体，
+   这里只能按顺序列出常见的、含这些符号的系统字体；设备上都没有时会退回浏览器默认字体。 */
+.siddur-he,
+.siddur-he-inline {
+  font-family: 'SBL Hebrew', 'Taamey Frank CLM', 'Ezra SIL', 'Noto Serif Hebrew', 'Noto Sans Hebrew', 'Times New Roman', serif;
+}
+
+.siddur-he {
+  font-size: 1.35rem;
+  line-height: 1.9;
+  text-align: right;
+}
+
+.siddur-en {
+  font-size: 1rem;
+}
+
+.siddur-card a {
+  color: var(--va-c-text);
+  text-decoration: underline;
+  text-decoration-color: var(--va-c-primary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.siddur-card a:hover,
+.siddur-card a:focus-visible {
+  text-decoration-thickness: 3px;
+}
+
+.siddur-full {
+  font-size: 0.95rem;
+  margin: 0.4rem 0;
+}
+
+.siddur-attrib {
+  font-family: var(--va-font-sans);
+  font-size: 0.9rem;
+}
+
+.siddur-attrib p,
+.siddur-attrib ul {
+  margin: 0.3rem 0;
+}
+
+.siddur-note {
+  margin: 0;
+}
+
+/* 手机（约 380px）：节号单独一行，下面希伯来文（右对齐），再下面英文 */
 @media (max-width: 640px) {
-  .siddur-verses li { grid-template-columns: 1fr; gap: 0.2rem; }
+  .siddur-verses li {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+  }
+
+  .siddur-he {
+    font-size: 1.3rem;
+  }
+
+  .siddur-h {
+    font-size: 1.3rem;
+  }
 }
 </style>

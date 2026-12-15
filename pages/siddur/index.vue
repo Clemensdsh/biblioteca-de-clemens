@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// 薄页面：日期选择 + 读经卡片。网址与分馆入口待定，暂不收录。
+// 薄页面：页眉 + 日期选择 + 读经卡片。版式照 pages/martyrology/index.vue。网址与分馆入口待定，暂不收录。
 import { useHead } from '@unhead/vue'
 import { onMounted, ref } from 'vue'
 import SiddurReadingCard from '../../components/siddur/SiddurReadingCard.vue'
@@ -20,14 +20,18 @@ onMounted(() => {
 
 <template>
   <main class="siddur-page">
-    <h1>每日读经</h1>
-    <p>
-      <label>日期 <input v-model="date" type="date"></label>
-    </p>
+    <header class="siddur-header">
+      <p class="siddur-eyebrow">
+        托拉 · 先知书 · 当日诗篇
+      </p>
+      <h1>每日读经</h1>
+      <label class="date-picker">
+        <span>日期</span>
+        <input v-model="date" type="date">
+      </label>
+    </header>
     <SiddurReadingCard v-if="date" :date="date" />
   </main>
 </template>
 
-<style scoped>
-.siddur-page { max-width: 56rem; margin: 0 auto; padding: 1rem; }
-</style>
+<style src="../../features/siddur/siddur.scss"></style>
