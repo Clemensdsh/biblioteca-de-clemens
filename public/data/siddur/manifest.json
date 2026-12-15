@@ -1,0 +1,30 @@
+{
+  "from": "2026-12-01",
+  "to": "2028-01-31",
+  "generated": "2026-12-15T16:49:51.052Z",
+  "calendar": "@hebcal/core 6.17.1, @hebcal/leyning 10.1.1 (diaspora)",
+  "psalms": {
+    "weekdaySource": "Siddur Ashkenaz, Weekday, Shacharit, Concluding Prayers, Song of the Day",
+    "shabbatSource": "Siddur Ashkenaz, Shabbat, Musaf LeShabbat, Mizmor Shir L'Yom HaShabbat"
+  },
+  "versions": {
+    "he": "Tanach with Ta'amei Hamikra",
+    "en": "The Holy Scriptures: A New Translation (JPS 1917)"
+  },
+  "months": [
+    "2026/12",
+    "2027/01",
+    "2027/02",
+    "2027/03",
+    "2027/04",
+    "2027/05",
+    "2027/06",
+    "2027/07",
+    "2027/08",
+    "2027/09",
+    "2027/10",
+    "2027/11",
+    "2027/12",
+    "2028/01"
+  ]
+}
