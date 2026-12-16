@@ -1,0 +1,44 @@
+{
+  "from": "2026-12-01",
+  "to": "2028-01-31",
+  "generated": "2026-12-16T01:05:59.401Z",
+  "calendar": "@hebcal/core 6.17.1, @hebcal/leyning 10.1.1 (diaspora)",
+  "phase": "阶段一：平日三次祈祷",
+  "texts": {
+    "shacharit": "text/weekday-shacharit.json",
+    "minchah": "text/weekday-minchah.json",
+    "maariv": "text/weekday-maariv.json"
+  },
+  "versions": {
+    "he": {
+      "title": "The Metsudah siddur, 1981",
+      "license": "CC-BY",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Liturgy/Siddur/Siddur%20Ashkenaz/Hebrew/The%20Metsudah%20siddur%2C%201981.json",
+      "sha256": "0bc7b4d90d9f8d936566c756363da0109809e7bc72fdb65e0e629c16413cbb5d"
+    },
+    "en": {
+      "title": "Translation based on the Metsudah linear siddur, by Avrohom Davis, 1981",
+      "license": "CC-BY",
+      "source": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+      "export": "https://storage.googleapis.com/sefaria-export/json/Liturgy/Siddur/Siddur%20Ashkenaz/English/Translation%20based%20on%20the%20Metsudah%20linear%20siddur%2C%20by%20Avrohom%20Davis%2C%201981.json",
+      "sha256": "a0ca3b7f7ca59f312b28f0110c12eb1e52903f4f6a9987dc5c2bb65babb485d1"
+    }
+  },
+  "months": [
+    "2026/12",
+    "2027/01",
+    "2027/02",
+    "2027/03",
+    "2027/04",
+    "2027/05",
+    "2027/06",
+    "2027/07",
+    "2027/08",
+    "2027/09",
+    "2027/10",
+    "2027/11",
+    "2027/12",
+    "2028/01"
+  ]
+}

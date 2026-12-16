@@ -37,7 +37,7 @@ onMounted(() => {
             </label>
           </p>
           <article class="markdown-body">
-            <SiddurReadingCard v-if="date" :date="date" @rendered="runContentUpdated" />
+            <SiddurReadingCard v-if="date" :date="date" :prayers-href="`/siddur/prayers?date=${date}`" @rendered="runContentUpdated" />
           </article>
         </div>
       </YunCard>

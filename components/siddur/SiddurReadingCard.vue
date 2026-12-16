@@ -5,7 +5,8 @@ import { computed, nextTick, ref, watch } from 'vue'
 import type { SiddurDay, SiddurManifest, SiddurMonth, SiddurText } from '../../features/siddur/readings'
 import { loadDay } from '../../features/siddur/readings'
 
-const props = defineProps<{ date: string }>()
+// prayersHref：完整祷文页的链接，由页面传入（组件不假定网址）
+const props = defineProps<{ date: string, prayersHref?: string }>()
 // 每次内容画完发出，页面可据此刷新目录（组件本身不依赖 Valaxy）
 const emit = defineEmits<{ rendered: [] }>()
 
@@ -100,6 +101,9 @@ const attributions = computed(() => {
             </template>
           </li>
         </ul>
+        <p v-if="prayersHref" class="siddur-prayers-link">
+          <a :href="prayersHref">当天完整祷文（早祷、午祷、晚祷）</a>
+        </p>
       </section>
 
       <section class="siddur-section">
@@ -198,6 +202,13 @@ const attributions = computed(() => {
 .siddur-hdate {
   font-size: 1.25rem;
   margin: 0;
+  text-align: center;
+}
+
+.siddur-prayers-link {
+  font-family: var(--va-font-sans);
+  font-size: 0.95rem;
+  margin: 0.5rem 0 0;
   text-align: center;
 }
 

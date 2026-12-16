@@ -502,3 +502,44 @@ llms.txt 说超过“几十次”请求时，应改用 Sefaria-Export 或写信�
 | D25 | 安息日和节日：照 D21 标“本站暂不提供”，还是只显示 Daat 的希伯来文（公有领域），英文有就并列、没有就注明？ |
 | D26 | Sefaria Community Translation 的许可证是 CC0（放弃版权）。算不算你说的“公有领域”？ |
 
+
+## 12. 阶段一实现：平日三次祈祷（2026-12-16）
+
+阶段一把原计划的阶段一至三（平日 Shacharit、Minchah、Maariv）一起做了。实现说明见 `docs/siddur-prayers.md`，逐叶规则在 `scripts/siddur/weekday-rules.mjs`。
+
+### 12.1 规则状态
+
+“书中依据”是 Metsudah 英文本里该处的礼规说明（Sefaria 的叶节点名加段号，从 1 数）。
+
+| 规则 | 现在的做法 | 依据 |
+|---|---|---|
+| S1-02、S2-01 | 念不念 Tachanun 用 `tachanun()`；书中礼规另列的两天照书：Pesach Sheini，以及闰年第一亚达月 15 日（hebcal 只列 14 日）。这两天页面注明与 hebcal 不同 | Shacharit, Amidah, Concluding Passage 5；Minchah, Amida, Concluding Passage 5 |
+| S1-03 | 周一、周四的长 Vehu Rachum 只在这两天且念 Tachanun 时显示 | Tachanun, For Monday and Thursday 1；Avinu Malkenu 54 |
+| S1-04 | Vidui 与 13 Middot 随 Tachanun 进退 | Concluding Passage 5（“不念 Tachanun 的日子领祷人接着念 Half Kaddish”） |
+| S1-05 | 托拉诵读的 14 个叶节点只在有读经的日子显示，经文链到每日读经页 | Half Kaddish 7；Returning Sefer to Aron, Yehalelu 1 |
+| S1-06 | El Erech Appayim：读经日显示；不念 Tachanun 的读经日另注明希伯来文礼规的习俗 | El Erech Appayim 1 |
+| S1-08 | Song of the Day 按星期几取段 | 叶节点内每天的标签段 |
+| S1-09 | LeDavid（诗篇 27）从以禄月 1 日到提斯利月 22 日 | Concluding Prayers, LeDavid 1 |
+| S1-10、S1-11 | 降雨、露水句；v'ten tal umatar | Divine Might 2、4；Prosperity 2、4 |
+| S1-12、S1-14、S1-15 | 已定 D5、D6、D7 | 十人会众依据 Blessings of the Shema, Barchu 1 |
+| S3-02 | 星期六晚上的附加段只在星期六晚上；下一周有节日时省略 Vihi Noam | 叶节点标题；Maariv, Kaddish Shalem 1 |
+| S3-04 | 数俄梅珥：hebcal 算天数，叶节点里取当晚那一段 | Sefirat HaOmer 1 |
+| S1-13、S2-02、S3-07 | 段落分类：按斜体比例和有无元音点自动分，抽查无误 | 实测 |
+
+**仍待确认，页面显示占位行（数据范围内出现的次数）**：
+
+| 规则 | 内容 | 次数 |
+|---|---|---|
+| S1-07 | 不念 Tachanun 的日子念不念 Lamenatze'ach | 早祷 43 |
+| S1-16 | “on a civil leap year, December 5”的理解 | 2027-12-04 晚祷、12-05 早祷与午祷，各 1 |
+| S1-17（新） | 书中礼规字面上说 Tachanun 里的两个叶节点只在周一、周四念，与通常做法不同 | 早祷 340（每个非周一周四的平日 2 处） |
+| S1-18（新） | hebcal 记为“有些会众不念 Tachanun”的日子（以珥月 14 日以外的，如西弯月 1–13 日、提斯利月 20 日以后）；书中列不念日子的那段礼规在 Sefaria 文本里缺了开头 | 早祷 14、午祷 9 |
+| S2-03（新） | 第二天不念 Tachanun 时，书中说前一天午祷也不念，hebcal 规则表记照念（以禄月 28 日） | 午祷 1 |
+| S3-03 | 星期六晚上 Knowledge 祝福里的 Atah Chonantanu | 晚祷 290（只隐藏括号里那一段） |
+| S3-05 | 祝月的条件 | 晚祷 290（整叶占位） |
+
+### 12.2 记下的问题
+
+- 午祷 Concluding Passage 第 5 段的礼规写“Half Kaddish”，紧接的叶节点却是 Kaddish Shalem。照原文显示，没有改。
+- Birkat Kohanim（早祷 Sh067）和托拉诵读没有按“通常需十人会众”收起，因为书中礼规没有明说。
+- 逾越节前夕和 BeHaB 斋日 hebcal 记为斋日，整天不提供；斋日前一晚的晚祷也不提供。
