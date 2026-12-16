@@ -3,6 +3,28 @@
    所以左侧资料栏、右侧目录、卡片底都由主题和 styles/index.scss 提供，这里不设背景、不隐藏侧栏。
    日期选择的样式照 features/martyrology/martyrology.scss 的 .date-picker。 */
 
+/* 希伯来文字体：Noto Serif Hebrew 5.3.1（@fontsource 包里的 hebrew 子集，OFL-1.1，许可证见同目录 OFL.txt）。
+   子集文件覆盖 U+0590–05FF 与 U+FB1D–FB4F 两个区块里 Unicode 15.1 已分配的全部 134 个码位，
+   所以数据里出现新的希伯来文字符也不用重新生成子集。用户 2026-12-15 选定（D24）。
+   字体放在 public/ 下，作静态文件发出，不进 JS 打包产物。 */
+@font-face {
+  font-family: 'Siddur Noto Serif Hebrew';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/noto-serif-hebrew/noto-serif-hebrew-hebrew-400.woff2') format('woff2');
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+
+@font-face {
+  font-family: 'Siddur Noto Serif Hebrew';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/noto-serif-hebrew/noto-serif-hebrew-hebrew-700.woff2') format('woff2');
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+
 /* 站点 styles/index.scss 把所有 h1–h3 强制成 #FF8C00（!important），
    这个橙色在浅色卡片底上对比度约 2.3:1。正文里的小标题改用正文色 --va-c-text，
    橙色（--va-c-primary）只作装饰线。页面大标题（YunPageHeader）保持站点统一样式，不改。 */

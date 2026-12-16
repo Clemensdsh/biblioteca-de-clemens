@@ -265,11 +265,11 @@ const attributions = computed(() => {
   margin: 0;
 }
 
-/* 希伯来文字体：带元音点和诵读符号（te'amim）。本站没有自带希伯来文网络字体，
-   这里只能按顺序列出常见的、含这些符号的系统字体；设备上都没有时会退回浏览器默认字体。 */
+/* 希伯来文字体：带元音点和诵读符号（te'amim）。首选本站自带的 Noto Serif Hebrew
+   （@font-face 在 features/siddur/siddur.scss）；组件用在别处、没有引入那份样式时，按顺序退回常见的系统字体。 */
 .siddur-he,
 .siddur-he-inline {
-  font-family: 'SBL Hebrew', 'Taamey Frank CLM', 'Ezra SIL', 'Noto Serif Hebrew', 'Noto Sans Hebrew', 'Times New Roman', serif;
+  font-family: 'Siddur Noto Serif Hebrew', 'SBL Hebrew', 'Taamey Frank CLM', 'Ezra SIL', 'Noto Serif Hebrew', 'Noto Sans Hebrew', 'Times New Roman', serif;
 }
 
 .siddur-he {
