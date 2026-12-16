@@ -17,7 +17,7 @@ const props = defineProps<{
 // 一行文字里的特殊标记（bilingual.ts 的 entryLine / entryNoteLines 加上的）：
 // 正文里的脚注号（上标）；页脚脚注行（书里排在页底的小字，前面是脚注号）
 const NOTE_LINE = new RegExp(`^${NOTE_LINE_OPEN}(\\d+)${NOTE_LINE_CLOSE}([\\s\\S]*)$`)
-const MARK = new RegExp(`${NOTE_MARK_OPEN}(\\d+)${NOTE_MARK_CLOSE}`, 'g')
+const MARK = new RegExp(`${NOTE_MARK_OPEN}(\\d+)${NOTE_MARK_CLOSE}|<sup>(\\d+)</sup>`, 'g')
 type Piece = { text: string, sup?: string }
 function pieces(body: string): Piece[] {
   const out: Piece[] = []
@@ -25,7 +25,7 @@ function pieces(body: string): Piece[] {
   for (const m of body.matchAll(MARK)) {
     if (m.index! > last)
       out.push({ text: body.slice(last, m.index) })
-    out.push({ text: '', sup: m[1] })
+    out.push({ text: '', sup: m[1] ?? m[2] })
     last = m.index! + m[0].length
   }
   if (last < body.length)
