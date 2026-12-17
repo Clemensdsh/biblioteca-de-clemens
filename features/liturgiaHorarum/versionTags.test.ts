@@ -17,7 +17,8 @@ describe('version tags (cels/*.json, written by scripts/liturgia-horarum/version
           expect(versionTag(version.label), version.label).not.toBeNull()
           expect(version.tag, `${cel.title_la} ${hour.code} ${version.label}`).toBe(versionTag(version.label))
         }
-  })
+    // ~111,000 versions, 2 expect() calls each: 4.2-5.4 s here, so the default 5 s limit timed out under load (seen when other work ran alongside)
+  }, 30000)
 
   it('has one default per hour', () => {
     for (const cel of cels)
