@@ -4,7 +4,7 @@
 // tests). The rules (syllabification, accents, preparatory syllables, tone data) are jgabc's own files under
 // vendor/jgabc, unmodified; only the small glue at the bottom is ours (it mirrors the non-GABC branch of
 // updateEditor() in jgabc's psalmtone.html.js).
-import hypherSrc from '../../vendor/jgabc/jquery.hypher.js?raw'
+import hypherSrc from 'hypher/lib/hypher.js?raw'
 import laPatternsSrc from '../../vendor/jgabc/la-hypher.js?raw'
 import psalmtoneSrc from '../../vendor/jgabc/psalmtone.js?raw'
 import utilSrc from '../../vendor/jgabc/util.js?raw'
@@ -35,6 +35,14 @@ jQuery.extend = function () {
 var $ = jQuery;
 `
 
+/** hypher (npm, BSD-3), the engine jgabc's Latin hyphenation patterns (la-hypher.js) are loaded into, as jquery.hypher.js did */
+const HYPHER = `(function () {
+var module = { exports: null };
+${hypherSrc}
+window['Hypher'] = module.exports;
+window['Hypher']['languages'] = {};
+}());`
+
 /**
  * Glue: point one psalm. `verses` are the verse texts as jgabc takes them: half-verses joined by " * "
  * (a flex " † " stays in the text). Returns the HTML of each verse (<b> accent, <i> preparatory syllables).
@@ -46,6 +54,7 @@ function __jgabcTones() {
     return { name: name, clef: t.clef, endings: t.terminations ? Object.keys(t.terminations) : [] };
   });
 }
+function __jgabcTable() { return JSON.parse(JSON.stringify(g_tones)); }
 function __jgabcGabc(name, ending) {
   var t = g_tones[name];
   return {
@@ -59,13 +68,22 @@ function __jgabcPoint(verses, name, ending) {
   var g = __jgabcGabc(name, ending);
   _clef = t.clef;
   var med = getGabcTones(g.mediant), ter = getGabcTones(g.termination);
+  // the flex: jgabc's own flex tones (getFlexGabc, as the GABC branch of updateEditor builds them) read as accent counts
+  var flex = getGabcTones(getFlexGabc(med));
+  var bi = function (text, tones, i) {
+    return addBoldItalic(text, tones.accents, tones.preparatory, tones.afterLastAccent, 'html', false, '', false, false, i, false);
+  };
   return verses.map(function (text, i) {
-    var line = splitLine(text);
-    return addBoldItalic(line[0], med.accents, med.preparatory, med.afterLastAccent, 'html', false, '', false, false, i, false)
-      + (line.length == 1 ? '' : '&nbsp;* ' + addBoldItalic(line[1], ter.accents, ter.preparatory, ter.afterLastAccent, 'html', false, '', false, false, i, false));
+    // "A * B": mediant, termination.  "A † B * C": flex, mediant, termination.  No mark: mediant only (as jgabc does).
+    var parts = text.split(/ ([*†]) /);
+    var marks = parts.filter(function (p, k) { return k % 2 === 1; }).join(' ');
+    var segs = parts.filter(function (p, k) { return k % 2 === 0; });
+    if (marks === '') return bi(segs[0], med, i);
+    if (marks === '*') return bi(segs[0], med, i) + '&nbsp;* ' + bi(segs[1], ter, i);
+    if (marks === '† *') return bi(segs[0], flex, i) + '&nbsp;† ' + bi(segs[1], med, i) + '&nbsp;* ' + bi(segs[2], ter, i);
+    return null;
   });
-}
-`
+}`
 
 /** GABC of one verse with its text under the notes (the non-flex branch of jgabc's updateEditor), for the score shown above the psalm. */
 const GLUE_SCORE = `
@@ -86,10 +104,32 @@ function __jgabcScore(verse, name, ending) {
       formatPunctuation: false, verseNumber: '', prefix: false, suffix: false, italicizeIntonation: false, favor: 'termination',
     });
   }
-  return out + ' (::)';
+  out += ' (::)';
+  // a verse with a flex: jgabc's "Flex:" line, from the GABC branch of updateEditor (the last syllables up to the flex, in the flex tones)
+  var flexI = line[0].indexOf('†');
+  if (flexI >= 0) {
+    var syls = getSyllables(line[0].slice(0, flexI));
+    var index = syls.length - 1;
+    syls[index].punctuation += ' †';
+    syls[index].space = '';
+    var sylcount = syls[index].word.length;
+    index -= sylcount - 1;
+    while ((syls.length - index) < 3 && index > 0) {
+      --index;
+      sylcount = syls[index].word.length;
+      index -= sylcount - 1;
+    }
+    syls.splice(0, Math.max(index, 0));
+    var flexGabc = applyPsalmTone({
+      text: syls, gabc: getFlexGabc(med), useOpenNotes: false, useBoldItalic: false, firstPrefix: true,
+      onlyVowel: false, formatPunctuation: false,
+    });
+    out += '\\n<i>Flex:</i>() ' + flexGabc.slice(0, -1) + new Array(4).join(' ' + med.toneTenor) + '  ::)';
+  }
+  return out;
 }
 `
 
-export const JGABC_SOURCE = [PRELUDE, hypherSrc, laPatternsSrc, utilSrc, psalmtoneSrc, GLUE, GLUE_SCORE].join('\n;\n')
+export const JGABC_SOURCE = [PRELUDE, HYPHER, laPatternsSrc, utilSrc, psalmtoneSrc, GLUE, GLUE_SCORE].join('\n;\n')
 
 export interface ToneInfo { name: string, clef: string, endings: string[] }

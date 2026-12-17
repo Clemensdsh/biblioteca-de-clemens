@@ -1,32 +1,28 @@
-import { rebuildPsalm, splitPointed, verseGroups } from './psalmHtml'
-import { protectVerse, restorePieces } from './protect'
+import { applyOverrides } from './overrides'
+import type { OverrideEntry, Stale } from './overrides'
+import { applyPointed, parseVerses, psalmName } from './psalmHtml'
 
-export type PointVerses = (verses: string[], tone: string, ending: string) => Promise<string[]>
+export type PointVerses = (verses: string[], tone: string, ending: string) => Promise<Array<string | null>>
 
-export type PointResult = { ok: true, html: string } | { ok: false, reason: string }
+export interface Skipped { verse: number, reason: string }
+export type PointResult =
+  | { ok: true, html: string, skipped: Skipped[], pointed: number, applied: OverrideEntry[], stale: Stale[] }
+  | { ok: false, reason: string }
 
 /**
- * A psalm element pointed in one tone by jgabc. Where the result cannot be put back exactly the reason is
- * returned (and the caller shows the original): see rebuildPsalm.
+ * A psalm element pointed in one tone by jgabc. Verses jgabc's rules do not cover, or whose words come back
+ * changed, are left exactly as they were and listed in `skipped` with the reason (number is 1-based).
+ * `overrides` are the manual edit data (cuts, verses to leave out), used only where their hash fits the text.
  */
-export async function pointPsalm(psalmHtml: string, tone: string, ending: string, pointVerses: PointVerses): Promise<PointResult> {
-  const { verses } = verseGroups(psalmHtml)
-  if (!verses.length)
+export async function pointPsalm(psalmHtml: string, tone: string, ending: string, pointVerses: PointVerses, overrides: OverrideEntry[] = []): Promise<PointResult> {
+  const parsed = parseVerses(psalmHtml)
+  if (!parsed.length)
     return { ok: false, reason: 'no verses' }
-  const protectedVerses = verses.map(v => protectVerse(v.text))
-  const pointed = await pointVerses(protectedVerses.map(p => p.clean), tone, ending)
-  if (pointed.length !== verses.length)
-    return { ok: false, reason: `jgabc returned ${pointed.length} verses for ${verses.length}` }
-  const pieces: string[][] = []
-  for (let i = 0; i < verses.length; i++) {
-    const split = splitPointed(pointed[i])
-    const restored = restorePieces(split, protectedVerses[i].affixes)
-    if (!restored)
-      return { ok: false, reason: `verse ${i + 1}: words and quotation marks do not match` }
-    pieces.push(restored)
-  }
-  const html = rebuildPsalm(psalmHtml, verses, pieces)
-  if (!html)
-    return { ok: false, reason: 'a verse does not split into its lines, or its text changed' }
-  return { ok: true, html }
+  const { verses, applied, stale } = applyOverrides(psalmName(psalmHtml), parsed, overrides)
+  const sendIndex = verses.map((v, i) => (v.problem ? -1 : i)).filter(i => i >= 0)
+  const answers = sendIndex.length ? await pointVerses(sendIndex.map(i => verses[i].jtext), tone, ending) : []
+  const pointed: Array<string | null> = verses.map(() => null)
+  sendIndex.forEach((verseIndex, k) => { pointed[verseIndex] = answers[k] ?? null })
+  const { html, skipped } = applyPointed(psalmHtml, verses, pointed)
+  return { ok: true, html, skipped, pointed: verses.length - skipped.length, applied, stale }
 }
