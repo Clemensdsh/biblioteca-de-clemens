@@ -8,6 +8,9 @@ import { checkManual, latinUnits, manualGroups } from '../../features/liturgiaHo
 import { splitPsalms } from '../../features/psalmTone/psalmHtml'
 import { pointBody, ZH_TONE_PSALMS } from '../../features/psalmTone/zhPsalm'
 import { ZH_TONES, zhToneGabc } from '../../features/psalmTone/zhTones'
+import { applyZhOverrides } from '../../features/psalmTone/overrides'
+import type { ZhOverrideEntry } from '../../features/psalmTone/overrides'
+import ZhToneEditor from './ZhToneEditor.vue'
 import PsalmTone from './PsalmTone.vue'
 import { type Celebration, isBioRow, type Part, withoutBio, type ZhBlocks, type ZhRow, type ZhText, postureMarks } from '../../features/liturgiaHorarum/data'
 
@@ -16,6 +19,8 @@ const props = defineProps<{
   blocks: Record<string, string>
   zhBlocks: ZhBlocks
   display: 'latin' | 'chinese' | 'parallel'
+  /** the Chinese version shown (for the manual edit data of Chinese psalm tones) */
+  zhVersion?: 'hkdlc' | 'wanyou'
   showPosture: boolean
   /** show the saint's biographical note at the top of this hour (only its first hour) */
   showBio: boolean
@@ -194,6 +199,12 @@ const zhToneChoice = reactive<Record<string, string>>({})
 const zhScore = reactive<Record<string, string>>({})
 const zhStartEvery = ref(false)
 const zhCheck = ref(false)
+const zhOver = ref<ZhOverrideEntry[]>([])
+
+async function loadZhOverrides() {
+  const { allOverrides } = await import('../../features/psalmTone/overridesClient')
+  zhOver.value = (await allOverrides()).zh
+}
 
 onMounted(() => {
   try {
@@ -204,6 +215,8 @@ onMounted(() => {
   } catch {}
   for (const name of new Set(Object.values(zhToneChoice).filter(Boolean)))
     loadZhScore(name)
+  if (Object.values(zhToneChoice).some(Boolean))
+    loadZhOverrides()
 })
 
 function zhToneEligible(row: ZhRow) {
@@ -222,8 +235,10 @@ async function loadZhScore(name: string) {
 function setZhTone(row: ZhRow, value: string) {
   zhToneChoice[row.key!] = value
   try { value ? localStorage.setItem(ZH_TONE_STORE + row.key, value) : localStorage.removeItem(ZH_TONE_STORE + row.key) } catch {}
-  if (value)
+  if (value) {
     loadZhScore(value)
+    loadZhOverrides()
+  }
 }
 
 function setZhFlag(name: 'startEvery' | 'check', on: boolean) {
@@ -239,8 +254,16 @@ function zhToneLines(row: ZhRow) {
   const tone = ZH_TONES.find(t => t.name === zhToneOf(row))!
   const formatted = formatZh(row.key ?? '', zhBody(row), row.la)
   const bodyAt = formatted.map((line, i) => (line.cls === 'body' ? i : -1)).filter(i => i >= 0)
-  const pointed = pointBody(bodyAt.map(i => formatted[i].text), tone, { startEveryVerse: zhStartEvery.value })
+  const body = bodyAt.map(i => formatted[i].text)
+  const source = row.zh?.[2]
+  const version = (source === 'hkdlc' || source === 'wanyou' ? source : props.zhVersion ?? 'wanyou') as 'hkdlc' | 'wanyou'
+  const applied = applyZhOverrides(version, row.key ?? '', body, zhOver.value)
+  const pointed = pointBody(body, tone, { startEveryVerse: zhStartEvery.value }, applied)
+  for (const s of applied.stale)
+    pointed.notes.push({ verse: 0, kind: 'issue', text: `手动数据与原文不符（原文已改？），未应用：第 ${s.entry.from}–${s.entry.to} 行` })
   return {
+    version,
+    body,
     lines: formatted.map((line, i) => {
       const b = bodyAt.indexOf(i)
       return { line, html: b >= 0 ? pointed.html[b] : null, score: b === 0 }
@@ -386,7 +409,7 @@ function noteBefore(block: string, n: number) {
                 <p v-if="noteBefore(blockId(part), n)" class="lh-zh-note">〔{{ noteBefore(blockId(part), n) }}〕</p>
                 <p v-for="(text, k) in rubricOf(row)?.before" :key="`rb${k}`" class="lh-zh-rubric">{{ text }}</p>
                 <div v-if="zhToneEligible(row)" class="lh-choice no-print" lang="zh-CN">
-                  <span>圣咏调式（试用：圣咏 4）</span>
+                  <span>圣咏调式（试用）</span>
                   <select :value="zhToneOf(row)" @change="setZhTone(row, ($event.target as HTMLSelectElement).value)">
                     <option value="">不显示</option>
                     <option v-for="tone in ZH_TONES" :key="tone.name" :value="tone.name">第{{ tone.name }}调</option>
@@ -403,7 +426,7 @@ function noteBefore(block: string, n: number) {
                       <p v-if="item.html !== null" class="lh-zh-body" v-html="item.html" />
                       <p v-else :class="item.line.cls === 'label' ? 'lh-zh-body' : `lh-zh-${item.line.cls}`"><template v-if="item.line.cls === 'label'"><span class="lh-zh-label">{{ item.line.text }}</span><span>{{ item.line.content }}</span></template><template v-else>{{ item.line.text }}</template></p>
                     </template>
-                    <p v-for="(note, k) in zhToneLines(row).notes" :key="k" class="lh-zh-note">第 {{ note.verse }} 节{{ note.kind === 'warning' ? '提示' : '未点词' }}：{{ note.text }}</p>
+                    <p v-for="(note, k) in zhToneLines(row).notes" :key="k" class="lh-zh-note">{{ note.verse ? `第 ${note.verse} 节` : '' }}{{ note.kind === 'warning' ? '提示' : note.verse ? '未点词' : '' }}：{{ note.text }}</p>
                     <ol v-if="zhCheck" class="lh-zh-check-list">
                       <li v-for="r in zhToneLines(row).rows" :key="r.verse">
                         {{ r.lines.join(' / ') }}<br>
@@ -411,6 +434,7 @@ function noteBefore(block: string, n: number) {
                         <template v-else>未点：{{ r.issues.join('；') }}</template>
                       </li>
                     </ol>
+                    <ZhToneEditor v-if="zhCheck" :version="zhToneLines(row).version" :psalm="row.key!" :body="zhToneLines(row).body" :rows="zhToneLines(row).rows" @saved="loadZhOverrides" />
                   </div>
                 </template>
                 <template v-else>

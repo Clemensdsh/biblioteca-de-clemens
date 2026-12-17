@@ -17,12 +17,16 @@ import type { ZhTone } from './zhTones'
 export type Role = 'start' | 'tenor' | 'flex' | 'mediant' | 'term'
 const MEDIANT = new Set(['※', '*'])
 const FLEX = new Set(['†', '＋'])
-const SENTENCE_END = /[。]$/
+const SENTENCE_END = /[。][\u201D\u300D\u300F\u2019\uFF09)]*$/
+/** a line that ends the second part of a verse */
+const SECOND_END = /[。！？；][\u201D\u300D\u300F\u2019\uFF09)]*$/
 const LETTER = /[\p{L}\p{N}]/u
 /** particles that should not fall on the last two characters of a termination: reported, never changed */
 const WEAK = new Set(['的', '了', '之'])
 
 export interface Line {
+  /** the line's place among the body lines given (0-based) */
+  index: number
   /** the line as given */
   raw: string
   /** its text without the marks at its two ends */
@@ -33,7 +37,7 @@ export interface Line {
   trailing: string
 }
 
-export function parseLine(raw: string): Line {
+export function parseLine(raw: string, index = -1): Line {
   let text = raw.trim()
   let leading = ''
   let trailing = ''
@@ -45,7 +49,7 @@ export function parseLine(raw: string): Line {
     trailing = text.at(-1)! + trailing
     text = text.slice(0, -1).trimEnd()
   }
-  return { raw, text, leading, trailing }
+  return { index, raw, text, leading, trailing }
 }
 
 export interface Verse {
@@ -58,8 +62,13 @@ export interface Verse {
 }
 
 /**
- * Cut the body lines of a psalm into verses by the marks: a first part runs to the line that ends with a mediant,
- * the line after it is the second part. A line ending in "。" before any mediant ends a verse that has none.
+ * Cut the body lines of a psalm into verses by the marks and the punctuation (the data marks no verse boundary:
+ * no blank lines, no numbers):
+ *  - the first part runs to the line that ends with a mediant;
+ *  - the second part is the lines after it, up to and including the first that ends a sentence (。！？；), or up to
+ *    the line before the next line that carries a mark (that line begins the next verse);
+ *  - a mediant line straight after a mediant line (no second part between) is a second mediant of the same verse;
+ *  - an unmarked line ending in 。 before any mediant ends a verse that has none.
  */
 export function groupVerses(lines: string[]): Verse[] {
   const verses: Verse[] = []
@@ -71,25 +80,35 @@ export function groupVerses(lines: string[]): Verse[] {
     cur = { first: [], second: [], issues: [] }
     state = 'first'
   }
-  for (const raw of lines.map(parseLine)) {
-    if (!raw.text && !raw.trailing && !raw.leading)
-      continue
-    if (state === 'first') {
-      cur.first.push(raw)
-      if ([...raw.trailing].some(c => MEDIANT.has(c)))
-        state = 'second'
-      else if (SENTENCE_END.test(raw.text) && !raw.trailing)
-        close()
+  const isMediant = (l: Line) => [...l.trailing].some(c => MEDIANT.has(c))
+  const parsed = lines.map((raw, i) => parseLine(raw, i)).filter(l => l.text || l.trailing || l.leading)
+  for (let i = 0; i < parsed.length; i++) {
+    const line = parsed[i]
+    if (state === 'second') {
+      if (isMediant(line) && !cur.second.length) {
+        cur.first.push(line) // a second mediant: the verse has more than one
+        continue
+      }
+      if (line.trailing) {
+        close() // a marked line begins the next verse
+      }
+      else {
+        cur.second.push(line)
+        if (SECOND_END.test(line.text))
+          close()
+        continue
+      }
     }
-    else {
-      cur.second.push(raw)
+    cur.first.push(line)
+    if (isMediant(line))
+      state = 'second'
+    else if (SENTENCE_END.test(line.text) && !line.trailing)
       close()
-    }
   }
   close()
   for (const verse of verses) {
     const all = [...verse.first, ...verse.second]
-    const mediants = all.filter(l => [...l.trailing].some(c => MEDIANT.has(c))).length
+    const mediants = all.filter(isMediant).length
     const flexInFirst = verse.first.filter((l, i) => i < verse.first.length - 1 && [...l.trailing].some(c => FLEX.has(c))).length
     if (mediants === 0)
       verse.issues.push('没有中止（* ※）')
@@ -104,7 +123,6 @@ export function groupVerses(lines: string[]): Verse[] {
   }
   return verses
 }
-
 /** characters that take a place: letters and digits (punctuation and quotation marks do not) */
 const chars = (text: string) => [...text].filter(c => LETTER.test(c))
 
@@ -119,6 +137,8 @@ export interface Placed {
   mediant: string
   term: string
   warnings: string[]
+  /** some part was placed by hand */
+  manual: boolean
   /** the parts' character counts (needed / available), for the list */
   counts: { start: number, flex: number, mediant: number, term: number }
 }
@@ -135,7 +155,10 @@ export interface Options {
 /** the number of 字位 of a part of the tone ("f gh" has 2) and the groups with two notes */
 const groups = (part: string) => part.split(' ')
 
-export function pointVerses(lines: string[], tone: ZhTone, options: Options = { startEveryVerse: false }): PointedVerse[] {
+/** where a part begins, set by hand (manual edit data): lines 1-based among the body lines, covering the lines from..to */
+export type Places = Array<{ from: number, to: number, place: Partial<Record<'start' | 'flex' | 'mediant' | 'term', { line: number, char: number }>> }>
+
+export function pointVerses(lines: string[], tone: ZhTone, options: Options = { startEveryVerse: false }, places: Places = []): PointedVerse[] {
   const startN = groups(tone.start).length
   const flexN = groups(tone.flex).length
   const medN = groups(tone.mediant).length
@@ -144,6 +167,7 @@ export function pointVerses(lines: string[], tone: ZhTone, options: Options = { 
     if (verse.issues.length)
       return { ok: false, verse, issues: verse.issues }
     const issues: string[] = []
+    const manual = places.filter(p => [...verse.first, ...verse.second].some(l => l.index + 1 >= p.from && l.index + 1 <= p.to))
     const lastFirst = verse.first.length - 1
     const flexAt = verse.first.findIndex((l, i) => i < lastFirst && [...l.trailing].some(c => FLEX.has(c)))
     const partA = flexAt >= 0 ? verse.first.slice(0, flexAt + 1) : []
@@ -165,7 +189,8 @@ export function pointVerses(lines: string[], tone: ZhTone, options: Options = { 
     }
     if (count(verse.second) < termN)
       issues.push(`下半句 ${count(verse.second)} 字，终止需要 ${termN} 字`)
-    if (issues.length)
+    // a part placed by hand takes the rules' shortage checks out of the way: the person has said where it goes
+    if (issues.length && !manual.length)
       return { ok: false, verse, issues }
 
     const all = [...verse.first, ...verse.second]
@@ -188,10 +213,30 @@ export function pointVerses(lines: string[], tone: ZhTone, options: Options = { 
     const b = flat(partB)
     const second = flat(verse.second)
     const firstPart = flexAt >= 0 ? a : b
-    const startCells = withStart ? firstPart.slice(0, startN) : []
-    const flexCells = flexAt >= 0 ? a.slice(-flexN) : []
-    const medCells = b.slice(-medN)
-    const termCells = second.slice(-termN)
+    let startCells = withStart ? firstPart.slice(0, startN) : []
+    let flexCells = flexAt >= 0 ? a.slice(-flexN) : []
+    let medCells = b.slice(-medN)
+    let termCells = second.slice(-termN)
+    // by hand: a part begins at the character given and covers as many as the part has (manual wins over the rules)
+    const everything = flat(all)
+    const manualIssues: string[] = []
+    const at = (part: string, n: number, pos: { line: number, char: number }) => {
+      const k = everything.findIndex(([li, ci]) => all[li].index + 1 === pos.line && ci === pos.char)
+      const cells = k >= 0 ? everything.slice(k, k + n) : []
+      if (cells.length < n)
+        manualIssues.push(`手动位置：${part}从第 ${pos.line} 行第 ${pos.char + 1} 字起，不足 ${n} 字或不在本节内`)
+      return cells
+    }
+    for (const m of manual) {
+      if (m.place.start) startCells = at('起始', startN, m.place.start)
+      if (m.place.flex) flexCells = at('折转', flexN, m.place.flex)
+      if (m.place.mediant) medCells = at('中止', medN, m.place.mediant)
+      if (m.place.term) termCells = at('终止', termN, m.place.term)
+    }
+    if (manualIssues.length)
+      return { ok: false, verse, issues: manualIssues }
+    if (!manual.length && issues.length)
+      return { ok: false, verse, issues }
     mark(startCells, 'start', tone.start)
     mark(flexCells, 'flex', tone.flex)
     mark(medCells, 'mediant', tone.mediant)
@@ -214,7 +259,8 @@ export function pointVerses(lines: string[], tone: ZhTone, options: Options = { 
         mediant: textOf(medCells),
         term: textOf(termCells),
         warnings,
-        counts: { start: withStart ? startN : 0, flex: flexAt >= 0 ? flexN : 0, mediant: medN, term: termN },
+        counts: { start: startCells.length, flex: flexCells.length, mediant: medN, term: termN },
+        manual: manual.length > 0,
       },
     }
   })

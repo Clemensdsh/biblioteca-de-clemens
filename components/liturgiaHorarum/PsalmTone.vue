@@ -74,7 +74,7 @@ async function apply() {
     }
     const { pointVerses, scoreGabc } = await import('../../features/psalmTone/toneClient')
     const { allOverrides } = await import('../../features/psalmTone/overridesClient')
-    entries.value = await allOverrides()
+    entries.value = (await allOverrides()).latin
     const result = await pointPsalm(props.html, picked.tone, picked.ending, pointVerses, entries.value)
     if (mine !== run)
       return
@@ -127,7 +127,7 @@ const shown = computed(() => {
   return first < 0 ? html : `${html.slice(0, first)}<div class="lh-tone-score">${svg.value}</div>${html.slice(first)}`
 })
 
-// ---- the editor (local edits; exported into public/data/psalm-tones/latin-overrides.json) ----
+// ---- the editor (local edits; exported into public/data/psalm-tones/overrides.json) ----
 const editVerse = ref(1)
 const editCuts = ref<Array<'' | '*' | '†'>>([])
 const editWords = computed(() => parsed.value[editVerse.value - 1]?.words.map(w => w.text) ?? [])
@@ -162,16 +162,18 @@ function cycle(i: number) {
 async function saveEdit() {
   const { localOverrides, saveLocalOverrides, allOverrides } = await import('../../features/psalmTone/overridesClient')
   const entry = makeEntry(props.name, parsed.value, editVerse.value, editVerse.value, editMarks.value, { note: 'edited by hand' })
-  saveLocalOverrides(mergeEntries(localOverrides().filter(e => !(e.psalm === entry.psalm && e.from === entry.from && e.to === entry.to)), [entry]))
-  entries.value = await allOverrides()
+  const local = localOverrides()
+  saveLocalOverrides({ ...local, latin: mergeEntries(local.latin.filter(e => !(e.psalm === entry.psalm && e.from === entry.from && e.to === entry.to)), [entry]) })
+  entries.value = (await allOverrides()).latin
   await apply()
 }
 
 async function skipVerse() {
   const { localOverrides, saveLocalOverrides, allOverrides } = await import('../../features/psalmTone/overridesClient')
   const entry = makeEntry(props.name, parsed.value, editVerse.value, editVerse.value, [], { skip: true, note: 'left unpointed by hand' })
-  saveLocalOverrides(mergeEntries(localOverrides().filter(e => !(e.psalm === entry.psalm && e.from === entry.from && e.to === entry.to)), [entry]))
-  entries.value = await allOverrides()
+  const local = localOverrides()
+  saveLocalOverrides({ ...local, latin: mergeEntries(local.latin.filter(e => !(e.psalm === entry.psalm && e.from === entry.from && e.to === entry.to)), [entry]) })
+  entries.value = (await allOverrides()).latin
   await apply()
 }
 

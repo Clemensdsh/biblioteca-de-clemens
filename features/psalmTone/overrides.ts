@@ -1,6 +1,6 @@
 // Manual edit data for psalm tones: where the cuts of a verse are (mediant "*", flex "†") when the printed marks do
 // not say (or say something jgabc's rules do not cover), and verses to leave unpointed. It is data in the
-// repository (public/data/psalm-tones/latin-overrides.json), published with the site.
+// repository (public/data/psalm-tones/overrides.json), published with the site.
 //
 // An entry is keyed by the psalm's name, a range of verses (1-based, inclusive) and the hash of the text of those
 // verses as the data has them. If the text changes the hash no longer fits and the entry is NOT applied (it is
@@ -30,7 +30,7 @@ export interface OverrideEntry {
   note?: string
 }
 
-export interface OverrideFile { version: 1, latin: OverrideEntry[] }
+export interface OverrideFile { version: 2, latin: OverrideEntry[], zh: ZhOverrideEntry[] }
 
 /** cyrb53: a small, fast, well-spread 53-bit string hash; no crypto needed */
 export function hash53(text: string, seed = 0): string {
@@ -119,9 +119,84 @@ export function mergeEntries(site: OverrideEntry[], local: OverrideEntry[]): Ove
   return [...site.filter(s => !local.some(l => sameKey(s, l))), ...local]
 }
 
-export function exportFile(entries: OverrideEntry[]): string {
-  const sorted = [...entries].sort((a, b) => a.psalm.localeCompare(b.psalm) || a.from - b.from)
-  return `${JSON.stringify({ version: 1, latin: sorted } satisfies OverrideFile, null, 2)}\n`
+export function exportFile(latin: OverrideEntry[], zh: ZhOverrideEntry[] = []): string {
+  const sortedLatin = [...latin].sort((a, b) => a.psalm.localeCompare(b.psalm) || a.from - b.from)
+  const sortedZh = [...zh].sort((a, b) => a.psalm.localeCompare(b.psalm) || a.version.localeCompare(b.version) || a.from - b.from)
+  return `${JSON.stringify({ version: 2, latin: sortedLatin, zh: sortedZh } satisfies OverrideFile, null, 2)}\n`
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Chinese. The same scheme (hash of the text the entry was written for; a changed text is not applied and is reported
+// as stale), keyed by the psalm's key (ZALM4), the text version and a range of body lines (1-based, inclusive): the
+// verses of a Chinese psalm are not marked in the data, so lines are the stable thing to key to.
+// ---------------------------------------------------------------------------------------------------------------
+
+export type ZhPart = 'start' | 'flex' | 'mediant' | 'term'
+
+/** a character of a line: the line (1-based, among the psalm's body lines) and the 字位 (0-based) in it */
+export interface ZhPos { line: number, char: number }
+
+export interface ZhOverrideEntry {
+  version: 'hkdlc' | 'wanyou'
+  /** the psalm's key in the site's data, e.g. ZALM4 */
+  psalm: string
+  from: number
+  to: number
+  /** hash of the raw text of lines from..to */
+  hash: string
+  /** that text, for the person editing */
+  text: string
+  /** a mark the text lacks, put at the end of a line: the book's mediant (※) or flex (†) */
+  marks: Array<{ line: number, mark: '※' | '†' }>
+  /** where a part of the tone begins, in place of where the rules put it (it covers as many 字位 as the part has) */
+  place?: Partial<Record<ZhPart, ZhPos>>
+  note?: string
+  /** why: the source that shows the mark or the place */
+  basis?: string
+}
+
+export const zhRangeText = (body: string[], from: number, to: number) => body.slice(from - 1, to).join('\n')
+export const zhRangeHash = (body: string[], from: number, to: number) => hash53(zhRangeText(body, from, to))
+
+export interface ZhApplied {
+  /** the body lines, with the marks the entries add */
+  lines: string[]
+  places: Array<{ from: number, to: number, place: Partial<Record<ZhPart, ZhPos>> }>
+  applied: ZhOverrideEntry[]
+  stale: Array<{ entry: ZhOverrideEntry, found: string }>
+}
+
+export function applyZhOverrides(version: string, psalm: string, body: string[], entries: ZhOverrideEntry[]): ZhApplied {
+  const lines = [...body]
+  const out: ZhApplied = { lines, places: [], applied: [], stale: [] }
+  for (const entry of entries) {
+    if (entry.version !== version || entry.psalm !== psalm || entry.from < 1 || entry.to > body.length)
+      continue
+    const found = zhRangeText(body, entry.from, entry.to)
+    if (hash53(found) !== entry.hash) {
+      if (similarity(found, entry.text) >= 0.6)
+        out.stale.push({ entry, found })
+      continue
+    }
+    out.applied.push(entry)
+    for (const m of entry.marks) {
+      const raw = body[m.line - 1].trimEnd()
+      if (!/[※*†＋]$/.test(raw))
+        lines[m.line - 1] = `${raw}${m.mark}`
+    }
+    if (entry.place)
+      out.places.push({ from: entry.from, to: entry.to, place: entry.place })
+  }
+  return out
+}
+
+export function makeZhEntry(version: 'hkdlc' | 'wanyou', psalm: string, body: string[], from: number, to: number, extra: Partial<Pick<ZhOverrideEntry, 'marks' | 'place' | 'note' | 'basis'>> = {}): ZhOverrideEntry {
+  return { version, psalm, from, to, hash: zhRangeHash(body, from, to), text: zhRangeText(body, from, to), marks: extra.marks ?? [], ...(extra.place ? { place: extra.place } : {}), ...(extra.note ? { note: extra.note } : {}), ...(extra.basis ? { basis: extra.basis } : {}) }
+}
+
+const sameZhKey = (a: ZhOverrideEntry, b: ZhOverrideEntry) => a.version === b.version && a.psalm === b.psalm && a.from === b.from && a.to === b.to && a.hash === b.hash
+export function mergeZhEntries(site: ZhOverrideEntry[], local: ZhOverrideEntry[]): ZhOverrideEntry[] {
+  return [...site.filter(s => !local.some(l => sameZhKey(s, l))), ...local]
 }
 
 /** The cuts a verse has now (after the entries are applied), read back from the text jgabc takes. */

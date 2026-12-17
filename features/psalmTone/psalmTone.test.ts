@@ -216,12 +216,12 @@ describe('all tones and terminations', () => {
     expect(skippedVerses).toBe(10)
   }, 300000)
 })
-describe('manual edit data (public/data/psalm-tones/latin-overrides.json)', () => {
-  const file = JSON.parse(fs.readFileSync('public/data/psalm-tones/latin-overrides.json', 'utf8')) as OverrideFile
+describe('manual edit data (public/data/psalm-tones/overrides.json)', () => {
+  const file = JSON.parse(fs.readFileSync('public/data/psalm-tones/overrides.json', 'utf8')) as OverrideFile
   const psalms = allPsalms()
 
   it('every entry fits the text of the data now: same psalm, same verses, same hash, found in at least one element', () => {
-    expect(file.version).toBe(1)
+    expect(file.version).toBe(2)
     for (const entry of file.latin) {
       const hits = psalms.filter(p => psalmName(p.html) === entry.psalm).filter((p) => {
         const { applied } = applyOverrides(entry.psalm, parseVerses(p.html), [entry])
@@ -293,6 +293,6 @@ describe('manual edit data (public/data/psalm-tones/latin-overrides.json)', () =
     const merged = mergeEntries(site, [edited])
     expect(merged).toHaveLength(1)
     expect(merged[0].cuts).toHaveLength(1)
-    expect(JSON.parse(exportFile(merged))).toEqual({ version: 1, latin: merged })
+    expect(JSON.parse(exportFile(merged))).toEqual({ version: 2, latin: merged, zh: [] })
   })
 })

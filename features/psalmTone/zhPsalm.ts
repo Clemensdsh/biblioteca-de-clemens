@@ -2,13 +2,14 @@
 // told about the verses that were not pointed or that carry a warning.
 import { lineHtml, parseLine, pointVerses } from './zhPoint'
 import type { Options } from './zhPoint'
+import type { ZhApplied } from './overrides'
 import type { ZhTone } from './zhTones'
 
 /**
- * Psalms that may take a Chinese tone. The tones are on trial: Psalm 4 (ZALM4) only, until the tone has been sung
- * and confirmed; the other psalms are not marked in bulk.
+ * Psalms that may take a Chinese tone. The tones are on trial: Psalm 4 (ZALM4, tone VIII confirmed; tone III to try) and
+ * Psalm 45 (ZALM45_I, with a †; tone VII to try) only, until the tones have been sung and confirmed; the other psalms are not marked in bulk.
  */
-export const ZH_TONE_PSALMS: readonly string[] = ['ZALM4']
+export const ZH_TONE_PSALMS: readonly string[] = ['ZALM4', 'ZALM45_I']
 
 export interface VerseNote { verse: number, kind: 'issue' | 'warning', text: string }
 
@@ -17,11 +18,15 @@ export interface ZhPointedPsalm {
   html: Array<string | null>
   notes: VerseNote[]
   /** per verse: where each part falls (for the review table) */
-  rows: Array<{ verse: number, lines: string[], parts?: { start: string, flex: string, mediant: string, term: string }, issues: string[], warnings: string[] }>
+  rows: Array<{ verse: number, /** first body line of the verse, 1-based */ firstLine: number, lines: string[], manual?: boolean, parts?: { start: string, flex: string, mediant: string, term: string }, issues: string[], warnings: string[] }>
 }
 
-export function pointBody(body: string[], tone: ZhTone, options: Options): ZhPointedPsalm {
-  const results = pointVerses(body, tone, options)
+/**
+ * pplied is the manual edit data for this text (applyZhOverrides): marks it adds to lines and parts placed by hand.
+ * The shown text is always ody, as the data has it.
+ */
+export function pointBody(body: string[], tone: ZhTone, options: Options, applied?: ZhApplied): ZhPointedPsalm {
+  const results = pointVerses(applied?.lines ?? body, tone, options, applied?.places ?? [])
   const html: Array<string | null> = []
   const notes: VerseNote[] = []
   const rows: ZhPointedPsalm['rows'] = []
@@ -38,12 +43,12 @@ export function pointBody(body: string[], tone: ZhTone, options: Options): ZhPoi
       const p = result.placed
       for (const w of p.warnings)
         notes.push({ verse: v + 1, kind: 'warning', text: w })
-      rows.push({ verse: v + 1, lines: lines.map(l => l.raw), parts: { start: p.start, flex: p.flex, mediant: p.mediant, term: p.term }, issues: [], warnings: p.warnings })
+      rows.push({ verse: v + 1, firstLine: lines[0].index + 1, lines: lines.map(l => l.raw), manual: p.manual, parts: { start: p.start, flex: p.flex, mediant: p.mediant, term: p.term }, issues: [], warnings: p.warnings })
     }
     else {
       for (const text of result.issues)
         notes.push({ verse: v + 1, kind: 'issue', text })
-      rows.push({ verse: v + 1, lines: lines.map(l => l.raw), issues: result.issues, warnings: [] })
+      rows.push({ verse: v + 1, firstLine: lines[0].index + 1, lines: lines.map(l => l.raw), issues: result.issues, warnings: [] })
     }
   })
   return { html: body.map((_, i) => html[i] ?? null), notes, rows }

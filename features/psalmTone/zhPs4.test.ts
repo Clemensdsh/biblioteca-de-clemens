@@ -1,7 +1,9 @@
 import fs from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { splitZhPsalm } from '../liturgiaHorarum/align'
 import { formatZh } from '../liturgiaHorarum/zhFormat'
+import fsx from 'node:fs'
+import { applyZhOverrides, makeZhEntry } from './overrides'
+import type { OverrideFile } from './overrides'
 import { pointBody } from './zhPsalm'
 import { ZH_TONES } from './zhTones'
 
@@ -10,7 +12,7 @@ const data = JSON.parse(fs.readFileSync('features/psalmTone/fixtures/ps4.json', 
 const body = (version: string) => {
   const e = data[version][0]
   const formatted = formatZh(e.key, e.text, e.la)
-  return splitZhPsalm(e.text, formatted.filter(l => l.cls === 'body').length).body
+  return formatted.filter(l => l.cls === 'body').map(l => l.text)
 }
 
 describe('Psalm 4, tone VIII (the trial)', () => {
@@ -43,5 +45,61 @@ describe('Psalm 4, tone VIII (the trial)', () => {
   it('"every verse" puts the start on all of them', () => {
     const r = pointBody(body('hkdlc'), ZH_TONES[7], { startEveryVerse: true })
     expect(r.rows.filter(row => row.parts).map(row => row.parts!.start)).toEqual(['公義', '上主', '世人', '要知', '你們', '要奉', '許多', '你曾', '上主', '願光'])
+  })
+})
+
+describe('manual edit data for the Chinese text (public/data/psalm-tones/overrides.json)', () => {
+  const file = JSON.parse(fsx.readFileSync('public/data/psalm-tones/overrides.json', 'utf8')) as OverrideFile
+  const opts = { startEveryVerse: false }
+
+  it('万有真原 Psalm 4 verse 9 gets the mediant the 香港本 has, at the same place, without changing the text', () => {
+    const wy = body('wanyou')
+    const applied = applyZhOverrides('wanyou', 'ZALM4', wy, file.zh)
+    expect(applied.applied).toHaveLength(1)
+    expect(applied.applied[0].basis).toMatch(/香港本/)
+    expect(applied.lines[17]).toBe('上主，我一躺下，就安然入睡，※')
+    expect(wy[17]).toBe('上主，我一躺下，就安然入睡，') // the source text is as it was
+    const r = pointBody(wy, ZH_TONES[7], opts, applied)
+    expect(r.notes.filter(n => n.kind === 'issue')).toEqual([])
+    expect(r.rows[8].parts).toMatchObject({ mediant: '入睡', term: '平安顺遂' })
+    // and the same two parts as the 香港本 gives to its verse 9
+    expect(pointBody(body('hkdlc'), ZH_TONES[7], opts).rows[8].parts).toMatchObject({ mediant: '入睡', term: '平安順遂' })
+  })
+
+  it('every Chinese entry fits the text of the data now (same version, psalm, lines, hash)', () => {
+    for (const entry of file.zh) {
+      const text = body(entry.version)
+      expect(applyZhOverrides(entry.version, entry.psalm, text, [entry]).applied, `${entry.version} ${entry.psalm} lines ${entry.from}-${entry.to}`).toHaveLength(1)
+      expect(entry.basis, 'an entry says why').toBeTruthy()
+    }
+  })
+
+  it('does not apply an entry to a changed text, and reports it as stale', () => {
+    const wy = body('wanyou').map(l => l.replace('安然入睡', '安然入眠'))
+    const applied = applyZhOverrides('wanyou', 'ZALM4', wy, file.zh)
+    expect(applied.applied).toEqual([])
+    expect(applied.stale).toHaveLength(1)
+    expect(pointBody(wy, ZH_TONES[7], opts, applied).notes.filter(n => n.kind === 'issue')).toHaveLength(1) // verse 9 stays unpointed
+  })
+
+  it('does not apply it to the other version or another psalm', () => {
+    expect(applyZhOverrides('hkdlc', 'ZALM4', body('hkdlc'), file.zh).applied).toEqual([])
+    expect(applyZhOverrides('wanyou', 'ZALM5', body('wanyou'), file.zh).applied).toEqual([])
+  })
+
+  it('a part placed by hand wins over the rules: the termination moved two characters back, the start by hand', () => {
+    const wy = body('wanyou')
+    const entry = makeZhEntry('wanyou', 'ZALM4', wy, 3, 3, { place: { term: { line: 3, char: 2 }, start: { line: 3, char: 0 } }, basis: 'test' })
+    const applied = applyZhOverrides('wanyou', 'ZALM4', wy, [entry])
+    const row = pointBody(wy, ZH_TONES[7], opts, applied).rows[0]
+    expect(row.manual).toBe(true)
+    expect(row.parts).toMatchObject({ start: '我在', term: '困苦中你' })
+  })
+
+  it('a place that falls outside its verse is reported, not guessed', () => {
+    const wy = body('wanyou')
+    const entry = makeZhEntry('wanyou', 'ZALM4', wy, 3, 3, { place: { term: { line: 3, char: 9 } }, basis: 'test' })
+    const r = pointBody(wy, ZH_TONES[7], opts, applyZhOverrides('wanyou', 'ZALM4', wy, [entry]))
+    expect(r.notes.some(n => n.kind === 'issue' && /手动位置/.test(n.text))).toBe(true)
   })
 })

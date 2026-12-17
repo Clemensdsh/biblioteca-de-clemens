@@ -117,3 +117,34 @@ describe('Chinese pointing: verses the marks do not make clear are listed, not p
     expect(lineHtml(placed, 0, parseLine('天主啊，请你垂听我的祈祷，※')).startsWith('<span class="zt zt-start">天</span><span class="zt zt-start zt-two">主</span>')).toBe(true)
   })
 })
+
+describe('Chinese pointing: where a verse really ends (the data marks no verse boundary)', () => {
+  it('reads the second half to the line that ends a sentence, so it can be more than one line', () => {
+    const verses = groupVerses(['我的仇敌辱骂我，使我心碎，※', '他们终日对我说：', '“你的天主在哪里？”', '我的灵魂，你为何悲伤，为何忧愁？†', '要仰望天主，赞颂天主，※', '我还要赞颂他。'])
+    expect(verses.map(v => [v.first.length, v.second.length])).toEqual([[1, 2], [2, 1]])
+    expect(verses.every(v => !v.issues.length)).toBe(true)
+  })
+
+  it('counts the termination back from the last line of a two-line second half', () => {
+    const [verse] = pointVerses(['罪人们！你们应该悔改，你们都要回头，※', '谁知道，他也许会宽待你们，', '怜悯你们。'], VIII)
+    const placed = ok(verse)
+    expect(placed.term).toBe('宽待你们怜悯你们'.slice(-4)) // 怜悯你们: the last four characters, across the line break
+    expect(placed.roles[2].join(' ')).toBe('term term term term')
+  })
+
+  it('a quotation mark after the full stop does not hide the end of the second half', () => {
+    const verses = groupVerses(['顺遂时我曾说过：※', '“我永远不会动摇。”', '上主，赖你的恩佑，', '你使我坚固如山；※', '你一掩面，我就惊惶。'])
+    expect(verses.map(v => [v.first.length, v.second.length])).toEqual([[1, 1], [2, 1]])
+  })
+
+  it('stops the second half before a line that carries a mark (that line begins the next verse)', () => {
+    const verses = groupVerses(['甲乙丙丁戊己，※', '庚辛壬癸子丑，', '寅卯辰巳午未，※', '申酉戌亥天地。'])
+    expect(verses.map(v => [v.first.length, v.second.length])).toEqual([[1, 1], [1, 1]])
+  })
+
+  it('a mediant line straight after a mediant line is a second mediant of the same verse', () => {
+    const verses = groupVerses(['甲乙丙丁戊己，※', '庚辛壬癸子丑，※', '寅卯辰巳午未。'])
+    expect(verses).toHaveLength(1)
+    expect(verses[0].issues).toEqual(['一节有 2 个中止'])
+  })
+})

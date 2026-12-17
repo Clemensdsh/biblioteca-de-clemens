@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "latin": [
     {
       "psalm": "",
@@ -155,6 +155,24 @@
         }
       ],
       "note": "a \"†\" directly after \"*\" is dropped; the other marks cut"
+    }
+  ],
+  "zh": [
+    {
+      "version": "wanyou",
+      "psalm": "ZALM4",
+      "from": 18,
+      "to": 19,
+      "hash": "0d2248afb1bec1",
+      "text": "上主，我一躺下，就安然入睡，\n因为你使我平安顺遂。",
+      "marks": [
+        {
+          "line": 18,
+          "mark": "※"
+        }
+      ],
+      "note": "万有真原圣咏 4 第 9 节漏印中止：补在「上主，我一躺下，就安然入睡，」行末，不改源文本",
+      "basis": "香港本同一节（聖詠4 第 9 节）该行行末有 *：「上主，我一躺下，就安然入睡，*」；拉丁 Ps 4,9「In pace in idípsum dórmiam et requiéscam, * quóniam tu, Dómine, singuláriter in spe constituísti me.」同位置有 *；万有真原其余各节都有 ※。位置同香港本（用户 2026-12-16 定）。"
     }
   ]
 }
