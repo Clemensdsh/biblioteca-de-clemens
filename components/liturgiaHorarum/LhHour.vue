@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { formatZh } from '../../features/liturgiaHorarum/zhFormat'
 import { type RowRubrics, rubricsZh } from '../../features/liturgiaHorarum/rubricsZh'
 import { nameSaint } from '../../features/liturgiaHorarum/nameSlots'
 import { type AlignedGroup, alignPsalm, PSALM_KEY, splitZhPsalm } from '../../features/liturgiaHorarum/align'
 import { checkManual, latinUnits, manualGroups } from '../../features/liturgiaHorarum/manualAlign'
 import { splitPsalms } from '../../features/psalmTone/psalmHtml'
+import { pointBody, ZH_TONE_PSALMS } from '../../features/psalmTone/zhPsalm'
+import { ZH_TONES, zhToneGabc } from '../../features/psalmTone/zhTones'
 import PsalmTone from './PsalmTone.vue'
 import { type Celebration, isBioRow, type Part, withoutBio, type ZhBlocks, type ZhRow, type ZhText, postureMarks } from '../../features/liturgiaHorarum/data'
 
@@ -186,6 +188,67 @@ function latinSegments(part: Part, index: number) {
   return segments.some(segment => segment.kind === 'psalm') ? segments : null
 }
 
+// ---- Chinese psalm tones (on trial: Psalm 4 only, see features/psalmTone/zhPsalm.ts) ----
+const ZH_TONE_STORE = 'liturgiaHorarum.zhTone.v1:'
+const zhToneChoice = reactive<Record<string, string>>({})
+const zhScore = reactive<Record<string, string>>({})
+const zhStartEvery = ref(false)
+const zhCheck = ref(false)
+
+onMounted(() => {
+  try {
+    for (const key of ZH_TONE_PSALMS)
+      zhToneChoice[key] = localStorage.getItem(ZH_TONE_STORE + key) ?? ''
+    zhStartEvery.value = localStorage.getItem(`${ZH_TONE_STORE}startEvery`) === '1'
+    zhCheck.value = new URLSearchParams(location.search).has('zhToneCheck') || localStorage.getItem(`${ZH_TONE_STORE}check`) === '1'
+  } catch {}
+  for (const name of new Set(Object.values(zhToneChoice).filter(Boolean)))
+    loadZhScore(name)
+})
+
+function zhToneEligible(row: ZhRow) {
+  return props.display === 'chinese' && row.zh?.[0] === 't' && Boolean(row.key) && ZH_TONE_PSALMS.includes(row.key!)
+}
+const zhToneOf = (row: ZhRow) => (zhToneEligible(row) ? zhToneChoice[row.key!] ?? '' : '')
+
+async function loadZhScore(name: string) {
+  const tone = ZH_TONES.find(t => t.name === name)
+  if (!tone || zhScore[name])
+    return
+  const { renderGabc } = await import('../../features/psalmTone/renderScore')
+  zhScore[name] = await renderGabc(zhToneGabc(tone), { color: 'currentColor', width: 760 })
+}
+
+function setZhTone(row: ZhRow, value: string) {
+  zhToneChoice[row.key!] = value
+  try { value ? localStorage.setItem(ZH_TONE_STORE + row.key, value) : localStorage.removeItem(ZH_TONE_STORE + row.key) } catch {}
+  if (value)
+    loadZhScore(value)
+}
+
+function setZhFlag(name: 'startEvery' | 'check', on: boolean) {
+  if (name === 'startEvery')
+    zhStartEvery.value = on
+  else
+    zhCheck.value = on
+  try { localStorage.setItem(`${ZH_TONE_STORE}${name}`, on ? '1' : '0') } catch {}
+}
+
+/** the lines of a Chinese psalm with a tone: each body line's HTML (its characters marked), where the score goes, and what is to be told */
+function zhToneLines(row: ZhRow) {
+  const tone = ZH_TONES.find(t => t.name === zhToneOf(row))!
+  const formatted = formatZh(row.key ?? '', zhBody(row), row.la)
+  const bodyAt = formatted.map((line, i) => (line.cls === 'body' ? i : -1)).filter(i => i >= 0)
+  const pointed = pointBody(bodyAt.map(i => formatted[i].text), tone, { startEveryVerse: zhStartEvery.value })
+  return {
+    lines: formatted.map((line, i) => {
+      const b = bodyAt.indexOf(i)
+      return { line, html: b >= 0 ? pointed.html[b] : null, score: b === 0 }
+    }),
+    notes: pointed.notes,
+    rows: pointed.rows,
+  }
+}
 /** the biographical note's rows, at the top of the hour's first block, when not shown here */
 function hiddenRow(part: Part, index: number, n: number) {
   if (index !== 0 || props.showBio)
@@ -322,7 +385,37 @@ function noteBefore(block: string, n: number) {
               <div v-else-if="row.zh" class="lh-zh-item" :class="{ 'lh-zh-bio': isBioRow(row.la) }">
                 <p v-if="noteBefore(blockId(part), n)" class="lh-zh-note">〔{{ noteBefore(blockId(part), n) }}〕</p>
                 <p v-for="(text, k) in rubricOf(row)?.before" :key="`rb${k}`" class="lh-zh-rubric">{{ text }}</p>
-                <p v-for="(line, lineNo) in formatZh(row.key ?? '', zhBody(row), row.la)" :key="lineNo" :class="line.cls === 'label' ? 'lh-zh-body' : `lh-zh-${line.cls}`"><template v-if="line.cls === 'label'"><span class="lh-zh-label">{{ line.text }}</span><span>{{ line.content }}</span></template><template v-else>{{ line.text }}</template></p>
+                <div v-if="zhToneEligible(row)" class="lh-choice no-print" lang="zh-CN">
+                  <span>圣咏调式（试用：圣咏 4）</span>
+                  <select :value="zhToneOf(row)" @change="setZhTone(row, ($event.target as HTMLSelectElement).value)">
+                    <option value="">不显示</option>
+                    <option v-for="tone in ZH_TONES" :key="tone.name" :value="tone.name">第{{ tone.name }}调</option>
+                  </select>
+                  <template v-if="zhToneOf(row)">
+                    <label><input type="checkbox" :checked="zhStartEvery" @change="setZhFlag('startEvery', ($event.target as HTMLInputElement).checked)"> 每节起始</label>
+                    <label><input type="checkbox" :checked="zhCheck" @change="setZhFlag('check', ($event.target as HTMLInputElement).checked)"> 检查</label>
+                  </template>
+                </div>
+                <template v-if="zhToneOf(row)">
+                  <div class="lh-zh-tone" :class="{ 'is-check': zhCheck }">
+                    <template v-for="(item, lineNo) in zhToneLines(row).lines" :key="lineNo">
+                      <div v-if="item.score && zhScore[zhToneOf(row)]" class="lh-zh-score" v-html="zhScore[zhToneOf(row)]" />
+                      <p v-if="item.html !== null" class="lh-zh-body" v-html="item.html" />
+                      <p v-else :class="item.line.cls === 'label' ? 'lh-zh-body' : `lh-zh-${item.line.cls}`"><template v-if="item.line.cls === 'label'"><span class="lh-zh-label">{{ item.line.text }}</span><span>{{ item.line.content }}</span></template><template v-else>{{ item.line.text }}</template></p>
+                    </template>
+                    <p v-for="(note, k) in zhToneLines(row).notes" :key="k" class="lh-zh-note">第 {{ note.verse }} 节{{ note.kind === 'warning' ? '提示' : '未点词' }}：{{ note.text }}</p>
+                    <ol v-if="zhCheck" class="lh-zh-check-list">
+                      <li v-for="r in zhToneLines(row).rows" :key="r.verse">
+                        {{ r.lines.join(' / ') }}<br>
+                        <template v-if="r.parts">起始「{{ r.parts.start || '—' }}」折转「{{ r.parts.flex || '—' }}」中止「{{ r.parts.mediant }}」终止「{{ r.parts.term }}」</template>
+                        <template v-else>未点：{{ r.issues.join('；') }}</template>
+                      </li>
+                    </ol>
+                  </div>
+                </template>
+                <template v-else>
+                  <p v-for="(line, lineNo) in formatZh(row.key ?? '', zhBody(row), row.la)" :key="lineNo" :class="line.cls === 'label' ? 'lh-zh-body' : `lh-zh-${line.cls}`"><template v-if="line.cls === 'label'"><span class="lh-zh-label">{{ line.text }}</span><span>{{ line.content }}</span></template><template v-else>{{ line.text }}</template></p>
+                </template>
                 <p v-for="(text, k) in rubricOf(row)?.after" :key="`ra${k}`" class="lh-zh-rubric">{{ text }}</p>
                 <button v-if="row.alt" type="button" class="lh-alt no-print" @click="toggleOwn(blockId(part), n)">{{ altLabel(row, blockId(part), n) }}</button>
               </div>
@@ -461,6 +554,17 @@ function noteBefore(block: string, n: number) {
   text-underline-offset: 0.2em;
   cursor: pointer;
 }
+
+/* Chinese psalm tone (trial): termination characters bold, two-note characters underlined; the check mode shows every part */
+.lh-zh-tone :deep(.zt-term) { font-weight: 700; }
+.lh-zh-tone :deep(.zt-two) { text-decoration: underline; text-underline-offset: 0.2em; }
+.lh-zh-tone.is-check :deep(.zt-start) { background: color-mix(in srgb, #3b82f6 28%, transparent); }
+.lh-zh-tone.is-check :deep(.zt-flex) { background: color-mix(in srgb, #22c55e 30%, transparent); }
+.lh-zh-tone.is-check :deep(.zt-mediant) { background: color-mix(in srgb, #f59e0b 32%, transparent); }
+.lh-zh-tone.is-check :deep(.zt-term) { background: color-mix(in srgb, #ef4444 22%, transparent); }
+.lh-zh-score { max-width: 100%; margin: 0.4rem 0 0.8rem; overflow-x: auto; -webkit-overflow-scrolling: touch; line-height: 0; }
+.lh-zh-score :deep(svg) { max-width: none; fill: currentColor; }
+.lh-zh-check-list { margin: 0.4rem 0; padding-left: 1.6rem; font-size: 0.82em; color: var(--va-c-text-light); }
 
 .lh-zh-missing {
   color: var(--va-c-text-light);
