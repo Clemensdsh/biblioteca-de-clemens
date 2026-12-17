@@ -832,3 +832,5 @@ un-readings-zh-codex.ps1，脚本已支持逗号分隔组名）。1–346 共 12
 ## 时辰礼仪：诵读-晨祷-圣人录连接（2026-12-16）
 - 完成：pages/liturgia-horarum/index.vue 连接选项新增：诵读页“加晨祷和圣人录”，晨祷页“加诵读和圣人录”，圣人录页“加晨祷”“加诵读和晨祷”；features/coniunctio/rules.ts 的 HoursSelection 加 ms 及说明文字；coniunctio.test.ts 加用例（vitest 8 项通过）。
 - 未验证：浏览器实际渲染；vue-tsc 因环境缺类型定义无法运行。
+
+> **2026-12-16 圣咏调式（拉丁，第 1 步：8G + 一首圣咏端到端；分支 feature/psalm-tones，已提交，未合并未推送）**：①时辰礼仪拉丁视图每首圣咏上方加“圣咏调式”下拉（默认不显示，选择存 localStorage liturgiaHorarum.psalmTone.v1:<圣咏名>）；选中后首节上方显示 exsurge-ts 2.8.7（MIT）渲染的该调纽姆谱，各节按 jgabc 规则点词（重音粗体、预备音节斜体）。②jgabc（Unlicense，提交 d2e19f2c）原文件放 vendor/jgabc，在独立 realm（Worker）里运行，不改站点全局原型；胶水代码在 features/psalmTone/。③验证：features/psalmTone 8 项测试、features/liturgiaHorarum 85 项通过；全库 667 个不同圣咏文本用 8G 点词，634 个逐行还原一致，33 个因结构特殊（一节两个 *、数据里夹 Ant./R. 等）退回原文并提示。④“不显示”时与原页面的元素位置/宽高/文字逐项一致（desktop、手机各 46 个元素，0 处差异）。⑤未做：中文、手动点词与中止/折转 JSON、拉丁与 jgabc 在线版逐音节比对、并排（parallel）视图、整站构建（SSG）验证。

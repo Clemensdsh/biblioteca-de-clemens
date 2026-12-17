@@ -5,6 +5,8 @@ import { type RowRubrics, rubricsZh } from '../../features/liturgiaHorarum/rubri
 import { nameSaint } from '../../features/liturgiaHorarum/nameSlots'
 import { type AlignedGroup, alignPsalm, PSALM_KEY, splitZhPsalm } from '../../features/liturgiaHorarum/align'
 import { checkManual, latinUnits, manualGroups } from '../../features/liturgiaHorarum/manualAlign'
+import { splitPsalms } from '../../features/psalmTone/psalmHtml'
+import PsalmTone from './PsalmTone.vue'
 import { type Celebration, isBioRow, type Part, withoutBio, type ZhBlocks, type ZhRow, type ZhText, postureMarks } from '../../features/liturgiaHorarum/data'
 
 const props = defineProps<{
@@ -175,6 +177,15 @@ function latinHtml(part: Part, index: number) {
   return index === 0 && !props.showBio ? withoutBio(html) : html
 }
 
+/** the Latin block cut into ordinary HTML and psalms (each psalm gets its tone select); null where the block has no psalm, which is shown exactly as before */
+function latinSegments(part: Part, index: number) {
+  const html = latinHtml(part, index)
+  if (!html.includes('<div class="psalm">'))
+    return null
+  const segments = splitPsalms(html)
+  return segments.some(segment => segment.kind === 'psalm') ? segments : null
+}
+
 /** the biographical note's rows, at the top of the hour's first block, when not shown here */
 function hiddenRow(part: Part, index: number, n: number) {
   if (index !== 0 || props.showBio)
@@ -272,7 +283,13 @@ function noteBefore(block: string, n: number) {
           <option v-for="(option, n) in part.options" :key="n" :value="n">{{ option.label }}</option>
         </select>
       </label>
-      <div v-if="display === 'latin'" class="lh-text" v-html="latinHtml(part, index)" />
+      <div v-if="display === 'latin' && latinSegments(part, index)" class="lh-text">
+        <template v-for="(segment, s) in latinSegments(part, index)!" :key="s">
+          <PsalmTone v-if="segment.kind === 'psalm'" :html="segment.html" :name="segment.name" />
+          <div v-else class="lh-text-run" v-html="segment.html" />
+        </template>
+      </div>
+      <div v-else-if="display === 'latin'" class="lh-text" v-html="latinHtml(part, index)" />
       <template v-else-if="texts(blockId(part)).some(row => row.zh || rubricOf(row))">
         <template v-for="(row, n) in texts(blockId(part))" :key="n">
           <template v-if="hiddenRow(part, index, n)" />
@@ -383,6 +400,9 @@ function noteBefore(block: string, n: number) {
   line-height: 1.7;
   overflow-wrap: break-word;
 }
+
+/* the runs of HTML around the psalms lay out as if they were still direct children of .lh-text */
+.lh-text-run { display: contents; }
 
 .lh-zh-column {
   line-height: 1.8;
