@@ -23,15 +23,13 @@ date: 2026-07-15
 
 **中国籍圣人姓名格式**：按香港教区档案处惯例，圣名（教名）置于中文姓名之后（如"圣陈金婕德兰"而非"圣德兰陈金婕"）。
 
-**术语对照**：殉道 *martyr*、司铎 *presbyter*、主教 *episcopus*、隐修士 *eremita*、女院长 *abbatissa*、童贞 *virgo*、平信徒 *laicus*、善终 *transitus*、安放圣髑 *depositio*、赞辞 *elogium*、短句 *versiculus*（与《日课礼仪总论》中译作“短句”的 *versus* 同指一种东西：一领一答的短句，如诵读结束时的 *Pretiósa in conspéctu Dómini*；它不同于答唱词 *responsorium*，全稿统一称“短句”）。
+**术语对照**：殉道 *martyr*、司铎 *presbyter*、主教 *episcopus*、隐修士 *eremita*、女院长 *abbatissa*、童贞 *virgo*、平信徒 *laicus*、善终 *transitus*、安放圣髑 *depositio*、赞辞 *elogium*。
 
 **关于"赞辞"（*elogium*）一词**：殉道圣人录中每位圣人或真福的简短礼仪性纪传，拉丁文称 *elogium*（复数 *elogia*），该词源于古罗马墓志铭及碑文赞语的传统。此术语在中文天主教文献中无既有译名，因《罗马殉道圣人录》此前从未被译为中文。本译取"赞辞"一词，兼顾其纪传功能与礼仪赞颂色彩。
 
 **罗马历日期**：每日条目首行的拉丁文日期采用古罗马历法。罗马人不按顺序数日期，而是从每月三个固定基准日倒数：初一（Kalendae）、初五或初七（Nonae，三、五、七、十月为初七，余月为初五）、十三或十五日（Idus，三、五、七、十月为十五日，余月为十三日）。日期表述为"某基准日前第几日"，含当日在内。换算方法：用基准日的日期减去序数再加一。例如七月的 Nonae 为初七，"Quarto Nonas iúlii"即"初七前第四日"，7−4+1=4，即七月四日。本译文已将各日的罗马历日期直接换算为中文。
 
 **月龄表（Luna）**：每日条目所附之字母-数字对照表为月龄推算工具，详见总论后"论自由选择举行的月龄宣报"一章。
-
-**关于"月龄"（*luna*）一词的来历**：拉丁文 *luna* 本义是"月亮"。宣报时念的"*Luna* ＋ 序数"（如 *Luna vicésima tértia*），意思是"今天是算定的太阴月的第几天"；书中把表里的数字称为 *dies lunationis*（朔望月的日数）。中文天主教文献中，译者暂未查得这句宣报的既有译法，故借用天文学通行的术语"月龄"（moon's age）译之，宣报句写作"月龄二十三。"；与之配套的 *epacta* 译作"闰余"，*numerus aureus* 译作"金数"，同样取自中国历法与天文学名词（"闰余"在中国古历里指岁首或冬至的月龄，天文学名词把它对应于 epact）。使用时须注意三点：（1）天文学的月龄从朔的时刻起算，朔时为 0，而本书的数字 1 是朔日、即太阴月的第一天，所以书中的数字是"第几日"，不是"已过几日"，与天文月龄名义上相差一天；（2）本书的月龄由金数、闰余推算而得，是教会历法的**算定**太阴月，不是实测月相，与天文月龄可能相差一两天；（3）它不是农历：农历以实际朔日为初一，两者的日数不可混同，所以译文不用"农历二十三"之类的说法。
 
 ---
 
@@ -346,16 +344,14 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 | 2017 | 4 | II | **b** | 2032 | 19 | XVII | **s** |
 | 2018 | 5 | XIII | **n** | 2033 | 1 | X | **N** |
 
-> **译者注**：此表 2015 年的闰余印作 IX、2033 年印作 X，原书印本即如此，但与上文字母-闰余对照表不合：字母 k 对应闰余 X，字母 N 对应闰余 XXIX。2015 年（金数 2）的闰余应为 X，2033 年（金数 1）应为 XXIX，应是原书的印刷笔误；推算月龄时以字母为准，两年的字母（k、N）无误。（核对：金数 g 的闰余为 11×(g−1)−1 对 30 取余，2004—2199 年适用，此表其余各年均相符。）
-
 ---
 
 ## 一、时辰颂祷礼仪内诵读殉道圣人录之程序
 
-**1.** 在歌咏团中，诵读照例在晨祷之后、该时辰结束词之后举行。诵读者径直从次日的纪事开始。诵读以下列短句结束：
+**1.** 在歌咏团中，诵读照例在晨祷之后、该时辰结束词之后举行。诵读者径直从次日的纪事开始。诵读以下列唱答词结束：
 
-> 领：上主所珍视的，
-> 应：是祂众圣人的辞世。
+> 领：在上主台前何其珍贵的，
+> 应：是祂圣徒们的死亡。
 
 **2.** 其后可接续一篇下文所列之短读经（原版第41-60页），诵读者以下列欢呼词作结：
 
@@ -380,7 +376,7 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 
 **5.** 若在晨祷中举行不甚相宜，亦可在任何一端小时辰经中以同样方式诵读殉道圣人录，并无妨碍。
 
-**6.** 在小时辰经中诵读时，于该时辰结束词之后立即进行，如上所述。末尾加短句"上主所珍视的，是祂众圣人的辞世"，继以欢呼词"请赞美上主"（*Benedicámus Dómino*）及惯常的应答，或如上第4条所列程式。
+**6.** 在小时辰经中诵读时，于该时辰结束词之后立即进行，如上所述。末尾加唱答词"在上主台前何其珍贵"，继以欢呼词"请赞美上主"（*Benedicámus Dómino*）及惯常的应答，或如上第4条所列程式。
 
 **7.** 诵读赞辞时，若有移动庆节，应先予宣报，使用下文所列之程式（原版第35-37页）。
 但在复活主日，在诵读次日赞辞之前，应先置入本日纪念。
@@ -402,10 +398,10 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 
 ## 二、时辰颂祷礼仪外诵读殉道圣人录之程序
 
-**13.** 会众聚集于歌咏席、议事厅或餐桌旁，诵读者径直从次日的纪事开始，逐一宣报各圣人及真福之赞辞，以下列短句作结：
+**13.** 会众聚集于歌咏席、议事厅或餐桌旁，诵读者径直从次日的纪事开始，逐一宣报各圣人及真福之赞辞，以下列唱答词作结：
 
-> 领：上主所珍视的，
-> 应：是祂众圣人的辞世。
+> 领：在上主台前何其珍贵的，
+> 应：是祂圣徒们的死亡。
 
 **14.** 其后可接续一篇下文所列之短读经（原版第41-60页），诵读者以下列欢呼词作结：
 
@@ -1092,9 +1088,10 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 
 在诵读殉道圣人录的礼仪结束时，司铎读经之后，合掌，不念"请众同祷"，众人答"阿们"，可任选念以下程式：
 
-愿圣母玛利亚及诸圣人在上主前为我们转求，
-使我们堪蒙祂的助佑与拯救。
-祂永生永王，直到世世代代。
+圣母玛利亚及诸圣人，
+请在上主台前为我们转求，
+使我们堪当蒙他助佑拯救。
+他是永生永王者。
 
 或任选以下祷词之一：
 
@@ -1364,7 +1361,7 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 > a b c d e f g h i k l m n p q r s t u
 > 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
 > A B C D E F F G H M N P
-> 25 26 27 28 29 30 29 1 2 3 4 5
+> 25 26 27 28 29 30 30 1 2 3 4 5
 
 **1\.** 纪念圣亚郎（Aaron），肋未支派人。他由兄长梅瑟以圣油傅抹，蒙立为旧约司祭，后安葬于曷尔山。
 
@@ -1782,7 +1779,7 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 
 1. **第1条（中华殉道诸圣庆日）**：本条为120位中华殉道圣人之总庆日，正文仅列代表性二人：中国籍司铎赵荣（奥斯定，Augustinus Zhao Rong，1746-1815）及西班牙籍多明我会主教白多禄（桑实，Pedro Sans i Jordà, OP，1680-1747，福建宗座代牧）。中文教名据维基百科"中华殉道圣人"条目及香港教区档案处名录核实。拉丁原版第378-379页脚注1列出全部同伴圣人芳名，含主教6位、司铎24位、修士1位、修女7位及平信徒82位，分属方济各会、多明我会、耶稣会、巴黎外方传教会、宗座外方传教会、慈幼会、遣使会及各教区。各人之个别赞辞分布于全年各日，已翻译者见七月一日第13条（张怀禄）、七月三日第12条（赵明振、赵明喜）、七月四日第15条（董哲西）、七月五日第11条（陈金婕、陈爱婕）、七月六日第13条（王作龙）、七月七日第12-14条（范怀德、安守仁、冀天祥、郭李氏）、七月八日第13条（武文印）、本日第7-8条（郝开枝、太原殉道者）、七月十日第13条（阮有琼、阮克自）、七月十一日第15条（安辛、安郭、安焦、安灵花）、七月十二日第12条（王贵新）、七月十三日第16-17条（刘进德、王贵吉）、七月十四日第12条（王贵新）、七月十六日第16-17条（郎杨氏/郎福、张何氏）、七月十七日第15条（刘子玉）、七月十九日第11-12条（朱五瑞、秦边氏、秦春福）、七月二十日第12-16条（任德芬、汤爱玲、朱吴氏、朱日新、傅桂林、赵郭氏、赵罗撒、赵玛利亚、郗柱子）、七月二十一日第7-8条（郭西德、王玉梅）、七月二十二日第14-15条（王安纳、王王氏、王天庆、王李氏）、七月二十九日第13条（张文澜、陈昌品、娄廷荫、王骆氏）、七月三十日第9条（袁庚寅）、八月八日第13条（柯廷柱）、八月十六日第13条（樊惠）、九月十四日第10条（徐德新）、十月二十八日第9条（德方济、华雅敬、费若望、施方济）、十一月三十日第9条（刘瑞廷）。
 
-续见十一月七日第14条（吴国盛伯多禄）。
+续见十一月七日第14条（吴国盛伯多禄）、一月十五日第15条（刘方济）、一月二十八日第7条（林昭、卢廷美、王炳）。
 
 2. **第4条（戈尔库姆殉道者）**：拉丁原版脚注2列出全部同伴芳名。此为1572年荷兰独立战争期间被加尔文派"海上乞丐"在布里勒杀害的19位天主教殉道者，含方济各会士11人及教区和修会司铎8人。
 
@@ -3066,7 +3063,7 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 > a b c d e f g h i k l m n p q r s t u
 > 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
 > A B C D E F F G H M N P
-> 25 26 27 28 29 1 30 1 2 3 4 5
+> 25 26 27 28 29 30 30 1 2 3 4 5
 
 **1\.** 纪念司铎圣依纳爵·罗耀拉（Ignátius de Loyola）。他生于西班牙巴斯克（Vascónia），早年在宫廷任侍从武士，负重伤后皈依天主；在巴黎完成神学学业并聚集最初的同伴后，他在罗马创立耶稣会（Sociétas Iesu），从事卓有成效的牧职，撰写著作、培育门生，一切为天主更大的光荣（1556年）。
 
@@ -3129,7 +3126,7 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 > a b c d e f g h i k l m n p q r s t u
 > 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
 > A B C D E F F G H M N P
-> 26 27 28 29 1 2 1 2 3 4 5 6
+> 26 27 28 29 30 1 1 2 3 4 5 6
 
 **1\.** 纪念主教、教会圣师圣亚丰索·玛利亚·德·利果里（Alphónsus María de Ligório）。他以生活表率卓著，致力于以宣讲和著述推进民众的基督徒生活，尤擅伦理神学，被尊为该学科的宗师。他历经重重困难，创立至圣救赎主会（Congregátio Sanctíssimi Redemptóris）以向乡村民众传播福音。当选为哥特人的圣亚加大（Sancta Agatha Gothórum）主教后，他不遗余力投身于此职务；十五年后因重病辞任，在坎帕尼亚的诺切拉·帕加诺鲁姆（Nucéria Paganórum）度过余生，承受巨大的劳苦与困难（1787年）。
 
@@ -3192,7 +3189,7 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 > a b c d e f g h i k l m n p q r s t u
 > 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26
 > A B C D E F F G H M N P
-> 27 28 29 1 2 3 2 3 4 5 6 7
+> 27 28 29 30 1 2 2 3 4 5 6 7
 
 **1\.** 纪念利古里亚韦尔切利（Vercéllæ in Ligúria）首任主教圣欧瑟伯（Eusébius）。他在整个阿尔卑斯山麓地区巩固了教会，因宣认尼西亚信经（*fides nicǽna*），遭君士坦提乌斯二世（Constántius II）流放至斯基托波利斯（Scythópolis），继而至卡帕多细雅（Cappadócia）及特拜德（Thebáis）。八年后他重返本座，奋力抵抗亚略派以恢复正统信仰（371年）。
 
@@ -3248,7 +3245,7 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 > a b c d e f g h i k l m n p q r s t u
 > 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
 > A B C D E F F G H M N P
-> 28 29 1 2 3 4 3 4 5 6 7 8
+> 28 29 30 1 2 3 3 4 5 6 7 8
 
 **1\.** 在坎帕尼亚的那不勒斯（Neápolis in Campánia），圣阿斯普雷纳托（Asprenátus），该城首任主教（二至三世纪）。
 
@@ -3281,7 +3278,7 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 > a b c d e f g h i k l m n p q r s t u
 > 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
 > A B C D E F F G H M N P
-> 29 1 2 3 4 5 4 5 6 7 8 9
+> 29 30 1 2 3 4 4 5 6 7 8 9
 
 **1\.** 纪念司铎圣若望·玛利亚·维雅内（Ioánnes María Vianney）。他在法国贝莱（Bellícium）附近的亚尔斯（Ars）乡村，四十余年以惊人的热忱服务所受托的堂区，每日教导儿童与成人教理，使忏悔者与天主和好。他自至圣圣体如同源泉般汲取炽热爱德，光照四方，致使教诲远近传布，以智慧引领众多灵魂归向天主（1859年）。
 
@@ -3334,7 +3331,7 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 > a b c d e f g h i k l m n p q r s t u
 > 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29
 > A B C D E F F G H M N P
-> 1 2 3 4 5 6 5 6 7 8 9 10
+> 30 1 2 3 4 5 5 6 7 8 9 10
 
 **1\.** 厄斯奎利诺山（Esquilínum）上的圣母大殿奉献日。教宗西斯笃三世（Xystus papa Tértius）为纪念厄弗所大公会议（在此会议上荣福童贞被尊为天主之母）而将此殿献给天主的子民（约434年）。
 
@@ -3377,9 +3374,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 1
+> 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
 > A B C D E F F G H M N P
-> 2 3 4 5 6 7 6 7 8 9 10 11
+> 1 2 3 4 5 6 6 7 8 9 10 11
 
 **1\.** 耶稣显圣容庆日。在大博尔山上，至高父所钟爱的独生子，在圣宗徒伯多禄、雅各伯与若望面前，在法律与先知的见证下，显示了自己的光荣。如此，他在与我们同取的卑微奴仆形象中，彰显了我们因恩宠而获得的光荣复兴，使天主的肖像（虽因亚当而败坏，却在基督内得以重整）传扬至天涯地角。
 
@@ -3420,9 +3417,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 1 2
+> 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1
 > A B C D E F F G H M N P
-> 3 4 5 6 7 8 7 8 9 10 11 12
+> 2 3 4 5 6 7 7 8 9 10 11 12
 
 **1\.** 纪念殉道的教宗圣西斯笃二世（Xystus papa Secúndus）及同伴。西斯笃教宗正在举行神圣礼仪、教导弟兄奉行天上的诫命时，士兵奉瓦勒良皇帝之诏突然闯入，将他当即逮捕斩首，时为八月六日。与教宗一同殉道的四位执事安葬于阿庇亚大道旁的加利斯多墓园。同日，他的执事圣阿加皮托（Agapítus）与圣斐理齐西莫（Felicíssimus）倒于普雷德斯塔托墓园（cœmetérium Prætextáti），同葬于此（258年）。
 
@@ -3481,9 +3478,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 1 2 3
+> 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2
 > A B C D E F F G H M N P
-> 4 5 6 7 8 9 8 9 10 11 12 13
+> 3 4 5 6 7 8 8 9 10 11 12 13
 
 **1\.** 纪念司铎圣多明我（Domínicus）。在阿尔比异端扰乱各地时，他甘愿度极度贫穷的隐退生活，或与天主交谈，或论及天主。他渴望以新方式传扬信仰，遂创立多明我会（Ordo Prædicatórum），使宗徒的生活方式在教会中得以更新，并嘱咐弟兄们以祈祷、研学与圣言的服务来服事近人。他在博洛尼亚于八月六日辞世（1221年）。
 
@@ -3546,9 +3543,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 1 2 3 4
+> 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3
 > A B C D E F F G H M N P
-> 5 6 7 8 9 10 9 10 11 12 13 14
+> 4 5 6 7 8 9 9 10 11 12 13 14
 
 **1\.** 十字架的圣德肋撒·本笃（依迪德·斯坦因）（Terésia Benedícta a Cruce [Edítha] Stein），加尔默罗赤足会童贞、殉道。她生于犹太教家庭并受其教育，多年在艰辛中教授哲学后，经圣洗重生于基督的新生命，继而披上修女的面纱。在一仇视人的尊严与信仰的邪恶政权下，她遭驱逐流亡并身陷囚禁，最终在波兰克拉科夫（Cracóvia）附近的奥斯维辛（Oświęcim/Auschwitz）灭绝营中被毒气杀害（1942年）。
 
@@ -3599,9 +3596,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 16 17 18 19 20 21 22 23 24 25 26 27 28 29 1 2 3 4 5
+> 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4
 > A B C D E F F G H M N P
-> 6 7 8 9 10 11 10 11 12 13 14 15
+> 5 6 7 8 9 10 10 11 12 13 14 15
 
 **1\.** 圣老楞佐（Lauréntius），执事、殉道的庆日。如圣大良所述，他渴望追随教宗西斯笃，甚至共享其殉道。当他受命交出教会的财宝时，便将穷人呈给暴君观看：他曾将教会的资财尽数用于供养和衣被穷人。三日后，他为基督信仰战胜了烈焰，为颂扬他的凯旋，连刑具也成为了光荣的标记。他的遗体安葬于罗马以其名命名的韦拉诺原野的墓园（cœmetérium in agro Veráno）（258年）。
 
@@ -3638,9 +3635,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 17 18 19 20 21 22 23 24 25 26 27 28 29 1 2 3 4 5 6
+> 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5
 > A B C D E F F G H M N P
-> 7 8 9 10 11 12 11 12 13 14 15 16
+> 6 7 8 9 10 11 11 12 13 14 15 16
 
 **1\.** 纪念童贞圣佳兰（Clara）。她追随圣方济各，在翁布里亚的亚西西（Asísium in Umbria）度严苦而富于爱德与虔诚善功的生活。她是贫穷的卓越爱好者，即使在极端的匮乏与病痛中，也绝不允许自己与贫穷分离（1253年）。
 
@@ -3693,9 +3690,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 18 19 20 21 22 23 24 25 26 27 28 29 1 2 3 4 5 6 7
+> 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6
 > A B C D E F F G H M N P
-> 8 9 10 11 12 13 12 13 14 15 16 17
+> 7 8 9 10 11 12 12 13 14 15 16 17
 
 **1\.** 纪念修女圣若翰纳·方济加·尚达尔（Ioánna Francísca Frémiot de Chantal）。她在基督徒婚姻中育有六名子女，以至虔之心加以教养。丈夫去世后，她在圣方济各·沙雷（Francíscus de Sales）的引导下热忱奔走成全道路，向穷人尤其向病人广施爱德善工，又创立圣母往见会（Ordo Visitatiónis Sanctæ Maríæ），并以智慧加以领导。她实于十二月十三日在法国讷韦尔（Nivérnum）附近阿利埃河（Eláver）畔的穆兰（Molínis）辞世（1641年）。
 
@@ -3752,9 +3749,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 19 20 21 22 23 24 25 26 27 28 29 1 2 3 4 5 6 7 8
+> 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7
 > A B C D E F F G H M N P
-> 9 10 11 12 13 14 13 14 15 16 17 18
+> 8 9 10 11 12 13 13 14 15 16 17 18
 
 **1\.** 纪念殉道的教宗圣彭谦（Pontiánus）与司铎圣依玻里多（Hippólytus）。二人同被流放至撒丁岛（Sardínia），同受判决，并似乎共获同一荣冠。遗体后被迁回罗马：依玻里多移至蒂布尔蒂纳大道的墓园，彭谦移至加利斯多墓园（约235年）。
 
@@ -3819,9 +3816,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 20 21 22 23 24 25 26 27 28 29 1 2 3 4 5 6 7 8 9
+> 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8
 > A B C D E F F G H M N P
-> 10 11 12 13 14 15 14 15 16 17 18 19
+> 9 10 11 12 13 14 14 15 16 17 18 19
 
 **1\.** 纪念方济各住院小兄弟会司铎、殉道者圣国柏（Maximiliánus María Kolbe）。他是圣母无玷军旅（Milítia Maríæ Immaculátæ）的创立者，先后被押往多处拘禁场所，最终在波兰克拉科夫附近的奥斯维辛（Oświęcim/Auschwitz）灭绝营中，为一位同囚者将自己交付于刽子手，将自己的生命奉献为爱德的全燔祭，成为忠于天主和世人的典范（1941年）。
 
@@ -3864,9 +3861,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 21 22 23 24 25 26 27 28 29 1 2 3 4 5 6 7 8 9 10
+> 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9
 > A B C D E F F G H M N P
-> 11 12 13 14 15 16 15 16 17 18 19 20
+> 10 11 12 13 14 15 15 16 17 18 19 20
 
 **1\.** 圣母升天节。天主之母、我们的主耶稣基督之母、荣福童贞玛利亚，在结束了尘世生命的旅程后，灵魂与肉身一同被提升至天上的光荣中。此信仰由教会传统所接受，经教宗庇护十二世（Pius papa Duodécimus）隆重定义。
 
@@ -3933,9 +3930,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 22 23 24 25 26 27 28 29 1 2 3 4 5 6 7 8 9 10 11
+> 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10
 > A B C D E F F G H M N P
-> 12 13 14 15 16 17 16 17 18 19 20 21
+> 11 12 13 14 15 16 16 17 18 19 20 21
 
 **1\.** 纪念匈牙利国王圣斯德望（Stéphanus）。他受洗重生后，从教宗西尔物斯德肋二世（Silvéster papa Secúndus）手中领受王国的冠冕。他致力于在匈牙利人中传播基督信仰，在国内建立并组织教会，以财富与修院加以充实；他为人公正、爱好和平，善治子民。最终在匈牙利的塞凯什白堡（Alba Regális），于圣母升天节将灵魂迁入天国（1038年）。
 
@@ -3990,9 +3987,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 23 24 25 26 27 28 29 1 2 3 4 5 6 7 8 9 10 11 12
+> 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11
 > A B C D E F F G H M N P
-> 13 14 15 16 17 18 17 18 19 20 21 22
+> 12 13 14 15 16 17 17 18 19 20 21 22
 
 **1\.** 在赫勒斯滂的基齐库斯（Cýzicus in Hellespónto），圣米隆（Myrón），司铎、殉道。相传他在德西乌斯皇帝与总督安提帕特罗（Antípater）治下，历经许多酷刑后被斩首（三世纪）。
 
@@ -4039,9 +4036,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 24 25 26 27 28 29 1 2 3 4 5 6 7 8 9 10 11 12 13
+> 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12
 > A B C D E F F G H M N P
-> 14 15 16 17 18 19 18 19 20 21 22 23
+> 13 14 15 16 17 18 18 19 20 21 22 23
 
 **1\.** 在拉齐奥的帕莱斯特里纳（Palestrina，拉丁文作 Prænéste），圣阿加皮托（Agapítus），殉道（年代不详）。
 
@@ -4096,9 +4093,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 25 26 27 28 29 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+> 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13
 > A B C D E F F G H M N P
-> 15 16 17 18 19 20 19 20 21 22 23 24
+> 14 15 16 17 18 19 19 20 21 22 23 24
 
 **1\.** 圣若望·欧德（Ioánnes Eudes），司铎。他多年致力于在各堂区宣讲；后来为在修院培育司铎创立耶稣玛利亚会，又为巩固悔改妇女的基督徒生活创立仁爱圣母修女会。他尤其促进对耶稣与玛利亚圣心的敬礼，最终在法国诺曼底的卡昂（Cadómum in Normánnia）虔诚安息主怀（1680年）。
 
@@ -4169,9 +4166,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 26 27 28 29 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+> 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14
 > A B C D E F F G H M N P
-> 16 17 18 19 20 21 20 21 22 23 24 25
+> 15 16 17 18 19 20 20 21 22 23 24 25
 
 **1\.** 圣伯尔纳铎（Bernárdus），院长、教会圣师。他与三十位同伴进入新建的熙笃修院，后来创立克莱武修院并任首任院长，以生活、教导和表率明智地引领修士走上遵行天主诫命的道路。他遍行欧洲，恢复和平与合一，又以著述和殷勤劝勉光照普世教会，最终在法国朗格勒地区安息主怀（1153年）。
 
@@ -4222,9 +4219,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 27 28 29 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+> 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
 > A B C D E F F G H M N P
-> 17 18 19 20 21 22 21 22 23 24 25 26
+> 16 17 18 19 20 21 21 22 23 24 25 26
 
 **1\.** 纪念教宗圣庇护十世。他先为堂区牧职司铎，继为曼托瓦主教，再为威尼斯宗主教，最后被选为罗马教宗。他采纳以在基督内重整一切为宗旨的治理方针，并以心地纯朴、贫穷与坚毅实行这一方针；又藉信友参与感恩祭、神圣礼仪的尊严及教义的完整，振兴信友的基督徒生活（1914年）。
 
@@ -4285,9 +4282,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 28 29 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
+> 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
 > A B C D E F F G H M N P
-> 18 19 20 21 22 23 22 23 24 25 26 27
+> 17 18 19 20 21 22 22 23 24 25 26 27
 
 **1\.** 纪念圣母元后。她生下天主子、和平的王子，他的国度万世无疆；基督徒也向她致敬，称她为天上元后、仁慈之母。
 
@@ -4340,9 +4337,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 29 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18
+> 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
 > A B C D E F F G H M N P
-> 19 20 21 22 23 24 23 24 25 26 27 28
+> 18 19 20 21 22 23 23 24 25 26 27 28
 
 **1\.** 圣女罗撒（利马）（Rosa de Lima），童贞。她年少时已度极严厉的克苦生活；在秘鲁利马领受多明我会第三会修女会衣后，专务补赎与祈祷。她为罪人与原住民的得救而心火炽燃，渴望为他们献出生命，自愿承受一切苦难，为使他们归向基督。她于翌日辞世（1617年）。
 
@@ -4397,9 +4394,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19
+> 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18
 > A B C D E F F G H M N P
-> 20 21 22 23 24 25 24 25 26 27 28 29
+> 19 20 21 22 23 24 24 25 26 27 28 29
 
 **1\.** 圣巴尔多禄茂（Bartholomǽus）宗徒的庆日。他即纳塔乃耳，由斐理伯引到基督耶稣面前；后来主召叫他跟随自己，并将他列入十二宗徒。相传在主升天后，他亲自在印度宣讲福音，并在那里荣获殉道冠冕（一世纪）。
 
@@ -4454,9 +4451,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+> 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19
 > A B C D E F F G H M N P
-> 21 22 23 24 25 26 25 26 27 28 29 1
+> 20 21 22 23 24 25 25 26 27 28 29 30
 
 **1\.** 圣路易（圣王类思，路易九世，Ludovícus Nonus），法国国王。他无论在国内，或在为保卫基督徒而进行的战争中，都以活跃的信德、治国的公义、对穷人的爱以及逆境中的坚忍而著称。他成婚后有十一名子女，并以极佳且虔敬的方式教育他们。他为敬礼主的十字架、荆冠与圣墓，耗尽财富、力量乃至自己的生命，直到在北非海岸突尼斯附近的军营中染疫去世（1270年）。
 
@@ -4511,9 +4508,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21
+> 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
 > A B C D E F F G H M N P
-> 22 23 24 25 26 27 26 27 28 29 1 2
+> 21 22 23 24 25 26 26 27 28 29 30 1
 
 **1\.** 纪念圣默基瑟德（Melchísedech），撒冷王、至高天主的司祭。他向从胜利中归来的亚巴郎祝福致意，向上主奉献圣洁祭献、无玷牺牲；他作为基督的预像，被解释为和平与正义的君王，且虽无族谱，却为永远的司祭。
 
@@ -4574,9 +4571,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22
+> 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21
 > A B C D E F F G H M N P
-> 23 24 25 26 27 28 27 28 29 1 2 3
+> 22 23 24 25 26 27 27 28 29 30 1 2
 
 **1\.** 纪念圣莫尼加（Monica）。她年轻时嫁给巴特利修（Patricius），生育子女，其中包括奥斯定；她为奥斯定的皈依流了许多眼泪，并向天主献上祈祷。后来她启程前往非洲时，在台伯河口的奥斯提亚（Ostia Tiberína）极其渴望天上事物，遂离世迁往主前（387年）。
 
@@ -4647,9 +4644,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
+> 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22
 > A B C D E F F G H M N P
-> 24 25 26 27 28 29 28 29 1 2 3 4
+> 23 24 25 26 27 28 28 29 30 1 2 3
 
 **1\.** 纪念希波主教、教会杰出圣师圣奥斯定（Augustinus）。他经历在学说和生活习尚上躁动不安的青年时期后，皈依天主教信仰，由圣盎博罗削在米兰领洗；回到祖国后，他与几位朋友同度奉献于天主和圣经研究的苦修生活。后来，他被选为阿非利加行省希波主教，三十四年间成为羊群的榜样，以丰富的讲道和著作教导他们；又奋力驳斥其时代的谬误，并以渊博学识阐明正确信仰（430年）。
 
@@ -4722,9 +4719,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
+> 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
 > A B C D E F F G H M N P
-> 25 26 27 28 29 30 29 1 2 3 4 5
+> 24 25 26 27 28 29 29 30 1 2 3 4
 
 **1\.** 纪念圣若翰洗者蒙难。他在黑落德的生日上，应黑落狄雅女儿的请求，被黑落德下令斩首；因此，主的前驱如同一盏点着而发亮的灯，无论在死亡中或在生命中，都为真理作了见证（一世纪）。
 
@@ -4797,9 +4794,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
+> 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
 > A B C D E F F G H M N P
-> 26 27 28 29 30 1 1 2 3 4 5 6
+> 25 26 27 28 29 30 30 1 2 3 4 5
 
 **1\.** 在罗马奥斯提亚大道的科莫迪拉墓地，圣殉道者斐理斯（Felix）与亚祷多（Adauctus）。二人一同为了完整无损的信德宣认基督，也一同得胜，奔赴天乡（约304年）。
 
@@ -4860,9 +4857,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26
+> 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
 > A B C D E F F G H M N P
-> 27 28 29 30 1 2 2 3 4 5 6 7
+> 26 27 28 29 30 1 1 2 3 4 5 6
 
 **1\.** 在耶路撒冷，纪念阿黎玛特雅的圣若瑟（Ioseph de Arimathaea）与圣尼苛德摩（Nicodemus）。他们收殓从十字架上卸下的耶稣圣尸，用殓布裹好，安放在坟墓里。若瑟是显贵的议员和主的门徒，期待天主的国；尼苛德摩则出自法利塞人，是犹太人的首领，曾在夜间来到耶稣那里，询问他的使命；后来司祭长和法利塞人想要捉拿耶稣时，他在他们面前为耶稣辩护（一世纪）。
 
@@ -4905,9 +4902,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
+> 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26
 > A B C D E F F G H M N P
-> 28 29 30 1 2 3 3 4 5 6 7 8
+> 27 28 29 30 1 2 2 3 4 5 6 7
 
 **1\.** 纪念农的儿子圣若苏厄（Iosue），上主的仆人。他在梅瑟给他覆手后，充满了智慧之神；梅瑟死后，他奇妙地带领以色列子民渡过约但河，进入恩许之地。
 
@@ -4968,9 +4965,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
+> 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
 > A B C D E F F G H M N P
-> 29 30 1 2 3 4 4 5 6 7 8 9
+> 28 29 30 1 2 3 3 4 5 6 7 8
 
 **1\.** 在彼提尼雅的尼科米底亚（Nicomedia），圣则农（Zeno），殉道（三世纪）。
 
@@ -5029,9 +5026,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29
+> 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
 > A B C D E F F G H M N P
-> 30 1 2 3 4 5 5 6 7 8 9 10
+> 29 30 1 2 3 4 4 5 6 7 8 9
 
 **1\.** 纪念教会圣师教宗圣额我略一世（大额我略，Gregorius Magnus）。他先度修道生活，曾在君士坦丁堡担任宗座使节；终于在本日获选登上罗马宗座，既治理世事，也以众仆的仆人身份照料圣务。他善理政务，全力救助贫乏者，扶植修道生活，并在各处坚固、传播信仰，处处展现真正牧者的风范；他也写下许多关于伦理与牧灵事务的卓越著作。他于三月十二日安息（604年）。
 
@@ -5096,9 +5093,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
+> 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29
 > A B C D E F F G H M N P
-> 1 2 3 4 5 6 6 7 8 9 10 11
+> 30 1 2 3 4 5 5 6 7 8 9 10
 
 **1\.** 纪念圣梅瑟（Moyses），先知。天主拣选他，使他解救在埃及受压迫的子民，并带领他们进入恩许之地；又在西乃山向他启示自己说："我是自有者"，并颁给法律，以治理选民的生活。这位天主的仆人在摩阿布地的乃波山，面对恩许之地，年高寿终而安息。
 
@@ -5153,9 +5150,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1
+> 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
 > A B C D E F F G H M N P
-> 2 3 4 5 6 7 7 8 9 10 11 12
+> 1 2 3 4 5 6 6 7 8 9 10 11
 
 **1\.** 在罗马港（Portus Romanus），圣阿孔爵（Acontius）、农诺（Nonnus）、赫尔库拉诺（Herculanus）与陶里诺（Taurinus），殉道（年代不详）。
 
@@ -5200,9 +5197,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2
+> 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1
 > A B C D E F F G H M N P
-> 3 4 5 6 7 8 8 9 10 11 12 13
+> 2 3 4 5 6 7 7 8 9 10 11 12
 
 **1\.** 纪念圣匝加利亚（Zacharias），先知。他预言被掳的子民将返回恩许之地，并向他们传报一位和平君王的消息；主基督凯旋进入圣城耶路撒冷时，奇妙地满全了这预告。
 
@@ -5251,9 +5248,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3
+> 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2
 > A B C D E F F G H M N P
-> 4 5 6 7 8 9 9 10 11 12 13 14
+> 3 4 5 6 7 8 8 9 10 11 12 13
 
 **1\.** 在高卢爱杜伊人地区的阿莱西亚（Alesia），圣女雷日娜（Regina/Reine），殉道（年代不详）。
 
@@ -5326,9 +5323,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4
+> 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3
 > A B C D E F F G H M N P
-> 5 6 7 8 9 10 10 11 12 13 14 15
+> 4 5 6 7 8 9 9 10 11 12 13 14
 
 **1\.** 圣母诞辰庆日。荣福童贞玛利亚出自亚巴郎的后裔，生于犹大支派和达味君王的家族；天主子由她诞生，并因圣神降孕成人，为使人类摆脱罪恶的古老奴役。
 
@@ -5402,9 +5399,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5
+> 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4
 > A B C D E F F G H M N P
-> 6 7 8 9 10 11 11 12 13 14 15 16
+> 5 6 7 8 9 10 10 11 12 13 14 15
 
 **1\.** 圣伯多禄·格肋凡（Petrus Claver/Pedro Claver），耶稣会司铎。他在哥伦比亚的新卡塔赫纳（Carthago Nova，今 Cartagena de Indias），四十余年以奇妙的克己和卓越爱德，为被掳入奴役的黑人服务；他亲手以基督的洗礼使其中将近三十万人重生（1654年）。
 
@@ -5453,9 +5450,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6
+> 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5
 > A B C D E F F G H M N P
-> 7 8 9 10 11 12 12 13 14 15 16 17
+> 6 7 8 9 10 11 11 12 13 14 15 16
 
 **1\.** 在埃及亚历山大里亚，圣内梅西奥（Nemesius），殉道。他起初受诬为强盗，遭押至法官前，后洗脱该罪获释；不久，在德西乌斯皇帝迫害中，又因基督宗教之名在法官埃弥利亚诺（Aemilianus）前遭控告。法官以加倍酷刑折磨他，并命将他与强盗一同焚烧，使他肖似救主，因为救主也曾与强盗一同忍受十字架（251年）。
 
@@ -5508,9 +5505,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7
+> 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6
 > A B C D E F F G H M N P
-> 8 9 10 11 12 13 13 14 15 16 17 18
+> 7 8 9 10 11 12 12 13 14 15 16 17
 
 **1\.** 在罗马萨拉里亚旧道（via Salaria Vetus）的巴西拉墓园（coemeterium Basillae），圣殉道者普罗托（Protus）与亚钦多（Hyacinthus）安葬。圣达玛稣教宗寻回他们埋藏地下的坟墓后，以诗句加以装饰。又在同一地点，约十五世纪后，圣亚钦多完整无损的墓穴及其火化后的遗体再次被发现（三世纪）。
 
@@ -5571,9 +5568,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8
+> 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7
 > A B C D E F F G H M N P
-> 9 10 11 12 13 14 14 15 16 17 18 19
+> 8 9 10 11 12 13 13 14 15 16 17 18
 
 **1\.** 纪念圣母圣名。在本日，人们追念天主之母对她至圣圣子不可言喻的爱；救主母亲的形象也陈列在信友眼前，使人虔诚呼求。
 
@@ -5614,9 +5611,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9
+> 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8
 > A B C D E F F G H M N P
-> 10 11 12 13 14 15 15 16 17 18 19 20
+> 9 10 11 12 13 14 14 15 16 17 18 19
 
 **1\.** 纪念君士坦丁堡主教、教会圣师金口圣若望（Ioannes Chrysostomus）。他生于安提约基雅，晋铎后因金子般的口才赢得"金口"的称号；后来获选登上君士坦丁堡主教座，显出自己是杰出的牧者和信仰导师。其后，他遭敌人逐入流放；当他依教宗圣依诺增爵一世的命令获召回时，在途中受看守士兵诸多虐待，于九月十四日在本都的科马纳（Comana in Ponto）将灵魂交还天主（407年）。
 
@@ -5671,9 +5668,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10
+> 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9
 > A B C D E F F G H M N P
-> 11 12 13 14 15 16 16 17 18 19 20 21
+> 10 11 12 13 14 15 15 16 17 18 19 20
 
 **1\.** 光荣十字圣架庆日。十字圣架在基督圣墓上所建复活大殿奉献的翌日受举扬和尊崇，作为基督逾越胜利的凯旋标帜，也作为将要显现于天上的记号，已经向普世预告他的第二次来临。
 
@@ -5720,9 +5717,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11
+> 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10
 > A B C D E F F G H M N P
-> 12 13 14 15 16 17 17 18 19 20 21 22
+> 11 12 13 14 15 16 16 17 18 19 20 21
 
 **1\.** 纪念痛苦圣母。荣福童贞玛利亚站在她圣子耶稣的十字架旁，亲密而忠信地与他的救赎苦难相结合；她成为新厄娃，正如第一位女子的悖命导致死亡，她奇妙的服从也带来生命。
 
@@ -5787,9 +5784,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12
+> 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11
 > A B C D E F F G H M N P
-> 13 14 15 16 17 18 18 19 20 21 22 23
+> 12 13 14 15 16 17 17 18 19 20 21 22
 
 **1\.** 纪念圣高尔内略教宗与圣西彼廉主教，殉道者。前者的安葬与后者的受难已于九月十四日叙述；今日普世基督徒同声赞美二圣，因为他们在动乱时期，在天主的教会与世界面前，见证了对永不失落之真理的爱（252、258年）。
 
@@ -5854,9 +5851,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13
+> 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12
 > A B C D E F F G H M N P
-> 14 15 16 17 18 19 19 20 21 22 23 24
+> 13 14 15 16 17 18 18 19 20 21 22 23
 
 **1\.** 纪念主教、教会圣师、耶稣会士圣罗伯多·贝辣民（Robertus Bellarmino/Roberto Bellarmino）。他以卓越、独到而精微的方式，投入当时代神学争端的论辩；获擢升为枢机后，又在卡普亚教会尽心从事牧职，最后在罗马为护卫宗座与信仰道理，承受了许多劳苦（1621年）。
 
@@ -5915,9 +5912,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+> 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13
 > A B C D E F F G H M N P
-> 15 16 17 18 19 20 20 21 22 23 24 25
+> 14 15 16 17 18 19 19 20 21 22 23 24
 
 **1\.** 在彼提尼雅的尼科米底亚（Nicomedia，今土耳其伊兹密特附近），圣奥切亚诺（Oceanus），殉道者（年代不详）。
 
@@ -5976,9 +5973,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+> 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14
 > A B C D E F F G H M N P
-> 16 17 18 19 20 21 21 22 23 24 25 26
+> 15 16 17 18 19 20 20 21 22 23 24 25
 
 **1\.** 圣雅纳略（Ianuarius/Gennaro），贝内文托主教、殉道者。他在信仰遭受迫害时期，于坎帕尼亚那不勒斯附近的波佐利（Puteoli/Pozzuoli）为基督蒙难（四世纪）。
 
@@ -6045,9 +6042,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+> 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
 > A B C D E F F G H M N P
-> 17 18 19 20 21 22 22 23 24 25 26 27
+> 16 17 18 19 20 21 21 22 23 24 25 26
 
 **1\.** 圣金大建安德肋、圣丁夏祥保禄及同伴殉道者纪念。在韩国，今日也以共同庆典敬礼全部一百零三位殉道者。他们勇敢见证基督信仰；这信仰最初由几位平信徒热切传入本国，后来经传教士宣讲并举行圣事而得到培育和坚固。这些基督的健儿中，有三位主教、八位司铎，其余为平信徒，或已婚或未婚，有老年人、青年人和儿童；他们受刑致命，以宝血祝圣韩国教会的初芽（1839-1867年）。
 
@@ -6094,9 +6091,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
+> 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
 > A B C D E F F G H M N P
-> 18 19 20 21 22 23 23 24 25 26 27 28
+> 17 18 19 20 21 22 22 23 24 25 26 27
 
 **1\.** 圣玛窦宗徒兼圣史（Matthaeus）的庆日。他又名肋未，蒙耶稣召叫跟随，便离开税吏或收税员的职务；被选入宗徒团后，撰写福音，主要宣告耶稣基督，达味之子、亚巴郎之子，成全了旧约（第一世纪）。
 
@@ -6153,9 +6150,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18
+> 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
 > A B C D E F F G H M N P
-> 19 20 21 22 23 24 24 25 26 27 28 29
+> 18 19 20 21 22 23 23 24 25 26 27 28
 
 **1\.** 在罗马奥斯蒂亚大道（via Ostiensis）的科莫迪拉墓园（coemeterium Commodillae），纪念圣殉道者埃梅丽塔（Emerita）（年代不详）。
 
@@ -6218,9 +6215,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19
+> 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18
 > A B C D E F F G H M N P
-> 20 21 22 23 24 25 25 26 27 28 29 30
+> 19 20 21 22 23 24 24 25 26 27 28 29
 
 **1\.** 圣比约·庇特来（Pius de Pietrelcina/Pio da Pietrelcina，本名 Franciscus Forgione/Francesco Forgione），方济各嘉布遣小兄弟会司铎。他在阿普利亚圣若望罗通多小镇（San Giovanni Rotondo）的修院中，热切从事信友的灵修指导和忏悔者的修和；又以眷顾贫乏者和穷人的仁爱为怀，终在这一天真正肖似被钉十字架的基督，完成了尘世旅程（1968年）。
 
@@ -6283,9 +6280,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+> 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19
 > A B C D E F F G H M N P
-> 21 22 23 24 25 26 26 27 28 29 30 1
+> 20 21 22 23 24 25 25 26 27 28 29 30
 
 **1\.** 在波河以北地区（Transpadana）的米兰，圣阿纳托利奥（Anatolius）；他被认为是本城第一任主教（第二世纪）。
 
@@ -6348,9 +6345,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21
+> 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
 > A B C D E F F G H M N P
-> 22 23 24 25 26 27 27 28 29 30 1 2
+> 21 22 23 24 25 26 26 27 28 29 30 1
 
 **1\.** 纪念主的门徒圣克罗帕（Cleophas/Cleopas）。复活节傍晚，基督向他和另一位同行门徒显现，在路上给他们讲解圣经，使他的心火热起来；后来他在厄玛乌村，在擘饼时认出了救主。
 
@@ -6399,9 +6396,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22
+> 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21
 > A B C D E F F G H M N P
-> 23 24 25 26 27 28 28 29 30 1 2 3
+> 22 23 24 25 26 27 27 28 29 30 1 2
 
 **1\.** 圣葛斯默、圣达弥盎（Cosmas et Damianus），殉道者。据传他们在幼发拉底行省的基罗斯（Cyrrhus in Euphratesia，今叙利亚境内）行医，从不索取报酬，并以无偿治疗治愈了许多人（约三世纪）。
 
@@ -6462,9 +6459,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
+> 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22
 > A B C D E F F G H M N P
-> 24 25 26 27 28 29 29 30 1 2 3 4
+> 23 24 25 26 27 28 28 29 30 1 2 3
 
 **1\.** 纪念圣味增爵·德·保禄（Vincentius de Paul/Vincent de Paul），司铎。他充满司铎精神，在法国巴黎献身于穷人；在每一位受苦者的面容上，都认出自己主的面容。为按初期教会的风貌更新教会、圣善培育圣职人员并扶助穷人，他创立遣使会（Congregatio Missionis）；又与圣路易莎·德·玛利亚克（Ludovica de Marillac/Louise de Marillac）合作，创立仁爱女儿会（Congregatio Puellarum a Caritate）（1660年）。
 
@@ -6513,9 +6510,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
+> 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
 > A B C D E F F G H M N P
-> 25 26 27 28 29 1 30 1 2 3 4 5
+> 24 25 26 27 28 29 29 30 1 2 3 4
 
 **1\.** 圣文策老（Venceslaus/Wenceslas），殉道者。他是波希米亚公爵，由祖母圣路德米拉（Ludmila）教以天主的智慧和人间学问；他待己严厉，治国平和，对穷人慈悲，曾成批赎回在布拉格待售的异教奴隶，使他们领洗。他在治理臣民并以信德培育他们时忍受许多艰难，后遭弟弟博莱斯拉夫（Boleslaus/Boleslav）出卖，在波希米亚旧博莱斯拉夫（Vetus Boleslavia/Stará Boleslav）的圣堂中死于刺客之手（929或935年）。
 
@@ -6584,9 +6581,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
+> 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
 > A B C D E F F G H M N P
-> 26 27 28 29 1 2 1 2 3 4 5 6
+> 25 26 27 28 29 30 30 1 2 3 4 5
 
 **1\.** 圣弥额尔、圣加俾额尔、圣辣法厄尔，总领天使。在古时建于罗马城外萨拉里亚大道第六里、题名圣弥额尔的圣殿奉献日，三位总领天使同受庆祝；圣经启示他们各自独特的使命，他们日夜事奉天主，瞻仰他的面容，不停地光荣他。
 
@@ -6649,9 +6646,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26
+> 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
 > A B C D E F F G H M N P
-> 27 28 29 1 2 3 2 3 4 5 6 7
+> 26 27 28 29 30 1 1 2 3 4 5 6
 
 **1\.** 纪念圣热罗尼莫（Hieronymus），司铎、教会圣师。他生于达尔马提亚的斯特里多（Stridon），在罗马研习博雅学艺，勤于钻研各门学问，并在那里领受基督徒洗礼；后来受默观生活的德能吸引，投身苦修生活，前往东方并领受司铎圣秩。他回到罗马后，任教宗达玛稣的秘书；后来定居犹大的白冷，隐退度修道生活，致力翻译并阐释圣经，成为杰出的圣师。他以奇妙方式分担教会的多种需要；最后活到高龄，安息于平安中（420年）。
 
@@ -6706,9 +6703,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
+> 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26
 > A B C D E F F G H M N P
-> 28 29 1 2 3 4 3 4 5 6 7 8
+> 27 28 29 30 1 2 2 3 4 5 6 7
 
 **1\.** 纪念圣女婴孩耶稣德肋撒（Teresia a Iesu Infante/Thérèse de Lisieux），童贞、教会圣师。她尚为少女时，进入高卢利雪的加尔默罗赤足会修院；以生命的纯洁与简朴，在基督内成为圣德导师；又藉神婴小道教导基督徒成全的道路，并为灵魂得救与教会发展倾注全部奥秘关怀，二十五岁时完成一生。她于九月三十日安息（1897年）。
 
@@ -6765,9 +6762,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
+> 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
 > A B C D E F F G H M N P
-> 29 1 2 3 4 5 4 5 6 7 8 9
+> 28 29 30 1 2 3 3 4 5 6 7 8
 
 **1\.** 诸圣护守天使纪念。他们首先蒙召在光荣中瞻仰主的面容，也由主委派在人间服务；以看不见却殷勤的临在，扶助并劝导世人。
 
@@ -6826,9 +6823,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29
+> 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
 > A B C D E F F G H M N P
-> 1 2 3 4 5 6 5 6 7 8 9 10
+> 29 30 1 2 3 4 4 5 6 7 8 9
 
 **1\.** 纪念阿勒约帕哥人圣狄约尼削（Dionysius Areopagita）。保禄宗徒在阿勒约帕哥前宣讲基督时，他信从基督，并被立为雅典人的首任主教（一世纪）。
 
@@ -6877,9 +6874,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 1
+> 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29
 > A B C D E F F G H M N P
-> 2 3 4 5 6 7 6 7 8 9 10 11
+> 30 1 2 3 4 5 5 6 7 8 9 10
 
 **1\.** 圣五伤方济各（亚西西的圣方济各，Franciscus Assisiensis/Francesco d'Assisi）纪念。他度过轻率的青年生活后，在翁布里亚的亚西西皈依福音生活；在贫穷者，尤其在被遗弃者身上找到耶稣基督，自己也成为贫穷人来服事他们，并使小兄弟们与自己结为团体。他在旅途中向众人宣讲天主的爱，直至圣地；以言以行寻求完全追随基督，并愿意躺在赤裸土地上离世（1226年）。
 
@@ -6918,9 +6915,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 1 2
+> 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
 > A B C D E F F G H M N P
-> 3 4 5 6 7 8 7 8 9 10 11 12
+> 1 2 3 4 5 6 6 7 8 9 10 11
 
 **1\.** 在比利时高卢的特里尔，纪念诸圣殉道者。他们被认为在戴克里先皇帝迫害时期获得了殉道棕枝（四世纪）。
 
@@ -6987,9 +6984,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 1 2 3
+> 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1
 > A B C D E F F G H M N P
-> 4 5 6 7 8 9 8 9 10 11 12 13
+> 2 3 4 5 6 7 7 8 9 10 11 12
 
 **1\.** 纪念圣勃路诺（Bruno），司铎。他出身于洛塔林吉亚的科隆；在高卢教授神学后，渴望度独修生活，遂与少数弟子进入阿尔卑斯山加尔都西会的荒僻山谷，创立了一个修会，使隐修士的独居生活与某种团体共融结合起来。教宗真福乌尔巴诺二世召他前往罗马，协助处理教会事务；但他仍在卡拉布里亚的塔楼修院附近隐居，度过最后几年（1101年）。
 
@@ -7046,9 +7043,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 1 2 3 4
+> 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2
 > A B C D E F F G H M N P
-> 5 6 7 8 9 10 9 10 11 12 13 14
+> 3 4 5 6 7 8 8 9 10 11 12 13
 
 **1\.** 玫瑰圣母纪念。信友求天主之母护佑，并在她的引领下藉着玫瑰经默想基督的奥迹；她以独特方式参与天主子降生、受难与复活。
 
@@ -7093,9 +7090,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 16 17 18 19 20 21 22 23 24 25 26 27 28 29 1 2 3 4 5
+> 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3
 > A B C D E F F G H M N P
-> 6 7 8 9 10 11 10 11 12 13 14 15
+> 4 5 6 7 8 9 9 10 11 12 13 14
 
 **1\.** 在叙利亚的安提约基雅，圣女白兰佳（Pelagia），童贞、殉道者。金口圣若望曾以极高赞辞颂扬她（约302年）。
 
@@ -7132,9 +7129,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 17 18 19 20 21 22 23 24 25 26 27 28 29 1 2 3 4 5 6
+> 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4
 > A B C D E F F G H M N P
-> 7 8 9 10 11 12 11 12 13 14 15 16
+> 5 6 7 8 9 10 10 11 12 13 14 15
 
 **1\.** 纪念圣狄约尼削（Dionysius），主教，及其同伴殉道者。相传他受罗马教宗派遣前往高卢，成为巴黎首任主教；他与司铎圣鲁斯蒂科（Rusticus）及执事圣厄肋乌特里奥（Eleutherius）一同在卢泰提亚近郊殉道（三世纪）。
 
@@ -7183,9 +7180,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 18 19 20 21 22 23 24 25 26 27 28 29 1 2 3 4 5 6 7
+> 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5
 > A B C D E F F G H M N P
-> 8 9 10 11 12 13 12 13 14 15 16 17
+> 6 7 8 9 10 11 11 12 13 14 15 16
 
 **1\.** 纪念圣皮尼托（Pinytus），克里特岛克诺索斯主教。他在马可·奥勒留与康茂德皇帝治下，以论及信德的著作著称，也悉心关怀所托付羊群的成长（约180年）。
 
@@ -7240,9 +7237,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 19 20 21 22 23 24 25 26 27 28 29 1 2 3 4 5 6 7 8
+> 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6
 > A B C D E F F G H M N P
-> 9 10 11 12 13 14 13 14 15 16 17 18
+> 7 8 9 10 11 12 12 13 14 15 16 17
 
 **1\.** 纪念圣斐理伯，宗徒所选七位执事之一。他使撒马黎雅人归信基督，给埃提约丕雅女王坎达刻的太监施洗，所经各城都传扬福音；按传统，他最后到达凯撒勒雅，并在那里安息（一世纪）。
 
@@ -7299,9 +7296,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 20 21 22 23 24 25 26 27 28 29 1 2 3 4 5 6 7 8 9
+> 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7
 > A B C D E F F G H M N P
-> 10 11 12 13 14 15 14 15 16 17 18 19
+> 8 9 10 11 12 13 13 14 15 16 17 18
 
 **1\.** 在罗马劳伦提纳大道，圣赫迪斯托（Hedistus），殉道者（年代不详）。
 
@@ -7348,9 +7345,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 21 22 23 24 25 26 27 28 29 1 2 3 4 5 6 7 8 9 10
+> 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8
 > A B C D E F F G H M N P
-> 11 12 13 14 15 16 15 16 17 18 19 20
+> 9 10 11 12 13 14 14 15 16 17 18 19
 
 **1\.** 纪念安提约基雅主教圣德奥斐洛（Theophilus）。他学识渊博，继圣伯多禄宗徒之后为该教会第六任主教，并著书驳斥马西翁，以捍卫正统信仰（二世纪）。
 
@@ -7399,9 +7396,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 22 23 24 25 26 27 28 29 1 2 3 4 5 6 7 8 9 10 11
+> 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9
 > A B C D E F F G H M N P
-> 12 13 14 15 16 17 16 17 18 19 20 21
+> 10 11 12 13 14 15 15 16 17 18 19 20
 
 **1\.** 在罗马，教宗圣加利斯多一世（Callistus I），殉道者。他任执事时，自撒丁岛长期流放归来，照管阿庇亚大道上以他命名的墓园，在那里为后人保存可敬的殉道者纪念；当选教宗后，他推动正统教义，仁慈地使背教者重归教会，最后以殉道的更大光荣结束勤劳的牧职。今日纪念他的遗体安葬于罗马奥勒利亚大道卡利波狄奥墓园（约222年）。
 
@@ -7448,9 +7445,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 23 24 25 26 27 28 29 1 2 3 4 5 6 7 8 9 10 11 12
+> 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10
 > A B C D E F F G H M N P
-> 13 14 15 16 17 18 17 18 19 20 21 22
+> 11 12 13 14 15 16 16 17 18 19 20 21
 
 **1\.** 纪念圣女大德肋撒（Teresa de Jesús），童贞、教会圣师。她生于西班牙阿维拉，加入加尔默罗会后，成为严规生活的母亲和导师；她在心中规划灵修的进程，以灵魂逐级上升归向天主为喻。为改革修会，她历经艰难，却以不屈的精神一一克服；又著有充满崇高教义和自身经验的书籍（1582年）。
 
@@ -7487,9 +7484,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 24 25 26 27 28 29 1 2 3 4 5 6 7 8 9 10 11 12 13
+> 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11
 > A B C D E F F G H M N P
-> 14 15 16 17 18 19 18 19 20 21 22 23
+> 12 13 14 15 16 17 17 18 19 20 21 22
 
 **1\.** 纪念圣女赫德维（Hedwig），修女。她生于巴伐利亚，后为波兰公爵夫人，格外热心救助穷人，并为他们建立收容所；丈夫亨利公爵去世后，她进入自己创建、女儿日多德任女院长的熙笃会女修院，勤勉地度过余下岁月。她于十月十五日在波兰的特热布尼察安息（1243年）。
 
@@ -7546,9 +7543,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 25 26 27 28 29 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+> 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12
 > A B C D E F F G H M N P
-> 15 16 17 18 19 20 19 20 21 22 23 24
+> 13 14 15 16 17 18 18 19 20 21 22 23
 
 **1\.** 纪念安提约基亚的圣依纳爵（Ignatius），主教、殉道者。他是圣若望宗徒的门徒，在圣伯多禄之后第二位治理安提约基亚教会；图拉真皇帝在位时，他被判受野兽噬杀，押送罗马后，获得光荣的殉道冠冕。旅途中，他经受如豹般凶暴的看守，写下七封书信给各地教会，劝勉弟兄与自己的主教合一事奉天主，且不要阻止他为基督奉献为祭（107年）。
 
@@ -7611,9 +7608,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 26 27 28 29 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+> 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13
 > A B C D E F F G H M N P
-> 16 17 18 19 20 21 20 21 22 23 24 25
+> 14 15 16 17 18 19 19 20 21 22 23 24
 
 **1\.** 圣史路加（Lucas）的庆日。相传他在安提约基亚归信，成为真福保禄宗徒最亲爱的同伴；他在《福音》中，作为基督温良的记述者，详细有序地叙述耶稣所行所教的一切；又在《宗徒大事录》中记载教会生活的开端，直到保禄首次居于罗马（一世纪）。
 
@@ -7652,9 +7649,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 27 28 29 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+> 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14
 > A B C D E F F G H M N P
-> 17 18 19 20 21 22 21 22 23 24 25 26
+> 15 16 17 18 19 20 20 21 22 23 24 25
 
 **1\.** 纪念圣若翰·德·布雷伯夫（Ioannes de Brébeuf）、圣依撒格·若格（Isaac Jogues），司铎，及耶稣会同伴殉道者。在圣若望·德·拉朗德（Ioannes de la Lande）会士被当地异教徒杀害的日子，他们同受纪念；此事发生于当时称为加拿大地区的奥塞尔嫩农村，数年前圣勒内·古皮尔也在同地获殉道棕枝。本日也以同一敬礼纪念他们的会士同伴圣加俾额尔·拉勒芒（Gabriel Lalemant）、圣安多尼·达尼埃尔（Antonius Daniel）、圣嘉禄·加尼耶（Carolus Garnier）与圣诺埃尔·沙巴内尔（Natalis Chabanel）；他们在加拿大地区为向休伦人传布基督福音历尽劳苦，分别殉道而死（1642至1649年）。
 
@@ -7709,9 +7706,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 28 29 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
+> 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
 > A B C D E F F G H M N P
-> 18 19 20 21 22 23 22 23 24 25 26 27
+> 16 17 18 19 20 21 21 22 23 24 25 26
 
 **1\.** 纪念圣科尔乃略（Cornelius），百夫长。宗徒圣伯多禄曾在巴勒斯坦的凯撒勒雅为他施洗，他遂成为出自外邦人的教会初果（一世纪）。
 
@@ -7754,9 +7751,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 29 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18
+> 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
 > A B C D E F F G H M N P
-> 19 20 21 22 23 24 23 24 25 26 27 28
+> 17 18 19 20 21 22 22 23 24 25 26 27
 
 **1\.** 在彼提尼雅的尼科米底亚，圣达西奥（Dasius）、圣左蒂科（Zoticus）与圣加约（Caius）。他们原为戴克里先的宫廷侍从，遭诬告纵火焚烧皇宫，遂被处死，颈系磨石沉入海中（303年）。
 
@@ -7805,9 +7802,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19
+> 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
 > A B C D E F F G H M N P
-> 20 21 22 23 24 25 24 25 26 27 28 29
+> 18 19 20 21 22 23 23 24 25 26 27 28
 
 **1\.** 纪念圣马尔谷（Marcus），耶路撒冷主教。他是首位受托治理圣城教会的外邦人，以信德与热忱开始召集因战祸离散的信众（二世纪）。
 
@@ -7852,9 +7849,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+> 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18
 > A B C D E F F G H M N P
-> 21 22 23 24 25 26 25 26 27 28 29 1
+> 19 20 21 22 23 24 24 25 26 27 28 29
 
 **1\.** 卡佩斯特拉诺的圣若望（Ioannes de Capestrano），方济各小兄弟会司铎。他维护修会纪律，几乎走遍欧洲，致力巩固天主教信仰和生活风尚；又以热切的劝导和祈祷扶持信友，投身捍卫基督徒的自由。最后在匈牙利王国多瑙河岸的伊洛克（Ujlak，今克罗地亚）安息（1456年）。
 
@@ -7925,9 +7922,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21
+> 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19
 > A B C D E F F G H M N P
-> 22 23 24 25 26 27 26 27 28 29 1 2
+> 20 21 22 23 24 25 25 26 27 28 29 30
 
 **1\.** 圣安多尼·玛利亚·克拉雷（Antonius Maria Claret），主教。他晋铎后，多年走遍西班牙加泰罗尼亚各地向民众宣讲；创立圣母无玷圣心传教士会，受祝圣为古巴圣地亚哥主教后，致力于灵魂得救，卓有成效。返回西班牙后，他仍为教会忍受许多苦难，最后被流放至法国南部纳博讷附近丰弗鲁瓦的熙笃会修院而卒（1870年）。
 
@@ -7976,9 +7973,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22
+> 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
 > A B C D E F F G H M N P
-> 23 24 25 26 27 28 27 28 29 1 2 3
+> 21 22 23 24 25 26 26 27 28 29 30 1
 
 **1\.** 在罗马萨拉里亚新道的特拉索墓园，圣克里桑托（Chrysanthus）与圣达利亚（Daria），殉道者。教宗圣达马稣曾以赞辞称颂他们（约253年）。
 
@@ -8025,9 +8022,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
+> 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21
 > A B C D E F F G H M N P
-> 24 25 26 27 28 29 28 29 1 2 3 4
+> 22 23 24 25 26 27 27 28 29 30 1 2
 
 **1\.** 在彼提尼雅的尼科默狄亚，圣路齐亚诺（Lucianus）与圣马尔齐亚诺（Marcianus），殉道者。据传他们在德西乌斯皇帝治下，奉萨比诺总督之命被火烧死（约250年）。
 
@@ -8076,9 +8073,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
+> 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22
 > A B C D E F F G H M N P
-> 25 26 27 28 29 30 29 1 2 3 4 5
+> 23 24 25 26 27 28 28 29 30 1 2 3
 
 **1\.** 在罗马，圣厄瓦利多（Evaristus），教宗。他是继圣伯多禄之后第四位治理罗马教会者，时在图拉真皇帝治下（108年）。
 
@@ -8115,9 +8112,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
+> 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
 > A B C D E F F G H M N P
-> 26 27 28 29 30 1 1 2 3 4 5 6
+> 24 25 26 27 28 29 29 30 1 2 3 4
 
 **1\.** 圣西满及圣犹达，宗徒庆日。前者称加纳人或“热诚者”；后者又称达陡，是雅各伯的儿子。他在最后晚餐时问主如何显现自己，主回答说：“谁爱我，必遵守我的话，我父也必爱他，我们要到他那里去，并要在他那里作我们的住所。”
 
@@ -8168,9 +8165,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26
+> 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
 > A B C D E F F G H M N P
-> 27 28 29 30 1 2 2 3 4 5 6 7
+> 25 26 27 28 29 30 30 1 2 3 4 5
 
 **1\.** 在迦太基，圣斐利齐亚诺（Felicianus），殉道者（约三世纪）。
 
@@ -8209,9 +8206,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
+> 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
 > A B C D E F F G H M N P
-> 28 29 30 1 2 3 3 4 5 6 7 8
+> 26 27 28 29 30 1 1 2 3 4 5 6
 
 **1\.** 在西西里的叙拉古，圣马尔齐亚诺（Marcianus），据信为该城首任主教（二世纪）。
 
@@ -8260,9 +8257,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
+> 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26
 > A B C D E F F G H M N P
-> 29 30 1 2 3 4 4 5 6 7 8 9
+> 27 28 29 30 1 2 2 3 4 5 6 7
 
 **1\.** 在埃及亚历山大里亚，圣厄皮马科（Epimachus Pelusiota），殉道者。相传在德西乌斯皇帝迫害时，他看见总督强迫基督徒向偶像献祭，便试图推倒祭坛；随即被捕，遭受酷刑，最终遭剑斩首（约250年）。
 
@@ -8303,9 +8300,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29
+> 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
 > A B C D E F F G H M N P
-> 30 1 2 3 4 5 5 6 7 8 9 10
+> 28 29 30 1 2 3 3 4 5 6 7 8
 
 **1\.** 诸圣节。在此唯一庆节的喜乐中，仍在尘世旅途上的神圣教会敬礼所有与基督同享光荣的圣人。天上因他们的团聚而欢跃；教会纪念他们，为受其表率激励，因其护佑喜乐，并在天主威严的永恒临在前获得凯旋的冠冕。
 
@@ -8362,9 +8359,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
+> 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
 > A B C D E F F G H M N P
-> 1 2 3 4 5 6 6 7 8 9 10 11
+> 29 30 1 2 3 4 4 5 6 7 8 9
 
 **1\.** 追思已亡诸信者。教会既以相称的颂赞庆祝天上一切真福子女，便为所有带着信德标记先我们而去、在复活希望中安眠的信众，以及自创世以来唯独天主知晓其信德的亡者，向天主转求。愿他们洗净罪污，进入天上子民的团体，得享永福的圣容。
 
@@ -8413,9 +8410,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1
+> 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29
 > A B C D E F F G H M N P
-> 2 3 4 5 6 7 7 8 9 10 11 12
+> 30 1 2 3 4 5 5 6 7 8 9 10
 
 **1\.** 圣玛尔定·包瑞斯（Martinus de Porres），多明我会会士。他由一位西班牙男子和一位非裔女子所生，虽因非婚生和混血的身分自幼受尽困苦，仍学习医术；入会后，在秘鲁利马慷慨为穷人行医。他献身禁食、补赎和祈祷，度过严苦、谦卑而洋溢爱德的一生（1639年）。
 
@@ -8470,9 +8467,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2
+> 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
 > A B C D E F F G H M N P
-> 3 4 5 6 7 8 8 9 10 11 12 13
+> 1 2 3 4 5 6 6 7 8 9 10 11
 
 **1\.** 纪念圣嘉禄·鲍荣茂（Carolus Borromeo），米兰主教。他蒙教宗庇护四世列入枢机团并当选米兰主教后，成为忠信的牧者，殷勤照料当时教会的需要。他为培育圣职人员召开教区会议、设立修院，又多次巡视全体羊群以促进基督徒生活，并颁布许多有益于灵魂得救的法令。他于昨日迁往天乡（1584年）。
 
@@ -8515,9 +8512,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3
+> 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1
 > A B C D E F F G H M N P
-> 4 5 6 7 8 9 9 10 11 12 13 14
+> 2 3 4 5 6 7 7 8 9 10 11 12
 
 **1\.** 在巴勒斯坦凯撒勒雅，圣多姆尼诺（Domninus），殉道者。他年轻时行医，在戴克里先皇帝迫害开始时被判流放到法埃诺矿场，受尽残酷苦楚；因坚守所宣认的信仰，于迫害第五年奉乌尔巴诺总督之命被投入火中（307年）。
 
@@ -8566,9 +8563,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4
+> 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2
 > A B C D E F F G H M N P
-> 5 6 7 8 9 10 10 11 12 13 14 15
+> 3 4 5 6 7 8 8 9 10 11 12 13
 
 **1\.** 在努米底亚的提尼萨，圣斐理斯，殉道者。圣奥斯定似乎曾向信众论及他说：“他实在名为斐理斯，冠冕亦然。他既宣认信仰，便被带去受刑；次日，人们在狱中发现他的尸身。”（四世纪）
 
@@ -8613,9 +8610,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5
+> 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3
 > A B C D E F F G H M N P
-> 6 7 8 9 10 11 11 12 13 14 15 16
+> 4 5 6 7 8 9 9 10 11 12 13 14
 
 **1\.** 在威尼托的帕多瓦，圣普罗斯多基莫（Prosdocimus），人们认为他是该教会的首任主教（100年）。
 
@@ -8668,9 +8665,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6
+> 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4
 > A B C D E F F G H M N P
-> 7 8 9 10 11 12 12 13 14 15 16 17
+> 5 6 7 8 9 10 10 11 12 13 14 15
 
 **1\.** 纪念圣四冠殉道者：辛普罗尼亚诺（Simpronianus）、克劳狄（Claudius）、尼各斯特拉托（Nicostratus）、卡斯托里奥（Castorius）与辛普利齐奥（Simplicius）。依传统，他们是潘诺尼亚锡尔米乌姆的石匠，因忠于耶稣基督的圣名，拒绝雕刻医神埃斯库拉庇乌斯的像，奉戴克里先皇帝之命被投入河中，蒙天主赐以殉道恩宠的冠冕；他们的敬礼自古在罗马塞利奥山的圣四冠大殿中兴盛（306年）。
 
@@ -8711,9 +8708,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7
+> 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5
 > A B C D E F F G H M N P
-> 8 9 10 11 12 13 13 14 15 16 17 18
+> 6 7 8 9 10 11 11 12 13 14 15 16
 
 **1\.** 拉特朗大殿奉献日。这座纪念至圣救主的大殿由君士坦丁皇帝兴建，作为罗马主教的座堂，称为“全城与全球众教堂的母亲与首领”。其周年庆典在整个拉丁教会举行，作为对罗马教宗的爱与合一的永久标记（四世纪）。
 
@@ -8766,9 +8763,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8
+> 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6
 > A B C D E F F G H M N P
-> 9 10 11 12 13 14 14 15 16 17 18 19
+> 7 8 9 10 11 12 12 13 14 15 16 17
 
 **1\.** 纪念圣良一世，教宗、教会圣师。他生于伊特鲁里亚，先在罗马担任勤勉的执事，后登伯多禄座，实当称为“大”。他以精湛明智的讲道牧养羊群，又由使节在加采东大公会议上勇敢确认天主降生奥迹的正统教义；最后安息于罗马，其遗体于本日安葬在梵蒂冈圣伯多禄大殿（461年）。
 
@@ -8809,9 +8806,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9
+> 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7
 > A B C D E F F G H M N P
-> 10 11 12 13 14 15 15 16 17 18 19 20
+> 8 9 10 11 12 13 13 14 15 16 17 18
 
 **1\.** 纪念图尔主教圣玛尔定。他生于潘诺尼亚，父母尚未信主；在高卢从军时，还是慕道者，曾把自己的斗篷给一名穷人披上，以此遮盖基督。领洗后，他弃绝军职，在圣希拉略的指导下，于自己创设的利古热修院度修道生活。后来晋铎并被选为图尔主教。他效法善牧，在乡村建立其他修院和堂区，教导并使神职人员重归和好，又向农民传福音，直到在康达特归向上主（397年）。
 
@@ -8858,9 +8855,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10
+> 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8
 > A B C D E F F G H M N P
-> 11 12 13 14 15 16 16 17 18 19 20 21
+> 9 10 11 12 13 14 14 15 16 17 18 19
 
 **1\.** 纪念圣若撒法，鲁塞尼亚波洛茨克主教、殉道者。他以不懈的热忱引导自己的羊群归于天主教会的合一，在白俄罗斯维捷布斯克，以虔敬的爱护守拜占庭-斯拉夫礼；当时该地属波兰管辖，他遭敌对暴民残酷杀害，为教会合一和捍卫天主教真理而殉道（1623年）。
 
@@ -8909,9 +8906,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11
+> 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9
 > A B C D E F F G H M N P
-> 12 13 14 15 16 17 17 18 19 20 21 22
+> 10 11 12 13 14 15 15 16 17 18 19 20
 
 **1\.** 在巴勒斯坦的凯撒勒雅，纪念诸圣殉道者安多尼诺（Antoninus）、尼赛福禄（Nicephorus）、泽比纳（Zebina）、格尔曼诺（Germanus）与童贞玛纳塔（Manatha）。在伽列略·马克西米努斯皇帝治下，玛纳塔先遭鞭打，后被火焚；其余四人则因无畏直言，斥责行祭偶像的费尔米利亚诺总督不敬虔，均被斩首（297年）。
 
@@ -8974,9 +8971,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12
+> 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10
 > A B C D E F F G H M N P
-> 13 14 15 16 17 18 18 19 20 21 22 23
+> 11 12 13 14 15 16 16 17 18 19 20 21
 
 **1\.** 在色雷斯的赫拉克利亚，圣狄奥多托（Theodotus），殉道者（约三世纪）。
 
@@ -9025,9 +9022,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13
+> 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11
 > A B C D E F F G H M N P
-> 14 15 16 17 18 19 19 20 21 22 23 24
+> 12 13 14 15 16 17 17 18 19 20 21 22
 
 **1\.** 纪念圣大亚尔伯，主教、教会圣师。他在巴黎加入多明我会，以口笔讲授哲学与神学，又是圣多玛斯·阿奎那的老师，奇妙地将圣人智慧与人文、自然科学融为一体。后来他勉强接受雷根斯堡主教座，竭力促进各民族之间的和平；一年后却宁愿选择修会的贫穷，胜过一切荣誉，在日耳曼洛塔林吉亚的科隆安息主怀（1280年）。
 
@@ -9092,9 +9089,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+> 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12
 > A B C D E F F G H M N P
-> 15 16 17 18 19 20 20 21 22 23 24 25
+> 13 14 15 16 17 18 18 19 20 21 22 23
 
 **1\.** 纪念圣玛加利大。她生于匈牙利，嫁给苏格兰国王马尔科姆三世，生育八个孩子。她十分关心王国和教会的福祉，在祈祷和禁食之外又慷慨救济穷人，为妻子、母亲和王后树立了极好的榜样（1093年）。
 
@@ -9139,9 +9136,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+> 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13
 > A B C D E F F G H M N P
-> 16 17 18 19 20 21 21 22 23 24 25 26
+> 14 15 16 17 18 19 19 20 21 22 23 24
 
 **1\.** 纪念匈牙利的圣依撒伯尔。她年纪尚幼时嫁给图林根伯爵路德维希，生育三个孩子；守寡后勇敢承受种种重大的苦难。她早已专心默想天上的事，便前往日耳曼马尔堡她所创办的医院，拥抱神贫，献身照顾病人和穷人，直到生命的最后一息，时年二十四岁（1231年）。
 
@@ -9204,9 +9201,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+> 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14
 > A B C D E F F G H M N P
-> 17 18 19 20 21 22 22 23 24 25 26 27
+> 15 16 17 18 19 20 20 21 22 23 24 25
 
 **1\.** 圣伯多禄圣保禄大殿奉献日。前者由君士坦丁皇帝在梵蒂冈山圣伯多禄的墓上建造，后来因年久失修，重新扩建，并在本日再次祝圣；后者由狄奥多西与瓦伦提尼安皇帝在奥斯蒂亚大道建造，后来不幸毁于火灾，经全面重建，于十二月十日奉献。两座大殿的共同纪念，在某种意义上象征两位宗徒的兄弟情谊与教会的合一（1626年；1854年）。
 
@@ -9255,9 +9252,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
+> 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
 > A B C D E F F G H M N P
-> 18 19 20 21 22 23 23 24 25 26 27 28
+> 16 17 18 19 20 21 21 22 23 24 25 26
 
 **1\.** 纪念圣亚北底亚（Abdias）先知。他在以色列人民充军之后，向敌对民族宣告上主的愤怒。
 
@@ -9300,9 +9297,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18
+> 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
 > A B C D E F F G H M N P
-> 19 20 21 22 23 24 24 25 26 27 28 29
+> 17 18 19 20 21 22 22 23 24 25 26 27
 
 **1\.** 在叙利亚的安提约基雅，圣巴西略（Basilius），殉道者（三世纪）。
 
@@ -9359,9 +9356,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19
+> 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
 > A B C D E F F G H M N P
-> 20 21 22 23 24 25 25 26 27 28 29 30
+> 18 19 20 21 22 23 23 24 25 26 27 28
 
 **1\.** 圣母奉献日。耶路撒冷旧圣殿城墙附近建有新圣母大殿，在其奉献日的次日，教会庆祝未来的天主之母自幼在圣神推动下将自己奉献于天主。她从无染原罪始胎之时便充满圣神的恩宠。
 
@@ -9398,9 +9395,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+> 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18
 > A B C D E F F G H M N P
-> 21 22 23 24 25 26 26 27 28 29 30 1
+> 19 20 21 22 23 24 24 25 26 27 28 29
 
 **1\.** 纪念童贞、殉道者圣女则济利亚（Caecilia）。相传她因爱基督，在罗马阿皮亚大道的加利斯多墓园获得童贞与殉道的双重棕枝；台伯河对岸一座教堂自古以她为名。
 
@@ -9441,9 +9438,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21
+> 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19
 > A B C D E F F G H M N P
-> 22 23 24 25 26 27 27 28 29 30 1 2
+> 20 21 22 23 24 25 25 26 27 28 29 30
 
 **1\.** 教宗圣克肋孟一世（Clemens I），殉道者。他是圣伯多禄宗徒之后第三位罗马主教，曾致书格林多人，以精妙的言辞巩固他们之间的和平与和睦。本日纪念其圣身在罗马安葬（一世纪）。
 
@@ -9502,9 +9499,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22
+> 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
 > A B C D E F F G H M N P
-> 23 24 25 26 27 28 28 29 30 1 2 3
+> 21 22 23 24 25 26 26 27 28 29 30 1
 
 **1\.** 纪念司铎圣陈安勇乐（Andreas Dũng Lạc）及同伴殉道者。在这共同庆节中，人们敬礼在亚洲东京、安南及交趾支那地区殉道的一百一十七位圣人。他们中有八位主教、许多司铎，以及为数众多的平信徒，男女皆有，年龄和身份各不相同。他们宁愿遭受流放、监禁、酷刑，最后以性命受罚，也不肯践踏十字架，背弃基督信仰。
 
@@ -9557,9 +9554,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
+> 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21
 > A B C D E F F G H M N P
-> 24 25 26 27 28 29 29 30 1 2 3 4
+> 22 23 24 25 26 27 27 28 29 30 1 2
 
 **1\.** 亚历山大的圣加大利纳（Catharina Alexandrina），童贞、殉道者。相传她是亚历山大人，不仅才思敏捷、智慧过人，而且具有坚强的意志。她的圣髑在西奈山著名的修院中受到虔敬的敬礼。
 
@@ -9604,9 +9601,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
+> 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22
 > A B C D E F F G H M N P
-> 25 26 27 28 29 1 30 1 2 3 4 5
+> 23 24 25 26 27 28 28 29 30 1 2 3
 
 **1\.** 在罗马萨拉里亚新道（via Salaria Nova）的普里西拉墓园，教宗圣西理（Siricius）。圣盎博罗削称赞他是真正的导师，因为他承担所有主教的重任，向他们传授教父的教导，并以宗徒权威加以确认（399年）。
 
@@ -9663,9 +9660,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
+> 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
 > A B C D E F F G H M N P
-> 26 27 28 29 1 2 1 2 3 4 5 6
+> 24 25 26 27 28 29 29 30 1 2 3 4
 
 **1\.** 在加莱西亚（Gallaecia）的塞亚河（Cea）畔，圣法昆多（Facundus）与圣普里米蒂沃（Primitivus），殉道者（四世纪）。
 
@@ -9724,9 +9721,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26
+> 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
 > A B C D E F F G H M N P
-> 27 28 29 1 2 3 2 3 4 5 6 7
+> 25 26 27 28 29 30 30 1 2 3 4 5
 
 **1\.** 在亚美尼亚的塞巴斯特，圣依雷纳尔科（Irenarchus），殉道者。相传他原是执行刑罚的人，因见基督徒妇女的坚毅而归向基督，在戴克里先皇帝和总督马克西穆斯治下被斧击杀（四世纪）。
 
@@ -9771,9 +9768,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
+> 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
 > A B C D E F F G H M N P
-> 28 29 1 2 3 4 3 4 5 6 7 8
+> 26 27 28 29 30 1 1 2 3 4 5 6
 
 **1\.** 在罗马萨拉里亚新道（via Salaria Nova）的特拉索墓园，迦太基的圣撒图尔尼诺（Saturninus Carthaginensis），殉道者。据教宗圣达玛苏（Damasus）记载，德西乌斯皇帝治下，他在祖国因基督而受刑架酷刑，随后被放逐到罗马。他在那里忍受其他惨烈的酷刑，使暴虐的格拉提安（Gratianus）归信基督，最后被斩首，获得殉道的冠冕。
 
@@ -9820,9 +9817,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
+> 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26
 > A B C D E F F G H M N P
-> 29 1 2 3 4 5 4 5 6 7 8 9
+> 27 28 29 30 1 2 2 3 4 5 6 7
 
 **1\.** 圣安德肋宗徒庆日。他出生于贝特赛达，是西满伯多禄的兄弟，与他同为渔夫。他是洗者若翰门徒中首先在约但河畔蒙主耶稣召叫的人，随从了耶稣，又把自己的兄弟领到耶稣跟前。相传圣神降临后，他在阿哈雅宣讲福音，在帕特雷被钉死在十字架上。君士坦丁堡教会敬礼他，奉他为卓越的主保。
 
@@ -9877,9 +9874,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29
+> 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
 > A B C D E F F G H M N P
-> 1 2 3 4 5 6 5 6 7 8 9 10
+> 28 29 30 1 2 3 3 4 5 6 7 8
 
 **1\.** 纪念圣纳鸿先知。他宣讲天主掌管时代的进程，以正义审判万民。
 
@@ -9938,9 +9935,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 1
+> 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
 > A B C D E F F G H M N P
-> 2 3 4 5 6 7 6 7 8 9 10 11
+> 29 30 1 2 3 4 4 5 6 7 8 9
 
 **1\.** 纪念圣哈巴谷先知。面对人的不义和暴行，他宣告上主的审判，也宣告他的仁慈，说："义人必因他的信赖而生活。"（哈二4）
 
@@ -9985,9 +9982,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 1 2
+> 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29
 > A B C D E F F G H M N P
-> 3 4 5 6 7 8 7 8 9 10 11 12
+> 30 1 2 3 4 5 5 6 7 8 9 10
 
 **1\.** 圣方济各·沙勿略（Franciscus Xavier）司铎纪念日。他是耶稣会士，印度的福音宣讲者，生于纳瓦拉，是圣依纳爵最初的同伴之一。他满怀传播福音的热忱，竭力向印度、摩鹿加群岛及其他岛屿，后来又向日本的众多民族宣讲基督，使许多人归向信仰。最后他在中国上川岛（Sanciana）因疾病和劳苦耗尽而去世（1552年）。
 
@@ -10030,9 +10027,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 1 2 3
+> 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
 > A B C D E F F G H M N P
-> 4 5 6 7 8 9 8 9 10 11 12 13
+> 1 2 3 4 5 6 6 7 8 9 10 11
 
 **1\.** 圣若望·达玛森（Ioannes Damascenus），司铎、教会圣师，以圣德和学识著称。他以言论和著作奋力反对伊苏里亚人利奥三世皇帝，维护对圣像的敬礼；后来在耶路撒冷附近的圣沙巴修院成为修士，创作了神圣的赞美诗，并在那里安息。他的遗体于本日安葬（约750年）。
 
@@ -10095,9 +10092,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 1 2 3 4
+> 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1
 > A B C D E F F G H M N P
-> 5 6 7 8 9 10 9 10 11 12 13 14
+> 2 3 4 5 6 7 7 8 9 10 11 12
 
 **1\.** 在努米底亚的特贝萨，塔戈拉的圣克利斯比诺（Crispina Thagorensis）蒙难。她是一位母亲，在戴克里先和马克西米安统治时期，因不愿向偶像献祭，奉总督阿诺利努斯之命被斩首（304年）。
 
@@ -10144,9 +10141,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 16 17 18 19 20 21 22 23 24 25 26 27 28 29 1 2 3 4 5
+> 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2
 > A B C D E F F G H M N P
-> 6 7 8 9 10 11 10 11 12 13 14 15
+> 3 4 5 6 7 8 8 9 10 11 12 13
 
 **1\.** 圣尼各老（Nicolaus），里基雅的米辣主教，因圣德卓著，又在天主恩宠的宝座前为人代祷而闻名（四世纪）。
 
@@ -10187,9 +10184,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 17 18 19 20 21 22 23 24 25 26 27 28 29 1 2 3 4 5 6
+> 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3
 > A B C D E F F G H M N P
-> 7 8 9 10 11 12 11 12 13 14 15 16
+> 4 5 6 7 8 9 9 10 11 12 13 14
 
 **1\.** 纪念米兰主教、教会圣师圣盎博罗削（Ambrosius）。他于四月四日在主内安息，但特别在本日受敬礼，因为他在担任地方长官时，尚为慕道者就接受了治理这著名主教座的重任。他是信友真正的牧者和导师，特别向众人广施爱德；他勇敢捍卫教会的自由和正确信仰的教义，抵御亚略派，又撰写释经著作及赞美诗，虔诚地教导民众（397年）。
 
@@ -10232,9 +10229,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 18 19 20 21 22 23 24 25 26 27 28 29 1 2 3 4 5 6 7
+> 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4
 > A B C D E F F G H M N P
-> 8 9 10 11 12 13 12 13 14 15 16 17
+> 5 6 7 8 9 10 10 11 12 13 14 15
 
 **1\.** 圣母无原罪始胎节。荣福童贞玛利亚确实充满恩宠，在妇女中蒙受祝福。天主预见自己的圣子降生及为救恩而受的死亡，以独特的恩典使她从始胎的第一瞬间便蒙受保全，免染原罪的任何玷污。这一由古老教导传下的道理，教宗庇护九世于本日郑重宣定为确定的信条（1854年）。
 
@@ -10285,9 +10282,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 19 20 21 22 23 24 25 26 27 28 29 1 2 3 4 5 6 7 8
+> 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5
 > A B C D E F F G H M N P
-> 9 10 11 12 13 14 13 14 15 16 17 18
+> 6 7 8 9 10 11 11 12 13 14 15 16
 
 **1\.** 圣若望·狄雅哥（Ioannes Didacus Cuauhtlatoatzin / Juan Diego Cuauhtlatoatzin），出身美洲原住民，具有纯洁的信德。他以谦逊和热忱促成在墨西哥城附近的特佩亚克山上修建朝圣地，以尊荣瓜达卢佩圣母。圣母曾在那里向他显现，他也在那里安息于主（1548年）。
 
@@ -10334,9 +10331,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 20 21 22 23 24 25 26 27 28 29 1 2 3 4 5 6 7 8 9
+> 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6
 > A B C D E F F G H M N P
-> 10 11 12 13 14 15 14 15 16 17 18 19
+> 7 8 9 10 11 12 12 13 14 15 16 17
 
 **1\.** 在卢西塔尼亚的梅里达，圣女欧拉利亚（Eulalia），童贞、殉道者。相传她年纪尚轻时，毫不犹豫地为宣认基督献出生命（304年）。
 
@@ -10381,9 +10378,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 21 22 23 24 25 26 27 28 29 1 2 3 4 5 6 7 8 9 10
+> 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7
 > A B C D E F F G H M N P
-> 11 12 13 14 15 16 15 16 17 18 19 20
+> 8 9 10 11 12 13 13 14 15 16 17 18
 
 **1\.** 教宗圣达玛稣一世（Damasus I）。他在艰难的时代多次召开会议，反对分裂和异端，捍卫尼西亚大公会议所宣认的信仰；他又请圣热罗尼莫将圣经译成拉丁文，虔诚地照料殉道者的坟墓，以诗文加以装饰（384年）。
 
@@ -10434,9 +10431,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 22 23 24 25 26 27 28 29 1 2 3 4 5 6 7 8 9 10 11
+> 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8
 > A B C D E F F G H M N P
-> 12 13 14 15 16 17 16 17 18 19 20 21
+> 9 10 11 12 13 14 14 15 16 17 18 19
 
 **1\.** 墨西哥的瓜达卢佩圣母。众多信友在墨西哥城附近的特佩亚克山谦恭地恳求她以慈母之心施予援助，并信赖地称颂她为照耀万民福传的星辰，以及原住民和穷人的庇护。
 
@@ -10487,9 +10484,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 23 24 25 26 27 28 29 1 2 3 4 5 6 7 8 9 10 11 12
+> 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9
 > A B C D E F F G H M N P
-> 13 14 15 16 17 18 17 18 19 20 21 22
+> 10 11 12 13 14 15 15 16 17 18 19 20
 
 **1\.** 圣女路济亚（Lucia），童贞、殉道者。她在世时保持灯火明亮，等待迎接新郎；她在西西里的叙拉古为基督被处死，得以与他进入婚宴，享有不灭的光明（303或304年）。
 
@@ -10538,9 +10535,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 24 25 26 27 28 29 1 2 3 4 5 6 7 8 9 10 11 12 13
+> 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10
 > A B C D E F F G H M N P
-> 14 15 16 17 18 19 18 19 20 21 22 23
+> 11 12 13 14 15 16 16 17 18 19 20 21
 
 **1\.** 圣若望“由十字架者”（Ioannes a Cruce），加尔默罗会司铎、教会圣师。他听从圣女大德肋撒的劝告，在会内弟兄中率先着手革新修会，为此承受了无数辛劳与事业，以及严酷的磨难。正如他的著作所见证，他在内心寻求那隐藏在基督内的生命，为天主之爱的火焰所焚烧，穿过幽暗的黑夜登上天主的山。最后在西班牙汪达尔地区（Vandalícia，今安达卢西亚）的乌韦达（Ubéda）安息于主（1591年）。
 
@@ -10603,9 +10600,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 25 26 27 28 29 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+> 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11
 > A B C D E F F G H M N P
-> 15 16 17 18 19 20 19 20 21 22 23 24
+> 12 13 14 15 16 17 17 18 19 20 21 22
 
 **1\.** 纪念圣瓦莱里亚诺（Valeriánus），阿非利加行省的阿文萨（Avensa）主教。他年逾八旬，在汪达尔人的迫害中，受亚略派国王盖萨里克（Genséricus）逼迫交出教会器皿；他坚决拒绝，便被下令孤身逐出城外。又有命令规定，任何人不得容他住在自己家中或田间，他于是在公共大道上无遮无蔽地躺卧极久，就这样作为正统真理的宣信者，走完了蒙福的一生（约460年）。
 
@@ -10644,9 +10641,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 26 27 28 29 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+> 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12
 > A B C D E F F G H M N P
-> 16 17 18 19 20 21 20 21 22 23 24 25
+> 13 14 15 16 17 18 18 19 20 21 22 23
 
 **1\.** 纪念圣哈盖先知（Aggæus）。在犹大省长则鲁巴贝耳（Zorobabel）的时代，他劝勉人民重建上主的殿宇；万民的珍宝将来到这殿宇中。
 
@@ -10699,13 +10696,13 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 27 28 29 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+> 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13
 > A B C D E F F G H M N P
-> 17 18 19 20 21 22 21 22 23 24 25 26
+> 14 15 16 17 18 19 19 20 21 22 23 24
 
 **1\.** 在耶路撒冷，圣莫德斯托（Modestus），主教。圣城被波斯人攻占并洗劫后，他重建修院，召集修士入住，又历经辛劳修复被火焚毁的圣所（约634年）。
 
-**2\.** 在巴勒斯坦的厄琉忒罗波利斯（Eleutheropolis），五十位圣军人蒙难。希拉克略皇帝在位时，他们因信仰基督而被围攻迦萨的撒拉森人杀害（约638年）。<sup>1</sup>
+**2\.** 在巴勒斯坦的厄琉忒罗波利斯（Eleutheropolis），五十位圣军人<sup>1</sup>蒙难。希拉克略皇帝在位时，他们因信仰基督而被围攻迦萨的撒拉森人杀害（约638年）。
 
 **3\*.** 在布列塔尼，圣尤迪卡埃尔（Iudicael）。他竭力促成布列塔尼人与法兰克人和睦，据传辞去王位后在圣梅文（Mevennus）修院度过余生（约650年）。
 
@@ -10752,9 +10749,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 28 29 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
+> 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14
 > A B C D E F F G H M N P
-> 18 19 20 21 22 23 22 23 24 25 26 27
+> 15 16 17 18 19 20 20 21 22 23 24 25
 
 **1\.** 纪念圣玛拉基亚先知（Malachias）。百姓被迁徙至巴比伦之后，他宣告上主伟大的日子和上主莅临圣殿，并预言人们将在各时各地向上主的名献上纯洁的祭品。
 
@@ -10793,9 +10790,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 29 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18
+> 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
 > A B C D E F F G H M N P
-> 19 20 21 22 23 24 23 24 25 26 27 28
+> 16 17 18 19 20 21 21 22 23 24 25 26
 
 **1\.** 在罗马波尔图大道（via Portuensis）旁的庞提亚诺墓园，安葬了教宗圣达西一世（Anastasius I）。他一生极为清贫，满怀宗徒般的关怀，坚决抵制异端学说（401年）。
 
@@ -10834,9 +10831,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19
+> 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
 > A B C D E F F G H M N P
-> 20 21 22 23 24 25 24 25 26 27 28 29
+> 17 18 19 20 21 22 22 23 24 25 26 27
 
 **1\.** 在罗马阿庇亚大道（via Appia）的加利斯多墓园旁，安葬了教宗圣才斐（Zephyrinus）。他治理罗马教会十八年，曾委任自己的执事圣加利斯多在阿庇亚大道为罗马教会兴建墓园（217或218年）。
 
@@ -10872,9 +10869,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+> 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
 > A B C D E F F G H M N P
-> 21 22 23 24 25 26 25 26 27 28 29 1
+> 18 19 20 21 22 23 23 24 25 26 27 28
 
 **1\.** 圣伯多禄·加尼削（Petrus Canisius），耶稣会司铎、教会圣师。他奉派前往德意志，多年来以宣讲与著作竭力捍卫并坚固公教信仰，其中尤以《要理问答》一书最为著名；最终在海尔维第人地区（约今瑞士）的弗里堡（Friburgum）安息劳苦（1597年）。
 
@@ -10907,9 +10904,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21
+> 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18
 > A B C D E F F G H M N P
-> 22 23 24 25 26 27 26 27 28 29 1 2
+> 19 20 21 22 23 24 24 25 26 27 28 29
 
 **1\.** 纪念圣凯雷蒙（Chærémon），尼罗波利斯（Nilopolis）主教，及埃及的许多其他殉道者。德西乌斯皇帝迫害肆虐之际，他们当中有的四散逃亡，流落荒野而丧身兽口；有的为饥寒与疾病耗尽而亡；还有的终遭蛮族与盗匪杀害；他们虽死法各异，却同获殉道的荣冠（250年）。
 
@@ -10945,9 +10942,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22
+> 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19
 > A B C D E F F G H M N P
-> 23 24 25 26 27 28 27 28 29 1 2 3
+> 20 21 22 23 24 25 25 26 27 28 29 30
 
 **1\.** 圣若望·根地（Ioánnes de Kęty / Jan Kanty），司铎。他晋铎后，多年在克拉科夫大学（Academia Cracoviénsis）执教，其后接任奥尔库什（Olkusium）堂区的牧灵职务；在那里，他以德行充实正信，为同工与弟子树立了虔敬爱人的榜样，并于翌日在波兰克拉科夫进入天上的喜乐（1473年）。
 
@@ -10998,9 +10995,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
+> 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
 > A B C D E F F G H M N P
-> 24 25 26 27 28 29 28 29 1 2 3 4
+> 21 22 23 24 25 26 26 27 28 29 30 1
 
 **1\.** 纪念耶稣基督的一切圣祖先：基督是达味之子，亚巴郎之子，亚当之子。这些列祖蒙天主悦纳，被称为义人，怀着信德去世；他们虽未领受所应许的，却远远望见而欢喜迎接。按肉身，基督由他们而生，他是超越万有、世世受赞美的天主。
 
@@ -11039,9 +11036,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
+> 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21
 > A B C D E F F G H M N P
-> 25 26 27 28 29 30 29 1 2 3 4 5
+> 22 23 24 25 26 27 27 28 29 30 1 2
 
 **1\.** 自创世以来，历经无数世代，在起初天主创造天地、按自己的肖像造人之时；又经许多世代，洪水之后至高者在云间设立虹弧，作为盟约与和平的标记；自我等信德之父亚巴郎从加色丁的乌尔出行，在第二十一世纪；自天主子民以色列在梅瑟率领下出离埃及，在第十三世纪；自达味受傅为王，约在第一千年，按达尼尔先知的预言，在第六十五个七之时；在第一百九十四届奥林匹亚竞技会时；自罗马建城第七百五十二年；凯撒屋大维·奥古斯都在位第四十二年；举世共享太平之际：耶稣基督，永生天主，永恒圣父之子，愿以至仁的降临祝圣世界，因圣神受孕，怀胎九月期满，在犹大白冷，由童贞玛利亚降生成人：**我等主耶稣基督按肉身而诞生。**（附乐谱之文本见下，第71-74页。）
 
@@ -11083,9 +11080,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
+> 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22
 > A B C D E F F G H M N P
-> 26 27 28 29 30 1 1 2 3 4 5 6
+> 23 24 25 26 27 28 28 29 30 1 2 3
 
 **1\.** 圣斯德望（Stephanus），满被信德与圣神，是宗徒们拣选来协助职务的七位执事中的第一位，也是主的门徒中第一位在耶路撒冷倾流鲜血的人。他为基督耶稣作证，宣称看见基督在荣耀中立于父的右边，在遭乱石砸死之际仍为迫害者祈求（一世纪）。
 
@@ -11124,9 +11121,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26
+> 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
 > A B C D E F F G H M N P
-> 27 28 29 30 1 2 2 3 4 5 6 7
+> 24 25 26 27 28 29 29 30 1 2 3 4
 
 **1\.** 圣若望宗徒兼圣史庆日。他是载伯德的儿子，与其兄弟雅各伯及伯多禄同为显圣容与主受难的见证人，并在十字架旁从主手中领受玛利亚为母亲。他在福音与其他著作中展现神学家的风范：他蒙恩默观降生圣言的荣耀，并将所见宣扬于世（一世纪）。
 
@@ -11156,9 +11153,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
+> 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
 > A B C D E F F G H M N P
-> 28 29 30 1 2 3 3 4 5 6 7 8
+> 25 26 27 28 29 30 30 1 2 3 4 5
 
 **1\.** 诸圣婴孩殉道者庆日。他们是在犹大白冷遭不虔的黑落德王杀害的孩童，王妄图借此使贤士们所朝拜的婴孩耶稣一同丧命；自教会最初的世纪起，他们便获尊为殉道者，成为一切为天主与羔羊流血者的初果。
 
@@ -11197,9 +11194,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
+> 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
 > A B C D E F F G H M N P
-> 29 30 1 2 3 4 4 5 6 7 8 9
+> 26 27 28 29 30 1 1 2 3 4 5 6
 
 **1\.** 圣多默·贝凯（Thomas Becket），主教、殉道者。他为捍卫正义与教会，被迫离开坎特伯雷主教座流亡英格兰之外；六年后返国，仍饱受磨难，最终在主教座堂内遭国王亨利二世的侍从持剑杀害，归向基督（1170年）。
 
@@ -11253,9 +11250,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29
+> 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26
 > A B C D E F F G H M N P
-> 30 1 2 3 4 5 5 6 7 8 9 10
+> 27 28 29 30 1 2 2 3 4 5 6 7
 
 **1\.** 在罗马阿庇亚大道的加利斯多墓园（cœmetérium Callísti via Appia），教宗圣斐理斯一世（Felix I）安放圣髑（depositio）。他在奥勒良皇帝时期治理罗马教会（274年）。
 
@@ -11309,9 +11306,9 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 月龄表（*Luna*）：
 
 > a b c d e f g h i k l m n p q r s t u
-> 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
+> 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
 > A B C D E F F G H M N P
-> 1 2 3 4 5 6 6 7 8 9 10 11
+> 28 29 30 1 2 3 3 4 5 6 7 8
 
 **1\.** 圣西尔物斯德肋一世（Silvester I），教宗。他多年虔诚治理教会；任内君士坦丁奥古斯都兴建了庄严的诸大殿，尼西亚大公会议宣认基督为天主之子。这一日，他的遗体安葬于罗马普里西拉墓园（cœmetérium Priscíllæ）（335年）。
 
@@ -11346,5 +11343,1749 @@ XVI  XVII XVIII XIX XX   XXI  XXII XXIII XXIV XXV  XXV  XXVI XXVII XXVIII XXIX *
 9. **第9条（真福阿兰·德·索尔米尼亚克）**：Alanus 译“阿兰”；Solminihac 按法语译“索尔米尼亚克”；梅尔屈埃斯（Mercuès）为卡奥尔主教的城堡所在。他于1981年10月4日由教宗若望·保禄二世宣福，据查至今仍为真福。拉丁 *tránsitus* 译“善终”。年代1659年据西语本。
 10. **第10条（圣加大利纳·拉布莱）**：Catharina 教名从定例作加大利纳，译名从万有真原瞻礼单“圣女加大利纳·拉布莱”；*Puellae a Caritate* 译“仁爱修女会”，即圣味增爵仁爱会修女，沿用七月条“仁爱修女会”。2004年版为圣（1947年7月27日由教宗庇护十二世封圣）。年代1876年据西语本。
 11. **西语参校本情况**：拉丁与西语本均为十条，顺序与星号（第7、9条）一致。西语本第3条年代断行（s. IV），第8条将勒皮（Anicium）误作 Anency，正文从拉丁。西语补出年代，酌采。
+
+---
+
+## 一月一日
+
+**Die 1 ianuárii** · 一月初一（*Kaléndis ianuárii*）
+
+月龄表（*Luna*）：
+
+> a b c d e f g h i k l m n p q r s t u
+> 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
+> A B C D E F F G H M N P
+> 29 30 1 2 3 4 4 5 6 7 8 9
+
+**1\.** 在主降生八日庆期内，即主割损日，是天主之母圣玛利亚（Dei Genetrix）节日（sollémnitas）。教父们在厄弗所大公会议上欢呼她为“Theotókos”（天主之母），因为圣言由她取了血肉，天主圣子、和平之君居住在人间；他蒙赐的圣名超越一切名号。
+
+**2\.** 在卡帕多细雅的凯撒勒雅（Cæsaréa in Cappadócia），圣巴西略（Basílius），主教，安放圣髑（depositio）。他的纪念于明日举行（379年）。
+
+**3\.** 在坎帕尼亚和阿布鲁佐，纪念圣儒斯定（Iustínus），受敬礼为主教，以热心及保卫基督信友著称（四世纪）。
+
+**4\.** 在罗马，圣阿尔马基奥（Almáchius）。他因反对角斗表演，遭城市长官阿利皮奥（Alýpius）下令由角斗士亲手杀害，遂列入得胜的殉道者行列（391年）。
+
+**5\.** 在里昂高卢乡间的汝拉山（mons Iura），纪念圣欧根多（Eugéndus），孔达（Condatiscénsis）院长。他自幼在修院中生活，竭尽全力在院内推动修士们的团体生活（510年）。
+
+**6\.** 在拜匝切纳的鲁斯佩（Ruspæ in Byzacéna），圣富尔根齐奥（Fulgéntius），主教。他曾担任拜匝切纳的财政官（procurator），后成为修士；继而获立为主教，在汪达尔人迫害时期饱受亚略派折磨，并两次遭国王特拉萨蒙多（Thrasamúndus）流放至撒丁岛。最终重返自己子民中间后，他在余生以真理与恩宠的话语忠实滋养他们（533年）。
+
+**7\*.** 在勃艮第的维埃纳（Viénna in Burgúndia），圣克拉罗（Clarus），圣马尔切洛（Marcéllus）修院的院长。他给修士们留下了修道完美的榜样（660或670年）。
+
+**8\*.** 在纽斯特里亚的特鲁瓦（Trecæ in Néustria），圣弗罗多贝尔托（Frodobértus），采勒修院（monastérium Cellénse）的创立者与首任院长（约673年）。
+
+**9\*.** 在诺曼底的费康修院（monastérium Fiscamnénse），第戎圣贝尼尼奥（Sanctus Benígnus Divionénsis）修院院长圣古列尔莫（Guliélmus）善终（tránsitus）。他在生命的最后岁月里，坚定而审慎地治理分布在四十座修院中的众多修士（1031年）。
+
+**10\.** 在勃艮第的苏维尼（Silviníacum），克吕尼院长圣奥迪罗（Odilo）善终（tránsitus）。他律己甚严，待人却温和慈悲；他在交战各方之间为天主确立休战，饥荒时倾力救济受苦者，并率先在所辖各修院中，于诸圣节翌日设立追思所有亡故信友的纪念（1049年）。
+
+**11\.** 在波希米亚的加布隆纳（Gablóna），圣兹迪斯拉娃（Zdisláva），一家之母，她是受苦者的莫大安慰（1252年）。
+
+**12\*.** 在翁布里亚的瓜尔多·卡塔内奥（Gualdum Captaneórum），真福乌戈利诺（Hugolínus），他度隐修生活（十四世纪）。
+
+**13\*.** 在罗马，圣若瑟·玛利亚·托马西（Iosephus Maria Tomasi），属俗称泰阿蒂诺会的正规司铎修会（Ordo Clericórum Regulárium vulgo Theatinórum）的司铎及枢机。他热切渴望复兴对天主的崇拜，几乎耗尽毕生精力查考并刊印古老的礼仪经文与文献，同时悉心向儿童讲授要理（1713年）。
+
+**14\*.** 在法国昂热（Andégavum）附近的阿弗里耶（Aprilíacum），真福若望与勒内·勒戈（Ioánnes et Renátus Lego）兄弟，司铎、殉道者。法国动乱肆虐时，他们因拒绝对强加给圣职人员的邪恶誓言宣誓而遭斩首（1794年）。
+
+**15\*.** 在罗马，圣味增爵·玛利亚·斯特拉姆比（Vincéntius Maria Strambi），马切拉塔与多伦定主教（epíscopus Maceraténsis et Tolentínus），苦难会（Congregátio Passiónis）会士。他圣善治理托付给他的教区，并因忠于罗马教宗而甘受流放（1824年）。
+
+**16\*.** 在比利时马斯特里赫特（Traiéctum Mosæ）附近的哈瑟尔特（Hasselétum），真福瓦伦定·帕凯（Valentínus Paquay），方济各小兄弟会司铎。他在祈祷、修和圣事的服务及对玛利亚玫瑰经的虔敬中，展现基督徒爱德的奇妙榜样，并怀着谦卑精神，从微末之处臻于崇高境界（1905年）。
+
+**17\*.** 在乌克兰的利沃夫（Leópolis），真福齐格蒙特·戈拉兹多夫斯基（Sigismundus Gorazdowski），司铎。他生于波兰，对近人满怀卓著仁爱，是护卫生命事业的先驱，创立了圣若瑟修女会（Institutum Sororum Sancti Ioseph），竭力为穷人与被遗弃者谋求福祉（1920年）。
+
+**18\*.** 在德国巴伐利亚慕尼黑附近的达豪（Dachánum）集中营，真福马里安·科诺平斯基（Marianus Konopiński），司铎、殉道者。他生于波兰，为主基督忍受医生残忍施加的暴行而离世（1943年）。
+
+### 一月一日校注
+
+1. **第1条（天主之母节）**：拉丁 OCR 缺首字母 I（*n octáva*），西语 OCR 缺首字母 S（*olemnidad*），正文据拉丁补足。译名从万有真原瞻礼单“天主之母节”；*Circumcisio* 译“割损”（参路二21），*sollémnitas* 译“节日”。厄弗所从思高圣经（参宗十八19、十九1），指431年厄弗所大公会议；*Theotókos* 保留希腊文并括注“天主之母”。“圣言取了血肉”“居住在人间”取义于若一14，“圣名超越一切名号”取义于斐二9，译文按拉丁直译，未照录思高经文。本条无年代。
+2. **第2条（圣巴西略）**：卡帕多细雅、凯撒勒雅从思高圣经（参宗二9、宗十章），沿用七月、八月条译名。Basilius 沿用既有“巴西略”，万有真原瞻礼单作“圣巴西略及圣国瑞·纳祥”（一月二日），全书他处称“大巴西略”（七月条），此处拉丁只作 *sanctus Basilius*，正文不加“大”。*deposítio* 译“安放圣髑”，*cuius memória crástina die ágitur* 指明日（一月二日）与纳祥的额我略合并纪念。年代379年据西语本。
+3. **第3条（圣儒斯定）**：Iustinus 依 -tinus→定 译“儒斯定”，与十月条“圣儒斯定”（殉道者哲学家）为不同的人；此处为意大利基耶蒂（Chieti）一带受敬礼的主教。*Aprútium* 译“阿布鲁佐”，沿用七、八月条。拉丁为“纪念”（*commemorátio*）并作“受敬礼为主教”（*qui epíscopus celebrátur*），正文从之。年代四世纪据西语本（s. IV）。
+4. **第4条（圣阿尔马基奥）**：Almachius 沿用七月条“阿尔马基奥”（该处为总督，此处为殉道者，二者不同人）；城市长官 Alypius 属地方官员，按后缀规则作“阿利皮奥”，与八月条亚利比奥（奥斯定之友）、十一月条阿利皮奥（柱修士）不同人。*ludi gladiatorum* 译“角斗游戏”。年代391年据西语本；另有传统记载其殉道于404年前后（哲学家狄奥多勒《教会史》作霍诺留皇帝时），正文从西语。
+5. **第5条（圣欧根多）**：Eugendus 依 -us→-o 译“欧根多”；*Iura* 沿用七月条“汝拉山”，孔达（*Condatiscénsis*）沿用七月条“孔达”，*Gállia Lugdunénsis* 译“里昂高卢”；*pago* 译“乡间”。他为孔达修院院长。殁年据 Catholic Encyclopedia 等多数资料为510年1月1日；西语本作516年，不取。
+6. **第6条（圣富尔根齐奥）**：Fulgentius 依 -ius→-io 译“富尔根齐奥”；鲁斯佩（Ruspe）为北非拜匝切纳古城，在今突尼斯境内，沿用九月条“拜匝切纳”；国王 Thrasamundus（496-523在位）为汪达尔王，亚略派，Thrasamúndus 依 -us→-o 译“特拉萨蒙多”；亚略派沿用七月、八月条；撒丁沿用八月条“撒丁岛”。*procurator* 译“财政官”。西语本年代作 c. 632，系误植；富尔根齐奥卒于533年1月1日，正文取533年，与拉丁“余生岁月”相合。
+7. **第7条（圣克拉罗）**：Clarus 沿用十月、十一月条“克拉罗”；维埃纳沿用七月、八月条，拉丁此处作“勃艮第的维埃纳”，从拉丁（他处作“里昂高卢的维埃纳”）；*Sanctus Marcellus* 沿用八月条“马尔切洛”。年代据西语本（660/670），译作“660或670年”。
+8. **第8条（圣弗罗多贝尔托）**：Frodobertus（法文 Frobert）依 -us→-o 译“弗罗多贝尔托”；特鲁瓦沿用七月条，*Néustria* 沿用全书“纽斯特里亚”；*Cellénse* 译“采勒修院”，即今特鲁瓦附近的采勒修院（Montier-la-Celle）。西语本作 c. 667，但通行史料均作卒于673年1月1日，正文据此作约673年。
+9. **第9条（圣古列尔莫）**：拉丁作 *sancti Guliélmi*（属格），主格为 Guliélmus，依教会拉丁语并沿用十二月条“古列尔莫”译“古列尔莫”（意大利人，通称沃尔皮亚诺的古列尔莫，William of Volpiano）；*Divionénsis* 译“第戎”，*Sanctus Benignus* 译“圣贝尼尼奥修院”；费康修院在诺曼底，沿用全书“诺曼底”；*tránsitus* 译“善终”。年代1031年据西语本。
+10. **第10条（圣奥迪罗）**：Odilo 译“奥迪罗”（不与九月条 Odila“奥迪拉”混淆）；Silviniacum 即今法国苏维尼（Souvigny），拉丁属勃艮第，西语本作 *Souvigny, de Borgoña*；克吕尼沿用七月条；*indútias pro Deo* 指“天主的休战”（Treuga Dei）运动，译“为天主立定休战”；*postrídie festi Omnium Sanctórum* 译“诸圣节翌日”（即11月2日追思亡者），*tránsitus* 译“善终”。年代1049年据西语本。
+11. **第11条（圣兹迪斯拉娃）**：Zdislava 按捷克语译“兹迪斯拉娃”；拉丁 *Gablóna* 即今捷克北部亚布洛内（Jablonné v Podještědí），西语本作 Gablonné，正文保留拉丁形音译“加布隆纳”，波希米亚沿用七月条。*matrisfamílias* 译“一家之母”。她为圣多明我第三会成员。年代1252年据西语本。2004年版为圣：1907年由教宗庇护十世宣福，1995年5月21日由教宗若望·保禄二世在奥洛穆茨封圣，早于2004年版，无需更新。
+12. **第12条（真福乌戈利诺）**：Hugolinus 沿用十月、十二月条“乌戈利诺”（已核全书，十月条有“乌戈利诺”，十二月条有“乌戈利诺·马加洛蒂”），意大利语 Ugolino，通称瓜尔多·卡塔内奥的乌戈利诺；拉丁 *Gualdi Captaneórum*（属格）即今佩鲁贾省瓜尔多·卡塔内奥，正文作 Gualdum Captaneórum；翁布里亚沿用全书译名（全书另有“瓜尔多马佐卡”，无单独“瓜尔多”译名，此处按意大利语音译）。拉丁无年代，西语本作十四世纪，正文从之；另有资料作1260年1月1日卒，并称他属奥斯定会，说法不一，不取。1919年经教宗本笃十五世确认敬礼（一说3月12日，另有作3月11日者），至今仍为真福。
+13. **第13条（圣若瑟·玛利亚·托马西）**：近世意大利人，从本土语作“托马西”（Tomasi），教名从定例“若瑟”、“玛利亚”；*Theatini* 沿用十二月条“泰阿蒂诺会”，*Ordo Clericórum Regulárium* 译“正规司铎修会”。年代1713年据西语本。2004年版为圣：1803年9月29日由教宗庇护七世宣福，1986年10月12日由教宗若望·保禄二世封圣，早于2004年版，无需更新。
+14. **第14条（真福若望与勒内·勒戈）**：拉丁作 *Aprilíaci apud Andégavum*，即昂热附近的阿弗里耶（Avrillé），昂热沿用七月条（Andégavum）；西语本作 *Preuilly*，系误植，正文从拉丁。近世法国人名从本土语：René 译“勒内”，Lego 译“勒戈”，教名若望从定例；“法国”译 *Gállia*。西语本作“大革命”，正文从拉丁作“动乱”（*gállica perturbátio*）。二人属昂热殉道者，1794年1月1日被处决，1984年2月19日由教宗若望·保禄二世宣福（昂热殉道者团体），据查至今仍为真福。年代1794年据西语本。
+15. **第15条（圣味增爵·玛利亚·斯特拉姆比）**：近世意大利人，Strambi 从本土语译“斯特拉姆比”，味增爵从教名定例；马切拉塔（Macerata）为意大利中部城市；*Tolentínus* 沿用九月条地名“多伦定”；*Congregátio Passiónis* 沿用七月、八月条“苦难会”。1950年6月11日由教宗庇护十二世封圣，2004年版为圣。年代1824年据西语本。
+16. **第16条（真福瓦伦定·帕凯）**：近世人名从本土语，Valentin 教名译“瓦伦定”（与既有“圣瓦伦定”同名），Paquay 译“帕凯”；Hasselétum 即今比利时哈瑟尔特（Hasselt），马斯特里赫特沿用七月条；*Ordo Fratrum Minórum* 译“方济各小兄弟会”；*mariális coróna* 译“玛利亚玫瑰经”。2003年11月9日由教宗若望·保禄二世宣福，据查至今仍为真福。年代1905年据西语本。
+17. **第17条（真福齐格蒙特·戈拉兹多夫斯基）**：近世波兰人，Sigismundus 从波兰语 Zygmunt 译“齐格蒙特”（沿用九月条“齐格蒙特”），Gorazdowski 译“戈拉兹多夫斯基”；利沃夫（Leópolis）沿用九月条，西语本作 Lvov，今乌克兰；修会 *Institutum Sororum Sancti Ioseph* 译“圣若瑟修女会”（圣若瑟沿用既有译名）。他于2001年6月26日由教宗若望·保禄二世在利沃夫宣福，2005年10月23日由教宗本笃十六世封圣；2004年版为真福，正文从底本。*pietáte erga próximum* 译“仁爱”，不作 *caritas* 之“爱德”。年代1920年据西语本。
+18. **第18条（真福马里安·科诺平斯基）**：近世波兰人，Marianus 从波兰语 Marian 译“马里安”，Konopiński 译“科诺平斯基”；达豪沿用七月条译名，慕尼黑沿用七月条；*in Germánia* 译“德国”。他为波兹南教区司铎，1943年1月1日死于达豪集中营的医学实验，1999年6月13日由教宗若望·保禄二世在华沙宣福（一〇八位波兰殉道者之一），据查至今仍为真福。年代1943年据西语本。
+19. **西语参校本情况**：拉丁与西语本均为十八条，顺序一致。西语本第7、13、15条无星号，拉丁作星号，从拉丁；第5条拉丁作“里昂高卢的汝拉山”，西语补出今地名，第14条西语作 Preuilly 系误植，第16条西语本断行，均正文从拉丁。西语本补出的年代经核实后酌采，第6、8条西语本年代与史实不合，已据查证改正并说明；第12条拉丁无年代，取西语十四世纪。
+
+---
+
+## 一月二日
+
+**Die 2 ianuárii** · 一月初五前第四日（*Quarto Nonas ianuárii*）
+
+月龄表（*Luna*）：
+
+> a b c d e f g h i k l m n p q r s t u
+> 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29
+> A B C D E F F G H M N P
+> 30 1 2 3 4 5 5 6 7 8 9 10
+
+**1\.** 圣巴西略（Basílius）与圣国瑞·纳祥（Gregórius Nazianzénus），主教、教会圣师。巴西略为卡帕多细雅凯撒勒雅（Cæsariénsis in Cappadócia）的主教，因学识与智慧被称为“大”。他教导修士默想圣经、在服从与友爱中劳作，并依亲撰的会规安排他们的生活；他以卓越著作教导信友，尤以对穷人与病患的牧灵关怀著称，于一月一日逝世。国瑞是他的朋友，先任萨西马（Sasiménsis）主教，继任君士坦丁堡主教，最后任纳齐盎（Nazianzénus）主教；他满怀热忱捍卫圣言的天主性，因此也被称为“神学家”（Theólogus）。教会为这两位伟大圣师的合并纪念而欢欣（389年）。
+
+**2\.** 在罗马，安放圣福禄（Telésphorus）教宗的圣髑。据圣依勒内（Irenæus）所证，他是自宗徒起所立的第七位主教，光荣地完成殉道（约136年）。
+
+**3\.** 在科里地区（in território Coráno），距罗马城第三十里处，圣阿尔盖奥（Argéus）、圣纳尔西索（Narcíssus）与圣马尔切利诺（Marcellínus），殉道者（四世纪）。
+
+**4\*.** 在高卢普罗旺斯的马赛（Massília in Província Gálliæ），圣德奥多罗（Theodórus），主教。他因致力整顿教会纪律，屡遭希尔德贝尔特（Childebértus）与贡特拉姆（Guntrámnus）二王惩处，并三次遭逐流放（594年）。
+
+**5\*.** 在艾米利亚的博比奥修院（monastérium Bobiénse in Æmília），圣布拉杜尔福（Bladúlphus），司铎、修士，圣高隆庞（Columbánus）的门徒（约630年）。
+
+**6\.** 在伦巴第的米兰（Mediolánum in Langobárdia），圣若望·博诺（Ioánnes Bonus），主教。他将因伦巴第人之故流亡热那亚的主教座迎回本城，以信德与善行深得天主和世人喜悦（约660年）。
+
+**7\*.** 在阿基坦的蒂勒地区（in agro Tutelénsi），圣味增济亚诺（Vincentiánus），隐修士（672年）。
+
+**8\*.** 利默里克（Limeríci in Hibérnia），圣迈因基诺（Mainchínus），被尊为主教（七世纪）。
+
+**9\.** 在高卢亚眠地区的科尔比修院（monastérium Corbeiénse in pago Gálliæ Ambianénsi），圣阿达尔哈尔多（Adalhárdus），院长。他妥善安排一切，使人人各得所需，既无多余，也不致白白耗损，一切皆为赞美天主而慷慨施与（826年）。
+
+**10\*.** 在萨伏依的莫里耶讷（Mauriána in Sabáudia），圣艾拉尔多（Airáldus），主教。他无论在波尔特（Portæ）的幽独之中，还是履任莫里耶讷主教座，都将加尔都西会士的刻苦清修与牧者的审慎明智融为一体（1146年）。
+
+**11\*.** 在西西里的特罗伊纳（Troýna in Sicília），圣西尔物斯德肋（Silvéster），院长，遵循东方诸圣教父的纪律（十二世纪）。
+
+**12\*.** 在艾米利亚的福尔利（Forum Lívii in Æmília），真福马尔科利诺·阿曼尼（Marcolínus Amanni），多明我会司铎。他在静默独处、服务穷人与照料儿童之中，以极谦逊纯朴的心度过一生（1397年）。
+
+**13\*.** 在伦巴第的松奇诺（Soncínum in Langobárdia），真福斯特法娜·昆扎尼（Stéphana Quinzani），童贞，圣多明我第三会修女。她恒常专心默想主的苦难，并致力少女的基督徒教育（1530年）。
+
+**14\*.** 在法国的昂热（Andégavum in Gállia），真福纪廉·勒潘（Guliélmus Repin）与老楞佐·巴塔尔（Lauréntius Bâtard），司铎、殉道者。法国动乱肆虐时，他们因忠于教会而遭斩首（1794年）。
+
+**15\*.** 在加拿大魁北克省的拉欣（Lachine）城，真福玛利亚·安纳（玛利亚·斯特拉）·苏罗·布隆丹（María Anna [María Stella] Soureau-Blondin），童贞。她直至青年犹不识字，却为教育农家子女创立圣亚纳修女会（Congregátio Sorórum Sanctæ Annæ），在服务中始终树立青年导师的典范（1890年）。
+
+### 一月二日校注
+
+1. **第1条（圣巴西略与圣国瑞·纳祥）**：拉丁与西语 OCR 均缺首句（拉丁自 *episcopórum et Ecclésiæ doctórum* 起，西语自 *obispos y doctores de la Iglesia* 起），标题部分据后文及万有真原瞻礼单“圣巴西略及圣国瑞·纳祥”补足；巴西略全书另作“大巴西略”，此处从瞻礼单。括注取拉丁原形：*Basilíus*、*Gregórius*、*Cæsariénsis in Cappadócia*、*Sasiménsis*、*Nazianzénus*，不用拉丁原文所无的 Cæsaréa、Sasima、Nazianzus。卡帕多细雅从思高（宗二9；伯前一1），凯撒勒雅沿用全书译名（思高宗十1所指为巴勒斯坦同名城，非此城）；萨西马、纳齐盎、君士坦丁堡不见于思高，萨西马按世俗译名，纳齐盎沿用八月条，君士坦丁堡沿用全书。Gregórius Nazianzénus 人名从瞻礼单“国瑞·纳祥”；八月条作额我略·纳齐盎，十一月条作纳祥的额我略，与此同一人，请记入统改项。拉丁 *magnus … appellátus* 译“被称为‘大’”，*Theólogus* 为其尊号“神学家”。拉丁无年代，西语本于条末作389年，西语正文并载巴西略卒于379年；条末年代从西语本，取国瑞去世之年（有作390年者）。
+2. **第2条（教宗圣福禄）**：Telesphorus 采用香港教区档案处《历任教宗》译名“圣福禄”（第8任，约125至136年在位）。Irenaeus 沿用九月条“依勒内”。拉丁 *deposítio* 译“安放圣髑”；拉丁 OCR 断词 *martý- rium* 已校。年代约136年据西语本（*c. 136*）。
+3. **第3条（圣阿尔盖奥、圣纳尔西索与圣马尔切利诺）**：Cora 即今拉齐奥的科里，沿用十月条“科里”；拉丁 *in território Coráno* 译“在科里地区”，*miliário trigésimo ab Urbe* 译“距罗马城第三十里处”，里程碑用法参七月条。三人名字按拉丁后缀规则译写，纳尔西索与十月条耶路撒冷主教同名异人，马尔切利诺沿用八、九月条。年代四世纪据西语本（*s. IV*）。
+4. **第4条（圣德奥多罗）**：Theodorus 依全书“德奥”系统一译“德奥多罗”；马赛及“高卢普罗旺斯”沿用七月、八月条；Childebertus 沿用九月、十二月条“希尔德贝尔特”，Guntramnus 依法兰克王名通例译“贡特拉姆”。拉丁 *multátus est* 译“受到惩处”（西语作“受到迫害”）；*terque in exsílium pulsus* 译“并三次被逐往流放”。年代594年据西语本。
+5. **第5条（圣布拉杜尔福）**：Bladulphus 依 -us→-o 之例并仿八月条“贝尔图尔福”译“布拉杜尔福”（-ulphus→尔福）；Columbanus 采用 `data/glossary.tsv` 定译“高隆庞”（七、八月条作“高隆邦”，待统改）；博比奥沿用八月条，但拉丁此处作 *in Æmília*（艾米利亚），八月条作利古里亚，正文各从其拉丁。博比奥现属艾米利亚-罗马涅区，历史上属利古里亚，故与八月条各从拉丁。年代约630年据西语本（*c. 630*）。
+6. **第6条（圣若望·博诺）**：Ioannes Bonus 译“若望·博诺”，为米兰主教，区别于十月条曼托瓦的真福若望·博诺（隐修士）。拉丁 *sedem episcopálem, Génuæ éxsulem Langobardórum causa* 指米兰主教座因伦巴第人入侵而长期迁居热那亚，直译为“因伦巴第人之故流亡于热那亚的主教座”；热那亚沿用七月、十二月条，伦巴第沿用全书。年代约660年据西语本（*c. 660*）。
+7. **第7条（圣味增济亚诺）**：Vincentianus 依 -ianus→亚诺，并仿“味增爵”“味增济亚”系统译“味增济亚诺”；拉丁 *in agro Tutelénsi in Aquitánia* 译“在阿基坦的蒂勒地区”，括注取拉丁 *in agro Tutelénsi*；Tutela 即今法国 Tulle，西语作“蒂勒地区”，阿基坦沿用七月条。拉丁 *eremita* 译“隐修士”。年代672年据西语本。
+8. **第8条（圣迈因基诺）**：Mainchinus（爱尔兰语 Munchin）依拉丁形译“迈因基诺”，仿既有“费德利米诺”；利默里克沿用十月条，括注取拉丁 *Limeríci in Hibérnia*，爱尔兰（Hibernia）沿用全书。拉丁 *qui epíscopus cólitur* 译“被尊为主教”，OCR 句末无标点，据西语“celebrado como obispo”补完。年代七世纪据西语本（*s. VII*）。
+9. **第9条（圣阿达尔哈尔多）**：Adalhardus 译“阿达尔哈尔多”（西语 Adalardo，法语 Adalard）；科尔比修院（Corbie）在今法国索姆省；亚眠沿用九月条“高卢亚眠地区的布勒伊”之译法。拉丁 *scílicet nec cuíquam superflúerent nec in vácuum quid períret* 为 nec…nec 并列结构，译“即既无人有余，也无物白白损失”；西语作“或因贫乏而死亡”，与拉丁不同，正文从拉丁。年代826年据西语本。
+10. **第10条（圣艾拉尔多）**：Airaldus 译“艾拉尔多”；*Maurianénsis* 即莫里耶讷（Maurienne，今圣让德莫里耶讷），萨伏依沿用七月条；*Portárum* 指波尔特加尔都西隐修院，沿用九月条“波尔特”；*cartusiáni* 译“加尔都西会士”，沿用七月条。年代1146年据西语本。
+11. **第11条（圣西尔物斯德肋）**：Silvester 依万有真原瞻礼单“西尔物斯德肋”（教宗一世）译法；特罗伊纳（Troina）在西西里恩纳省，意大利地名从俗。拉丁 *sub sanctórum Patrum orientálium disciplína* 无动词，据西语 *vivió* 补“遵循”，*disciplína* 依全书作“纪律”，译“遵循东方诸圣教父的纪律”。年代十二世纪据西语本（*s. XII*）。
+12. **第12条（真福马尔科利诺·阿曼尼）**：Marcolinus Amanni（1317-1397）译“马尔科利诺·阿曼尼”；福尔利（Forlì）沿用意大利地名从俗，拉丁作艾米利亚（*Æmília*），正文从拉丁。2004年版为真福：1750年5月9日由教宗本笃十四世确认敬礼（据多明我会圣人传记及意大利语资料），据查至今仍为真福。年代1397年据西语本。
+13. **第13条（真福斯特法娜·昆扎尼）**：Stephana Quinzani（1457-1530）为近世意大利人，名字依意大利语作“斯特法娜”，姓“昆扎尼”；拉丁 *Stéphanæ* 为属格，括注还原为主格 *Stéphana*；松奇诺沿用七月条“松奇诺”。拉丁 *sorór Tértii Ordinis Sancti Domínici* 译“圣多明我第三会修女”（七月条作“圣道明第三会”，待统改）。2004年版为真福：1740年12月14日由教宗本笃十四世确认敬礼（据意大利多明我会及圣人传记资料），据查至今仍为真福。年代1530年据西语本。
+14. **第14条（真福纪廉·勒潘与老楞佐·巴塔尔）**：Guillaume Repin 与 Laurent Bâtard 为昂热教区司铎，近世法国人名从法语；Guillaume 依既有“纪廉”（七月条纪廉·潘雄），Laurent 从教名定例“老楞佐”，Repin 译“勒潘”、Bâtard 译“巴塔尔”；拉丁 OCR 断词 *Bâ- tard* 已校。昂热沿用七月条。拉丁 *gállica perturbatióne grassánte* 直译为“法国动乱肆虐时”，沿用八月条“法国动乱”译法，西语明示为法国大革命，二人于1794年1月2日被斩首。2004年版为真福：1984年2月19日由教宗若望·保禄二世宣福（昂热99位殉道者同日宣福），据查至今仍为真福。年代1794年据西语本。
+15. **第15条（真福玛利亚·安纳·苏罗·布隆丹）**：Marie-Anne Blondin（原名 Esther Blondin，1809-1890），拉丁作 *Maríæ Annæ (Maríæ Stellæ) Soureau-Blondin*（属格，括注还原为主格 *María Anna [María Stella]*；法语 Sureau-Blondin），按本土语译“苏罗·布隆丹”，教名 Maria 依全书作“玛利亚”，Anna 依全书（如七月条玛利亚·安纳·莫加斯）作“安纳”；括注 *María Stella* 为原文所附另一修名，照译。拉欣（Lachine）在加拿大魁北克省，魁北克沿用八月条。*Congregátio Sorórum Sanctæ Annæ* 译“圣亚纳修女会”，与八月条法国“天主上智圣亚纳修女会”是不同团体。拉丁 *magístræ iuventútis* 指青年的女教师、导师，译“青年导师”，*semper in ministério … præbens exémplum* 译“在服务中始终树立……榜样”。2004年版为真福：2001年4月29日由教宗若望·保禄二世宣福，据查至今仍为真福。年代1890年据西语本。
+16. **西语参校本情况**：拉丁与西语本均为十五条，顺序一致；星号条目除第4条外相同，西语本第4条（马赛的圣德奥多罗）漏标星号，正文从拉丁。西语本第1条首句 OCR 缺失，第9条“因贫乏而死亡”之句与拉丁不同（见第9条校注）；各条年代均据西语本酌采，西语补出的今国名（如第4、5条的 hoy Francia、hoy Italia）不入正文，第7条西语“蒂勒”亦仅在校注中与拉丁 *Tutelénsi* 对应，正文括注一律取拉丁。
+
+---
+
+## 一月三日
+
+**Die 3 ianuárii** · 一月初五前第三日（*Tértio Nonas ianuárii*）
+
+月龄表（*Luna*）：
+
+> a b c d e f g h i k l m n p q r s t u
+> 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
+> A B C D E F F G H M N P
+> 1 2 3 4 5 6 6 7 8 9 10 11
+
+**1\.** 至圣耶稣圣名（Sanctíssimi Nóminis Iesu）。唯在这圣名内，上天、地上和地下的一切无不屈膝，为了天主威严的光荣。
+
+**2\.** 在罗马阿庇亚大道的加利斯多墓园（cœmetérium Callísti via Appia），教宗圣安禄（Anthérus）安放圣髑（depositio）。他继殉道者彭谦（Pontiánus）之后，短暂执掌主教牧职（236年）。
+
+**3\.** 在彼提尼雅的尼科米底亚（Nicomedía in Bithýnia），圣特奥彭普托（Theopémptus）与圣特奥纳（Theónas），在戴克里先皇帝迫害期间完成殉道（约304年）。
+
+**4\.** 在卡帕多细雅的凯撒勒雅（Cæsaréa in Cappadócia），圣戈尔迪奥（Górdius），百夫长、殉道者。圣巴西略赞扬他真正效法了侍立十字架旁的那位百夫长，因他在戴克里先皇帝迫害期间宣认耶稣是天主之子（304年）。
+
+**5\.** 在威尼托的帕多瓦（Patávium in Venétia），纪念圣达尼尔（Daniél），执事、殉道者（约304年）。
+
+**6\.** 在赫勒斯滂的帕里翁（Párium in Hellespónto），圣特奥革内（Theógenes），殉道者。他在李锡尼皇帝治下被征入新兵之列，因基督信仰拒绝服役，遂下狱饱受酷刑，最终遭沉海而死（320年）。
+
+**7\.** 在里昂高卢的维埃纳（Viénna in Gállia Lugdunénsi），圣弗洛伦齐奥（Floréntius），主教。他曾出席在尤利娅瓦伦提亚（Iúlia Valéntia，今瓦朗斯）举行的会议（374年以后）。
+
+**8\.** 在高卢的巴黎（Parísii），安放圣女日南斐法（Genovéfa）的圣髑，她是楠泰尔（Nemptodúrum）的童贞。她十五岁时，在欧塞尔主教圣热尔马诺（Germánus Autissiodorénsis）劝勉下领受童贞者的面纱；匈人入侵时，她安定惊惶的居民，饥荒时期又周济同城百姓（约500年）。
+
+**9\*.** 在西西里的伦蒂尼（Leóntium），圣路齐亚诺（Luciánus），主教（十世纪）。
+
+**10\*.** 在印度喀拉拉（Kérala）邦的玛纳纳姆修院（monastérium Mannanaménse），真福库里亚科斯·厄里亚·查瓦拉（Kuriakose Elias Chavara），司铎，无玷圣母加尔默罗兄弟会（Congregátio Fratrum Carmelitárum Maríæ Immaculátæ）的创立者（1871年）。
+
+### 一月三日校注
+
+1. **第1条（耶稣圣名）**：拉丁 OCR 缺首字母 S（*anctíssimi*），西语 OCR 缺首四五个词，仅存“dobla, en el cielo, en la tierra y en el abismo, para gloria de la Divina Majestad”，正文据拉丁补足。拉丁 *in quo solo omne flectátur genu, cæléstium, terréstrium et infernórum* 取自斐二10，译文依思高斐理伯书“上天、地上和地下的一切……无不屈膝”的措辞。译名从万有真原瞻礼单“耶稣圣名”。本条无年代。
+2. **第2条（教宗圣安禄）**：Anterus 采用香港教区档案处《历任教宗》译名“圣安禄”（第19任，235-236在位），不套 -us→-o 规则；Pontianus 沿用八月条“彭谦”。加利斯多墓园、阿庇亚大道沿用十二月条译名。拉丁 *deposítio* 译“安放圣髑”。年代236年据西语本。
+3. **第3条（圣特奥彭普托与圣特奥纳）**：Theopemptus 依 -us→-o 译“特奥彭普托”；Theonas 沿用十二月条“特奥纳”（该处为亚历山大里亚主教，此处为尼科米底亚殉道者，二人不同）。彼提尼雅从思高（宗十六7；伯前一1）；尼科米底亚不见于思高，按世俗希腊学通行译名，并从全书“尼科米底亚”（十月条作“尼科默狄亚”，待统改）。戴克里先从世俗译名。拉丁无年代，西语本作 *c. 304*，酌采作“约304年”。
+4. **第4条（圣戈尔迪奥）**：Gordius 依 -ius→-io 译“戈尔迪奥”（区别于九月条 Gordianus“戈尔迪亚诺”）；卡帕多细雅从思高（宗二9；伯前一1），凯撒勒雅沿用全书译名（七月条；思高宗十章所指为巴勒斯坦的凯撒勒雅，非此城）。拉丁 *sanctus Basilius* 指凯撒勒雅的圣大巴西略，他有颂扬戈尔迪奥的讲道，正文依拉丁作“圣巴西略”；“侍立十字架旁的百夫长”指福音中在十字架下宣认“这人确实是天主子”的百夫长（谷十五39）。年代304年据西语本。
+5. **第5条（圣达尼尔）**：Daniel 此处为帕多瓦执事、殉道者，非先知但以理，译名依教名通例沿用既有“达尼尔”（参孔博尼条）；威尼托沿用全书译名。拉丁为“纪念”（*commemorátio*），其生平与殉道年代传说不一，年代约304年系西语本所补（*c. 304*），传说另有168年一说。
+6. **第6条（圣特奥革内）**：Theogenes 依希腊语人名“-genes→革内”，与既有“赫尔摩革内”（Hermogenes）一致。帕里翁（Parium）为赫勒斯滂沿岸城市，今土耳其境内，思高未见，按世俗译名；赫勒斯滂沿用全书。拉丁 *tirones* 译“新兵”。年代320年据西语本。
+7. **第7条（圣弗洛伦齐奥）**：Florentius 依 -ius→-io 译“弗洛伦齐奥”；维埃纳沿用七月、八月条。拉丁 *Iulia Valentia* 即今法国瓦朗斯，沿用九月条译法，不是西班牙巴伦西亚。该会议为374年第一次瓦朗斯会议；据传他卒于377年，西语本“377年以后”疑由卒年误来，正文据会议年代作374年以后。
+8. **第8条（圣女日南斐法）**：Genovefa（法语 Geneviève）译名从万有真原瞻礼单“圣女日南斐法”。*Nemptodurénsis* 指楠泰尔（Nanterre，今巴黎近郊）；*Autissiodorénsis* 沿用七月条“欧塞尔的圣热尔马诺”；匈人（Hunni）沿用既有译法。*Gallia* 为古罗马语境，译“高卢”。拉丁 *deposítio* 译“安放圣髑”。年代约500年据西语本（*c. 500*）。
+9. **第9条（圣路齐亚诺）**：Lucianus 沿用十月条“路齐亚诺”；*Leóntium* 即西西里岛今伦蒂尼（Lentini），西语本作 Lentini，意大利地名从俗。年代十世纪据西语本（s. X）。
+10. **第10条（真福库里亚科斯·厄里亚·查瓦拉）**：Kuriakose Elias Chavara（1805-1871），叙利亚-马拉巴尔教会司铎，无玷圣母加尔默罗兄弟会（CMI）创立者。近世人名从本土语，Kuriakose 为 Cyriacus 的马拉雅拉姆语形式，Elias 依思高作“厄里亚”，Chavara 译“查瓦拉”。拉丁 OCR 作 *Mannemaménsi*，当为 *Mannanaménsi*（玛纳纳姆，Mannanam），西语本作 Mannanam，正文从之；西语本姓氏误作 Chevara，正文从拉丁。喀拉拉沿用七月条译名。2004年版为真福（1986年2月8日由教宗若望·保禄二世宣福）；2014年11月23日由教宗方济各在罗马圣伯多禄广场封圣，现为圣人。年代1871年据西语本。
+11. **西语参校本情况**：拉丁与西语本均为十条，顺序与星号（第9、10条）一致。西语本第1条首部 OCR 缺失，第2至10条补出年代，酌采（第7条改作374年以后，见第7条校注）；第3至9条补括注今地名，正文从拉丁。
+
+---
+
+## 一月四日
+
+**Die 4 ianuárii** · 一月初五前第二日（*Prídie Nonas ianuárii*）
+
+月龄表（*Luna*）：
+
+> a b c d e f g h i k l m n p q r s t u
+> 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1
+> A B C D E F F G H M N P
+> 2 3 4 5 6 7 7 8 9 10 11 12
+
+**1\.** 在默西亚（Mǽsia），圣赫尔墨斯（Hermétis）与圣加约（Caii），殉道者；他们二人中，一位在拉提亚里亚（Ratiáriæ），另一位在博诺尼亚（Bonóniæ）（四世纪）。
+
+**2\*.** 在阿基坦的奥弗涅（Arvérnæ in Aquitánia），圣阿布隆库洛（Abrúnculi），主教。他起初牧养朗格勒教会，因遭勃艮第人威胁而连夜出走，迁往奥弗涅人当中，继任圣西多尼奥·阿波利纳里（Sidónii Apollináris）的主教座（490年）。
+
+**3\.** 在勃艮第的第戎（Divióne in Burgúndia），圣额我略（Gregórii）。他在欧坦地区（regióne Augustodunénsi）出任伯爵多年后，获立为朗格勒主教（539或540年）。
+
+**4\*.** 在纳博讷高卢的于泽斯（Ucétiæ in Gállia Narbonénsi），圣斐理奥洛（Ferréoli），主教。他为修士们撰写一部会规，后因遭人嫉妒而被逐流放；三年后，众人认出他确是天主的人，便欢喜迎他回到子民中间（581年）。
+
+**5\*.** 在纽斯特里亚的莫城（Meldis in Néustria），圣里戈梅罗（Rigoméri），主教（六世纪）。
+
+**6\.** 同在纽斯特里亚的兰斯（Remis item in Néustria），圣里戈贝尔托（Rigobérti），主教。他遭法兰克人的公爵查理·马特（Cárolo Martéllo）违背教会法规逐出主教座，此后在谦卑中度过余生（743年）。
+
+**7\*.** 在纽斯特里亚阿图瓦的斯海尔德河畔，邻近瓦朗谢讷的布吕埃（Bruáci ad Scaldim prope Valentiánam in Artésia Néustriæ），圣女法拉意弟（Pharaíldis），寡妇。她非出本愿地嫁给一个暴烈的丈夫，相传直至暮年始终坚持祈祷与严苦生活（740或750年）。
+
+**8\*.** 在翁布里亚的福利尼奥（Fulgínii in Umbria），真福安杰拉（Angelæ）。她在丈夫和儿女去世后，追随圣方济各的足迹，全然献身于天主，并将自己神秘生活中的高深体验载入生平之书（1309年）。
+
+**9\*.** 在伊特鲁里亚阿尔诺谷地的圣十字（In Sancta Cruce Vallis Arni in Etrúria），真福克里斯蒂亚娜（奥林加）·梅纳布伊（Christiánæ [Oríngæ] Menabuoi），童贞。她依圣奥斯定会规创立了一座隐修院（1310年）。
+
+**10\*.** 在英格兰的达勒姆（Dunélmi in Anglia），真福多默·普拉姆特里（Thomæ Plumtree），司铎、殉道者。他在伊丽莎白一世女王（Elísabeth regína Prima）治下，因坚守对公教会的忠诚被判死刑；他在绞刑架前刚毅不屈，宁受绞刑而不惜性命，遂就此受刑（1570年）。
+
+**11\.** 在美利坚合众国马里兰的埃米茨堡（Emmetsbúrgi in Terra Maríæ e Civitátibus Fæderátis Américæ Septemtrionális），圣依撒伯尔·安·西顿（Elísabeth Annæ Seton）。她守寡后宣认公教信仰，与自己创立的圣若瑟仁爱修女会（Soróribus a Caritáte Sancti Ioseph）的修女们一道，孜孜不倦地培育少女、抚养贫苦儿童（1821年）。
+
+**12\*.** 在西班牙的马德里（Matríti in Hispánia），真福厄玛奴埃尔·冈萨雷斯·加西亚（Emmanuélis González García），主教。他是合乎主心的卓越牧者，以极大的热忱推广对至圣圣体的敬礼，并创立了纳匝肋传教修女会（Congregatiónem Sorórum Missionariárum a Názareth）（1940年）。
+
+### 一月四日校注
+
+1. **第1条（圣赫尔墨斯与圣加约）**：拉丁 OCR 作 *RetiáriæRatiáriæ*，两形粘连；*Ratiaria*（今保加利亚阿尔察尔）为默西亚城市，西语本作 Reciaria，正文取 Ratiáriæ，译“拉提亚里亚”。*Bonónia* 在此指默西亚的博诺尼亚（今保加利亚维丁），非意大利的博洛尼亚，西语本作 Bolonia 易致误，故译“博诺尼亚”，不与全书“博洛尼亚”相混。拉丁为处所格（*alter Ratiáriæ, alter Bonóniæ*），未明言“生于”抑或“殉于”，正文直译为“在”。默西亚（Mǽsia；OCR 作 Másia）沿用七月条“默西亚”；西语本注“今罗马尼亚”不确，默西亚行省约当今塞尔维亚与保加利亚北部，正文不取。Hermes 沿用既有译名“赫尔墨斯”；十二月三十日第2条另有默西亚博诺尼亚的圣赫尔墨斯（驱魔员），是否同一人拉丁未明言，此处不作断定。（八月条的赫尔墨斯为罗马殉道者，与此不同。）博诺尼亚沿用十二月三十日第2条译名。Caius 沿用九月、十月条“加约”。年代四世纪据西语本（s. IV）。
+2. **第2条（圣阿布隆库洛）**：Abrunculus 依 -us→-o 译“阿布隆库洛”，全书首见。*Arvérnæ*（拉丁处所格）即奥弗涅人的城市克莱蒙，沿用八月条“奥弗涅”，*apud Arvérnos* 译“奥弗涅人那里”；*Ecclésiæ Lingonénsi* 的朗格勒沿用七、八月条；*Burgundiórum* 译“勃艮第人”。西多尼奥·阿波利纳里沿用八月条。括注从拉丁属格形式。年代490年据西语本。
+3. **第3条（圣额我略）**：Gregorius 在教会拉丁语中译“额我略”，沿用七月条“尼撒的额我略”“大额我略”；此人为朗格勒主教，与纳祥的国瑞不同。第戎沿用一月一日及十一月条“第戎”，勃艮第沿用全书。欧坦沿用八月条；*cómes* 译“伯爵”。年代“539或540年”据西语本（539/540）。
+4. **第4条（圣斐理奥洛）**：Ferreolus 译“斐理奥洛”，与九月条一致。于泽斯沿用十月条“纳博讷高卢的于泽斯”。*régulam pro mónachis* 译“为修士们撰写会规”；*invídia in exsílium pulsus* 译“因嫉妒被逐出而流放”；*ágnitus ut verus vir Dei* 译“被认出确是天主的人”。年代581年据西语本。
+5. **第5条（圣里戈梅罗）**：Rigomerus 依 -us→-o 译“里戈梅罗”，全书首见。莫城（Meldis）沿用七、八月条，纽斯特里亚沿用全书。拉丁无事迹，年代六世纪据西语本（s. VI）。
+6. **第6条（圣里戈贝尔托）**：Rigobertus 译“里戈贝尔托”；兰斯沿用七月、九月条。*Cárolus Martéllus* 近世之前的法兰克人物，沿用十月条“查理·马特”；拉丁作 *dux Francórum*，译“法兰克人的公爵”，不称国王。年代743年据西语本。
+7. **第7条（圣女法拉意弟）**：Pharaildis 译名从万有真原瞻礼单“圣女法拉意弟”。拉丁 *Bruáci* 即今法国埃斯科河畔的布吕埃（Bruay-sur-l’Escaut），西语本作 Brouay-sur-l’Escaut，正文据拉丁作“布吕埃”；*Scaldis* 沿用十月条“斯海尔德河”；瓦朗谢讷（Valentiána）沿用十月条，阿图瓦沿用十二月条。拉丁 *dícitur* 译“据说”。年代“740或750年”据西语本（740/750）。
+8. **第8条（真福安杰拉）**：Angela 译“安杰拉”，福利尼奥沿用七、八月条（*Fulgínii* 为拉丁处所格），即福利尼奥的安杰拉（Angela da Foligno, 约1248-1309），方济各第三会会员，著有《异象与训示之书》，拉丁 *libro vitæ suæ* 指其口述、由抄写者记录的生平之书，正文译“生平的书”。2004年版为真福；2013年10月9日教宗方济各以“等同封圣”方式宣布她为圣人，现为圣人（已联网核实）。年代1309年据西语本。
+9. **第9条（真福克里斯蒂亚娜·奥林加·梅纳布伊）**：Christiana 译“克里斯蒂亚娜”，Oringa 为其意大利语本名，括注依拉丁属格形式（*Christiánæ [Oríngæ] Menabuoi*）。阿尔诺谷地的圣十字（今意大利圣十字·苏尔阿尔诺）；伊特鲁里亚沿用十一月条“伊特鲁里亚”。*Régula sancti Augustíni* 译“圣奥斯定会规”。1776年6月15日教宗庇护六世确认其敬礼，至今仍为真福者，无后续封圣。年代1310年据西语本。
+10. **第10条（真福多默·普拉姆特里）**：Thomas 教名从定例作“多默”，Plumtree 近世英国人名从本土语译“普拉姆特里”。达勒姆沿用七、九月条；伊丽莎白一世沿用七月条。拉丁 *quóniam láquei pœnam ante patíbulum fórtiter pro vita máluit* 中 *quóniam* 表原因，译作“因宁取绞索之刑而不要生命，遂受此刑”；拉丁无“背教”之语，译文不增。1886年12月29日教宗良十三世确认敬礼（有资料作12月9日，此从12月29日），至今仍为真福者，无后续封圣。年代1570年据西语本。
+11. **第11条（圣依撒伯尔·安·西顿）**：Elisabeth 教名从定例“依撒伯尔”；Ann 在近世英语人名中通行作“安”，故不同于一月一日“玛利亚·安纳”的拉丁式译法，译“安”；Seton 从英语译“西顿”。埃米茨堡（Emmitsburg，*Emmetsbúrgi* 为拉丁处所格），马里兰（*Terra Maríæ*），美利坚合众国沿用十月条。*puéllis instituéndis necnon paupéribus púeris aléndis* 译“教育少女和抚养贫苦儿童”。括注 *Soróribus a Caritáte Sancti Ioseph* 照拉丁底本的离格形式，会名译“圣若瑟仁爱修女会”，*caritas* 全书译“仁爱”用于会名。2004年版即为圣，1975年9月14日由教宗保禄六世封圣（已联网核实），早于2004年版，无需更新。年代1821年据西语本。
+12. **第12条（真福厄玛奴埃尔·冈萨雷斯·加西亚）**：Emmanuel 教名从定例“厄玛奴埃尔”，冈萨雷斯依全书通行写法。*iuxta cor Dómini* 译“合乎主心”。西语本称其先后为马拉加与帕伦西亚主教，拉丁无此语，正文从拉丁，该史实无误。纳匝肋传教修女会（*Congregatiónem Sorórum Missionariárum a Názareth*）；纳匝肋从思高圣经（路四16）。2004年版为真福：2001年4月29日由教宗若望·保禄二世宣福；2016年10月16日由教宗方济各在罗马圣伯多禄广场封圣，现为圣人（已联网核实）。年代1940年据西语本。
+13. **西语参校本情况**：拉丁与西语本均为十二条；拉丁星号为第2、4、5、7、8、9、10、12条，西语本星号仅见第4、7、8、9、10、12条，第2、5条缺星号，当为 OCR 或排印脱漏，正文从拉丁。西语本各条补出年代与今地名，年代采用；第1条今地名“罗马尼亚”不取，第12条所补主教区拉丁无，未入正文。
+
+---
+
+## 一月五日
+
+**Die 5 ianuárii** · 一月初五（*Nonis ianuárii*）
+
+月龄表（*Luna*）：
+
+> a b c d e f g h i k l m n p q r s t u
+> 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2
+> A B C D E F F G H M N P
+> 3 4 5 6 7 8 8 9 10 11 12 13
+
+**1\.** 在埃及的亚历山大里亚（Alexandría in Ægýpto），圣女辛克莱蒂卡（Synclética），童贞。据传她度过了隐修生活（四世纪）。
+
+**2\.** 在迦太基（Carthágo），圣德奥格拉齐亚斯（Deográtias），主教。他赎回大批被汪达尔人从罗马城掳走的俘虏，在两座宽敞的大殿内备妥床榻与草垫，将他们集中安置其中（457或458年）。
+
+**3\.** 在罗马，纪念圣女艾米利亚纳（Æmiliána），童贞，教宗圣大额我略（Gregórius papa Magnus）的姑母。她在其姊妹塔尔西拉（Tharsílla）去世后不久，也归于主（六世纪）。
+
+**4\*.** 在布列塔尼（Británnia Minor），圣康沃伊翁（Convoiónis），院长。他在雷东（Rotónum）创立圣救主修院（monastérium Sancti Salvatóris），修士们在他的纪律与圣本笃会规熏陶下以虔敬闻名、日益兴盛；修院遭诺曼人毁坏后，他在普勒朗（Plebelánum）另建新修院，并在那里以八旬高龄逝世（868年）。
+
+**5\.** 在英格兰的伦敦（Londínium in Anglia），圣厄德华（Eduárdus），绰号“忏悔者”。他身为英格兰人的国王，因其卓越的爱德而深受子民爱戴；他为王国谋得和平，并坚定地促进与罗马教座的共融（1066年）。
+
+**6\*.** 在林堡地区的瓦尔肯堡附近（prope Falcobúrgum in regióne Limburgénsi），圣格尔拉科（Gerlácus），隐修士，以供养穷人著称（1165年）。
+
+**7\*.** 在翁布里亚的托迪（Tudértum in Umbria），真福罗杰里奥（Rogérius），司铎，属方济各小兄弟会（Ordo Minórum）。他是圣方济各的门徒，热切地效法他（1237年）。
+
+**8\*.** 在法国的昂热（Andégavum in Gállia），真福方济各·佩尔捷（Franciscus Peltier）、雅各伯·勒杜瓦扬（Iacóbus Ledoyen）与伯多禄·泰西耶（Petrus Tessier），司铎、殉道者。他们在法国动乱中因忠信持守司铎职分而遭斩首（1794年）。
+
+**9\.** 在美利坚合众国宾夕法尼亚州的费城（Philadelphía in Pennsilvánia e Civitátibus Fæderátis Américæ Septemtrionális），圣若望·内波穆克·纽曼（Ioánnes Nepomucénus Neumann），主教，至圣救赎主会（Congregátio Sanctíssimi Redemptóris）会士。他以救济、劝导与爱德扶助因贫困迁徙的移民，并深切关怀儿童的基督徒教育（1860年）。
+
+**10\*.** 在意大利的热那亚（Génua in Itália），真福玛利亚·雷佩托（María Repetto），童贞，加尔瓦略山避难圣母修女会（Soróres Dóminæ Nostræ a Refúgio in Monte Calvário）会士。她隐居尘世之外，善于抚慰受苦者，并引导心存疑惑者重燃得救的希望（1890年）。
+
+**11\*.** 在爱尔兰的都柏林（Eblána in Hibérnia），真福加禄（圣安德肋）（若望·安德肋）·豪本（Cárolus a Sancto Andréa [Ioánnes Andréas] Houben），苦难会（Congregátio Passiónis）司铎，勤勉的忏悔圣事服务者（1893年）。
+
+**12\*.** 在乌克兰的雅兹沃维采（Jazlowice）城，真福玛尔切琳娜·达罗夫斯卡（Marcellína Darowska）。她在丈夫与长子去世后献身于天主，并始终关切家庭的尊严，为教育少女创立了童贞玛利亚无染原罪修女会（Congregátio Sorórum ab Immaculáta Conceptióne Beátæ Maríæ Vírginis）（1911年）。
+
+**13\*.** 在意大利的斯波莱托（Spolétum in Itália），真福伯多禄·博尼利（Petrus Bonilli），司铎，圣家修女会（Institútum Sorórum a Sacra Família）的创立者，该会为救助并教育贫困与失去父母的少女（1935年）。
+
+**14\.** 在西班牙的萨拉戈萨（Cæsaraugústa in Hispánia），圣女日南斐法·托雷斯·莫拉莱斯（Genovéfa Torres Morales），童贞。她自幼饱尝生活艰辛，又屡受病弱折磨，仍创立了耶稣至圣圣心与天使修女会（Institútum Sorórum a Sacratíssimo Corde Iesu et Angelis），以扶助妇女（1956年）。
+
+### 一月五日校注
+
+1. **第1条（圣女辛克莱蒂卡）**：Synclética 依 -a 保留译“辛克莱蒂卡”，称“圣女”从全书（参十二月条圣女塔尔西拉）；亚历山大里亚从思高圣经（宗十八24，思高作“亚历山大里亚”），埃及从思高，沿用七月条；拉丁 *quæ vitam eremíticam duxísse narrátur* 译“据传她度过了隐修生活”。拉丁无年代，四世纪据西语本（s. IV）。括注 Ægýpto 取底本 AEgýpto 之连字写法（同八月条）。
+2. **第2条（圣德奥格拉齐亚斯）**：Deográtias（“感谢天主”之意）按教会拉丁语译“德奥格拉齐亚斯”，沿用七月条真福德奥格拉齐亚斯之译法（该处为西班牙近世殉道者，二者不同人）；迦太基沿用七月条，*Vándali* 沿用“汪达尔人”。*basílicis* 译“大殿”，*léctulis atque stramínibus* 译“床榻与草垫”。他于454年任迦太基主教，赎回被汪达尔人劫走的罗马俘虏；年代据西语本（457/458），译作“457或458年”。
+3. **第3条（圣女艾米利亚纳）**：Æmiliána（底本作 AEmiliána，括注用连字 Æ，同八月条 Æmiliánus）译“艾米利亚纳”，依教会拉丁语按 Æmilia 之例译音；拉丁 *ámita* 为父之姊妹，译“姑母”（西语 *tía paterna*）；*Tharsílla* 即十二月条圣女塔尔西拉（Tarsilla），译名沿用“塔尔西拉”，拉丁拼写不同，系同一人，二人为姊妹；教宗大额我略沿用全书“圣大额我略”。拉丁为纪念（*commemorátio*）。*ad Dóminum migrávit* 译“归于主”，*paulo post* 译“不久”，据文意补“去世后”。西语本作“虔诚地去世”，拉丁无“虔诚”，从拉丁。年代六世纪据西语本（s. VI）。
+4. **第4条（圣康沃伊翁）**：Convoion（法文 Convoyon）据拉丁属格 *Convoiónis* 音译为“康沃伊翁”，括注照底本属格形式（主格底本未见）。*Británnia Minor* 沿用七月条“布列塔尼”；底本作离格 *Rotóne*，括注改取主格 Rotónum（据 *Plebelánum* 同类中性地名拟定，底本未见此形）；Rotónum 即今法国雷东（Redon）；*Plebelánum* 为今普勒朗（Plélan-le-Grand）。*Régula* 译“会规”，*disciplína* 译“纪律”，*pietáte insígnes* 译“以虔敬著称”（pietas 此处指虔诚），*Normánnis* 译“诺曼人”（沿用八月条）。西语作“成群的修士”，拉丁无此意，从拉丁。*octogenárius* 译“八旬高龄”。年代868年据西语本。
+5. **第5条（圣厄德华）**：Eduárdus（英格兰王 Edward the Confessor）依全书英格兰人名之例（七月、八月条“厄德华”）译“厄德华”；*cognoménto Confessóris* 译“绰号‘忏悔者’”；*caritátem* 译“爱德”；*communiónem cum sede Romána* 译“与罗马教座的共融”；西语本作“不倦地努力”，拉丁作“*tenáciter*”（坚定地），从拉丁。1161年封圣，早于2004年版。伦敦沿用七月条（Londínium）。年代1066年据西语本。
+6. **第6条（圣格尔拉科）**：Gerlácus（Gerlach of Houthem/Valkenburg）依 -us→-o 译“格尔拉科”；*Falcobúrgum* 即今荷兰林堡省的瓦尔肯堡（Valkenburg），从俗；西语本注“今比利时”，有误（瓦尔肯堡在荷兰），正文从拉丁不加此注，在此说明。*in paupéribus aléndis insígnis* 译“以供养穷人著称”。年代1165年据西语本。
+7. **第7条（真福罗杰里奥）**：Rogérius 依 -ius→-io 译“罗杰里奥”（中世纪人物，从教会拉丁语；区别于七月条近世英国人罗杰·迪金森）；托迪沿用九月、十月条；翁布里亚沿用全书；*Ordo Minórum* 译“方济各小兄弟会”。2004年版为真福：1751年4月24日由教宗本笃十四世确认敬礼（据教会圣人传记资料；CatholicSaints.Info 与 The American Catholic 所载相同），至今仍为真福者。年代1237年据西语本。
+8. **第8条（真福方济各·佩尔捷、雅各伯·勒杜瓦扬与伯多禄·泰西耶）**：近世法国人，姓从法语：Peltier 译“佩尔捷”，Ledoyen 译“勒杜瓦扬”，Tessier 译“泰西耶”（西语本作 Tressier，系误植，从拉丁）；教名从定例；昂热沿用七月条，*Gállia* 近世语境译“法国”。拉丁作 *gállica perturbátio*，译“法国动乱”（沿用本月一日条），西语本作“法国大革命”，拉丁无此词，不写。*decolláti* 译“斩首”。拉丁与西语本仅作1794年；据法语维基“昂热殉道者”条及 CatholicSaints.Info（勒杜瓦扬条），三人于1794年1月5日在昂热被处决；1984年2月19日由教宗若望·保禄二世与昂热九十九位殉道者同日宣福，至今仍为真福者。年代1794年据西语本。
+9. **第9条（圣若望·内波穆克·纽曼）**：译名从万有真原瞻礼单“圣若望纽曼”，全称补“内波穆克”（沿用七月条“若望·内波穆克·赫尔赞”）；纽曼（Neumann）生于波希米亚，原籍德语区，从本土语。至圣救赎主会沿用八月条；费城、宾夕法尼亚从俗，拉丁 *Civitátibus Fæderátis Américæ Septemtrionális* 译“美利坚合众国”，沿用十月条。底本作 Philadelphíæ（属格/处所格），括注取主格 Philadelphía。*caritáte* 译“爱德”。他于1963年10月13日由教宗保禄六世宣福，1977年6月19日由教宗保禄六世封圣（据 Wikipedia 与费城总教区历史研究中心），早于2004年版。年代1860年据西语本。
+10. **第10条（真福玛利亚·雷佩托）**：近世意大利人，Repetto 译“雷佩托”；热那亚沿用七月、十二月条；修会拉丁作 *e Soróribus Dóminæ Nostræ a Refúgio in Monte Calvário*，译“加尔瓦略山避难圣母修女会”，加尔瓦略山沿用九月条，“避难圣母”沿用九月条；括注由离格改为主格复数。*mundo abscóndita* 译“隐匿于世”；*in afflíctis sublevándis dubiísque in spem salútis erigéndis præclára éxstitit* 译“在安慰受苦者、使疑惑者重新怀有得救的希望上卓有成就”。1981年10月4日由教宗若望·保禄二世宣福，至今仍为真福者（据 Wikipedia 及圣座封圣部门资料）。年代1890年据西语本。
+11. **第11条（真福加禄·圣安德肋·豪本）**：Cárolus a Sancto Andréa（Karel/Charles of Mount Argus，俗名若望·安德肋）依教名定例译“加禄”，括注方括号内补原名，格式仿八月条“玛尔定（圣斐理斯）（若望）·伍德考克”；荷兰人，Houben 从荷兰语译“豪本”。都柏林沿用十一月条（拉丁 *Eblána*），爱尔兰沿用全书；*Congregátio Passiónis* 沿用“苦难会”。*séduli pæniténtiæ sacraménti minístri* 译“勤勉的忏悔圣事服务者”。2004年版为真福：1988年10月16日宣福；此后2007年6月3日由教宗本笃十六世在罗马圣伯多禄广场封圣（现为圣加禄·圣安德肋，山阿格斯的加禄），正文从2004年底本称真福，已记入 canonizations 表。年代1893年据西语本。
+12. **第12条（真福玛尔切琳娜·达罗夫斯卡）**：近世波兰人，Marcelina 从波兰语译“玛尔切琳娜”，Darowska 译“达罗夫斯卡”；拉丁 OCR 作 *fazlowice*，据西语本 Jazlowice 校正；拉丁作 *in urbe*，译“城”（今乌克兰雅兹沃维采，Yazlovets）。括注取底本原形 Jazlowice，波兰语本名作 Jazłowice，译名从波兰语。她于1911年1月5日在该地去世，修会为无染原罪修女会（沿用七月条“无染原罪修女会”），拉丁作 *Sorórum ab Immaculáta Conceptióne Beátæ Maríæ Vírginis*，直译为“童贞玛利亚无染原罪修女会”。1996年10月6日由教宗若望·保禄二世宣福，至今仍为真福者（据 Wikipedia 与 GCatholic）。年代1911年据西语本。
+13. **第13条（真福伯多禄·博尼利）**：近世意大利人，Bonilli 译“博尼利”，教名从定例；括注“Bonilli”照底本属格形式（主格底本未见）。斯波莱托沿用九月、十二月条；*Institútum Sorórum a Sacra Família* 译“圣家修女会”，沿用九月条“圣家修女会”。*puéllis egénis et paréntibus orbátis* 译“贫困与失去父母的少女”。1988年4月24日由教宗若望·保禄二世宣福，至今仍为真福者（据 Wikipedia 与 GCatholic）。年代1935年据西语本。
+14. **第14条（圣女日南斐法·托雷斯·莫拉莱斯）**：译名从万有真原瞻礼单“圣女日南斐法”（与一月三日圣女日南斐法，即巴黎的热内维耶芙，为不同的人）；近世西班牙人，Torres Morales 从西语译“托雷斯·莫拉莱斯”。萨拉戈萨沿用七月、八月条（拉丁 *Cæsaraugústa*）。修会译“耶稣至圣圣心与天使修女会”。西语本标作真福及星号，系旧资料；拉丁2004年版为圣且无星号，正文从拉丁。1995年1月29日由教宗若望·保禄二世宣福，2003年5月4日由教宗若望·保禄二世在马德里封圣（据梵蒂冈官网传记），早于2004年版，无需更新。年代1956年据西语本。
+15. **西语参校本情况**：西语本本日14条，条数与拉丁一致；第14条西语标作“beata”及星号，拉丁作圣，已见第14条校注；西语第12条作 Jazlowice（无 ł），第8条 Tressier，第6条“今比利时”均如前述。西语本无独有条目。
+
+---
+
+## 一月六日
+
+**Die 6 ianuárii** · 一月十三日前第八日（*Octávo Idus ianuárii*）
+
+月龄表（*Luna*）：
+
+> a b c d e f g h i k l m n p q r s t u
+> 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3
+> A B C D E F F G H M N P
+> 4 5 6 7 8 9 9 10 11 12 13 14
+
+**1\.** 主显节（sollémnitas Epiphaníæ Dómini），这一天纪念伟大的天主与我们的主耶稣基督的三重显示：在白冷（Béthlehem），婴孩耶稣受到贤士们朝拜；在约但河（Iordáne），由若翰付洗，蒙圣神傅抹，并获天主圣父称为圣子；在加里肋亚的加纳（Cana Galiláæ）的婚宴上，将水变成新酒，显示了自己的荣耀。
+
+**2\.** 在特拜德（Thebáide）的安提诺波利斯（Antínoe），圣儒略（Iuliánus）与圣巴西利撒（Basilíssa），殉道者（四世纪）。
+
+**3\*.** 在布列塔尼的南特（Nannétibus），圣斐理斯（Felix），主教。他热心服务同城居民，留下诚挚热忱的见证，兴建主教座堂，并不断向乡村民众宣讲福音（582年）。
+
+**4\*.** 在德国弗兰科尼亚的维尔茨堡（Herbípoli），真福玛加略（Macárius），院长。他是该城苏格兰人修院（monastérium Scottórum）的首任院长（1153年）。
+
+**5\.** 在西班牙加泰罗尼亚的巴塞罗那（Barcinóne），圣赖孟多·德·佩尼亚福尔特（Raymúndus de Penyafort）。他的纪念于明日举行（1275年）。
+
+**6\*.** 在塞浦路斯岛的法马古斯塔（Famagústæ），君士坦丁堡主教、加尔默罗会（Ordo Carmelitárum）会士圣伯多禄·多默（Petrus Thomas）善终（tránsitus）。他曾在东方出任罗马教宗的特使，完成了使命（1366年）。
+
+**7\.** 在伊特鲁里亚（Etrúria，托斯卡纳）的菲耶索莱（Fæsulis），圣安德肋·科尔西尼（Andréas Corsini），主教，加尔默罗会会士。他以苦修和勤勉默想圣经著称，重兴因瘟疫荒废的会院，明智治理自己的教会，抚慰穷人，并使失和者重归于好（1373年）。
+
+**8\.** 在西班牙的巴伦西亚（Valéntiæ），圣若望·德·里韦拉（Ioánnes de Ribera），主教，也曾代理国王行使职权。他崇敬至圣圣体圣事，捍卫天主教的真理，并以长期的教导训迪民众（1611年）。
+
+**9\.** 在罗马，圣嘉禄·塞泽（Cárolus de Sétia），方济各小兄弟会会士。他自幼便须自谋每日口粮，后来引导同伴效法基督与诸圣，终于如愿披上方济各会会衣，在祭台至圣圣体前专心朝拜（1670年）。
+
+**10\.** 同在罗马，圣辣法厄尔·玛利亚（圣心）·波拉斯·艾永（Raphaéla María a Sacro Corde Porras Ayllón），童贞，耶稣至圣圣心婢女会（Congregátio Ancillárum Sacratíssimi Cordis Iesu）的创立者。她虽被人视作精神失常，却在磨难与补赎中圣善地走完一生（1925年）。
+
+**11\*.** 在加拿大魁北克省的蒙特利尔（Marianópoli），真福安德肋（阿尔弗雷德）·贝塞特（Andréas [Alaphrídus] Bessette），圣十字架修会（Congregátio a Sancta Cruce）会士。他在该地促成兴建了一座纪念圣若瑟的著名圣所（1937年）。
+
+### 一月六日校注
+
+1. **第1条（主显节）**：拉丁 OCR 缺首字母 S（*ollémnitas*），西语 OCR 同缺（*olemnidad*），正文据完整词形补足。瞻礼名从万有真原瞻礼单“主显节”。*magi* 译“贤士”，从思高圣经玛二1；白冷（Béthlehem）从思高圣经（玛二1“犹大白冷”）；约但（Iordánes）从思高圣经，*in Iordáne* 译“约但河”，若翰（Ioánnes）从思高圣经（玛三13“若翰”）；加里肋亚的加纳从思高圣经若二1“在加里肋亚加纳有婚宴”，*Cana Galiláæ* 括注照底本。三重显示分别取义于玛二1-12、玛三13-17、若二1-11，译文按拉丁直译，未照录思高经文。*unctus* 译“傅抹”。本条无年代。
+2. **第2条（圣儒略与圣巴西利撒）**：Antinoe 即埃及特拜德的安提诺波利斯（Antinoöpolis，今谢赫·伊巴达），思高圣经未见，按世俗学术通行译名作“安提诺波利斯”，括注照底本作 Antínoe；特拜德沿用七月、八月条，括注取底本原形 *Thebáide*（夺格；七月、八月条底本作 *Thebáis*，同为照底本括注）。Iulianus 沿用七月条“儒略”，Basilissa 沿用九月条“巴西利撒”，系另一组殉道者，与二条同名者不同。拉丁无年代，西语本作四世纪，正文从之（据传二人殉道于戴克里先迫害时期）。拉丁此处无赞辞，只列名。
+3. **第3条（圣斐理斯）**：拉丁作 *sancti Felícis*（属格），主格 Felix 沿用七月条“斐理斯”；南特（Nantes）沿用七月、八月条，拉丁 *Nannétibus*（夺格复数）按底本括注；布列塔尼（*Británnia Minor*）沿用七月条。*próprii zeli testimónium … perhíbuit* 译“显明了自己热忱的见证”，*concívibus desérviens* 译“服务于同城的居民”，*ruráles gentes* 译“乡村的民众”，*necnon* 译为“并”，*continénter* 译“不断”。他于550至582年任南特主教，卒于582年1月6日；年代582年据西语本，与史实相合。
+4. **第4条（真福玛加略）**：Macarius 沿用八月条“玛加略”（该处为佩莱切特院长，此处为不同的人）；维尔茨堡沿用七月条，括注照底本作 *Herbípoli*（与格/夺格）；弗兰科尼亚沿用七月条，*Germánia* 译“德国”。*monastérium Scottórum* 即维尔茨堡圣雅各修院（Schottenkloster St. Jakob），*Scotti* 在中世纪指爱尔兰人（该院由爱尔兰修士创立），西语本作“los Escoceses”，正文照拉丁字面译“苏格兰人修院”，不改作爱尔兰；十月条圣多纳托·斯科托（Donatus Scotus）亦生于爱尔兰，可参。他于1139至1153年任首任院长，卒于1153年1月6日；年代1153年据西语本，与史实相合。2004年版为真福，系古来受敬礼，未见后续封圣或新的确认，据查至今仍为真福。
+5. **第5条（圣赖孟多·德·佩尼亚福尔特）**：Raymundus 沿用七、八月条“赖孟多”；万有真原瞻礼单一月七日作“圣赖孟多”。“德·佩尼亚福尔特”为加泰罗尼亚地名 Penyafort 的音译，圣人为十三世纪人，从教会拉丁语。巴塞罗那沿用七月条，括注照底本作 *Barcinóne*；加泰罗尼亚（*Cataláunia*）沿用七、八月条，*Hispánia* 译“西班牙”。拉丁此条无谓语动词，仅作 *sancti Raymúndi de Penyafort, cuius memória crástina die ágitur*；西语本补作“muerte de”（逝世），史实上他于1275年1月6日卒于巴塞罗那，正文从拉丁，不补动词。年代1275年据西语本。西语本“del Reino de Aragón”为西语独有的补注，不译。西语本补“muerte de”，拉丁实为 *memória crástina die ágitur*，本条在今日不作逝世日纪念，故不补。2004年版为圣，早于2004年版，无需更新。
+6. **第6条（圣伯多禄·多默）**：Petrus Thomas（法文 Pierre Thomas，1305至1366年）为十四世纪人，从教会拉丁语作“伯多禄·多默”，教名从定例；法马古斯塔（Famagusta）从俗，括注照底本作 *Famagústæ*；塞浦路斯从思高圣经（宗十三4“塞浦路斯”），沿用十月条“塞浦路斯岛”；*Ordo Carmelitárum* 译“加尔默罗会”，沿用一月一日、七月条；君士坦丁堡沿用七月条；*tránsitus* 译“善终”；*legáti missióne functus est* 译“出任特使，完成了使命”。年代1366年据西语本，与史实相合（1366年1月6日卒于法马古斯塔）。拉丁 *Petri Thomæ*（属格），括注还原为主格 Petrus Thomas。2004年版为圣，1628年由教宗乌尔巴诺八世封圣（1609年由保禄五世宣福），早于2004年版，无需更新。
+7. **第7条（圣安德肋·科尔西尼）**：Andreas 教名从定例“安德肋”；十四世纪人，从教会拉丁语，Corsini 取意大利语音译“科尔西尼”。菲耶索莱沿用七月、十月条，*Fæsulis* 为拉丁夺格复数，括注照底本；伊特鲁里亚（托斯卡纳）沿用七月条写法；*convéntus* 译“会院”，*dissidéntes* 译“意见相左者”（西语 disidentes）。他任菲耶索莱主教，1373年1月6日卒。年代1373年据西语本。2004年版为圣，早于2004年版（1629年封圣），无需更新。
+8. **第8条（圣若望·德·里韦拉）**：近世西班牙人，从本土语，Ribera 译“里韦拉”，沿用九月条“里韦拉”；教名若望从定例；巴伦西亚沿用全书译名，括注照底本作 *Valéntiæ*。*vices regis gerens* 译“代理国王行使职权”（他曾任巴伦西亚总督），*sanctíssimæ Eucharístiæ cultor* 译“崇敬至圣圣体圣事”。年代1611年据西语本，与史实相合（1611年1月6日卒）。2004年版为圣，1960年封圣，早于2004年版，无需更新。
+9. **第9条（圣嘉禄·塞泽）**：Carolus 教名从定例“嘉禄”（沿用“嘉禄·鲍荣茂”）；十七世纪意大利人，从本土语，意大利语 Carlo da Sezze，“X的Y”式沿用既有“伊莫拉的伯多禄”之例，作“嘉禄·塞泽”；*Sétia* 即今拉齐奥的塞泽（Sezze），现存城市从今日通行名，正文作“塞泽”；七月条第5*条作“塞齐亚”，写法不同。*Ordo Fratrum Minórum* 译“方济各小兄弟会”；*franciscáli veste* 译“方济各会的会衣”；*Sanctíssimum altáris Sacraméntum* 译“祭台上的至圣圣体”；*se impéndit* 译“献身于”。年代1670年据西语本，与史实相合（1670年1月6日卒于罗马）。2004年版为圣，早于2004年版（1959年封圣），无需更新。西语本作 san Carlos de Seze，系 Sezze 的旧式写法，不取。
+10. **第10条（圣辣法厄尔·玛利亚·波拉斯·艾永）**：近世西班牙人，从本土语，Rafaela María 教名“辣法厄尔”从万有真原瞻礼单“辣法厄尔·玛利亚”（该瞻礼单作“真福”，系旧称）并沿用八月条“辣法厄尔”；“圣心”按既有“玛利亚（加尔默罗山圣母）·莫雷诺”体例置于括号；姓氏 Porras Ayllón 按西语两姓译“波拉斯·艾永”。*Ancillárum* 沿用七月、八月条“婢女会”，*Sacratíssimi Cordis Iesu* 译“耶稣至圣圣心”；*mente capta iudicáta* 译“被认为精神失常”；*at* 译“却”；*pæniténtia* 译“补赎”。拉丁作“同在罗马”（*Item Romæ*）。年代1925年据西语本，与史实相合（1925年1月6日卒于罗马）。2004年版为圣，1977年由教宗保禄六世封圣，早于2004年版，无需更新。
+11. **第11条（真福安德肋·贝塞特）**：近世加拿大人，从本土语，André Bessette 教名从定例“安德肋”，Bessette 译“贝塞特”；括号内 Alfred（拉丁 *Alaphrídus*）译“阿尔弗雷德”，为其本名，按既有“真福玛利亚·安纳（玛利亚·斯特拉）”体例置于括号。拉丁作 *Andréæ (Alaphrídi)*（属格），括注还原为主格并改用方括号。*Marianópoli*（“玛利亚城”，Ville-Marie，即今蒙特利尔）括注照底本；八月条同词作“三河市”，与此处写法不同，此处依史实作蒙特利尔（贝塞特1937年1月6日卒于蒙特利尔）；魁北克沿用七、八月条。*Congregátio a Sancta Cruce*（Congregation of Holy Cross）译“圣十字架修会”，全书首见。他所建的圣所即蒙特利尔圣若瑟小堂（Saint Joseph’s Oratory）。2004年版为真福（1982年5月23日由教宗若望·保禄二世宣福），2010年10月17日由教宗本笃十六世封圣，现为圣人，校注已注明，正文从底本。年代1937年据西语本，与史实相合（1937年1月6日卒）。
+12. **西语参校本情况**：拉丁与西语本均为十一条，顺序与星号一致。第1条首字母两本均缺；第5条西语补“muerte de”，拉丁无动词，从拉丁；第3至11条的年代均为西语本补出，已逐条核对史实，均相合；第2条西语补出 s. IV（四世纪），酌采。西语本第5条“del Reino de Aragón”及各条“hoy Egipto”“hoy Francia”“hoy Alemania”等今地名补注，不入正文。拉丁 OCR 第4条 *práfuit* 为 *práefuit* 之误，不影响译文；其余各条无缺损。
+
+---
+
+## 一月七日
+
+**Die 7 ianuárii** · 一月十三日前第七日（*Séptimo Idus ianuárii*）
+
+月龄表（*Luna*）：
+
+> a b c d e f g h i k l m n p q r s t u
+> 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4
+> A B C D E F F G H M N P
+> 5 6 7 8 9 10 10 11 12 13 14 15
+
+**1\.** 圣赖孟多·德·佩尼亚福尔特（Raymúndus de Penyafort），多明我会（Ordo Prædicatórum）司铎。他在教会法学（sciéntia cánonum）造诣卓绝，论忏悔圣事著述精当、惠益良多；当选总会长后，筹编修会会宪新订本，终以耄耋高龄，在西班牙的巴塞罗那（Barcinóne in Hispánia）虔敬安眠于主怀（1275年）。
+
+**2\.** 在亚美尼亚的梅利特内（Meliténe in Arménia），圣波利乌克托（Polyéuctus），殉道者。他原为士兵，奉德西乌斯皇帝（Décius）诏令被迫向诸神献祭，却击碎偶像，遂备受酷刑，终遭斩首，以自己倾流的鲜血受洗（约250年）。
+
+**3\.** 在彼提尼雅的尼科米底亚（Nicomedía in Bithýnia），安提约基雅教会司铎、殉道者圣路齐亚诺（Luciánus）蒙难。他以学识与口才著称，被押至审判台前，面对夹杂酷刑的连番审讯，仍无畏宣认自己是基督徒（312年）。
+
+**4\*.** 在诺里库姆的帕绍（Passávia in Nórico），纪念圣瓦伦定（Valentínus），雷蒂亚（Rǽtia）主教（约450年）。
+
+**5\.** 在利古里亚的帕维亚（Pápia in Ligúria），圣克里斯皮诺（Crispínus），主教（467年）。
+
+**6\*.** 在海尔维第人地区（约今瑞士）的库尔（Cúria Rhætórum），圣瓦伦蒂尼亚诺（Valentiniánus），主教。他以财物周济穷人，为俘虏代付赎金，并慷慨赐衣给赤身者（548年）。
+
+**7\*.** 在阿基坦利摩日（Lemóvicum）附近的索莱尼亚克（Solemníacum），圣蒂洛（Tillo）。他是圣埃利日（Elígius）的门徒，曾为工匠和修士（约702年）。
+
+**8\*.** 在君士坦丁堡（Constantinópolis），圣居鲁（Cyrus），主教。他原在帕夫拉戈尼亚（Paphlagónia）为修士，后蒙擢升至君士坦丁堡主教座，继而遭逐出本座，卒于流放之中（714年）。
+
+**9\*.** 在高卢的勒芒（Cenómani in Gállia），圣阿尔德里科（Alderícus），主教。他全心致力于对天主的崇拜与对诸圣的敬礼（856年）。
+
+**10\.** 在丹麦灵斯泰兹（Ringstádium）附近的林中，圣加努多（Canútus），绰号“拉瓦尔德”（Lavard），殉道者。他身为石勒苏益格公爵（dux Slesvicénsis），秉持公正与审慎执掌国政，弘扬虔敬之风，终为嫉妒其权柄的仇敌杀害（1131年）。
+
+**11\*.** 在西西里的巴勒莫（Panórmum in Sicília），真福玛窦·吉梅拉（Matthǽus Guimerá）善终（tránsitus）。他曾任阿格里真托主教（epíscopus Agrigentínus），出自方济各小兄弟会（Ordo Minórum），是至圣耶稣圣名的崇敬者与宣扬者（1450年）。
+
+**12\*.** 在日本的铃田（Suzúta in Iapónia），真福盎博罗削·费尔南德斯（Ambrósius Fernández / Ambrósio Fernandes），殉道者。他起初为谋利远赴东方，后蒙接纳成为耶稣会（Societas Iesu）会士，终在狱中饱受匮乏，为基督而逝世（1620年）。
+
+**13\.** 在东京的安拜村，圣遵若瑟，殉道者。他身为一家之父与农夫，奉命践踏十字架时，反而在十字架前屈膝祈祷，遂于嗣德帝治下遭斩首（1862年）。
+
+**14\*.** 在比利时的列日（Leódium in Bélgio），真福玛利亚·德肋撒（若安娜）·阿兹（María Terésia [Ioánna] Haze / Marie-Thérèse [Jeanne] Haze），童贞。她为服务衰弱者与穷人而创立了十字架女儿会（Congregátio Filiárum a Cruce）（1876年）。
+
+### 一月七日校注
+
+1. **第1条（圣赖孟多·德·佩尼亚福尔特）**：拉丁 OCR 首词因装饰首字母缺失作 *ancti*，西语 OCR 仅存 *dores*（即 *Predicadores* 词尾），正文据完整拉丁赞辞及一月六日第5条补足。译名沿用一月六日第5条与 `data/glossary.tsv`（万有真原一月七日瞻礼单简作“圣赖孟多”）。两本本日均在条末记巴塞罗那而未另注卒年（因已见一月六日第5条），本条从西语一月六日所载1275年补入括号中，与一月六日第5条一致；圣人于1601年由教宗克肋孟八世封圣，早于2004年版。
+2. **第2条（圣波利乌克托）**：梅利特内（Melitene）为古代亚美尼亚城市（今土耳其马拉蒂亚附近），非圣经地名，从世俗通行译名；Polyeuctus 采用教会既有译名“波利乌克托”（亦见波利尤克托）。德西乌斯沿用全书既定译名。*simulácra fregit* 译“击碎偶像”。年代约250年据西语本。
+3. **第3条（圣路齐亚诺）**：彼提尼雅从思高圣经（宗十六7；伯前一1），尼科米底亚从世俗希腊学通行译名及全书定译，安提约基雅从思高圣经（宗十一20等）。Lucianus 沿用一月三日第9条后缀规则译法“路齐亚诺”（教会资料亦常见“路西安”）。年代312年据西语本。
+4. **第4-6条（帕绍、帕维亚与库尔诸圣）**：帕绍（Passau）、诺里库姆（Noricum）、雷蒂亚（Raetia，参七月十一日第7条“上雷蒂亚”）从世俗历史地名；瓦伦定依 *-tinus*→定 规则译写。第5条利古里亚与帕维亚沿用十二月九日第3条译法，克里斯皮诺沿用十一月二十日第2条译名。第6条海尔维第人地区按 `AGENTS.md` 规定每次出现均括注“约今瑞士”；库尔（Chur）沿用 `data/glossary.tsv` 既定译名，*Cúria Rhætórum* 意为“雷蒂亚人的库尔”。各条年代均据西语本。
+5. **第7条（圣蒂洛）**：索莱尼亚克（Solignac）与利摩日（Limoges，沿用九月十八日第6条）均在今法国，阿基坦沿用全书译名。其师圣埃利日（Eligius）从 `data/glossary.tsv` 既定译名（十二月一日第7条另作“圣厄利吉奥”，待全书统改）。拉丁 *faber* 泛指工匠或铁匠，西语参校本作 *orfebre*（金匠），正文从拉丁译“工匠”。年代约702年据西语本。
+6. **第8条（圣居鲁）**：帕夫拉戈尼亚沿用十一月二十六日第2条译名，君士坦丁堡沿用全书。Cyrus 在中国教会文献中亦见“基罗”“居鲁”（避免与十二月九日 Syrus“西罗”混同），正文从“居鲁”。他于705年由查士丁尼二世立为君士坦丁堡宗主教，711年底被菲利皮库斯废黜并幽居修院；年代714年据西语本（史料亦有作712年者）。
+7. **第9条（圣阿尔德里科）**：Cenomani（今法国勒芒）沿用十二月一日第5条译名；高卢从古代及早期中世纪语境。拉丁 *ad Dei atque sanctórum cultum* 同时以“天主”和“诸圣”为 *cultus* 的对象，按项目用语规范分别译为“对天主的崇拜”与“对诸圣的敬礼”。年代856年据西语本。
+8. **第10条（圣加努多·拉瓦尔德）**：Canutus 沿用七月十日第11条“圣加努多”（彼为丹麦国王加努多四世，此为其侄、石勒苏益格公爵，绰号 Lavard 音译“拉瓦尔德”）。Ringstadium 为今丹麦灵斯泰兹（Ringsted）。拉丁 *ab hóstibus auctoritátis suæ ínvidis* 意为“被嫉妒其权柄的仇敌”，西语本作 *enemigos que rechazaban su autoridad*（拒绝其权威的敌人），正文从拉丁。年代1131年据西语本。
+9. **第11条（真福玛窦·吉梅拉）**：拉丁 OCR 作 *Matthái*，应为 *Matthǽi*（主格 Matthǽus）。西语参校本年代误作1351年；据历史资料（约1376年生，1442–1445年任阿格里真托主教，1450年1月7日卒于巴勒莫），其卒年实为1450年，正文按查证事实改作1450年。*Sanctíssimi Nóminis Iesu cultóris* 对象为耶稣圣名，译“崇敬者”。1767年2月22日由教宗克肋孟十三世确认敬礼（等同宣福），至今仍为真福。
+10. **第12条（真福盎博罗削·费尔南德斯）**：铃田（Suzúta）为日本长崎县大村藩铃田牢遗址（今大村市铃田），用日文汉字；费尔南德斯为葡萄牙籍耶稣会修士（本名 Ambrósio Fernandes，拉丁及西语拼作 Fernández），教名盎博罗削从定例。1867年7月7日由教宗庇护九世随205位日本殉教者宣福，至今仍为真福。年代1620年据西语本。
+11. **第13条（圣遵若瑟）**：东京（*Tunquínum*）为越南北部历史地区，非日本东京。安拜（*An Bái*，越南文献亦作 *An Bài*）属古太平省瑞英县；“安”无歧义，“拜”据当地古汉字文献推定。拉丁底本与西语本均仅作 *Ioséphi Tuân* 而无姓氏；据越南主教团资料（hdgmvietnam.com），其完整越南语姓名为 Giuse Trần Văn Tuấn（推定汉字“陈文俊若瑟”，陈、文无歧义，俊=Tuấn 中等偏高），而底本作 *Tuân*，正文暂依拉丁拼写按标准汉越对应推定为“遵”（中等偏高，另有纯、旬等候字），待查证汉字原件后确定（注意区别于四月三十日纪念的多明我会司铎圣若瑟·Tuân）。拉丁 OCR 将皇帝名脱漏变音作 *T Đúc*，据史实及越南文恢复为嗣德帝（Tự Đức）。殉道日期方面，2004年拉丁底本列于一月七日，而越南主教团资料及当地礼仪日历记其于1862年6月7日在南定受斩首、6月7日为其纪念日（另有资料作1862年1月7日）。他于1951年4月29日由教宗庇护十二世宣福，1988年6月19日由教宗若望·保禄二世随117位越南殉道圣人封圣。
+12. **第14条（真福玛利亚·德肋撒·阿兹）**：近世比利时法语区（列日）人名从法语译写，Haze 译“阿兹”（亦见“哈兹”），俗名 Jeanne 从全书圣女名惯例作“若安娜”。1991年4月21日由教宗若望·保禄二世宣福，至今仍为真福。年代1876年据西语本。
+13. **西语参校本与 OCR 情况**：两本本日均为十四条，顺序与星号（第4、6、7、8、9、11、12、14条）一致。首条开头两份 OCR 均缺损；第11条西语年代1351系误植（实为1450年）；第13条拉丁 OCR 脱漏帝名变音；其余西语所补年代经核实后酌采。
+
+---
+
+## 一月八日
+
+**Die 8 ianuárii** · 一月十三日前第六日（*Sexto Idus ianuárii*）
+
+月龄表（*Luna*）：
+
+> a b c d e f g h i k l m n p q r s t u
+> 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5
+> A B C D E F F G H M N P
+> 6 7 8 9 10 11 11 12 13 14 15 16
+
+**1\.** 在夫黎基雅的耶辣颇里（Hierápolis in Phrýgia），圣亚玻理纳利（Apollináris），主教。他在马可·奥勒留皇帝（Marcus Aurélius）治下以学识与圣德卓著（二世纪）。
+
+**2\.** 在利比亚（Líbya），圣德奥斐洛（Theóphilus），执事，与圣厄拉迪奥（Helládius），殉道者。据传他们先遭撕裂肢体，又为锋利陶片刺伤，终被投入火中（三世纪）。
+
+**3\.** 在比利时高卢的博韦（Bellóvacum in Gállia Bélgica），圣路齐亚诺（Luciánus）、圣马克西米亚诺（Maximiánus）与圣儒略（Iuliánus），殉道者（约290年）。
+
+**4\.** 同在比利时高卢的梅斯（Metis in Bélgica），圣帕齐恩特（Pátiens），主教（四世纪）。
+
+**5\.** 在河滨诺里库姆（Nóricum Ripénse），圣塞韦里诺（Severínus），司铎、修士。他在匈人（Hunni）首领阿提拉（Attila）死后来到这一行省，庇护手无寸铁的民众，驯服凶暴之徒，使不信者归化，创立修院，并以宗教训迪未受教化之人（约482年）。
+
+**6\.** 在利古里亚的帕维亚（Pápia in Ligúria），圣马克西莫（Máximus），主教（约514年）。
+
+**7\*.** 在巴勒斯坦的霍齐巴修院（monastérium Chozíbæ in Palæstína），圣乔治（Geórgius），修士、隐修士。他整周独居闭关，主日则与弟兄们一同祈祷，垂听他们的灵修事务，并向众人加以劝勉（约614年）。
+
+**8\*.** 在苏格兰的阿伯丁地区（regio Aberdonénsis Scótiæ），圣纳塔拉诺（Nathalánus），主教，以对穷人的爱德著称（约678年）。
+
+**9\.** 在巴伐利亚的雷根斯堡（Ratísbona in Bavária），圣埃哈多（Erhárdus）。他出身苏格兰人（génere scotus），满怀传扬福音的热忱来到此地，并在当地履行了主教职务（707年）。
+
+**10\*.** 在布拉班特的莫尔塞尔（Morsélla in Brabántia），圣古迪拉（Gúdila），童贞。她在家中专务爱德与祈祷（约712年）。
+
+**11\*.** 在爱尔兰的卡舍尔（Cassília in Hibérnia），圣亚尔伯（Albértus），主教。他出身英格兰人，为基督长期在外行旅朝圣（约八世纪）。
+
+**12\.** 在威尼斯（Venétiæ），圣老楞佐·朱斯蒂尼亚尼（Lauréntius Giustiniani），主教。他以永恒智慧的道理照亮了这一教会（1456年）。
+
+**13\*.** 在英格兰泰恩河畔纽卡斯尔（Novum Castrum ad Tinam flumen in Anglia），真福爱德华·沃特森（Eduárdus Waterson / Edward Waterson），司铎、殉道者。他在伊丽莎白一世女王（Elísabeth regína Prima）治下，因以司铎身份前往英格兰而获判死刑，遭绞刑架吊死（1593年）。
+
+### 一月八日校注
+
+1. **第1条（圣亚玻理纳利）**：夫黎基雅从思高圣经（宗十六6、十八23），耶辣颇里从思高圣经（哥四13）。圣名采用万有真原一月八日瞻礼单既定译名“圣亚玻理纳利”；按 `data/glossary.tsv` 中 *Apollinaris* 另录有“圣阿波利纳雷”（指七月二十日拉文纳主教及十月五日瓦朗斯主教，均与本日圣人不同），本条暂依万有真原一月八日瞻礼单，请审校决定是否与全书统一。马可·奥勒留从世俗皇帝译名。年代二世纪据西语本（s. II）。
+2. **第2条（圣德奥斐洛与圣厄拉迪奥）**：利比亚（Libya，亦见思高宗二10“靠近基勒纳的利比亚”）位于埃及以西，不在中东、小亚细亚、希腊三地区之内，依规从俗作“利比亚”。*Theóphilus* 沿用全书既有译名“德奥斐洛”（十月三日第1条、十月七日第7条等；思高路一3作“德敖斐罗”，此为圣经人物，不取），*Helládius* 依后缀规则作“厄拉迪奥”。*dicúntur* 译“据传”。年代三世纪据西语本（s. III）。
+3. **第3-6条（高卢、诺里库姆与帕维亚诸圣）**：博韦（Beauvais）与梅斯（Metz）今属法国，比利时高卢为罗马历史地区；第4条拉丁仅作 *in Bélgica*（承上条“比利时高卢”），帕齐恩特依教会拉丁语 *Pátiens* 音译。第5条河滨诺里库姆（Noricum Ripense）位于今奥地利及巴伐利亚多瑙河沿岸；匈人沿用一月三日第8条译法，阿提拉从世俗译名。第6条帕维亚与利古里亚同前。各条年代据西语本。
+4. **第7条（圣乔治）**：霍齐巴修院（Choziba）位于巴勒斯坦犹太旷野（今约旦河西岸瓦迪凯尔特）。年代约614年据西语本。
+5. **第8-11条（不列颠、爱尔兰与低地诸圣）**：阿伯丁、雷根斯堡（今德国）、卡舍尔（今爱尔兰）从今通行名；莫尔塞尔（Moorsel）今属比利时，布拉班特为历史地区。第9条拉丁 *génere scotus* 字面译“出身苏格兰人”（在八世纪前后的拉丁文献中，*Scotus* 常指爱尔兰人，参一月六日第4条校注），正文从拉丁字面。第10条拉丁作 *Gúdila*（西语本作 *Gúdula*，“古杜拉”），正文从拉丁作“古迪拉”。第11条拉丁明确作 *pro Christo peregríni*（为基督行旅），西语本省去“为基督”，正文从拉丁；“亚尔伯”沿用 `data/glossary.tsv` 既定译法。各条年代据西语本。
+6. **第12条（圣老楞佐·朱斯蒂尼亚尼）**：威尼斯首任宗主教，拉丁底本作 *epíscopi*（主教），正文从底本。1524年10月7日由教宗克肋孟七世宣福，1690年10月16日由教宗亚历山大八世封圣（一说正式颁布在1724年），早于2004年版。姓氏按天主教中文通行写法译“朱斯蒂尼亚尼”（亦见“儒斯定”“尤斯蒂尼亚尼”）。年代1456年据西语本。
+7. **第13条（真福爱德华·沃特森）**：近世英格兰殉道司铎，教名从定例“爱德华”，姓氏按英语译写，泰恩河畔纽卡斯尔（Newcastle upon Tyne）从通行译名，伊丽莎白一世沿用全书。1929年12月15日由教宗庇护十一世宣福，至今仍为真福，加入英格兰殉道者追踪。西语本作1593年（旧历，按公历合1594年1月），正文暂从西语本所标1593年。
+8. **西语参校本情况**：两本本日均为十三条，顺序与星号（第7、8、10、11、13条）一致；第10条人名及第11条“为基督”一词差异分别见第5注；西语所补年代酌采。
+
+---
+
+## 一月九日
+
+**Die 9 ianuárii** · 一月十三日前第五日（*Quinto Idus ianuárii*）
+
+月龄表（*Luna*）：
+
+> a b c d e f g h i k l m n p q r s t u
+> 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6
+> A B C D E F F G H M N P
+> 7 8 9 10 11 12 12 13 14 15 16 17
+
+**1\.** 在意大利皮切诺的安科纳（Ancóna in Picéno Itáliæ），圣马尔切利诺（Marcellínus），主教。正如教宗圣大额我略（Gregórius papa Magnus）所记，他借天主大能使该城免于火灾（六世纪）。
+
+**2\*.** 在英格兰的坎特伯里（Cantuária in Anglia），圣哈德良（Hadriánus），院长。他生于阿非利加（Africa），自坎帕尼亚的那不勒斯（Neápolis Campániæ）抵英格兰；既深谙圣学与世俗学问，又以有益救恩的知识教导众多门徒（710年）。
+
+**3\*.** 在苏格兰（Scótia），圣费拉诺（Felánus），圣安德肋修院（monastérium Sancti Andréæ）院长。他以纪律严峻著称，在幽独中度过一生（约710年）。
+
+**4\*.** 在彼提尼雅的奥林波斯山（mons Olýmpus in Bithýnia），圣厄乌斯特拉托（Eustrátius），绰号“行奇迹者”（Thaumatúrgus），阿布加尔修院（monastérium Abgári）院长（九世纪）。
+
+**5\*.** 在阿基坦普瓦捷地区的特内宰（Thenesíacum in pago Pictaviénsi Aquitániæ），比藏赛的圣奥诺拉托（Honorátus de Busentíaco）。他原为牲畜商人，以己财接济穷人，后因斥责盗贼而遭其杀害（1250年）。
+
+**6\*.** 在伊特鲁里亚的切尔塔尔多（Certáldum in Etrúria），真福儒莉亚·德拉·雷纳（Iúlia della Rena / Giulia della Rena），圣奥斯定第三会（Tértius Ordo Sancti Augustíni）成员。她闭关隐居于教堂旁一间狭小斗室，唯独为天主而生活（1367年）。
+
+**7\*.** 在意大利皮切诺的安科纳（Ancóna in Picéno Itáliæ），真福安多尼·法塔蒂（Antónius Fatáti），主教。他在罗马教宗所托各项使命中皆显审慎平和，律己甚严，待穷人却十分慷慨（1484年）。
+
+**8\*.** 在法国的南锡（Nancéium in Gállia），耶稣的真福玛利亚·德肋撒（阿利克斯）·勒克莱尔（María Terésia a Iesu [Aléxia] Le Clerc / Marie-Thérèse de Jésus [Alix] Le Clerc），童贞。她与圣伯多禄·傅雷（Petrus Fourier）共同依圣奥斯定会规（Régula sancti Augustíni）创立了圣母律修女会（Congregátio Canonissárum Regulárium Nostræ Dóminæ），以培育少女（1622年）。
+
+**9\.** 在韩国的首尔（Seulum in Coréa），圣李亚加大（Agatha Yi），童贞，其父母亦同获殉道荣冠，与圣金德肋撒（Terésia Kim），寡妇，殉道者。二人在狱中为基督遭受击打，终遭绞杀（1840年）。
+
+**10\*.** 在德国巴伐利亚慕尼黑附近的达豪集中营（castra detentiónis Dacháni prope Monáchium Baváriæ in Germánia），真福若瑟·帕夫沃夫斯基（Ioséphus Pawłowski / Józef Pawłowski）与真福卡齐米日·格雷莱夫斯基（Casimírus Grelewski / Kazimierz Grelewski），司铎、殉道者。战时，他们自遭入侵的波兰被信仰迫害者押送至此，经受悬吊酷刑，完成了殉道（1942年）。
+
+### 一月九日校注
+
+1. **第1条（圣马尔切利诺）**：Ancona、Picenum 从通行地名与全书既定译法；Marcellinus 沿用一月二日第3条译名；教宗圣大额我略沿用一月五日第3条定译，所述事迹见大额我略《对话录》卷一第6章。拉丁 *divína virtúte* 译“借天主的大能”，西语作“por gracia de Dios”，正文从拉丁。年代六世纪据西语本（s. VI）。
+2. **第2条（圣哈德良）**：圣名从万有真原一月九日瞻礼单既定译名“圣哈德良”（与九月二十一日第3条罗马皇帝哈德良同名，与七月九日第3条英国真福亚德良·福蒂斯丘用字不同，待检全书体例）。坎特伯里、那不勒斯、坎帕尼亚沿用全书；*in Africa* 在七世纪语境指拜占庭非洲总督区（原罗马阿非利加行省一带），正文作“阿非利加”。年代710年据西语本。
+3. **第3-5条（圣费拉诺、圣厄乌斯特拉托与圣奥诺拉托）**：第3条 Felanus 即苏格兰圣菲兰（Fillan），圣安德肋修院见圣经教名定例。第4条彼提尼雅从思高圣经（宗十六7），奥林波斯山即小亚细亚彼提尼雅的奥林匹斯山（今土耳其乌鲁达山），Eustratius 沿用十二月十三日第4条“厄乌斯特拉托”（原稿称沿用十一月二十八日“欧斯特拉爵”，查无此条），Thaumaturgus 沿用七月十九日第4条译“行奇迹者”。第5条 Thenésiácum 为今法国特内宰（Thénézay），Busentíacum 为比藏赛（Buzançais），普瓦捷沿用十二月一日第3条，奥诺拉托沿用十二月一日第4条。各条年代据西语本。
+4. **第6-7条（真福儒莉亚与真福安多尼·法塔蒂）**：第6条切尔塔尔多与伊特鲁里亚沿用通行地名与全书定名；Iulia 依教会拉丁语译“儒莉亚”（意大利语作 Giulia“朱莉亚”）。1819年5月18日由教宗庇护七世确认敬礼，至今仍为真福。第7条安多尼·法塔蒂（约1410–1484）于1795年5月9日经教宗庇护六世确认敬礼，至今仍为真福；拉丁 OCR *prábuit* 为 *prǽbuit* 之误。年代均据西语本。
+5. **第8条（真福玛利亚·德肋撒·勒克莱尔）**：阿利克斯·勒克莱尔（1576–1622）为洛林南锡修女，与圣伯多禄·傅雷（沿用 `data/glossary.tsv` 及十二月九日第7条）共同创立圣母律修女会（译名沿用十二月九日第7条）。1947年5月4日由教宗庇护十二世宣福，至今仍为真福。*Gállia* 在近世语境译“法国”。年代1622年据西语本。
+6. **第9条（圣李亚加大与圣金德肋撒）**：二位均属1984年5月6日由教宗若望·保禄二世在首尔封圣的一百零三位韩国殉道圣人团体（总庆日见九月二十日第1条），1925年7月5日宣福。圣李亚加大（韩文名 이 아가타，汉字 李아가타，1823–1840）为己亥教难殉道领袖圣李光献奥斯定（李光獻）与圣权喜巴尔巴拉（權喜）之女；圣金德肋撒（韩文名 김 데레사，汉字 金데레사，1797–1840）为圣金大建安德肋之堂姑母。韩国文献记二人在汉阳捕盗厅狱中被处绞刑，拉丁 *iugulátæ sunt* 本义为“割喉杀害”，并非专指绞杀；西语本作 *degolladas*（斩首）。韩国主教团资料（cbck.or.kr）记二人于1840年1月9日在首尔狱中被绞杀，正文按史实作“绞杀”，拉丁字面差异在此说明（存疑，见审校日志）。注意二人与九月二十日第9条校注所列圣李干兰亚加大、圣金任伊德肋撒为不同圣人。年代1840年据西语本。
+7. **第10条（真福若瑟·帕夫沃夫斯基与真福卡齐米日·格雷莱夫斯基）**：近世波兰籍司铎，按波兰语译写（Józef Pawłowski、Kazimierz Grelewski，“卡齐米日”沿用十二月一日第12条）。1942年1月9日在达豪集中营殉道（拉丁 *per suspéndii cruciátum* 译“经受悬吊酷刑”，西语作 en la horca，正文不译作“绞刑”以免确指处决方式；存疑见审校日志），1999年6月13日由教宗若望·保禄二世宣福（一百零八位波兰二战殉道者团体），至今仍为真福，加入达豪及二战集中营殉道者追踪。年代1942年据西语本。
+8. **西语参校本情况**：拉丁底本本日十条；西语参校本另列第11条“En la ciudad de Córdoba, en la región hispánica de Andalucía, memoria de santa Lucrecia, virgen y mártir, bautizada por san Eulogio, presbítero y mártir (859)”（安达卢西亚科尔多瓦童贞殉道者圣卢克雷齐亚纪念），属西语独有的地方敬礼条目（拉丁底本全书无此科尔多瓦圣卢克雷齐亚；十一月二十三日第7条的卢克雷齐亚为梅里达殉道者，另一人），依项目规则不译入正文，在此说明。其余十条顺序与星号一致，西语所补年代酌采。
+
+---
+
+## 一月十日
+
+**Die 10 ianuárii** · 一月十三日前第四日（*Quarto Idus ianuárii*）
+
+月龄表（*Luna*）：
+
+> a b c d e f g h i k l m n p q r s t u
+> 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7
+> A B C D E F F G H M N P
+> 8 9 10 11 12 13 13 14 15 16 17 18
+
+**1\.** 在罗马阿庇亚大道的加利斯多墓园（cœmetérium Callísti via Appia），教宗圣默加德（Miltíades）。他出身阿非利加（Africa），亲历君士坦丁皇帝（Constantínus）重赐教会的和平，却屡遭多纳图（Donátus）派追随者激烈侵扰，仍审慎致力于促成和睦（314年）。
+
+**2\.** 在特拜德（Thebáis），圣保禄（Paulus），隐修士，他自修道生活滥觞之际便潜心践行此道（四世纪）。
+
+**3\.** 在卡帕多细雅的尼撒（Nyssa in Cappadócia），圣额我略（Gregórius），主教，圣大巴西略（Basílius Magnus）的兄弟。他以圣善生活与学说著称，在信奉亚略派的瓦伦斯皇帝（Valens）治下，因宣认正统信仰遭逐出本城（400年以前）。
+
+**4\.** 在耶路撒冷（Hierosólyma），圣若望（Ioánnes），主教。他在正统教义争论之际，竭力为公教信仰与教会的和平劳作（417年）。
+
+**5\*.** 在维埃纳高卢地区沃孔提人的迪（Dea Vocontiórum in pago Gálliæ Viennénsi），圣佩特罗尼奥（Petrónius），主教。他先前曾在莱兰岛（ínsula Lirinénsis）度修道生活（463年以后）。
+
+**6\.** 在君士坦丁堡（Constantinópolis），圣马尔齐亚诺（Marciánus），司铎。他在装饰教堂与救济贫乏者上勤勉不懈（471年）。
+
+**7\*.** 在阿基坦的利摩日（Lemóvicum in Aquitánia），圣瓦莱里奥（Valérius），他选择了独修生活（六世纪）。
+
+**8\*.** 在亚美尼亚的梅利特内（Meliténe in Arménia），圣多弥齐亚诺（Domitiánus），主教。他为波斯人的归化竭尽辛劳（约602年）。
+
+**9\.** 在罗马圣伯多禄大殿旁（apud sanctum Petrum），教宗圣亚加杜（Agátho）安放圣髑（deposítio）。他抵御基督一志派谬误，保全了完整的信仰，并借召开会议促进教会的合一（681年）。
+
+**10\*.** 在高卢罗讷河畔的维维耶地区（pagus Vivariénsis ad Rhódanum in Gállia），圣阿尔孔齐奥（Arcóntius），主教（约740至745年）。
+
+**11\.** 在比利牛斯山谷的库伊沙修院（monastérium Cusanénse ad Pyrenáos saltus），圣伯多禄·乌尔塞奥洛（Petrus Urséolus）。他由威尼斯总督成为修士，以虔敬与克苦闻名，并在修院附近的旷野度过一生（约987或988年）。
+
+**12\*.** 在坎帕尼亚的卡瓦修院（monastérium Cavénse in Campánia），真福贝宁卡萨（Benincása），院长。他派遣一百名修士前往西西里新建的蒙雷阿莱修院（cœnóbium Montis Regális），以充实该院（1194年）。
+
+**13\.** 在阿基坦的布尔日（Bituríges in Aquitánia），圣古列尔莫（Guliélmus），主教。他炽热渴慕幽独与默观，先在蓬蒂尼（Pontiníacum）成为熙笃会（Ordo Cisterciénsis）修士，继而任沙阿利（Cadulíacum）院长，终受命治理布尔日教会；他从未松懈修道生活的严苦，尤以对圣职人员、俘虏及困苦者的爱德大放光芒（1209年）。
+
+**14\*.** 在卢西塔尼亚的阿马兰特（Amarántium in Lusitánia），真福贡迪萨尔沃（Gundisálvus），布拉加（Bracarénsis）司铎。他历经漫长圣地朝圣后加入多明我会（Ordo Prædicatórum），继而退居荒野，主持修造一座桥梁，并以祈祷与宣讲造福当地居民（约1259年）。
+
+**15\*.** 在伊特鲁里亚的阿雷佐（Arétium in Etrúria），教宗真福额我略十世（Gregórius papa Décimus）善终（tránsitus）。他由列日（Leódium）总执事获选登上伯多禄宗座，竭力促成与希腊人的共融，并为平息基督徒间的纷争、光复圣地，召集了里昂第二届大公会议（Concílium Œcuménicum Lugdunénse Secúndum）（1276年）。
+
+**16\*.** 在卢卡尼亚的劳伦扎纳（Laurentiána in Lucánia），真福埃吉迪奥（贝尔纳迪诺）·迪贝洛（Ægídius [Bernardínus] Di Bello / Egidio [Bernardino] Di Bello），方济各小兄弟会（Ordo Fratrum Minórum）会士。他隐居在洞穴中度过一生（1518年）。
+
+**17\*.** 在秘鲁的阿雷基帕（Arequípa in Perúvia），天使的真福安纳·蒙特亚古多（Anna ab Ángelis Monteagudo / Ana de los Ángeles Monteagudo），多明我会（Ordo Prædicatórum）童贞。她凭劝言之恩与先知神恩，温和致力于谋求全城的福祉（1686年）。
+
+**18\.** 在意大利的佩鲁贾（Perúsia in Itália），圣方济加·沙雷（莱奥妮）·阿维亚（Francísca Salésia [Leónia] Aviat / Françoise de Sales [Léonie] Aviat），童贞。她以慈母般的关爱与勤勉献身服务青年，并创立了圣方济各·沙雷献身修女会（Oblátæ a Sancto Francísco de Sales）（1914年）。
+
+**19\*.** 在西班牙的马德里（Matrítum in Hispánia），真福玛利亚·多洛雷斯·罗德里格斯·索佩尼亚（María a Dolóribus Rodríguez Sopeña / María Dolores Rodríguez Sopeña），童贞。她树立了基督徒爱德的至高见证，走近所处时代社会最底层之人，尤是大城市的近郊贫民；为宣讲福音并在社会事务上扶持穷人与工人，她创立了女传道员学会（Institútum Dominárum Catechistárum）与教义善工（Opus Doctrinárum）（1918年）。
+
+### 一月十日校注
+
+1. **第1条（教宗圣默加德）**：教宗名采用《历代教宗简史》传统译名“圣默加德”（亦常见“圣美基德”“默基德”）。加利斯多墓园、阿庇亚大道沿用 `data/glossary.tsv` 及一月三日第2条；君士坦丁皇帝沿用全书。*ex Africa oriúndus* 译“出身阿非利加”，指罗马帝国北非地区。年代314年据西语本。
+2. **第2条（隐修士圣保禄）**：特拜德（Thebáis）沿用 `data/glossary.tsv` 及一月六日第2条。传统上常尊称为“圣保禄首位独修”（万有真原一月十五日瞻礼单用此名），正文紧贴拉丁 *eremítæ* 作“隐修士”。年代四世纪据西语本（s. IV）。
+3. **第3条（尼撒的圣额我略）**：卡帕多细雅从思高圣经（宗二9；伯前一1），尼撒沿用七月十九日第3条（该条作“尼撒的额我略”），中文教会文献亦通称“圣额我略·尼撒”。圣大巴西略沿用全书。瓦伦斯皇帝（Valens）从世俗皇帝译法；亚略派沿用一月一日第6条及十二月七日第1条。年代“400年以前”据西语本（antes del 400，实际约卒于395年）。
+4. **第4条（耶路撒冷的圣若望）**：指耶路撒冷主教若望二世（386–417年在位），耶路撒冷从思高圣经。年代417年据西语本。
+5. **第5-8条（高卢、君士坦丁堡与亚美尼亚圣人）**：第5条迪（Die，*Dea Vocontiórum* 意为“沃孔提人的迪”，九月七日第14条作“沃孔提人迪城”）在今法国德龙省，维埃纳高卢从古代行省地区名，莱兰岛见十二月一日第4条校注，佩特罗尼奥沿用 `data/glossary.tsv`。第6条马尔齐亚诺沿用 `data/glossary.tsv`。第7条利摩日沿用九月十八日第6条，瓦莱里奥依后缀规则译写。第8条梅利特内同本月七日第2条；Domitianus 沿用七月一日第3条“多弥齐亚诺”。各条年代据西语本。
+6. **第9条（教宗圣亚加杜）**：采用万有真原一月十日瞻礼单既定译名“圣亚加杜”（中文资料亦常见“圣亚加多”“圣佳德”“亚佳铎”）。*apud sanctum Petrum* 译“圣伯多禄大殿旁”，*deposítio* 译“安放圣髑”。*monothelítae* 译“基督一志派”（主张基督只有一个意志，被680–681年第六次大公会议定为异端）。年代681年据西语本。
+7. **第10-12条（主教与修院院长）**：第10条维维耶（Viviers）与罗讷河（Rhône）均在今法国，阿尔孔齐奥依后缀规则译写。第11条圣伯多禄·乌尔塞奥洛即前威尼斯总督彼得罗·奥尔塞奥洛（Pietro Orseolo，后赴比利牛斯山区圣米歇尔-德库伊沙修院隐修）。第12条卡瓦修院沿用七月十二日第7条及十一月二十四日第10条；拉丁作 *nuper exstrúctum*（新建的），西语本误作 *abandonado*（被遗弃的），正文从拉丁；蒙雷阿莱（Monreale）今属西西里。贝宁卡萨（卒于1194年）于1928年5月16日由教宗庇护十一世确认敬礼，至今仍为真福。年代均据西语本。
+8. **第13条（圣古列尔莫）**：布尔日（Bourges）、蓬蒂尼（Pontigny）、沙阿利（Chaalis）均在今法国；古列尔莫沿用一月一日第9条（十三世纪前圣人从教会拉丁语）。年代1209年据西语本。
+9. **第14条（真福贡迪萨尔沃）**：卢西塔尼亚沿用十二月十日第1条，阿马兰特（Amarante）与布拉加（Braga）今属葡萄牙（葡萄牙语名 Gonçalo de Amarante）。1551年获准敬礼，1561年9月16日由教宗庇护四世正式宣福，至今仍为真福。年代约1259年据西语本。
+10. **第15条（教宗真福额我略十世）**：采用万有真原一月十日瞻礼单既定名称“真福额我略十世”。阿雷佐（Arezzo）在今意大利托斯卡纳（伊特鲁里亚），列日沿用本月七日第14条，里昂第二届大公会议（1274年）沿用七月十五日第1条。1713年7月8日由教宗克肋孟十一世确认敬礼而宣福，至今仍为真福。年代1276年据西语本。
+11. **第16-17条（真福埃吉迪奥与真福安纳）**：第16条埃吉迪奥（贝尔纳迪诺）·迪贝洛为意大利方济各会士，劳伦扎纳（Laurenzana）位于今意大利巴西利卡塔（古卢卡尼亚）；1880年6月27日由教宗良十三世确认敬礼而宣福，至今仍为真福。第17条天使的安纳·蒙特亚古多（1602–1686）为秘鲁多明我会修女，*consílii dono*（圣神七恩之一的“超见之恩”/劝言之恩）按语境译“劝言之恩”；1985年2月2日由教宗若望·保禄二世在阿雷基帕宣福，至今仍为真福。年代均据西语本。
+12. **第18条（圣方济加·沙雷·阿维亚）**：近世法国人，莱奥妮（Léonie）为其洗名，修会名按圣方济各·沙雷译名（Oblatae 常译“献身修女会”或“献主女修会”，此处译“圣方济各·沙雷献身修女会”）。圣品等级关键差异：2004年拉丁底本作圣品（*sanctæ*）且无星号，她于1992年9月27日宣福、2001年11月25日由教宗若望·保禄二世封圣；西语参校本仍误作真福（*beata*）并标星号，正文从拉丁底本与史实。年代1914年据西语本。
+13. **第19条（真福玛利亚·多洛雷斯·罗德里格斯·索佩尼亚）**：近世西班牙人，姓氏从西班牙语。*Institútum Dominárum Catechistárum* 译“女传道员学会”（今亦称索佩尼亚要理传教会），*Opus Doctrinárum* 直译“教义善工”。2003年3月23日由教宗若望·保禄二世宣福，至今仍为真福。年代1918年据西语本。
+14. **西语参校本情况**：两本本日均为十九条；第18条西语本误保留真福品级与星号，第12条西语误将“新建的”译为“被遗弃的”，分别见第7、12注。西语补出年代，酌采。
+
+---
+
+## 一月十一日
+
+**Die 11 ianuárii** · 一月十三日前第三日（*Tértio Idus ianuárii*）
+
+月龄表（*Luna*）：
+
+> a b c d e f g h i k l m n p q r s t u
+> 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8
+> A B C D E F F G H M N P
+> 9 10 11 12 13 14 14 15 16 17 18 19
+
+**1\.** 在罗马（Roma），教宗圣伊琪（Hygínus），他是登临圣伯多禄宗座的第八位（142年）。
+
+**2\.** 在阿非利加行省（Africa），圣萨尔维奥（Sálvius），殉道者。圣奥斯定（Augustínus）曾在其忌日（natális）向迦太基民众发表讲道（约三世纪）。
+
+**3\.** 在毛里塔尼亚的蒂加瓦（Tígava in Mauretánia），退伍军人圣蒂帕削（Typásius），殉道者。他复被征召入伍，因不肯向诸神献祭而遭斩首（297或298年）。
+
+**4\.** 在巴勒斯坦的凯撒勒雅（Cæsaréa in Palæstína），圣伯多禄（Petrus），绰号“阿普塞拉莫”或“巴尔萨莫”（Apselámus seu Bálsamus），殉道者。他在马克西米努斯皇帝（Maximínus）治下，屡受总督及在场众人劝说爱惜青春，却漠视其劝诱，以刚毅心志历经烈火，如极纯黄金般见证了对基督的信德（309年）。
+
+**5\.** 在阿普利亚的布林迪西（Brundúsium in Apúlia），圣莱乌乔（Léucius），他被敬礼为该城的首任主教（四世纪）。
+
+**6\.** 在利古里亚的帕维亚（Pápia in Ligúria），圣奥诺拉塔（Honoráta）圣髑迁移（translátio）；她是奉献于天主的童贞，圣厄皮法尼奥（Epiphánius）主教的姊妹（五世纪）。
+
+**7\.** 在犹太旷野（erémus Iudǽæ），圣戴沃多塞（Theodósius），共修隐修院总院长（cœnobiárcha）。他是圣沙巴（Sabas）的友人；度过漫长独修生活后，招收众多弟子为伴，并在亲建的各座修院中培育共修生活，终在为公教信仰饱受磨难后，以百岁高龄在基督的平安中安息（529年）。
+
+**8\*.** 在威尼托的奇维达莱-德尔弗留利（Foroiúlium in Venétia），圣保利诺（Paulínus），阿奎莱亚主教（epíscopus Aquileiénsis）。他竭力劝化阿瓦尔人与斯洛文尼亚人归向信仰，并向查理曼国王（Cárolus Magnus rex）呈献了一首论信德准则的著名诗篇（802年）。
+
+**9\*.** 在西西里的卡塔尼亚（Cátana in Sicília），真福贝尔纳多·斯卡马卡（Bernárdus Scammacca / Bernardo Scammacca），多明我会（Ordo Prædicatórum）司铎。他尤其以对穷人与病患的慈悲著称（1487年）。
+
+**10\*.** 在英格兰的伦敦（Londínium in Anglia），真福威廉·卡特（Guliélmus Carter / William Carter），殉道者。他为已婚男子，在伊丽莎白一世女王（Elísabeth regína Prima）治下，因刊印论裂教的著作，在泰伯恩（Tybúrnum）遭绞索吊起并惨遭剖割分尸（1584年）。
+
+**11\.** 在意大利拉齐奥的贝莱格拉村（vicus Bellegra in Látio Itáliæ），科里的圣多默（方济各·安多尼）·普拉奇迪（Thomas de Cora [Francíscus Antónius] Placidi / Tommaso da Cori [Francesco Antonio] Placidi），方济各小兄弟会（Ordo Fratrum Minórum）司铎。他以严苦生活与宣讲著称，亦是静修院（recéssus）的杰出创立者（1729年）。
+
+**12\*.** 在波兰格但斯克（Gedánum in Polónia）附近，真福方济各·罗加切夫斯基（Francíscus Rogaczewski / Franciszek Rogaczewski），司铎、殉道者。波兰遭敌视天主的政权占领期间，他因信仰遭枪弹杀害（1940年）。
+
+### 一月十一日校注
+
+1. **第1条（教宗圣伊琪）**：采用天主教香港教区档案处《历任教宗》既定译名“圣伊琪”（并括注“圣依敬”，《历代教宗简史》附录三作“依琪”）。拉丁 *octávus* 按继伯多禄之后计数（连伯多禄计为第九任），参十一月二十三日第1条。年代142年据西语本。
+2. **第2-3条（北非殉道者）**：*in Africa* 按项目定例译“阿非利加行省”；萨尔维奥（Salvius）依后缀规则译写；圣奥斯定讲道即《讲道集》中为其殉道周年所作讲道，年代约三世纪据西语本。第3条蒂加瓦（Tigava）在毛里塔尼亚（今阿尔及利亚境内）；Typasius 依 *-sius*→削 规则译“蒂帕削”；年代“297或298年”据西语本。
+3. **第4条（圣伯多禄·阿普塞拉莫）**：巴勒斯坦的凯撒勒雅从思高圣经及 `data/glossary.tsv`。马克西米努斯沿用十一月二十一日第4条（指马克西米努斯·达亚皇帝）。“Apselamus seu Balsamus”按教会拉丁语分别译为“阿普塞拉莫”与“巴尔萨莫”。年代309年据西语本。
+4. **第5-6条（布林迪西与帕维亚圣人）**：第5条阿普利亚沿用 `AGENTS.md` 定译，布林迪西（Brindisi）沿用七月二十一日第1条校注，“莱乌乔”按教会拉丁语译写，年代四世纪据西语本。第6条帕维亚与利古里亚同前；*translátio* 译“圣髑迁移”（照应 *deposítio* 译“安放圣髑”），奥诺拉塔与厄皮法尼奥均按教会拉丁语译写，年代五世纪据西语本。
+5. **第7条（圣戴沃多塞）**：采用万有真原一月十一日瞻礼单既定译名“圣戴沃多塞”（中文资料亦常见“圣狄奥多西”）；犹太旷野从思高圣经玛三1“洗者若翰出现在犹太旷野宣讲”（并与十二月五日第2条“犹太旷野”一致；原稿作“犹大旷野”，并引咏六十三1，该处经文未核，已删），拉丁 OCR 作 *Iudáæ*，当为 *Iudǽæ* 之误；圣沙巴沿用十二月五日第2条译名（原稿误作“撒巴”）。“共修隐修院总院长”（*cœnobiárcha*）指在巴勒斯坦总领实行集体共修生活之修院修士的院长（与隐居独修者相对）。年代529年据西语本。
+6. **第8条（圣保利诺）**：重大地名差异校正：拉丁底本 *Foroiúlii*（即 *Forum Iúlii*）指威尼托地区（今弗留利-威尼斯朱利亚大区）的奇维达莱-德尔弗留利（Cividale del Friuli），圣保利诺二世任阿奎莱亚宗主教期间驻于此城；西语参校本误译为 *En Forlí*（艾米利亚-罗马涅的福尔利，古名 *Forum Lívii*），正文依历史地理及拉丁底本译为“奇维达莱-德尔弗留利”。阿奎莱亚沿用十二月二日第4条；查理曼国王从世俗译名。年代802年据西语本。
+7. **第9条（真福贝尔纳多·斯卡马卡）**：近世（十五世纪）意大利西西里卡塔尼亚多明我会司铎，教名从定例“贝尔纳多”，姓氏按意大利语译“斯卡马卡”。1825年3月8日由教宗良十二世确认敬礼，至今仍为真福。年代1487年据西语本。
+8. **第10条（真福威廉·卡特）**：近世英格兰平信徒、印刷商，教名从定例“威廉”，姓氏从英语；泰伯恩与伊丽莎白一世沿用全书。拉丁 *vir nuptus*（已婚男子）、*typīs éditum*（印刷出版）、*dire disséctus*（惨遭剖割分尸）照实译出。1987年11月22日由教宗若望·保禄二世宣福（英格兰及威尔士八十五位殉道者团体），至今仍为真福，加入英格兰殉道者追踪。年代1584年据西语本。
+9. **第11条（科里的圣多默·普拉奇迪）**：意大利方济各小兄弟会司铎（1655–1729），贝莱格拉（Bellegra）位于罗马东南拉齐奥山区，教名从定例“多默”。*recéssus* 指方济各会严格度默观克苦生活的小型退省隐修院，沿用十二月二十三日第10条译“静修院”。1786年9月3日由教宗庇护六世宣福，1999年11月21日由教宗若望·保禄二世封圣，早于2004年版。年代1729年据西语本。
+10. **第12条（真福方济各·罗加切夫斯基）**：近世波兰司铎（Franciszek Rogaczewski，1892–1940），教名从定例“方济各”，姓氏按波兰语译写。拉丁 *plumbis interféctus est* 译“遭枪弹杀害”（参十二月二十六日第7条）。他于1940年1月11日被枪杀，地点资料作施图特霍夫（Stutthof）集中营附近或皮亚希尼察（Piaśnica），未能确定（拉丁仅作“格但斯克附近”）；1999年6月13日由教宗若望·保禄二世宣福（一百零八位波兰二战殉道者团体），至今仍为真福，加入二战集中营殉道者追踪。年代1940年据西语本。
+11. **西语参校本情况**：两本本日均为十二条，顺序与星号（第8、9、10、12条）一致。第8条西语本将 *Foroiúlii* 误译为 *En Forlí*，见第6注；其余各条西语补出年代，经核均无矛盾，酌采。
+
+---
+
+## 一月十二日
+
+**Die 12 ianuárii** · 一月十三日前第二日（*Prídie Idus ianuárii*）
+
+月龄表（*Luna*）：
+
+> a b c d e f g h i k l m n p q r s t u
+> 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9
+> A B C D E F F G H M N P
+> 10 11 12 13 14 15 15 16 17 18 19 20
+
+**1\.** 在毛里塔尼亚的凯撒勒雅（Cæsaréa in Mauretánia），圣阿尔卡迪奥（Arcádius），殉道者。他在迫害期间藏匿，因一名亲属代其被捕，遂主动投案于审判官前，拒向诸神献祭，为此饱受极残酷的苦刑，完成了殉道（约304年）。
+
+**2\.** 在君士坦丁堡，圣蒂格里奥（Tígrius）司铎与圣厄乌特罗皮奥（Eutrópius）读经员，殉道者。他们在阿卡狄乌斯皇帝（Arcádius）时期，遭诬告为报复金口圣若望（Ioánnes Chrysóstomus）被流放而纵火焚毁主圣堂与元老院议事厅，遂在沉溺虚妄神祇迷信、仇视基督宗教的城市长官奥普塔托（Optátus）治下受难（406年）。
+
+**3\*.** 在高卢普罗旺斯的阿尔勒（Areláte in Província Gálliæ），圣女切萨利亚（Cæsária），女院长，圣切萨里奥（Cæsárius）主教的姊妹；该主教曾为她和她的姊妹们撰写了《圣童贞会规》（Régula sanctárum vírginum）（约529年）。
+
+**4\*.** 在勃艮第的格勒诺布尔（Gratianópolis in Burgúndia），圣斐理奥洛（Ferréolus），主教、殉道者。他在向民众宣讲时，遭不虔的刺客击杀身亡（约659年）。
+
+**5\.** 在诺森布里亚的威茅斯（Viremúda in Northúmbria），圣本笃·皮斯哥（Benedíctus Biscop），院长。他曾五赴罗马朝圣，携回众多导师与典籍至祖国，使聚居于修院禁区内的修士们，在圣本笃会规之下，借学识精进，为教会切实赢得基督那超绝的爱德（约690年）。
+
+**6\*.** 同在诺森布里亚的里沃修院（monastérium Rievallénse），圣埃尔雷德（Elrédus），院长。他受教于苏格兰王廷，后加入熙笃会（Ordo Cisterciénsis）；身为隐修生活的杰出导师，他以行事与著作，恳切温厚地推进灵修生活与在基督内的友谊（1167年）。
+
+**7\*.** 在西班牙的莱昂（Légio in Hispánia），圣十字的圣玛尔定（Martínus de Sancta Cruce），司铎兼会规司铎，实为精通圣经之人（1203年）。
+
+**8\.** 在西西里的巴勒莫（Panórmus in Sicília），圣伯尔纳多·科莱奥内（Bernárdus de Corileóne），出自方济各嘉布遣小兄弟会（Ordo Fratrum Minórum Capuccinórum），以非凡的爱德与补赎著称（1667年）。
+
+**9\.** 在加拿大魁北克省的蒙特利尔（Marianópolis in província Quebecénsi Cánadæ），圣女玛加利大·布勒瓦（Margaríta Bourgeoys），童贞。她多方抚慰移民与士兵，并为以基督徒教育培育少女倾注极大心力，为此创立了圣母修女会（Congregátio Sorórum a Nostra Dómina）（1700年）。
+
+**10\*.** 在法国昂热（Andégavum）附近的阿弗里耶（Aprilíacum），真福安多尼·富尼耶（Antónius Fournier），殉道者。他是一名工匠，在法国动乱时期因坚守对教会的忠诚而被枪杀（1794年）。
+
+**11\*.** 在法国的卡昂（Cadómum in Gállia），真福伯多禄·方济各·雅梅（Petrus Francíscus Jamet），司铎。无论在大动乱时期，抑或教会重获和平之后，他均竭力扶助善救主孝女会（Fíliæ Boni Salvatóris）的修女们（1845年）。
+
+**12\.** 在意大利的维亚雷焦（Viarégium in Itália），圣安多尼·玛利亚·普奇（Antónius María Pucci），圣母忠仆会（Ordo Servórum Maríæ）司铎。他任本堂司铎近五十年，竭力照料身陷贫困或疾病的儿童（1892年）。
+
+**13\*.** 在泰国曼谷附近的汤宏村（Tomhom prope Bangkókium in Thailándia），真福尼各老·本克德·基特巴姆隆（Nicoláus Bunkerd Kitbamrung），司铎、殉道者。他身为卓越的福音宣讲者，在反对教会的迫害时期被投入监狱，扶助病患时自染肺痨，光荣地逝世（1944年）。
+
+### 一月十二日校注
+
+1. **第1条（圣阿尔卡迪奥）**：Arcadius 未查得可靠的教内既定译名，依拉丁语后缀规则译写；不与一月十日《万有真原》瞻礼单所载教宗圣亚加杜（Agatho）混同。毛里塔尼亚的凯撒勒雅（今阿尔及利亚谢尔谢尔）沿用七月十一日第4条译法。拉丁 *cum propínquus eius vicem captus esset* 指亲属代他被捕。年代约304年据西语参校本。
+2. **第2条（圣蒂格里奥与圣厄乌特罗皮奥）**：Tigrius 按教会拉丁语规则译写；Eutropius 沿用七月十五日第2条及十月七日第7\*条既定译名“厄乌特罗皮奥”；君士坦丁堡沿用全书译名；皇帝阿卡狄乌斯（Arcadius, 395-408在位）按世俗通行译名；城市长官 Optatus 属地方官员，按后缀规则译作奥普塔托。金口圣若望沿用核心定译。金口圣若望于404年遭流放，其后圣堂与元老院起火，奥普塔托于404至405年任城市长官；西语参校本作406年，暂从之并说明史事年代。
+3. **第3条（圣女切萨利亚）**：阿尔勒与高卢普罗旺斯沿用既有译名；圣切萨里奥沿用八月二十七日第7条（其本瞻礼正条）及八月十八日第6\*条既定译名（十月二十九日第6条曾作“凯撒利奥”），其姊妹 Cæsária 相应译作切萨利亚。*Régula sanctárum vírginum* 为圣切萨里奥为女修院所撰《圣童贞会规》。年代约529年据西语本。
+4. **第4条（圣斐理奥洛）**：Gratianopolis 即今法国格勒诺布尔；斐理奥洛沿用一月四日第4条及九月十八日第3条译名。拉丁 *ímpii sicárii* 为复数，西语本作单数 *un sicario*，正文从拉丁。年代约659年据西语本。
+5. **第5条（圣本笃·皮斯哥）**：采用万有真原一月十二日瞻礼单既定译名“圣本笃·皮斯哥”（Biscop 亦常见译作毕斯科普或比斯科普）。Viremúda 即英格兰诺森布里亚的威茅斯（Wearmouth）。*monastérii clausúra* 译“修院禁区”；*eminéntem revéra Christi caritátem* 化用弗三19之意，译“基督那超绝的爱德”，西语本译写较略，正文紧贴拉丁。年代约690年据西语本，史实为690年1月12日卒。
+6. **第6条（圣埃尔雷德）**：Elredus（英语 Aelred of Rievaulx，亦译爱尔雷德、艾尔雷德）为十二世纪熙笃会修士兼灵修作家。拉丁 *gestis scriptísque* 译“以行事与著作”，西语本作“以榜样与著作”，正文从拉丁；*amicítiam in Christo* 呼应其代表作《论灵性友谊》（*De spiritali amicitia*）。西语本年代作约1166年，据通行史料其卒于1167年1月12日（英格兰旧历一月跨年习惯常致1166/1167之异），正文作1167年。
+7. **第7条（圣十字的圣玛尔定）**：莱昂（Légio）沿用全书译名；Martínus de Sancta Cruce 仿既有“圣若瑟的辣法耳”之结构译“圣十字的圣玛尔定”，今多称莱昂的圣玛尔定（Martín de León）。*canónicus reguláris* 沿用十二月二日第6条“会规司铎”；*vere*（实为）为西语本所略，正文保留。年代1203年据西语本。
+8. **第8条（圣伯尔纳多·科莱奥内）**：巴勒莫沿用全书译名；近世意大利人名取本地地名 Corleone（科莱奥内，拉丁作 Corileóne），圣名伯尔纳多按教会传统（同十一月五日第13\*条德国真福伯尔纳多·利希滕贝格），格式参照一月六日第9条“圣嘉禄·塞泽”。方济各嘉布遣小兄弟会沿用十月十六日第17条译名。他于1768年5月15日由教宗克肋孟十三世宣福，2001年6月10日由教宗若望·保禄二世封圣，2004年版为圣。年代1667年据西语本。
+9. **第9条（圣女玛加利大·布勒瓦）**：圣名按香港天主教教区网站圣人资料采用“玛加利大·布勒瓦”（亦常见译作布儒瓦）。魁北克与蒙特利尔（Marianópolis）沿用一月六日第11条译名。拉丁 OCR 将 *Dómina* 误作 *Dóina*，已据文义及圣母修女会（Congrégation de Notre-Dame）原名校正。她于1982年10月31日由教宗若望·保禄二世封圣，2004年版为圣。年代1700年据西语本。
+10. **第10条（真福安多尼·富尼耶）**：近世法国人，教名安多尼从定例，姓氏 Fournier 从法语译富尼耶。阿弗里耶（Aprilíacum apud Andégavum）沿用一月一日第14条译名；西语本此处同样误作 Preuilly，正文从拉丁。*gállica perturbátio* 译“法国动乱”（西语作法国大革命），*plumbis cæsus est*（被铅弹杀害）依十二月二十六日第7条先例译“被枪杀”。他于1984年2月19日由教宗若望·保禄二世随昂热殉道者团体宣福，至今仍为真福。年代1794年据西语本。
+11. **第11条（真福伯多禄·方济各·雅梅）**：近世法国人，教名从定例，姓氏 Jamet 从法语译雅梅。卡昂（Cadómum）沿用八月十九日第1条译名。拉丁 *Fílias Boni Salvatóris* 为卡昂“善救主孝女会”（Filles du Bon Sauveur），西语本误作 *Hijas del Buen Pastor*（善牧之女），正文从拉丁。他于1987年5月10日由教宗若望·保禄二世宣福，至今仍为真福。年代1845年据西语本。
+12. **第12条（圣安多尼·玛利亚·普奇）**：近世意大利人，教名从定例，姓氏 Pucci 从意大利语译普奇；维亚雷焦（Viarégium）从今日通行城市名。圣母忠仆会沿用全书既定译名。他于1962年12月9日由教宗若望二十三世封圣，2004年版为圣。年代1892年据西语本。
+13. **第13条（真福尼各老·本克德·基特巴姆隆）**：教名尼各老从定例，泰国人名 Bunkerd Kitbamrung 依拉丁拼写音译；地名 Tomhom 暂按音译并保留原文（真福实卒于曼谷附近邦宽监狱，教内传统及拉丁底本以 Tomhom 为记）。他于2000年3月5日由教宗若望·保禄二世宣福，至今仍为真福。年代1944年据西语本。
+14. **西语参校本与 OCR 情况**：拉丁底本本日十三条；西语参校本增列第14条阿拉贡阿桑修院的圣维多利亚诺（san Victoriano, c. 561），属西班牙地方敬礼条目，依规则不译。第4、5、6、7、10、11条拉丁与西语差异均见上注；第9条拉丁 OCR 误植 *Dóina*，第5、6、13条拉丁 OCR 断字已复原。
+
+---
+
+## 一月十三日
+
+**Die 13 ianuárii** · 一月十三日（*Idibus ianuárii*）
+
+月龄表（*Luna*）：
+
+> a b c d e f g h i k l m n p q r s t u
+> 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10
+> A B C D E F F G H M N P
+> 11 12 13 14 15 16 16 17 18 19 20 21
+
+**1\.** 圣依拉略（Hilárius），主教、教会圣师。他蒙擢升至阿基坦的普瓦捷（Pictávium）主教座，在信奉亚略异端的君士坦提乌斯皇帝（Constántius）治下，著书奋力捍卫论圣三及基督天主性的尼西亚信德，为此遭放逐至夫黎基雅（Phrýgia）四年。他还撰有《圣咏》及《玛窦福音》极负盛名的注释（367年）。
+
+**2\.** 在默西亚的辛吉杜农（Singidúnum in Mǽsia），圣赫尔弥利奥（Hermýlius）与圣斯特拉托尼科（Stratonícus），殉道者。他们在李锡尼皇帝（Licínius）治下饱受酷刑折磨后，被沉入伊斯特尔河（Ister，今多瑙河）中（约315年）。
+
+**3\.** 在比利时高卢的特里尔（Tréviri in Gállia Bélgica），圣阿格里齐奥（Agrícius），主教。他将圣海伦娜（Hélena）所赠宫殿改建为圣堂（约330年）。
+
+**4\.** 同在比利时高卢的兰斯（Remi in Bélgica），圣雷弥爵（Remígius）主教安放圣髑（deposítio）。他在神圣洗礼的泉源与信德圣事中启导国王克洛维（Clodovéus），继而使法兰克民族归向基督，履任主教牧职六十余年，终以卓越的圣德离世（533年）。
+
+**5\*.** 在苏格兰的格拉斯哥（Glásgua in Scótia），圣肯蒂根（Kentigérnus），主教兼院长。他在当地设立主教座，据传又仿照初期教会的规式建立了庞大的修士团体（603或612年）。
+
+**6\.** 在巴塔尼亚的卡皮托利亚斯（Capitólias in Batánea），圣伯多禄（Petrus），司铎、殉道者。他在撒拉森人王公瓦利德（Walid）面前，被控于街巷公开宣讲基督信仰，遂遭割舌并斩断手足，继而被钉十字架上，完成了自己热切渴望的殉道（715年）。
+
+**7\.** 在西班牙汪达尔地区（Vandalícia，今安达卢西亚）的科尔多瓦（Córduba），圣古梅辛多（Gumesíndus）司铎与圣塞尔维德奥（Servidéus）修士，殉道者。他们在摩尔人王公与法官面前宣认自己是基督徒后，因基督的信仰而死（852年）。
+
+**8\*.** 在德国的伊尔本施塔特修院（monastérium Ilbenstadénse in Germánia），圣高弗烈（Godefrídus）。他身为卡彭贝格伯爵（comes Capenbergénsis），不顾亲族反对，决意将自家城堡改建为修院，领受会规司铎会衣，勤勉服务穷人与病人（1127年）。
+
+**9\*.** 在列日地区（pagus Leodiénsis）的于伊（Hóium）附近，圣女尤塔（Iutta）。她守寡后前往照料麻风病人，终在他们附近度隐闭生活（1228年）。
+
+**10\*.** 在伦巴第的米兰（Mediolánum in Langobárdia），真福维罗尼加·德·比纳斯科·内格罗尼（Verónica de Binásco Negroni），童贞。她进入遵循圣奥斯定会规的圣玛尔大修院（monastérium Sanctæ Marthæ），献身于至高的默观生活（1497年）。
+
+**11\.** 在东京（Tunquínum，越南北部）的南定城，圣范仲勘多明我、其子圣辰路加与圣范仲左若瑟，殉道者。他们在嗣德帝治下，宁愿忍受酷刑与死亡，也不肯践踏十字架（1859年）。
+
+**12\*.** 在德国巴伐利亚慕尼黑附近的达豪（Dachánum）集中营内，真福埃米尔·什拉梅克（Æmílius Szramek），司铎、殉道者。他为波兰籍，在战争风暴中因于迫害者面前捍卫基督信仰，遭残暴押送至此集中营，饱受酷刑折磨而逝世（1942年）。
+
+### 一月十三日校注
+
+1. **第1条（圣依拉略）**：译名从万有真原瞻礼单“圣依拉略”（区别于二月二十八日教宗圣希拉利）。拉丁 OCR 因首字母脱落缺“1. S”（作 *ancti Hilárii*），且有 *nicánam*、*héresi*、*Matthái* 之拼写缺损；西语 OCR 缺首条开头十余词，正文据拉丁完整赞辞补足。普瓦捷与阿基坦沿用十二月十四日第9条及全书译名；尼西亚沿用核心定译。君士坦提乌斯指君士坦提乌斯二世（Constantius II），沿用十一月六日第2条译法。夫黎基雅（Phrygia）位于小亚细亚，从思高圣经既定译名（参宗二10、十六6、十八23）。年代367年据西语本。
+2. **第2条（圣赫尔弥利奥与圣斯特拉托尼科）**：拉丁 OCR 将行省名 *Mǽsia* 误作 *Másia*，又将 *torménta* 误作 *torméntà*，均已校改；默西亚（Moesia）沿用全书译名。Singidunum 即今塞尔维亚贝尔格莱德，西语本作“今罗马尼亚”不确，正文不取；李锡尼从世俗通行译法；伊斯特尔河（Ister）即今多瑙河下游。人名均依拉丁后缀规则译写，其中底本作 *Hermýlii*，故译赫尔弥利奥（另有拼作 Hermylus 者）。西语本年代作约310年，惟李锡尼于313年米兰敕令后方在东方转而迫害基督徒，史料多作约315年，正文据此改作约315年并保留异说。
+3. **第3条（圣阿格里齐奥）**：特里尔与比利时高卢沿用全书译名；圣海伦娜沿用八月十八日第4条及七月十一日第10条既定译法（《万有真原》作圣海伦）。年代约330年据西语本。
+4. **第4条（圣雷弥爵）**：圣雷弥爵沿用七月一日第4条既有译名；兰斯沿用一月四日及全书译名；克洛维沿用九月七日第1条校注所列世俗历史定译。拉丁 *sanctitáte conspícuus* 译“以卓越的圣德”，西语本增“以生平”，正文从拉丁。西语本年代作约530年，据通行史料其卒于533年1月13日，正文据此作533年。
+5. **第5条（圣肯蒂根）**：苏格兰、格拉斯哥从俗；肯蒂根（Kentigernus，在苏格兰亦称圣芒戈 St. Mungo）沿用英文通行译名。拉丁 OCR 断行 *congregatió- nem* 及拼写 *primávæ*（应为 *primǽvæ*）已校。年代“603或612年”据西语本。
+6. **第6条（圣伯多禄）**：卡皮托利亚斯（Capitolias）为巴塔尼亚（Batanaea）古城，今属约旦北部的贝特拉斯（Beit Ras）；西语本注“今以色列”不确。Batanaea 虽大致对应旧约“巴商”（Bashan，思高作“巴商”，参申三1）地区，惟此希腊地名本身未见于《思高圣经》（路三1仅见“依突勒雅和特辣曷尼”），故正文保留音译“巴塔尼亚”并在此说明。撒拉森人王公瓦利德指倭马亚王朝哈里发瓦利德一世（Al-Walid I, 705-715在位）。拉丁末句 *quod ardénter appetíerat*（自己热切渴望的）为西语本所略，正文从拉丁，且补足拉丁 OCR 句末遗漏的句号。西语本年代作713年，据传统受难记其殉道于715年1月13日，正文取715年。
+7. **第7条（圣古梅辛多与圣塞尔维德奥）**：汪达尔地区按规则括注今安达卢西亚；科尔多瓦沿用全书译名。拉丁作 *Mauros*（摩尔人），西语本作 *musulmanes*（穆斯林），正文从拉丁。塞尔维德奥沿用九月十六日第7条译名。本条加入科尔多瓦殉道者追踪。年代852年据西语本。
+8. **第8条（圣高弗烈）**：译名沿用《译名表》及十一月八日第5条“高弗烈”；卡彭贝格（Cappenberg）与伊尔本施塔特（Ilbenstadt）均在今德国。拉丁 *bonis invítis* 指不顾亲属（其弟奥托、岳父阿恩斯贝格伯爵弗雷德里克等）反对而将家族城堡改建为修院，西语本改写为“渴望更成全的生活”，正文从拉丁补译。*hábitus canonicális* 指普雷蒙特雷会（Praemonstratenses）会规司铎会衣。年代1127年据西语本。
+9. **第9条（圣女尤塔）**：Hóium 即今比利时于伊（Huy），列日（Leódium）沿用全书译名；尤塔（Iutta，亦称伊薇特 Yvette / Ivette）2004年拉丁底本称圣，从之。年代1228年据西语本。
+10. **第10条（真福维罗尼加·德·比纳斯科·内格罗尼）**：维罗尼加沿用七月九日第5条译法，比纳斯科沿用十月十七日第9条译法，内格罗尼按意大利语译写；圣玛尔大修院位于米兰，遵守圣奥斯定会规。1517年经教宗良十世确认敬礼（1672年教宗克肋孟十世扩展其敬礼），至今仍为真福。年代1497年据西语本。
+11. **第11条（越南南定三位殉道圣人）**：南定与东京（历史地名，指越南北部，非日本东京）沿用七月十二日第12条译名，嗣德帝沿用全书译名。三人属十一月二十四日纪念的一百一十七位越南殉道圣人团体，越南语姓名依次为 Đaminh Phạm Trọng [Án] Khảm、Luca Phạm Trọng [Cai] Thìn、Giuse Phạm Trọng [Cai] Tả；拉丁 OCR 将姓名、帝号及地名重音大幅缩略（作 *Phm Trng*、*Phm Trong*、*T Đúc*、*Nam Đinh*），已据越南教会资料复原。拉丁文本身省略第二人姓氏而记“其子（*eiúsdem fílii*）”，正文从拉丁作“圣辰路加”。括注中的 *Án*（案/官案，指其曾任省按察官职）与 *Cai*（垓总/总长）为官职尊称或别名，依规则不混入正文姓名。汉字推定及可信度：范（Phạm）无歧义；仲（Trọng）中等偏高（或作“重”，与十一月五日“何仲茂”一致，部分越南家谱亦记“范重勘”）；勘（Khảm）中等偏高（部分越南堂区汉喃资料明确作“范仲勘/范重勘”，亦可对应“坎”等字，待原件核实）；辰（Thìn）中等偏高（十二地支“辰”对应字，未见原件）；左（Tả）较低（常见候选字有“左”“写”等，人名暂作“左”，待原件核实）。三人于1951年4月29日由教宗庇护十二世宣福，1988年6月19日由教宗若望·保禄二世封圣。西语本误标星号（`11*.`），拉丁无星号，正文从拉丁。本条加入越南殉道圣人追踪。年代1859年据西语本。
+12. **第12条（真福埃米尔·什拉梅克）**：近世波兰人，按波兰语 Emil Szramek 译写；达豪集中营与慕尼黑沿用全书译名。拉丁 *inhumáne*（残暴地）为西语本所略，正文从拉丁。他于1999年6月13日由教宗若望·保禄二世在华沙随一百零八位波兰殉道者团体宣福，至今仍为真福。本条加入达豪集中营殉道者追踪。年代1942年据西语本。
+13. **西语参校本与 OCR 情况**：拉丁与西语本均为十二条，顺序一致；第1条首句两本均缺，拉丁 OCR 拼写 *nicánam*、*héresi*、*Matthái* 见第1注；第2、4、6、8、11、12条差异及西语误标星号见上注；西语本补出年代，其中第2、4、6条已依史实校准并保留说明。
+
+---
+
+## 一月十四日
+
+**Die 14 ianuárii** · 二月初一前第十九日（*Décimo nono Kaléndas februárii*）
+
+月龄表（*Luna*）：
+
+> a b c d e f g h i k l m n p q r s t u
+> 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11
+> A B C D E F F G H M N P
+> 12 13 14 15 16 17 17 18 19 20 21 22
+
+**1\.** 在达契亚的萨尔迪卡（Sárdica in Dácia），纪念圣波蒂托（Potítus），殉道者；据传他在那里忍受诸多苦难后，终以利剑获致殉道（年代不详）。
+
+**2\.** 在叙利亚的安提约基雅（Antiochía in Sýria），圣格里切里奥（Glycérius），执事、殉道者（年代不详）。
+
+**3\.** 在坎帕尼亚的诺拉（Nola in Campánia），圣斐理斯（Felix），司铎。据圣保利诺（Paulínus）记载，迫害肆虐之际，他被投入监狱，饱受极惨烈的酷刑；及至和平终复，他回到自己人中间，安贫隐退直至老年，成为不可屈服的信仰宣信者（三至四世纪）。
+
+**4\.** 纪念在拉伊图（Raíthus）与西乃山（mons Sina）为基督信仰而被杀害的诸圣修士（约四世纪）。
+
+**5\.** 在攸克辛海（Pontus Euxínus，黑海）彼岸的伊比利亚人（Hibéri）那里，圣女尼诺（Nino）。她身为被掳的基督徒，以圣洁生活深获众人敬重与赞叹，以致感化王后本人（她曾以祈祷治愈其幼子）、国王及整个民族归向基督的信仰（四世纪）。
+
+**6\*.** 在高卢的加巴利人地区（apud Gábalos in Gállia），圣菲尔米诺（Firmínus），主教（五世纪）。
+
+**7\*.** 在阿基坦的奥弗涅（Arvérna in Aquitánia），圣欧弗拉削（Euphrásius），主教，图尔的圣额我略（Gregórius Turonénsis）称赞他的款客之德（515或516年）。
+
+**8\.** 在利古里亚的米兰（Mediolánum in Ligúria），圣达齐奥（Dátius）主教安放圣髑（deposítio）。他在“三章”争论（controvérsia de Tribus Capítulis）中捍卫教宗味及略（Vigílius）的主张，并陪同教宗前往君士坦丁堡，终在那里离世（552年）。
+
+**9\*.** 在贝提卡的阿斯蒂吉（Astígi in Bǽtica），圣富尔根齐奥（Fulgéntius），主教。他是圣良德（Leánder）、圣依西多禄（Isidórus）与圣女佛罗伦蒂娜（Florentína）的兄弟，依西多禄曾将《论教会职务》（De offíciis ecclesiásticis）一书题献给他（约632年）。
+
+**10\*.** 在阿布鲁佐的塔利亚科佐（Taliacótium in Aprútio），诺瓦拉的真福奥多（Odo Novariénsis），加尔都西会（Ordo Cartusianórum）司铎（约1200年）。
+
+**11\*.** 在威尼托的乌迪内（Utínum in Venétia），真福和德理，方济各小兄弟会（Ordo Minórum）司铎。他跋涉鞑靼、印度与中国诸地，远抵中国首邑汗八里（Kambalik），借宣讲福音广泛巡历其境，引领许多人归向基督信仰（1331年）。
+
+**12\*.** 在苏里南的巴达维亚（Batávia in Surinámia），真福伯多禄·东德尔斯（Petrus Donders），至圣救赎主会（Congregátio Sanctíssimi Redemptóris）司铎。他以不知疲倦的爱德，兼顾照料麻风病人的肉身与灵魂（1887年）。
+
+### 一月十四日校注
+
+1. **第1条（圣波蒂托）**：Potitus 依拉丁后缀规则译波蒂托；达契亚与萨尔迪卡（今保加利亚索非亚）从古地理译名，西语本误注“今罗马尼亚”，正文不取。拉丁作 *Sárdicæ* 置于句中，正文为保持骨架置于开头；*narrátur* 译“据传”。年代不详据西语本（*s. inc.*）。
+2. **第2条（圣格里切里奥）**：叙利亚与安提约基雅均属中东圣经地名，从《思高圣经》既定译名（参宗十一19-26、十三1）。Glycerius 沿用七月八日第2条“格里切里亚”之词干译作格里切里奥。年代不详据西语本。
+3. **第3条（圣斐理斯）**：诺拉与圣保利诺沿用七月四日第4条及九月十六日第5条译名；斐理斯沿用全书既有译名。年代三至四世纪据西语本（*s. III/IV*）。
+4. **第4条（拉伊图与西乃山殉道修士）**：拉伊图沿用十二月二十二日第4条译名，位于西乃半岛西岸；西乃山属中东/埃及地区圣经地名，从《思高圣经》既定译名（参出十九；宗七30、38；迦四24-25）。年代约四世纪据西语本。
+5. **第5条（圣女尼诺）**：译名从万有真原十二月十五日瞻礼单“圣女尼诺”。*Hibéri* 指高加索地区的古代伊比利亚人（今格鲁吉亚东部），与西欧伊比利亚半岛不同；*Pontus Euxínus* 为黑海之古典名称“攸克辛海”。拉丁 *capta christiána*（身为被掳的基督徒）为西语本所略，*filíolum*（幼子）西语仅作“一子”，正文均从拉丁。年代四世纪据西语本。
+6. **第6条（圣菲尔米诺）**：*Gábali* 为高卢南部部族，今法国热沃当（Gévaudan）与芒德一带；菲尔米诺沿用八月十八日第5条及《译名表》既有译名，西语本作“san Fermín”，正文从拉丁。年代五世纪据西语本。
+7. **第7条（圣欧弗拉削）**：Arvérna 即克莱蒙，与奥弗涅沿用一月四日第2条译法；Euphrasius 依 -sius→削 规则译欧弗拉削；图尔的圣额我略指历史学家图尔主教圣额我略。年代“515或516年”据西语本。
+8. **第8条（圣达齐奥）**：米兰在古地理上兼属利古里亚，与一月十三日条（伦巴第）各从拉丁原文。Datius 依全书无鼻音 -tius→齐奥之先例（如十月二十七日第3\*条“纳马齐奥”）译达齐奥；教宗味及略沿用《译名表》定译。“三章”争论（544-553年）指有关东罗马皇帝查士丁尼谴责“三章”著作的基督论争端。年代552年据西语本。
+9. **第9条（圣富尔根齐奥）**：拉丁 OCR 将 *Bǽtica* 误作 *Bática*，已校，译贝提卡（今西班牙安达卢西亚一带）；阿斯蒂吉即今埃西哈（Écija）。富尔根齐奥沿用一月一日第6条译名；依西多禄沿用全书译名；圣良德（Leánder）与圣女佛罗伦蒂娜（Florentína）沿用八月二十八日第10条既定译名，四人为六至七世纪西班牙圣人兄妹。年代约632年据西语本。
+10. **第10条（真福奥多）**：Odo 沿用七月七日第6条译名；塔利亚科佐与阿布鲁佐从意大利地名与全书既有译法；加尔都西会沿用全书译名。他于1859年5月31日由教宗庇护九世确认敬礼而宣福，至今仍为真福。年代约1200年据西语本。
+11. **第11条（真福和德理）**：和德理（拉丁原文作 *Odorícus de Portu Naónis Mattiuzzi*，意大利语 Odorico da Pordenone）为元代来华传教并抵达大都（汗八里）的著名方济各会士，采用万有真原一月十四日瞻礼单及教会通行中文传教名，依在华传教士规则将西文原名移入校注而正文不留括注。乌迪内与威尼托沿用全书译法；“汗八里”译 *Kambalik*，即元大都（今北京）。1755年7月2日由教宗本笃十四世确认敬礼而宣福，至今仍为真福。年代1331年据西语本。
+12. **第12条（真福伯多禄·东德尔斯）**：近世荷兰籍传教士，教名伯多禄从定例，姓氏 Donders 从荷兰语译东德尔斯；巴达维亚位于今苏里南（非爪哇巴达维亚）；至圣救赎主会沿用全书译名。他于1982年5月23日由教宗若望·保禄二世宣福，至今仍为真福。年代1887年据西语本。
+13. **西语参校本与 OCR 情况**：拉丁与西语本均为十二条，顺序与星号（第6、7、9、10、11、12条）一致。第1条今地名及第5、6条细节差异见上注；第9条拉丁 OCR 误作 *Bática*，第11条断行 *perlú- strans* 已复原；西语补出年代，酌采。
+
+---
+
+## 一月十五日
+
+**Die 15 ianuárii** · 二月初一前第十八日（*Décimo octávo Kaléndas februárii*）
+
+月龄表（*Luna*）：
+
+> a b c d e f g h i k l m n p q r s t u
+> 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12
+> A B C D E F F G H M N P
+> 13 14 15 16 17 18 18 19 20 21 22 23
+
+**1\.** 在拉齐奥的阿纳尼（Anágnia in Látio），圣女塞孔迪娜（Secundína），童贞、殉道者（年代不详）。
+
+**2\.** 在君士坦丁堡，圣若望·卡利比塔（Ioánnes Calybíta）。据传他曾有一段时日居于父宅隐蔽处，继而栖身“卡吕巴”（kalýba），即茅舍之中，全心献身默观，隐匿于双亲视线之外；直至他去世后，双亲方凭昔日赐予儿子的金色福音书抄本认出他来（五世纪）。
+
+**3\*.** 在爱尔兰的克卢因克雷达尔修院（monastérium Clúain Credal in Hibérnia），圣女伊塔（Ita），童贞，该修院的创立者（570年）。
+
+**4\.** 在萨比纳的列蒂（Reáte in Sabína），纪念圣普罗波（Probus），主教；教宗圣大额我略（Gregórius papa Magnus）曾为他作赞辞（约570年）。
+
+**5\.** 在高卢昂热地区卢瓦尔河（Líger）畔的格朗弗伊（Glannafólium in território Gálliæ Andegavénsi），圣毛罗（Maurus），院长（六至七世纪）。
+
+**6\*.** 同在高卢的罗德兹地区（pagus Ruthenénsis），圣女塔尔西齐亚（Tarsícia），童贞、殉道者（六至七世纪）。
+
+**7\*.** 在布拉班特的哈默（Hamétum in Brabántia），圣阿布勒贝尔托（Ablebértus），又名埃梅贝尔托（Emebértus），康布雷（Cameracénsis）主教（约645年）。
+
+**8\*.** 在纽斯特里亚的沙特尔（Carnútum in Néustria），圣马拉尔多（Malárdus），主教（约650年）。
+
+**9\*.** 在特伦托地区（ager Tridentínus）的阿瑙尼亚山谷（vallis Anauniénsis），圣罗梅迪奥（Romédius），独修者。他将家产献予教会后，在至今仍以其名命名的隐修处度补赎生活（约八世纪）。
+
+**10\.** 在高卢的里昂（Lugdúnum in Gállia），奥弗涅人（Arvérni）主教圣博尼托（Bonítus）善终（tránsitus）。他曾任马赛（Massília）长官，蒙擢升为主教接替其兄圣阿维托（Avítus）；十年后辞职，居于芒略修院（Magnilocénse cœnóbium），自罗马朝圣归途中，在里昂去世（约710年）。
+
+**11\*.** 在卡拉布里亚勒佐（Rhégium Iúlii in Calábria）附近的阿尔莫（Armum），圣阿尔塞尼奥（Arsénius），隐修士，以祈祷与严苦著称（904年）。
+
+**12\*.** 在普罗旺斯的圣吉尔（Fanum Sancti Ægídii in Província），真福伯多禄·德·卡斯特罗诺沃（Petrus de Castronóvo），司铎、殉道者。他入冷泉熙笃会修院（monastérium Cisterciénse Fontis Frígidæ）后，奉教宗依诺增爵三世（Innocéntius III）委派在普罗旺斯宣讲和平、教导信仰，遭异端者以长矛刺穿而死（1208年）。
+
+**13\*.** 在翁布里亚的皮耶韦（Plebs in Umbria，今奇塔德拉皮耶韦），真福雅各伯（Iacóbus），绰号“施舍者”（Eleemosynárius）。他精通法律，自任穷人与受压迫者的辩护者（1304年）。
+
+**14\*.** 同在翁布里亚的瓜尔多地区（territórium Gualdénse），真福安杰洛（Ángelus），隐修士（1325年）。
+
+**15\.** 在中国福建省（Fujian）福安城（Fu’an），圣刘方济，多明我会（Ordo Prædicatórum）司铎、殉道者。他曾将基督之名传至菲律宾群岛与福建，在当地鞑靼人（Tartári）的迫害中长期遭监禁，终被斩首（1648年）。
+
+**16\.** 在荷兰的斯泰尔村（Steyl in Nederlándia），圣阿诺德·扬森（Arnóldus Janssen），司铎。他为在传教区传播信仰而创立了圣言会（Sociétas Verbi Divíni）（1909年）。
+
+**17\*.** 在德国的柏林（Berolínum in Germánia），真福尼各老·格罗斯（Nicoláus Gross），一家之父、殉道者。他深切关注社会事务，竭力抵制敌视人类尊严与宗教的邪恶政权，务求不作任何违背天主诫命之事；为此被投入监狱，因绞刑之苦成为基督胜利的分享者（1945年）。
+
+### 一月十五日校注
+
+1. **第1条（圣女塞孔迪娜）**：拉齐奥与阿纳尼从意大利通行地名；Secundina 按教会拉丁语译作塞孔迪娜，与七月十日第2条“圣塞孔达”词干相承。年代不详据西语参校本。
+2. **第2条（圣若望·卡利比塔）**：Calybita 沿用教会中文常见音译“卡利比塔”（意为“住茅舍者”，源自希腊语 *kalýba*，拉丁原文附注作 *scílicet tugúrio*）。OCR 断行 *Evangelió- rum* 已复原。年代五世纪据西语本。
+3. **第3条（圣女伊塔）**：Ita（在中文天主教文献中亦见作“依大”）为爱尔兰早期修道女性；*Clúain Credal* 即今爱尔兰利默里克郡基利迪（Killeedy），西语本作 *Clúain Creedla*，正文从拉丁。年代570年据西语本。
+4. **第4条（圣普罗波）**：Reáte 即今意大利列蒂；萨比纳沿用全书译名；Probus 沿用十一月十日第4条及十一月十三日第4条既定译名“普罗波”；教宗圣大额我略在《对话录》（第四卷）中曾述其临终异象。拉丁 *elógium* 依规则译“赞辞”。年代约570年据西语本。
+5. **第5条（圣毛罗）**：Maurus（又称圣茂禄）沿用十一月二十一日第3、6条既定译名“毛罗”（十月二十五日第9\*条曾作“毛禄”）；格朗弗伊即今法国昂热卢瓦尔河畔格朗弗伊（Glanfeuil），Líger 即卢瓦尔河。年代六至七世纪据西语本。
+6. **第6条（圣女塔尔西齐亚）**：罗德兹沿用《译名表》及十一月四日第5条译名；Tarsicia 按“塔尔西齐奥”之阴性形式译塔尔西齐亚（不与圣女塔尔西拉混淆）。年代六至七世纪据西语本。
+7. **第7条（圣阿布勒贝尔托）**：Hamétum 即今比利时哈默（Hamme），布拉班特与康布雷沿用全书译名；两位圣名按教会拉丁语规则译写。年代约645年据西语本。
+8. **第8条（圣马拉尔多）**：沙特尔（Carnútum）沿用九月四日第4\*条、九月二十五日第4条及十二月二十三日第4\*条既有译名，纽斯特里亚沿用全书译名；Malardus 译马拉尔多。年代约650年据西语本。
+9. **第9条（圣罗梅迪奥）**：*vallis Anauniénsis* 即今意大利特伦蒂诺的农谷（Val di Non），特伦托沿用十二月三日第7条译名。拉丁底本称 *sancti Romédii*（圣），而西语参校本作 *beato Romedio*（真福）；据查，教宗庇护十世于1907年7月24日确认其自古相传的敬礼，当地长期尊称为“San Romedio”，正文从拉丁底本。*anachorétæ* 译“独修者”；*bonis suis* 西语本增译“所有的（todos）”，正文从拉丁。年代约八世纪据西语本。
+10. **第10条（圣博尼托）**：Bonitus（法文 Bonnet）按教会拉丁语译博尼托；里昂、马赛、奥弗涅人沿用全书译名，圣阿维托沿用十一月十二日第4条译名；*Magnilocénse cœnóbium* 即法国奥弗涅的芒略修院（Manglieu）。*præféctus* 译“长官”；*tránsitus* 译“善终”。OCR 断行 *cœ- nóbio* 已复原。年代约710年据西语本。
+11. **第11条（圣阿尔塞尼奥）**：勒佐（Rhégium Iúlii）沿用七月五日第2条及规则定译，卡拉布里亚沿用全书译名；Armum 即勒佐附近的阿尔莫（Armo）。年代904年据西语本。
+12. **第12条（真福伯多禄·德·卡斯特罗诺沃）**：Petrus de Castronóvo（法文 Pierre de Castelnau）按前近代教会拉丁语译写，圣吉尔（Saint-Gilles）与普罗旺斯从俗；*monastérium Cisterciénse Fontis Frígidæ* 仿“七泉修院”之例直译“冷泉熙笃会修院”（今法国丰夫鲁瓦德修院 Fontfroide）；教宗依诺增爵三世沿用核心定译。拉丁 OCR 连字 *AEgídii* 已校为 *Ægídii*。通行资料称他于1208年遇害后即由教宗依诺增爵三世列为真福（具体文件待核），至今仍为真福。年代1208年据西语本。
+13. **第13条（真福雅各伯）**：Plebs 即今意大利翁布里亚的奇塔德拉皮耶韦（Città della Pieve）；拉丁 OCR 拼写 *prábuit*（应为 *prǽbuit*）已校；*Eleemosynárius* 译“施舍者”。西语本年代作约十三世纪（*c. s. XIII*），据意大利教会资料，他实于1304年1月15日遭暗杀殉道，正文从1304年。1806年11月20日经教宗庇护七世确认敬礼而宣福，至今仍为真福。
+14. **第14条（真福安杰洛）**：瓜尔多地区（今意大利瓜尔多·塔迪诺 Gualdo Tadino）沿用一月一日第12\*条“瓜尔多·卡塔内奥”之译法；Ángelus 沿用八月十九日第15\*条及十月三十日第12\*条“安杰洛”。其敬礼于1633年12月17日经教宗乌尔巴诺八世批准，1825年经教宗良十二世再次确认，至今仍为真福。年代1325年据西语本（部分资料亦作1324年）。
+15. **第15条（圣刘方济）**：西班牙籍多明我会司铎 Franciscus Fernández de Capillas（1607-1648）采用香港教区档案处“120位中华殉道圣人”名录及《万有真原》瞻礼单既有中文传教名“圣刘方济”，依规则正文不留西文括注；福建省、福安城照拉丁原文与项目体例标注。拉丁 *Tartári*（鞑靼人）为十七世纪欧洲文献对清军的称谓，指明清鼎革之际入主福建的清军，正文按字面译“鞑靼人”。他于1909年5月2日由教宗庇护十世宣福，2000年10月1日由教宗若望·保禄二世随一百二十位中华殉道圣人封圣（按殉道年代居120位之首）。年代1648年据西语本。
+16. **第16条（圣阿诺德·扬森）**：近世德籍司铎（Arnold Janssen, 1837-1909），从本土德语译写，圣言会华文资料亦习称“圣杨生·爱诺德”。斯泰尔（Steyl）位于今荷兰林堡省；圣言会沿用《系列追踪》既定译名。他于1975年10月19日由教宗保禄六世宣福，2003年10月5日由教宗若望·保禄二世封圣；2004年拉丁底本正确作“圣”（*sancti*）且无星号，西语参校本仍沿旧稿误作“真福”并加星号，正文从拉丁。年代1909年据西语本。
+17. **第17条（真福尼各老·格罗斯）**：近世德国平信徒殉道者（Nikolaus Groß, 1898-1945），教名尼各老从定例，姓氏从德语译格罗斯。他于1945年1月15日被纳粹法庭判处绞刑，1月23日在柏林普勒岑泽监狱受绞而死；2001年10月7日由教宗若望·保禄二世宣福，至今仍为真福。本条加入纳粹迫害相关条目追踪。年代1945年据西语本。
+18. **西语参校本与 OCR 情况**：拉丁与西语本均为十七条，顺序一致；第9条（圣与真福之别）、第13条年代、第16条（圣品与星号差异）均见上注；第2、10条断行及第12条 *AEgídii*、第13条 *prábuit* 等 OCR 缺损已复原或校正，其余西语补出年代酌采。
+
+---
+
+## 一月十六日
+
+**Die 16 ianuárii** · 二月初一前第十七日（*Décimo séptimo Kaléndas februárii*）
+
+月龄表（*Luna*）：
+
+> a b c d e f g h i k l m n p q r s t u
+> 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13
+> A B C D E F F G H M N P
+> 14 15 16 17 18 19 19 20 21 22 23 24
+
+**1\.** 在罗马萨拉里亚新道（via Salária Nova）的普里西拉墓园（cœmetérium Priscíllæ），教宗圣玛策禄一世（Marcéllus I）安放圣髑（deposítio）。据圣达玛稣（Dámasus）记载，这位真实的牧者屡遭轻蔑其所定补赎的跌倒者（lapsi）凶狠侵扰，又遭人卑劣向暴君告发，遂被逐出祖国，在流放中去世（309年）。
+
+**2\*.** 在伊利里亚的奥洛纳（Aulóna in Illýrico），圣达纳克斯（Danax），殉道者（年代不详）。
+
+**3\.** 在埃及的里诺科鲁拉（Rhinocorúra in Ægýpto），圣梅拉斯（Melas），主教。他在亚略派皇帝瓦伦斯（Valens）治下，为正统信仰忍受流放，其后在平安中安息（约390年）。
+
+**4\.** 在高卢普罗旺斯的阿尔勒（Areláte in Província Gálliæ），圣奥诺拉托（Honorátus），主教。他在莱兰岛（ínsula Lirinénsis）创建了极负盛名的修院，并接掌阿尔勒教会的治理（429年）。
+
+**5\*.** 在维埃纳高卢的塔朗泰斯（Tarantásia in Gállia Viennénsi），圣雅各伯（Iacóbus），主教，莱兰的圣奥诺拉托（Honorátus Lirinénsis）的门徒（五世纪）。
+
+**6\.** 在威尼托的奥德尔佐（Opitérgium in Venétia），圣蒂齐亚诺（Titiánus），主教（五世纪）。
+
+**7\*.** 在里昂高卢的图尔地区（ager Turonénsis Gálliæ Lugdunénsis），纪念圣莱奥巴齐奥（Leobátius），院长。他奉其导师圣乌尔索（Ursus）委派，主持新近建立的塞内维耶尔修院（cœnóbium Senapáriæ），以至高圣德与高龄持守到底（五世纪）。
+
+**8\*.** 在高卢里昂辖区的栋布地区（pagus Dumbénsis territórii Lugdunénsis in Gállia），圣特里维耶罗（Triviérus），司铎、修士，最终成为隐修士（约550年）。
+
+**9\.** 在高卢奥蒂河（Althéia）畔的马泽罗勒（Macerácium ad Althéiam flúvium in Gállia），圣富尔塞（Fúrseus），先在爱尔兰、继而在英格兰、终在高卢任院长，并在当地建立了拉尼修院（monastérium Latiniacénse）（约650年）。
+
+**10\*.** 在弗拉米尼亚的巴尼奥（Bálneum in Flamínia），圣女若安纳（Ioánna），童贞。她蒙接纳入卡马尔多利会（Ordo Camaldulénsium），尤以服从和谦逊光辉照人（1105年）。
+
+**11\.** 在毛里塔尼亚的马拉喀什城（Maróchium in Mauretánia），方济各小兄弟会（Ordo Minórum）诸圣殉道者圣贝拉尔多（Berárdus）、圣奥托（Otho）、圣伯多禄（Petrus）司铎，以及圣阿库尔削（Accúrsius）与圣阿久托（Adiútus）会士的蒙难。他们奉圣方济各（Francíscus）派遣，前去向穆斯林宣讲基督的福音，在塞维利亚（Híspalis）被捕，旋即押往马拉喀什，奉摩尔人王公之命遭利剑斩杀（1220年）。
+
+**12\*.** 在印度洋锡兰岛（Tapróbane，今斯里兰卡）的康提（Cándium），真福若瑟·瓦斯（Ioséphus Vaz），祈祷所会（Congregátio Oratórii）司铎。他怀着令人钦佩的热忱，跋涉乡野辛劳奔波，不知疲倦地在信德上坚固四散隐匿的天主教徒，并殷勤宣讲救恩的福音（1711年）。
+
+**13\*.** 在意大利的布雷西亚（Bríxia in Itália），真福若瑟·安多尼·托维尼（Ioséphus Antónius Tovini）。他身为教师，兴办多所基督徒学校并筹建公共工程，在所经办的一切事务中，始终彰显祈祷与诸德的明证（1897年）。
+
+**14\*.** 在西班牙的巴伦西亚（Valéntia in Hispánia），真福若安娜·玛利亚·孔德萨·柳克（Ioánna María Condesa Lluch），童贞。她以殷切的爱德与牺牲精神，满怀谦卑劳作之热忱，投身扶助穷苦人、儿童与青年女工，为保护并培育他们，创立了女工护佑无染原罪婢女修女会（Congregátio Ancillárum ab Immaculáta Conceptióne Protectrícum Operariárum）（1916年）。
+
+### 一月十六日校注
+
+1. **第1条（教宗圣玛策禄一世）**：教宗 Marcellus I（308-309年在位）译名取香港教区档案处《历代教宗简史》所载“圣玛策禄一世”（该档案处《历任教宗》另作“圣才禄一世”，《万有真原》瞻礼单作“圣马策禄一世”）。普里西拉墓园与萨拉里亚新道沿用十一月二十六日第1条既有译法（十二月三十一日第1条作“普里西拉墓园”，第2条曾作“撒拉里亚新道”；九月十一日第1条所涉实为“萨拉里亚旧道”）。圣达玛稣沿用核心定译。*lapsi* 沿用九月十四日第2条译“跌倒者”，指迫害期间曾失足背教者。年代309年据西语本。
+2. **第2条（圣达纳克斯）**：伊利里亚（Illyricum）属巴尔干地区，按规则从俗译写；Aulona 即今阿尔巴尼亚发罗拉。拉丁作 *Danáctis*（属格），主格为 Danax，西语本作 *Danacto o Danax*，正文据主格音译作圣达纳克斯。年代不详据西语本。
+3. **第3条（圣梅拉斯）**：埃及从《思高圣经》既定译名；里诺科鲁拉（Rhinocorura，今埃及阿里什 El-Arish）未见于中文《思高圣经》（七十士译本在依二七12等地用以对应希伯来文边河地名，思高本在依二七12作“埃及河”，苏十五4等地作“埃及小河”），按世俗译名音译。Melas（属格 Melæ）译梅拉斯；瓦伦斯（Valens）按罗马皇帝从俗译法；拉丁 OCR 连字 *AEgýpto* 已校为 *Ægýpto*，句末遗漏句号亦据文意及西语本补全。年代约390年据西语本。
+4. **第4条（圣奥诺拉托）**：阿尔勒与高卢普罗旺斯沿用全书译名；圣奥诺拉托沿用十一月二十七日第5条及十二月一日第4\*条既有译名（二处所指即同一莱兰修院创立者；十月二十九日第3条韦尔切利同名主教曾作“圣何诺拉托”）；莱兰岛及莱兰修院沿用十二月二十八日第3条、十一月二十七日第5条译名。年代429年据西语本。
+5. **第5条（圣雅各伯）**：塔朗泰斯（Tarantásia）与维埃纳高卢沿用九月十四日第6条及全书译名。年代五世纪据西语本。
+6. **第6条（圣蒂齐亚诺）**：Opitérgium 即今意大利威尼托大区奥德尔佐（Oderzo）；Titianus 按后缀规则译蒂齐亚诺。西语本年代作五世纪，历史资料另有七世纪说，正文酌采五世纪。
+7. **第7条（圣莱奥巴齐奥）**：图尔地区与里昂高卢沿用全书译名；*cœnóbium Senapáriæ* 即今法国塞内维耶尔（Sennevières）；莱奥巴齐奥与乌尔索均按后缀规则译写。拉丁 *in summa sanctitáte et senectúte perdurávit* 译“在至高的圣德与高龄中持守到底”，西语本译作“直到老年”，正文紧贴拉丁；拉丁 OCR 断行 *perdurá- vit* 已复原。年代五世纪据西语本。
+8. **第8条（圣特里维耶罗）**：栋布地区（Dombes）与里昂辖区沿用法国地理习惯；*Triviéri*（主格 Triviérus/Triviérius）译特里维耶罗。拉丁并列 *presbýteri, mónachi tandémque eremítæ*，西语本遗漏 *mónachi*（修士），正文从拉丁补足。年代约550年据西语本。
+9. **第9条（圣富尔塞）**：沿用十月三十一日第3条既有译名“圣富尔塞”（Fúrseus）；马泽罗勒（Mazerolles）、奥蒂河（Authie）与拉尼修院（Lagny）按法国地名与拉丁音形处理。拉丁 OCR 断行 *monasté- rium* 已复原。年代约650年据西语本。
+10. **第10条（圣女若安纳）**：Bálneum 即今意大利弗拉米尼亚（罗马涅）地区的巴尼奥迪罗马涅（Bagno di Romagna）；若安纳沿用七月九日第2条译法；Ordo Camaldulénsium 沿用十月十四日第9\*条译名“卡马尔多利会”（八月十九日第15\*条曾作“加玛道肋会”）。年代1105年据西语本。
+11. **第11条（圣贝拉尔多等摩洛哥五位殉道者）**：Maróchium 即今摩洛哥马拉喀什，底本按古地理作毛里塔尼亚（Mauretánia），西语本作马格里布（Magreb，今摩洛哥），正文从拉丁；塞维利亚（Híspalis）从今日通行城市名（八月二十五日第4条及八月二十八日第10条曾作“西帕利斯（今塞维利亚）”）；圣方济各沿用《译名表》定译；五位方济各会初批殉道者按教会拉丁语后缀规则译写；底本作 *Maurórum príncipis*（摩尔人王公），西语本作撒拉森人王公，正文从拉丁。西语参校本将殉道年代误作1226年，据史实与教会圣人资料（1481年8月7日教宗西斯笃四世封圣），五人实于1220年1月16日殉道，正文据此更正为1220年。
+12. **第12条（真福若瑟·瓦斯）**：近世印度果阿籍司铎、斯里兰卡传教士（Joseph Vaz, 1651-1711），沿用通行中文名“若瑟·瓦斯”；Tapróbane 为斯里兰卡（锡兰）古称，Cándium 即康提；*Congregátio Oratórii* 沿用全书既有译名“祈祷所会”（八月三十日第10\*条及十二月十三日第10\*条）。拉丁 *in laboriósis per campos itinéribus*（经由穿越乡野的辛劳旅程）为西语本所略，正文从拉丁；OCR 断行 *laborió- sis* 已复原。2004年版为真福（1995年1月21日由教宗若望·保禄二世在科伦坡宣福）；教宗方济各已于2015年1月14日在斯里兰卡科伦坡将其封圣，正文按规则严守底本称真福，特此说明并建议更新封圣表。年代1711年据西语本。
+13. **第13条（真福若瑟·安多尼·托维尼）**：近世意大利人，教名从定例，姓氏 Tovini 从意大利语译托维尼；布雷西亚沿用全书译名。*ópera pública* 直译“公共工程”（实际兴办医院、银行及慈善机构等社会事业）。他于1998年9月20日由教宗若望·保禄二世宣福，至今仍为真福。年代1897年据西语本。
+14. **第14条（真福若安娜·玛利亚·孔德萨·柳克）**：近世西班牙人，教名沿用“若安娜·玛利亚”，姓氏按西语与巴伦西亚语译“孔德萨·柳克”；巴伦西亚沿用全书译名；修会名 *Congregátio Ancillárum ab Immaculáta Conceptióne Protectrícum Operariárum* 依字面暂译“女工护佑无染原罪婢女修女会”。她于2003年3月23日由教宗若望·保禄二世宣福，至今仍为真福。年代1916年据西语本。
+15. **西语参校本与 OCR 情况**：拉丁与西语本均为十四条，顺序与星号一致；第2、3、7、8、11、12条差异及第11条年代误植（1226应为1220）均见上注；第3条 *AEgýpto* 连字及句末漏句号、第7条 *perdurá- vit*、第9条 *monasté- rium*、第12条 *laborió- sis* 等拉丁 OCR 缺损与断行已复原，其余西语补出年代酌采。
+
+---
+
+## 一月十七日
+
+**Die 17 ianuárii** · 二月初一前第十六日（*Sexto décimo Kaléndas februárii*）
+
+月龄表（*Luna*）：
+
+> a b c d e f g h i k l m n p q r s t u
+> 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+> A B C D E F F G H M N P
+> 15 16 17 18 19 20 20 21 22 23 24 25
+
+**1\.** 纪念圣安当院长（Antónius）。他失去双亲后，领受福音训诫，将全部家产分施穷人，退居埃及（Ægýptus）特拜德（Thebáis）旷野；在那里开始度克修生活，致力坚固教会，在戴克里先（Diocletiánus）皇帝迫害期间扶持信仰宣认者，并支援圣亚大纳削（Athanásius）对抗亚略派。其门徒之众，以致被称为“隐修士之父”（356年）。
+
+**2\.** 在卡帕多细雅（Cappadócia），圣斯佩乌西波（Speusíppus）、圣埃拉西波（Elasíppus）与圣梅拉西波（Melasíppus）三兄弟，以及他们的祖母圣莱奥妮拉（Leonílla），殉道者（年代不详）。
+
+**3\.** 在奥斯若恩（Osrhoéne），纪念圣尤里安（Iuliánus），苦修士，当地人称他为“萨巴”（Saba），意即“长老”。他虽厌恶城市喧嚣，却暂离所钟爱的独居旷野，赴安提约基雅（Antiochía）勤勉驳斥亚略派异端的追随者（约377年）。
+
+**4\.** 在里昂高卢（Gállia Lugdunénsis）的迪城（Dea Vocontiórum），圣马尔切洛（Marcéllus），主教。他是本城的守护者，因持守公教信仰，遭亚略派国王欧里克（Eurícus）逐入流放（510年）。
+
+**5\.** 在阿基坦（Aquitánia）的布尔日（Bituríges），圣苏尔皮齐奥（Sulpícius），绰号“虔敬者”（Pius），主教。他自王室宫廷蒙擢升为主教，生平最珍视者莫过于照料穷人（647年）。
+
+**6\*.** 在巴伐利亚（Bavária），真福加梅尔贝尔托（Gamelbértus），司铎。他将家产托付给曾在圣洗池旁由他作代父的乌托（Utho），使梅滕修院（monastérium Metheménse）得以创立（约802年）。
+
+**7\*.** 在高卢普罗旺斯（Província Gálliæ）的弗雷瑞斯（Forum Iúlii），圣女罗塞莉娜（Rosselína），加尔都西会（Ordo Cartusiénsis）塞尔鲁博修院（Cella Robáudi）女院长。她以舍弃自我、节制饮食与睡眠及生活严苦而著称（1329年）。
+
+**8\.** 在墨西哥的特科洛特兰城（Tecolotlán，底本作 *Tocolatlán*），圣雅纳略·桑切斯·德尔加迪略（Ianuárius Sánchez Delgadillo），司铎，在墨西哥教难中殉道（1927年）。
+
+### 一月十七日校注
+
+1. **第1条（圣安当院长）**：拉丁 OCR 与西语 OCR 均因页首装饰大写缺失本条开头：拉丁残文自 `evangélica excípiens præcépta...` 起，西语残文自 `padres, distribuyó...` 起。中文圣号依《万有真原》瞻礼单（1月17日）作“圣安当院长”（教会亦习译“圣安东尼院长”），括注附拉丁名 *Antónius*；前半句据官方西语本完整赞辞（*Memoria de san Antonio, abad, que, habiendo perdido a sus padres...*）补足文意。埃及见思高圣经（创十二10等），底本连字 `AEgýpto` 规范作 `Ægýptus`；特拜德沿用项目既定译名（参见 `data/glossary.tsv`）；亚大纳削按后缀 `-sius → 削` 及规则定译，戴克里先从世俗通行译法；“隐修士之父”直译拉丁 *pater monachórum*。年代356年据西语参校本。
+
+2. **第2条（卡帕多细雅殉道者）**：卡帕多细雅从思高圣经（宗二9，伯前一1）。三位兄弟人名按教会拉丁语后缀规则 `-us → -o` 译写；`áviæ` 为祖母。拉丁底本无年代，西语参校本作 *s. inc.*（年代不详），正文采之。
+
+3. **第3条（圣尤里安·萨巴）**：奥斯若恩（Osrhoéne）沿用十一月十五日第3条既定译名；安提约基雅从思高圣经（宗十一19等）。Iuliánus 依 `AGENTS.md` 核心定译作“尤里安”（一月六日第2条作“儒略”，宜统核）；`a vernáculis Sabæ, id est senis, cognomináti` 依叙利亚语 *Sābā*（长老、老人）直译。年代约377年据西语参校本（*c. 377*）。
+
+4. **第4条（圣马尔切洛）**：*Dea Vocontiórum* 即今法国德龙省迪（Die）；`defénsor civitátis`（本城的守护者）原为罗马晚期城镇行政及护民职衔；欧里克（Eurícus）为西哥特亚略派国王，沿用九月二十八日第9条既定译法。年代510年据西语参校本。
+
+5. **第5条（圣苏尔皮齐奥）**：布尔日（*Bituríges*，今法国 Bourges）沿用十月七日第6条译法；*ex aula régia* 指他曾侍奉墨洛温王朝克洛泰尔二世宫廷。年代647年据西语参校本。
+
+6. **第6条（真福加梅尔贝尔托）**：乌托（Utho）与梅滕修院（Metten）沿用十月三日第8\*条及 `data/glossary.tsv` 既定译名（十月三日另列“真福乌托”）；*quem de sacro fonte suscéperat* 直译作在圣洗池旁作代父（即西语 *padrino en la fuente bautismal*）。1909年8月25日经教宗圣庇护十世确认敬礼，据查至今仍为真福。年代约802年据西语参校本（*c. 802*）。
+
+7. **第7条（圣女罗塞莉娜）**：罗塞莉娜（Roseline de Villeneuve，1263至1329年）为法国加尔都西会女院长；*Forum Iúlii* 即今法国普罗旺斯弗雷瑞斯（Fréjus），沿用十二月一日第4\*条译名；加尔都西会沿用项目定译；*Cella Robáudi* 为今法国阿尔克斯附近的塞尔鲁博修院（Celle-Roubaud）。*cibi somníque ieiúnio* 依拉丁词义直译为节制饮食与睡眠（西语作 *austeridad en la comida, el sueño y el ayuno*）。1851年教宗庇护九世批准弗雷瑞斯教区对其敬礼，1857年扩展至整个加尔都西会；2004年版拉丁底本作 `sanctæ`（圣女），正文从底本（据网络资料，其敬礼获确认属等同宣福，实际品级为真福，待核）。拉丁 *prioríssa*（女会长级）与 *abbatíssa* 有别，暂译“女院长”，待统核。年代1329年据拉丁底本书末索引及西语参校本。
+
+8. **第8条（圣雅纳略·桑切斯·德尔加迪略）**：拉丁底本与西语参校本均将地名印作 *Tocolatlán*；据梵蒂冈传记及墨西哥教区史料，圣人实际在哈利斯科州特科洛特兰（Tecolotlán）牧职区附近殉道，正文按查证事实更正地名并保留底本写法 *Tocolatlán* 于括注。洗名 Ianuárius 按 `AGENTS.md` 近世教名从定例原则及 `data/glossary.tsv` 定译作“圣雅纳略”（西班牙语本土名作 Jenaro，世俗音译常作赫纳罗）。他于1992年11月22日宣福，2000年5月21日由教宗若望·保禄二世在“圣克里斯托瓦尔·马加扬斯及同伴”墨西哥殉道者团体中封圣。年代1927年据西语参校本。
+
+9. **西语参校本与 OCR 情况**：两本本日均为八条，顺序与星号（第6\*、7\*条）一致；两本第1条开头均因装饰大写缺失。拉丁 OCR 第1条有 `imperató- ris` 断行、第3条有 `háresis`（`hæresis` 漏 `e`）、第4条有 `epí- scopi` 断行，已校复；第8条西语本断行误将德尔加迪略拼作 `Delgadi- 1lo`。西语本补出全部年代，正文经核实后采纳。
+
+---
+
+## 一月十八日
+
+**Die 18 ianuárii** · 二月初一前第十五日（*Quinto décimo Kaléndas februárii*）
+
+月龄表（*Luna*）：
+
+> a b c d e f g h i k l m n p q r s t u
+> 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+> A B C D E F F G H M N P
+> 16 17 18 19 20 21 21 22 23 24 25 26
+
+**1\.** 在迦太基（Carthágo），圣殉道者苏切索（Succéssus）、圣保禄（Paulus）与圣路济奥（Lúcius），主教。他们曾出席在这座城市举行的会议（Concílium），并在德西乌斯（Décius）皇帝治下受难。
+
+**2\.** 在彼提尼雅（Bithýnia）的尼西亚（Nicǽa），圣科斯科尼奥（Coscónius）、圣泽诺（Zeno）与圣梅拉尼波（Melaníppus），殉道者（三至四世纪）。
+
+**3\.** 在纳博讷高卢（Gállia Narbonénsi）的富瓦（Fuxum）附近，图尔（Turonénsis）主教圣沃卢西亚诺（Volusiánus）善终（tránsitus）。他遭哥特人俘获，在流放中将灵魂交还天主（约498年）。
+
+**4\.** 在罗马，纪念圣女普黎斯加（Prisca）。在阿文蒂诺山丘（collis Aventínus）上，有一座以她的名义奉献于天主的大殿（499年以前）。
+
+**5\.** 在勃艮第（Burgúndia）的吕尔修院（monastérium Lutrénse），圣德伊科洛（Deícolus），院长。他是爱尔兰人，也是圣高隆庞（Columbánus）的门徒，相传创立了这座修院（七世纪）。
+
+**6\*.** 在艾米利亚（Æmília，底本作 *Emília*）的费拉拉（Ferrária），埃斯特的真福贝亚特丽切（Beátrix Esténsis），隐修女。她于配偶去世后舍弃尘世王侯权位，在自己依圣本笃会规所创修院中奉献于天主（约1262年）。
+
+**7\.** 在匈牙利（Hungária）的布达（Buda），圣女玛加利大（Margaríta），童贞。她是贝拉四世国王（Béla rex Quartus）之女，由父母为使祖国脱离鞑靼人（Tártari）而许愿奉献予天主，幼年即托付给多明我会（Ordo Prædicatórum）隐修女；年仅十二岁便宣发修会愿，全心全意将自己献给主，勤勉追求肖似被钉十字架的基督（1270年）。
+
+**8\*.** 在伦巴第（Langobárdia）的克雷莫纳（Cremóna），真福法齐奥（Fácius）。他原为金匠，自故乡维罗纳（Veróna）迁居于此，专务补赎、朝圣与安慰病患（1272年）。
+
+**9\*.** 在阿尔卑斯（Alpes）的莫尔贝尼奥（Morbínium），佩斯基耶拉的真福安德肋·格雷戈（Andréas de Piscária Grego），多明我会司铎。他长年徒步走遍全境，清俭度日与穷人为伍，并以手足之情使众人之心归附自己（1485年）。
+
+**10\*.** 在阿布鲁佐（Aprútium）的拉奎拉（Aquila），真福克里斯蒂娜（玛弟亚）·奇卡雷利（Christína [Matthía] Ciccarelli），圣奥斯定会（Ordo Sancti Augustíni）童贞（1543年）。
+
+**11\*.** 在普鲁士（Borússia）的布劳恩斯贝格（Braunsbérga），真福雷吉娜·普罗特曼（Regína Protmann），童贞。她因热爱穷人而倾心服务贫困者，并创立了圣加大利纳修女会（Congregátio Sorórum Sanctæ Catharínæ）（1613年）。
+
+**12\*.** 在法国昂热（Andégavum）附近的阿弗里耶（Aprilíacum），真福费莉西泰·普里塞（Felícitas Pricet）、莫尼加·皮舍里（Mónica Pichery）、夏洛特·吕卡（Cárola Lucas）与维多利亚·居斯托（Victória Gusteau），殉道者。法国动乱肆虐时，她们因基督宗教遭仇恨而被枪杀（1794年）。
+
+**13\*.** 在意大利的卡夏（Cássia），真福玛利亚·德肋撒（玛利亚·若翰纳）·法斯切（María Terésia [María Ioánna] Fasce），圣奥斯定会修院女院长。她卓绝地将克修默观与扶助朝圣者及贫乏者的善工结合在一起（1947年）。
+
+### 一月十八日校注
+
+1. **第1条（圣苏切索、圣保禄与圣路济奥）**：迦太基沿用七月二日第2条译名；德西乌斯（249至251年在位）从世俗通行译法；*Concílium* 指迦太基地方主教会议，不译作“大公会议”。西语参校本补出年代“259年”，但该年份与德西乌斯皇帝在位时间不合（史学上另有瓦勒良迫害时期258至259年之说），依 `AGENTS.md` “西语补出的年代经核实后酌采”之原则，正文暂不采纳259年。附记：拉丁底本书末索引亦作 *Successus, Paulus et Lucius ... (259)*，即底本自身年代与“德西乌斯治下”并存矛盾，留待统核。
+
+2. **第2条（彼提尼雅尼西亚殉道者）**：彼提尼雅从思高圣经（宗十六7，伯前一1），尼西亚从 `data/glossary.tsv`；泽诺沿用 `data/glossary.tsv`（十二月二十六日第3条、九月二十一日第6条）。年代三至四世纪据西语参校本（*s. III/IV*）。
+
+3. **第3条（圣沃卢西亚诺）**：富瓦（Foix）与图尔（Tours）今均属法国；*tránsitus* 依规则定式译“善终”。年代约498年据西语参校本（*c. 498*）。
+
+4. **第4条（圣女普黎斯加）**：中文名从《万有真原》瞻礼单（1月18日“圣女普黎斯加”），亦从思高圣经《罗马书》十六章3节“普黎斯加”（参七月八日第1条“圣阿桂拉与圣普黎斯加〔又名普黎史拉〕”）。499年罗马主教会议签押名单已载阿文蒂诺山圣普黎斯加领衔堂（*titulus Priscae*），西语据此作“499年以前”（*antes de 499*）。
+
+5. **第5条（圣德伊科洛）**：高隆庞沿用 `data/glossary.tsv` 定译；吕尔（Lure）今在法国上索恩省；*fertur* 保留传统记述语气作“相传”。年代七世纪据西语参校本（*s. VII*）。
+
+6. **第6条（埃斯特的真福贝亚特丽切）**：拉丁 OCR 作 `Emília` 与 `sáculi`，应分别为 `Æmília` 与 `sæculi`。此为“小贝亚特丽切”（Beatrice II d'Este，约1230至1262年），在费拉拉创立波莱西内圣安当修院（San Antonio in Polesine），区别于五月十日纪念的姑母费拉拉的真福贝亚特丽切一世；1774年经教宗克肋孟十四世确认敬礼，至今仍为真福。史料多记其未婚夫加莱亚佐·曼弗雷迪于1249年成婚前夕阵亡，底本概作 `cóniuge defúncto`（配偶去世后），正文从拉丁底本直译，特注于此；`principátu sæculi abdicáto` 直译“放弃尘世的王侯权位”。年代：拉丁底本书末索引作 *ca. 1262*，故正文作“约1262年”（西语参校本作1262，未带“约”，不采）。
+
+7. **第7条（圣女玛加利大）**：圣号依《万有真原》瞻礼单（1月19日作“圣女玛加利大”）及 `data/glossary.tsv`（十一月十六日苏格兰的圣玛加利大另见，二人同名不同人）。*duodénnis* 指十二岁；她于1943年11月19日由教宗庇护十二世封圣。年代1270年据西语参校本。
+
+8. **第8条（真福法齐奥）**：法齐奥（Fazio of Cremona，约1190至1272年）为在克雷莫纳行善的维罗纳金匠（*áurifex*），1873年由教宗庇护九世确认敬礼，至今仍为真福。年代1272年据西语参校本。
+
+9. **第9条（佩斯基耶拉的真福安德肋·格雷戈）**：意大利语名 Andrea Grego da Peschiera（1400至1485年），人名结构参照“摩德纳的真福马尔谷·斯卡拉布里尼”（九月二十一日第12\*条）与“皮斯托亚的真福文都辣”（十二月十四日第11\*条）译作“佩斯基耶拉的真福安德肋·格雷戈”（另七月二十二日第10\*条及 `data/glossary.tsv`“真福伊莫拉的伯多禄”则将“真福”前置）；莫尔贝尼奥（Morbegno）在今意大利伦巴第北部阿尔卑斯山区。1820年9月26日经教宗庇护七世确认敬礼，至今仍为真福。年代1485年据西语参校本。
+
+10. **第10条（真福克里斯蒂娜·奇卡雷利）**：本名意大利语女性名 Mattia（拉丁属格 `Matthíæ`），沿用全书既有女性名“玛弟亚”（参见十二月二十八日第4\*条真福玛弟亚·纳扎雷伊及 `data/glossary.tsv`）；西语参校本误转写为男名 `Matías`，正文从拉丁底本。七月二十四日第2条、第10\*条旧作“基斯蒂纳”，本条属十六世纪意大利近世真福，依本土语作“克里斯蒂娜”。1841年1月15日经教宗额我略十六世确认敬礼，至今仍为真福。年代1543年据西语参校本。
+
+11. **第11条（真福雷吉娜·普罗特曼）**：布劳恩斯贝格（Braunsberg）在历史普鲁士境内，今为波兰布拉涅沃（Braniewo）。加大利纳从 `AGENTS.md` 教名定例。她于1999年6月13日由教宗若望·保禄二世宣福，至今仍为真福。年代1613年据西语参校本。
+
+12. **第12条（真福费莉西泰·普里塞等四位昂热殉道者）**：拉丁 OCR 在 `Felicitátis Pricet` 后遗漏逗号。四位法语全名为 Félicité Pricet、Monique Pichery、Charlotte Lucas、Victoire Gusteau，均属法国大革命期间昂热殉道者团体，1794年1月18日在阿弗里耶（Avrillé）遭枪杀（*plumbis cæsæ sunt* 沿用十二月二十六日第7\*条“被枪杀”之例）；西语参校本误将地点写作 *Preuilly*（参见一月一日第14\*条校注）。四人于1984年2月19日由教宗若望·保禄二世随昂热殉道者团体宣福，至今仍为真福。年代1794年据西语参校本。
+
+13. **第13条（真福玛利亚·德肋撒·法斯切）**：法斯切（Maria Teresa Fasce，1881至1947年），本名 Maria Giovanna，卡夏圣奥斯定会女修院院长。她于1997年10月12日由教宗若望·保禄二世宣福，至今仍为真福。年代1947年据西语参校本。
+
+14. **西语参校本与 OCR 情况**：两本本日均为十三条，顺序与星号（第6\*、8\*–13\*条）一致。拉丁第6\*条有 `Emília`、`sáculi` 拼写与字符识别误差，第12\*条漏逗号，第1、9、13\*条另有 `Dé- cio`、`concí- lians`、`disciplí- nam`、`Congregatió- nem` 等跨行断字残留，已按词形复原。西语第1条年代259年不采（见校注1）；第9\*条增出 `en el convento de`（在修院中），拉丁无，不采；第10\*条人名误作 `Matías`；第12\*条地点误作 *Preuilly*；第11\*条补注“今德国”有误（今属波兰）。
+
+---
+
+## 一月十九日
+
+**Die 19 ianuárii** · 二月初一前第十四日（*Quarto décimo Kaléndas februárii*）
+
+月龄表（*Luna*）：
+
+> a b c d e f g h i k l m n p q r s t u
+> 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+> A B C D E F F G H M N P
+> 17 18 19 20 21 22 22 23 24 25 26 27
+
+**1\.** 在亚细亚（Asia）的斯米纳（Smyrna），非拉德非雅（Philadelphía）殉道者圣热尔马尼科（Germánicus）的蒙难。他在马可·安东尼努斯（Marcus Antonínus）与卢基乌斯·奥勒留（Lúcius Aurélius）皇帝治下，曾师事圣波利卡浦（Polycárpus），并先于其师殉道：当青春芳华之际遭判官定罪，他仗恃天主大能驱除肉身软弱之惧，主动激怒为他预备的猛兽（约167年）。
+
+**2\.** 在翁布里亚（Umbria）的斯波莱托（Spolétum）附近，圣彭谦（Pontiánus），殉道者。相传他在安东尼努斯（Antonínus）皇帝治下，为基督饱受惨烈鞭杖拷打，终遭利剑刺透而死（二世纪）。
+
+**3\.** 在距罗马城第十三里程碑处的科尔内利亚大道（Via Cornélia）宁法墓园（cœmetérium ad Nymphas），圣马略（Márius）、圣玛尔大（Martha）、圣奥地法（Audífax）与圣亚巴古（Abacus），殉道者（约四世纪）。
+
+**4\.** 纪念埃及（Ægýptus）斯刻提斯修院（monastérium Scetis）司铎兼院长圣大玛加略（Macárius Magnus）。他对世界与自己皆已死亡，唯独为天主而活，亦以此教导自己的门下（约390年）。
+
+**5\.** 纪念在埃及（Ægýptus）斯刻提斯山（mons Scetis）附近的司铎兼院长圣玛加略（Macárius），绰号“亚历山大里亚人”（Alexandrínus）（五世纪）。
+
+**6\.** 在利古里亚（Ligúria）的洛迪（Laus Pompéia），纪念圣巴西亚诺（Bassiánus），主教。为护卫羊群抵御当时仍在当地盛行的亚略派异端，他曾与米兰的圣盎博罗削（Ambrósius Mediolanénsis）并肩英勇奋战（409年）。
+
+**7\.** 在伦巴第（Langobárdia）的科莫（Comum），圣女利贝拉塔（Liberáta）与圣女法乌斯蒂娜（Faustína），姊妹、童贞，她们创立了圣玛加利大修院（monastérium Sanctæ Margarítæ）（约580年）。
+
+**8\*.** 在纽斯特里亚（Néustria）沙特尔（Carnútum）附近的德勒地区（pagus Dorcasínus），圣劳诺马罗（Launomárus），科尔比永修院（monastérium Corbionénse）院长，该院由他在佩尔什（Pérticum）的荒野中所创立（约593年）。
+
+**9\.** 在弗拉米尼亚（Flamínia）的拉文纳（Ravénna），圣若望（Ioánnes），主教。当全意大利因伦巴第战争动荡不安之际，他妥善周全地照料教会的需要，诚如教宗圣大额我略（Gregórius papa Magnus）所见证；教宗曾将《牧灵规则》（Régula pastorális）一书寄给他（595年）。
+
+**10\*.** 在纽斯特里亚（Néustria）的鲁昂（Rothómagus），圣雷弥爵（Remígius），主教，丕平国王（Pippínus rex）的兄弟。他勤勉致力于使圣咏依罗马方式诵唱（约762年）。
+
+**11\*.** 在希腊（Grǽcia）的科尔基拉（Corcýra，今科孚岛），圣阿尔塞尼奥（Arsénius），主教。他是一位专注照看羊栈、且恒常彻夜祈祷的牧者（十世纪）。
+
+**12\*.** 在西班牙的塞维利亚（Híspalis），真福马尔塞洛·斯皮诺拉·马埃斯特雷（Marcéllus Spínola y Maestre），主教。他为促进人类社会进步而创立工人团体，为真理与公正奋斗，并向贫乏者敞开自己的家门（1906年）。
+
+### 一月十九日校注
+
+1. **第1条（圣热尔马尼科）**：亚细亚、斯米纳（默一11，二8）、非拉德非雅（默一11，三7）均从思高圣经。波利卡浦从《万有真原》瞻礼单（2月23日“圣波利卡浦”）。拉丁 `Marci Antoníni et Lúcii Aurélii` 即马可·奥勒留与卢基乌斯·维鲁斯二位共同皇帝（161至169年在位）；近代史学多将《波利卡浦殉道记》与热尔马尼科殉道年代定于约155至156年，而《罗马殉道录》沿用优西比乌《教会史》置于二帝治下，西语参校本作约167年（*c. 167*），与拉丁正文相合。拉丁 OCR `primávæ` 为 `primǽvæ` 之误。
+
+2. **第2条（圣彭谦）**：Pontiánus 从 `AGENTS.md` 定译“彭谦”（区别于八月十三日第1条罗马教宗圣彭谦）。此处 `Antoníni imperatóris` 指安东尼努斯·庇护皇帝（138至161年在位）。拉丁明确作 `gládio transfóssus`（被利剑刺透），西语参校本作 *degollado*（斩首），正文从拉丁底本。年代二世纪据西语参校本（*s. II*）。
+
+3. **第3条（圣马略、圣玛尔大、圣奥地法与圣亚巴古）**：四人姓名从《万有真原》瞻礼单既定译名（1月19日“马略、玛尔大、奥地法和亚巴古”），正文依本系列习惯各加“圣”字。科尔内利亚大道沿用七月十日第2条译名。年代约四世纪据西语参校本（*c. s. IV*）。
+
+4. **第4-5条（圣大玛加略与亚历山大里亚的圣玛加略）**：二圣分别为埃及修道传统中的“大玛加略”（又称埃及人玛加略，约300至390年）与“亚历山大里亚人玛加略”（约395年前后辞世），*Alexandrínus* 从思高圣经“亚历山大里亚”。斯刻提斯（Scetis，今埃及纳特龙谷 Wadi el-Natrun）不见于思高圣经，采用世俗沙漠教父学通行译名；底本连字 `AEgýpto` 规范作 `Ægýpto`。年代约390年及五世纪均据西语参校本。
+
+5. **第6条（圣巴西亚诺）**：洛迪（*Laus Pompéia*，今意大利 Lodi）沿用七月二十二日第9\*条既定译名（七月十二日第3条亦见今名“洛迪”）；圣盎博罗削沿用项目定译。年代409年据西语参校本。
+
+6. **第7条（圣女利贝拉塔与圣女法乌斯蒂娜）**：科莫（Como）为今意大利伦巴第大区城市，从俗。年代：拉丁底本书末索引作 *ca. 580*，故正文作“约580年”（西语参校本作580，未带“约”，不采）。
+
+7. **第8条（圣劳诺马罗）**：德勒地区（*pagus Dorcasínus*，今法国德勒 Dreux 一带）及沙特尔（*Carnútum*，今 Chartres）、佩尔什（*Pérticum*，今 Le Perche）均依历史地理翻译；西语参校本略去 *in pago Dorcasíno*，正文从拉丁底本补全。年代约593年据西语参校本（*c. 593*）。
+
+8. **第9条（圣若望）**：拉文纳的圣若望二世主教（578至595年在任），教宗圣大额我略《牧灵规则》（*Regula pastoralis*）即向他及同期主教发出。年代595年据西语参校本。
+
+9. **第10条（圣雷弥爵）**：Remígius 沿用七月一日第4条、九月二十五日第5条“圣雷弥爵”译名；此人为墨洛温与加洛林交替之际的鲁昂主教（非六世纪兰斯主教圣雷弥爵），矮子丕平国王（751至768年在位）之弟。年代约762年据西语参校本（*c. 762*）。
+
+10. **第11条（圣阿尔塞尼奥）**：拉丁 OCR 将 *Grǽcia* 误作 `Grácia`，依词形校正；希腊地名从思高圣经（宗二十2）。科尔基拉（Corcýra）不见于思高圣经，采用古典希腊学通行译名“科尔基拉”（亦译“克基拉”）并括注今通用名“科孚岛”（西语作 *isla de Corfú*）。年代十世纪据西语参校本（*s. X*）。
+
+11. **第12条（真福马尔塞洛·斯皮诺拉·马埃斯特雷）**：近世西班牙人，依本土语译写，按 `AGENTS.md` 规则省略西语连接词 `y` 不译。*círculos operariórum*（西语 *círculos de obreros*）直译为“工人团体”。他曾任塞维利亚总主教及枢机，1987年3月29日由教宗若望·保禄二世宣福，至今仍为真福。年代1906年据西语参校本。
+
+12. **西语参校本与 OCR 情况**：两本本日均为十二条，顺序与星号（第8\*、10\*–12\*条）一致。差异见第2条（拉丁作剑刺透，西语作斩首）及第8条（西语略去德勒地区）。拉丁 OCR 第1条有 `primávæ`、第6条有 `háresi`（`hæresi`）、第11\*条有 `Grácia` 误识，第6、9条另有 `epí- scopi`、`decertá- vit`、`Ré- gulæ` 等断行，已复原。西语本补出全部年代，正文酌采。
+
+---
+
+## 一月二十日
+
+**Die 20 ianuárii** · 二月初一前第十三日（*Tértio décimo Kaléndas februárii*）
+
+月龄表（*Luna*）：
+
+> a b c d e f g h i k l m n p q r s t u
+> 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
+> A B C D E F F G H M N P
+> 18 19 20 21 22 23 23 24 25 26 27 28
+
+**1\.** 教宗圣法比盎（Fabiánus），殉道者。他本为平信徒，蒙天主指引召选荣登教宗之位，树立信德与德行的光荣榜样，在德西乌斯（Décius）皇帝迫害期间受难；圣西彼廉（Cypriánus）为其搏斗欢欣致贺，称颂他在治理教会中完成了无可指责且显赫的见证。本日，其遗体安葬于罗马阿庇亚大道（via Appia）的加利斯多墓园（cœmetérium Callísti）（250年）。
+
+**2\.** 圣巴斯弟盎（Sebastiánus），殉道者。他出身米兰（Mediolánum）；据圣盎博罗削（Ambrósius）记述，残酷迫害炽盛之际，他前往罗马并在当地受难；遂于这座他曾以客旅身份来到的城中，获享永恒不朽的居所。同在这一日，在罗马地下墓窟（ad Catacúmbas）为他安放圣髑（deposítio）（四世纪初）。
+
+**3\.** 在特拜德（Thebáis）的安提诺波利斯（Antínoe），圣阿斯克拉（Asclas），殉道者。他在总督（præses）面前无惧威吓，因在他看来轻蔑基督更为可畏；历经种种酷刑后，遭投入河中（四世纪）。
+
+**4\.** 在彼提尼雅（Bithýnia）的尼西亚（Nicǽa），圣内奥菲托（Neóphytus），殉道者（四世纪）。
+
+**5\.** 在巴勒斯坦（Palæstína），圣欧蒂米奥（Euthýmius），院长。他为亚美尼亚人，自幼奉献予天主；后赴耶路撒冷（Hierosólyma），在旷野度过漫长岁月，直至生命尽头犹在谦逊与爱德中坚定热切，以恪守纪律著称而逝世（473年）。
+
+**6\.** 在英格兰的伍斯特（Vigórnia），圣伍尔夫斯坦（Wulfstánus），主教。他自隐修院蒙擢升至此主教座，将修道习惯与牧灵热忱相结合，致力巡视各堂区、推动兴建圣堂、扶持学术文化，并斥责奴隶贩卖（1095年）。
+
+**7\*.** 在伊特鲁里亚（Etrúria）的科尔蒂布奥诺（Coltibónum），真福本笃·里卡索利（Benedíctus Ricasoli），瓦隆布罗萨修会（Congregátio Vallis Umbrósæ）隐修士（约1107年）。
+
+**8\*.** 在芬兰（Fínnia），圣亨利（Henrícus），主教、殉道者。他生于英格兰，受托治理乌普萨拉（Upsália）教会，竭力向芬兰人（Finni）传扬福音；终遭一名杀人犯残忍杀害，他曾试图依教会纪律惩戒此人（约1157年）。
+
+**9\.** 在西西里（Sicília）的墨西拿（Messána），圣女欧斯托基亚·卡拉法托（Eustóchium Calafato），童贞、圣佳兰会（Ordo Sanctæ Claræ）女院长。她全心致力于恢复修会生活原初纪律，并弘扬依圣方济各样式对基督的追随（1485年）。
+
+**10\.** 在韩国首尔（Seúl in Coréa），圣闵克可斯德望（Stéphanus Min Kŭk-ka），殉道者。他是传道员，因基督信仰在狱中被杀害（1840年）。
+
+**11\*.** 在意大利坎帕尼亚（Campánia）那不勒斯附近的卡索里亚（Casáurea），真福无染原罪玛利亚·克里斯蒂娜（阿德莱德）·布兰多（María Christína ab Immaculáta [Adalhéidis] Brando），童贞。她将毕生献予儿童的基督徒教育，并创立了圣体耶稣赎罪牺牲修女会（Congregátio Sorórum Victimárum Expiatrícum a Iesu Sacraménto），借此极大激发了对圣体的朝拜（1906年）。
+
+**12\*.** 在英格兰莱斯特（Licéstria）附近的圣伯尔纳铎山修院（monastérium Montis Sancti Bernárdi），真福西彼廉（弥额尔）·伊韦内·坦西（Cypriánus [Michaél] Iwene Tansi），熙笃会（Ordo Cisterciénsis）司铎。他生于尼日利亚（Nigéria）的奥尼查地区（territórium Onitshánum），尚为孩童时不顾家人反对宣认基督信仰；晋铎后勤勉投身牧灵照护，直至成为修士，终得以圣善的死亡圆满圣善的一生（1964年）。
+
+### 一月二十日校注
+
+1. **罗马历校勘**：拉丁底本 OCR 将本日罗马历误印作 `Idibus ianuárii`（一月十三日），西语参校本正确作 `Tértiodécimo Kaléndas februárii`（二月初一前第十三日，即一月二十日）；正文按正确罗马历更正为 *Tértio décimo Kaléndas februárii*。
+
+2. **第1条（教宗圣法比盎）**：中文圣号依《万有真原》瞻礼单（1月20日“圣法比盎”）、香港天主教教区网站（`catholic.org.hk`）常用译名及教宗名定译作“圣法比盎”。拉丁 OCR 因装饰大写丢失开头的 `1. S`（只余 `ancti Fabiáni`），西语 OCR 亦遗失开头的 `1. San Fabián, papa y mártir, que, siendo laico, fue llamado`，已据残文及官方西语完整赞辞补全。*gratulátur sanctus Cypriánus* 指圣西彼廉致罗马圣职人员书信第九封；阿庇亚大道及加利斯多墓园沿用全书定译。年代250年据西语参校本。
+
+3. **第2条（圣巴斯弟盎）**：中文圣号依《万有真原》瞻礼单（1月20日“圣巴斯弟盎”）。拉丁 OCR 丢失开头的 `2. S`（只余 `ancti Sebastiáni`），并在 `ut C refert` 中夹入孤立字母 `C`，系排版或识别残留，不译；西语本保留完整编号 `2.` 及开头。*ad Catacúmbas*（“在地下墓窟”或“在谷洼处”）为罗马阿庇亚大道旁城外圣巴斯弟盎大殿古称，因圣人安葬处得名，为后世西方语言“地下墓窟”（catacomb）一词之源。文中客旅与永恒居所语出圣盎博罗削《圣咏一一八篇释义》（*Enarratio in Psalmum CXVIII*）。年代四世纪初据西语参校本（*s. IV in.*）。
+
+4. **第3-5条（圣阿斯克拉、圣内奥菲托与圣欧蒂米奥）**：安提诺波利斯与特拜德沿用一月六日第2条及全书定译；彼提尼雅与尼西亚沿用前日第2条；欧蒂米奥沿用 `data/glossary.tsv` 定译，耶路撒冷从思高圣经（玛二1等）。年代分别据西语参校本（四世纪、四世纪、473年）。
+
+5. **第6条（圣伍尔夫斯坦）**：伍斯特（*Vigórnia*）沿用八月二十二日第9条定译；西语参校本作 *Worchester*，系拼写讹误。拉丁 OCR 将 `parœcias`（各堂区）误识作 `parácias`。*venalícia exprobránda* 指斥责当时布里斯托尔一带往来爱尔兰的奴隶贩卖（西语亦作 *venta de esclavos*）。年代1095年据西语参校本。
+
+6. **第7条（真福本笃·里卡索利）**：伊特鲁里亚及瓦隆布罗萨修会分别沿用 `data/glossary.tsv` 及七月十二日第6条译名；科尔蒂布奥诺（Coltibuono）在今意大利托斯卡纳。他于1907年5月14日由教宗圣庇护十世确认敬礼，至今仍为真福。年代约1107年据西语参校本（*c. 1107*）。
+
+7. **第8条（圣亨利）**：瑞典乌普萨拉主教，芬兰主保圣人；*trucidátus est* 依字面作“残忍杀害”。年代约1157年据西语参校本（*c. 1157*）。
+
+8. **第9条（圣女欧斯托基亚·卡拉法托）**：意大利语名 Eustochia Calafato（俗名 Smeraldo，1434至1485年）；拉丁用中性属格 `Eustóchii`（主格 `Eustóchium`，九月二十八日第7条旧译作“圣欧斯托基乌姆”），此处为女修院院长，按女性人名通行读音作“欧斯托基亚”并附拉丁原名。圣佳兰会从 `AGENTS.md` 定译。1988年6月11日由教宗若望·保禄二世封圣。年代1485年据西语参校本。
+
+9. **第10条（圣闵克可斯德望）**：韩国殉道圣人，韩文名 민극가 스테파노，韩国天主教官方及历史文献正式汉字作 閔克可（部分华文资料据韩语音写为“閔極加”）。拉丁 OCR 作 `Seuli in Coréa` 且将 `Min Kŭk-ka` 误印作 `Min Kůk-ka`。拉丁 `iugulátus est`（西语误作 `degollado` 斩首），据韩国主教团网站他于1840年1月30日在首尔狱中遭勒毙（多数资料作1月20日，与本日纪念相合，待核），正文按拉丁广义直译作“被杀害”（十二月二十二日第6\*条曾将 `iugulatus` 译“遭绞索勒死”）。他于1925年7月5日由教宗庇护十一世宣福，1984年5月6日由教宗若望·保禄二世列入一百零三位韩国殉道圣人团体封圣；本条加入韩国殉道圣人追踪。年代1840年据西语参校本。
+
+10. **第11条（真福无染原罪玛利亚·克里斯蒂娜·布兰多，2015年已封圣）**：意大利语原名 Adelaide Brando（拉丁括注作 *Adalhéidis*，依近世人名从本土语原则译作“阿德莱德”，1856至1906年），生于那不勒斯，后在卡索里亚（Casoria）创立圣体耶稣赎罪牺牲修女会。2004年版拉丁底本作真福（2003年4月27日由教宗若望·保禄二世宣福），正文从底本圣品等级；**教宗方济各已于2015年5月17日将她封圣**，已同步记入 `canonizations.tsv` 更新建议。年代1906年据西语参校本。
+
+11. **第12条（真福西彼廉·伊韦内·坦西）**：尼日利亚司铎、英国莱斯特郡圣伯尔纳铎山熙笃会修院修士（1903至1964年）；教名西彼廉、弥额尔从 `data/glossary.tsv` 与 `AGENTS.md` 定例，奥尼查（Onitsha）为尼日利亚南部城市。他于1998年3月22日由教宗若望·保禄二世在尼日利亚宣福，至今仍为真福。年代1964年据西语参校本。
+
+12. **西语参校本与 OCR 情况**：西语参校本本日罗马历正确（可纠拉丁 OCR 误作 `Idibus ianuárii` 之失），但将拉丁第11\*条（玛利亚·克里斯蒂娜·布兰多）与第12\*条（西彼廉·伊韦内·坦西）的次序对调，正文从2004年拉丁底本顺序。两份 OCR 均缺第1条开头；拉丁 OCR 第2条缺 `S` 并多出 `C`，第3条作 `práside`（`prǽside`），第6条误 `parácias`，第9、11\*条另有 `disciplí- nam`、`Congregatió- nem` 断行，第10条误 `Kůk-ka`；西语第6条误 `Worchester`，第10条误作斩首。西语本所补年代经核实后采纳。
+
+---
+
+## 一月二十一日
+
+**Die 21 ianuárii** · 二月初一前第十二日（*Duodécimo Kaléndas februárii*）
+
+月龄表（*Luna*）：
+
+> a b c d e f g h i k l m n p q r s t u
+> 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18
+> A B C D E F F G H M N P
+> 19 20 21 22 23 24 24 25 26 27 28 29
+
+**1\.** 纪念圣女依搦斯（Agnes），童贞、殉道者。她尚在妙龄，便在罗马为信仰献上至高见证，并以殉道祝圣了贞洁的名衔；她胜过年少与暴君，在万民中赢得极其广大的赞叹，在天主前更积聚了更大的光荣。本日庆祝安放她遗体圣髑（deposítio córporis）（三至四世纪）。
+
+**2\.** 纪念雅典（Athénæ）主教圣普布利奥（Públius），他以殉道为基督作出了见证（二世纪）。
+
+**3\.** 在近西班牙（Hispánia Citerióre）的塔拉戈纳（Tarráco），圣殉道者弗鲁克图奥索（Fructuósus）主教，以及他的执事圣奥古里奥（Augúrius）与圣欧洛吉奥（Eulógius）的蒙难。在瓦勒良（Valeriánus）与加里恩（Galliénus）皇帝治下，他们在长官埃弥利亚诺（Æmiliánus）面前宣认信仰后，被押入圆形剧场；主教当着身旁信友高声为教会的和平祈祷后，众人遭投入烈焰，屈膝祈祷，完成了殉道（259年）。
+
+**4\.** 在里昂高卢（Gállia Lugdunénsi）的特鲁瓦（Trecæ），圣帕特罗克洛（Pátroclus），殉道者（约三世纪）。
+
+**5\.** 在利古里亚（Ligúria）的帕维亚（Pápia），圣厄皮法尼奥（Epiphánius），主教。蛮族入侵之际，他竭力促成各民族修和、赎救俘虏，并重建被毁的本城（496年）。
+
+**6\.** 在海尔维第人地区（约今瑞士）苏黎世湖（lacus Turicénsis）周围的山中，圣梅金拉多（Meginrádus），司铎。他先专务团体修道生活，继而专务独修生活，终为强盗杀害（约861年）。
+
+**7\*.** 在卢卡尼亚（Lucánia）的墨丘利山（mons Mercúrius），圣匝加利亚（Zacharías），被称为“天使般的”（Angélicus），团体修道生活的导师（约950年）。
+
+**8\*.** 在英格兰的伦敦（Londínium），真福爱德华·斯特兰舍姆（Eduárdus Stransham）与真福尼各老·惠勒（Nicoláus Wheeler），司铎、殉道者。他们在伊丽莎白一世女王（Elísabeth regína Prima）治下因司铎身份获判死刑，在泰伯恩（Tybúrnum）受了殉道（1586年）。
+
+**9\.** 在英格兰的伦敦（Londínium），本笃会（Ordo Sancti Benedícti）圣阿尔班·罗（Albánus Roe）与真福多默·格林（Thomas Green），司铎、殉道者。在查理一世国王（Cárolus rex Primus）治下，一人系狱十七载，另一人十四载，二人在年迈衰弱之际，一同为基督在泰伯恩（Tybúrnum）被送上绞刑架处死（1642年）。
+
+**10\*.** 在西班牙巴伦西亚地区（pagus Valentínus）的贝尼加尼姆修院（monastérium Beniganiménse），真福圣依搦斯的若瑟法·玛利亚（Iosépha María a Sancta Agnéte），圣奥斯定赤足修女会（Ordo Discalceatárum Sancti Augustíni）童贞（1696年）。
+
+**11\*.** 在法国的拉瓦尔（Vallis Guidónis），真福若翰洗者·蒂尔潘·迪科尔米耶（Ioánnes Baptísta Turpin du Cormier）及十三位同伴<sup>1</sup>，司铎、殉道者。他们在法国动乱期间因对天主教会的坚定忠贞而被斩首（1794年）。
+
+**12\.** 在韩国大邱地区（in pago Daegu in Coréa），圣李尹一若望（Ioánnes Yi Yun-il），殉道者。他身为家主、农夫与传道员，历经鞭打与肢体脱臼之苦，仍坚定持守基督信仰，坦然从容受斩首之刑而获致殉道，是在该国施行的大迫害中最后一位牺牲者（1867年）。
+
+### 一月二十一日校注
+
+1. **第1条（圣女依搦斯）**：中文圣号依《万有真原》瞻礼单（1月21日“圣女依搦斯”）。拉丁 OCR 因装饰大写严重损毁首句（`Muella, Rom surémum ei obulit tsimonium...`），西语 OCR 亦截去开头（`cente, ofreció en Roma...`），开头据残文推补（拉丁 `Muella` 应为 `puélla`，`Rom surémum ei obulit tsimonium` 应为 `Romæ suprémum fídei óbtulit testimónium`；“纪念……童贞、殉道者”据同类赞辞及圣号推补，*Memória sanctæ Agnétis, vírginis et mártyris, quæ, adhuc puélla...* 为推拟原文，非 OCR 所见，待核）；拉丁底本书末索引年代作 *s. III/IV in.*，西语作 *s. III/IV*，正文暂作“三至四世纪”；赞辞化用圣盎博罗削《论童贞》（*De virginibus* I, 2）颂词。*deposítio córporis* 依定式译“安放圣髑”，结合 *córporis* 作“安放她遗体圣髑”。年代三至四世纪据西语参校本（*s. III/IV*）。
+
+2. **第2条（圣普布利奥）**：雅典从思高圣经（宗十七15）。拉丁底本 OCR 句末漏句号。优西比乌《教会史》记二世纪雅典主教普布利奥（护教士夸德拉托之前任）殉道；西方教会传统虽常将其与《宗徒大事录》二十八章7节接待保禄的马耳他首长“颇里约”（Publius）认同，现代学者多视之为不同人物，底本只作雅典主教。年代二世纪据西语参校本（*s. II*）。
+
+3. **第3条（圣弗鲁克图奥索等三位殉道者）**：塔拉戈纳（*Tarráco*）沿用八月十二日第15\*条译名；瓦勒良与加里恩沿用九月十四日第3条定译；长官埃弥利亚诺（*Æmiliánus*，拉丁连字 OCR 作 `AEmiliáno`，*procuratóre* 译作“长官”）按 `data/glossary.tsv` 定译。年代259年据西语参校本。
+
+4. **第4-7条（高卢、意大利与海尔维第人地区圣人）**：帕特罗克洛沿用十一月十八日第3\*条同名圣人译写；特鲁瓦、帕维亚沿用全书定译。第6条按 `AGENTS.md` 与 `data/glossary.tsv` 规则将海尔维第人地区括注“约今瑞士”；苏黎世湖（*lacus Turicénsis*）从俗。第7条墨丘利山沿用十一月十九日第7\*条（十二月十六日第7\*条、十七日第6\*条旧作“墨尔库里奥山”，待统核），卢卡尼亚沿用十二月五日第3\*条，匝加利亚沿用九月二十三日第2条；*Angélicus* 直译“天使般的”。年代均据西语参校本。
+
+5. **第8条（真福爱德华·斯特兰舍姆与真福尼各老·惠勒）**：泰伯恩（Tybúrnum）及伊丽莎白一世沿用全书定译。需注意二位同日于泰伯恩殉道之司铎的宣福批次不同：爱德华·斯特兰舍姆于1929年12月15日由教宗庇护十一世宣福；尼各老·惠勒（又名尼各老·伍德芬，Nicholas Woodfen）则于1987年11月22日由教宗若望·保禄二世列入“八十五位英格兰和威尔士殉道者”宣福，二人至今仍为真福。本条加入英格兰殉道者追踪。年代1586年据西语参校本。
+
+6. **第9条（圣阿尔班·罗与真福多默·格林）**：查理一世从世俗通行译法，泰伯恩沿用全书定译。近世英格兰人名从英语本土语作“阿尔班·罗”（Alban Roe，1583至1642年，本笃会士），他于1929年宣福，1970年10月25日由教宗保禄六世在“四十位英格兰和威尔士殉道者”中封圣（2004年底本作圣）；真福多默·格林（别名雷诺兹，Thomas Reynolds）于1929年12月15日由教宗庇护十一世宣福，至今仍为真福。本条加入英格兰殉道者追踪。年代1642年据西语参校本。
+
+7. **第10条（真福圣依搦斯的若瑟法·玛利亚）**：本名 Josefa Teresa Albiñana Gomar（1625至1696年，通称贝尼加尼姆的伊内斯），1888年2月26日由教宗良十三世宣福，至今仍为真福。贝尼加尼姆（Benigànim）在西班牙巴伦西亚地区，西语参校本 OCR 误作 *Benigamin*。年代1696年据西语参校本。
+
+8. **第11条（真福若翰洗者·蒂尔潘·迪科尔米耶及十三位同伴）**：法国大革命拉瓦尔殉道司铎，1794年1月21日被处决，1955年6月19日由教宗庇护十二世宣福，至今仍为真福。西语参校本将主名姓氏误作 `Comier`；拉丁正文有附注编号 `1`，但 OCR 未收附注正文。<sup>1</sup>十三位同伴名单据拉丁底本书末人名索引（均标 `21 ian., 11 n.`）及西语参校本附注1补全如下：真福若翰洗者·特里凯里（Ioannes Baptista Triquerie，方济各住院小兄弟会会士）、真福若望·玛利亚·加洛（Ioannes Maria Gallot）、真福若瑟·佩莱（Iosephus Pellé）、真福勒内·路易·昂布鲁瓦兹（Renatus Ludovicus Ambroise）、真福于连·方济各·莫尔万·德拉热拉迪埃（Iulianus Franciscus Morvin de la Gérardière）、真福方济各·迪谢纳（Franciscus Duchesne）、真福雅各伯·安德烈（Iacobus André）、真福安德肋·迪柳（Andreas Duliou，西语 OCR 误作 *Dudiou*）、真福路易·加斯蒂诺（Ludovicus Gastineau）、真福方济各·米戈雷·朗巴迪埃（Franciscus Migoret Lambardière）、真福于连·穆莱（Iulianus Moulé）、真福奥斯定·厄玛奴耳·菲利波（Augustinus Emmanuel Philippot）与真福伯多禄·托马（Petrus Thomas）。年代1794年据西语参校本。
+
+9. **第12条（圣李尹一若望）**：韩国殉道圣人，韩文名 이윤일 요한，韩国天主教官方及历史文献正式汉字作 李尹一（部分华文资料据韩语音写为“李允日”）；原籍忠清道弘州，居庆尚道闻庆教友村，于丙寅教难中在大邱（观德亭）殉道。1968年10月6日由教宗保禄六世宣福，1984年5月6日由教宗若望·保禄二世在首尔列入一百零三位韩国殉道圣人团体封圣（列于名录最末）。本条加入韩国殉道圣人追踪。年代1867年据西语参校本。
+
+10. **西语参校本与 OCR 情况**：两本本日均为十二条，顺序与星号（第7\*、8\*、10\*、11\*条）一致。两份 OCR 均缺第1条开头（见校注1）；拉丁 OCR 第2条末漏句号，第3条有 `AEmiliáno` 及 `complevé- runt` 断行，第10\*条介词印作 `à`，第11\*条缺附注正文（见校注8）。西语第9条增出 *También*（同），第10\*条地名误作 `Benigamin`，第11\*条人名误作 `Comier` 及附注 `Dudiou`，第12条将大邱（`in pago Daegu`）误作“村落”（*aldea de Daegu*），均从拉丁底本。西语本所补年代经核实后采纳。
+
+---
+
+## 一月二十二日
+
+**Die 22 ianuárii** · 二月初一前第十一日（*Undécimo Kaléndas februárii*）
+
+月龄表（*Luna*）：
+
+> a b c d e f g h i k l m n p q r s t u
+> 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19
+> A B C D E F F G H M N P
+> 20 21 22 23 24 25 25 26 27 28 29 30
+
+**1\.** 圣味增爵（Vincéntius），萨拉戈萨（Cæsaraugústa）执事、殉道者。他在戴克里先（Diocletiánus）皇帝迫害期间，饱受监禁、饥饿、拉肢刑架与烧红铁片之酷刑，在西班牙迦太基行省（Hispánia Carthaginénsis）的巴伦西亚（Valéntia）坚不可屈，飞升天庭，领受殉道的奖赏（304年）。
+
+**2\.** 又纪念圣瓦莱里奥（Valérius），西班牙塔拉戈纳行省（Hispánia Tarraconénsis）萨拉戈萨的主教。他曾出席第一次伊利贝里斯会议（Concílium Illiberitánum Primum），并与圣味增爵一同被解往巴伦西亚，随后被逐往流放（305或315年）。
+
+**3\.** 在利古里亚的诺瓦拉（Novária in Ligúria），圣高登齐奥（Gaudéntius），被视为该教座的首任主教（约418年）。
+
+**4\.** 在波斯的色尔爵波利斯（Sergiópolis in Pérside），修士兼殉道者圣亚纳斯大削（Anastásius）的蒙难。他在巴勒斯坦的凯撒勒雅（Cæsaréa Palæstínæ）饱受诸多酷刑后，又遭波斯王霍斯劳（Chósroes）施加多种惩罚，终在七十位同伴之后，于一条河边被绞杀并斩首（628年）。
+
+**5\*.** 在阿尔卑斯（Alpes）伊泽尔河（Isara）畔的罗芒修院（monastérium Romanénse），维埃纳（Viénna）主教圣巴尔纳多（Barnárdus）安放圣髑（deposítio）。他从查理曼（Cárolus Magnus）皇帝军旅转投基督的军旅后，将承自父亲的家财分施穷人，兴建了昂布罗奈（Ambroniacénse）与罗芒两座修院，终在那里走完了一生的历程（842年）。
+
+**6\.** 在拉齐奥的索拉（Sora in Látio），圣多明我（Domínicus），院长。他在意大利各地创立多座修院，又以革新精神使他处修院重归守规生活（1031年）。
+
+**7\*.** 在伊特鲁里亚的比萨（Pisæ in Etrúria），真福玛利亚·曼奇尼（María Mancini）。她两度守寡且尽丧子女，在锡耶纳的圣加大利纳（Catharína Senénsis）劝勉下，于圣多明我修院创立团体生活，并主持该院十年（1431年）。
+
+**8\*.** 在伦巴第的科莫（Comum in Langobárdia），真福安多尼·德拉基耶萨（Antónius della Chiesa），多明我会（Ordo Prædicatórum）司铎。他在本会若干会院重振守规生活，以宽容体恤人性软弱，并以坚定加以矫正（1459年）。
+
+**9\*.** 在英格兰的伦敦（Londínium in Anglia），真福威廉·帕滕森（Guliélmus Patenson），司铎、殉道者。他在伊丽莎白一世女王（Elísabeth regína Prima）治下，因司铎身份获判死刑；在狱中还使六名同囚者重归教会，终在泰伯恩（Tybúrnum）遭铁器肢解，完成了殉道（1592年）。
+
+**10\.** 在东京（Tunquínum，越南北部），圣方济各·希尔·德·费德里克（Francíscus Gil de Federich）与圣玛窦·阿隆索·德·莱西尼亚纳（Matthǽus Alonso de Leziniana），多明我会司铎、殉道者。二人在郑楹（Trịnh Doanh）主政时，坚忍宣讲福音，即在枷锁之中犹传道不辍，终遭利剑击杀，为基督光荣赴死（1745年）。
+
+**11\.** 在罗马，圣味增爵·帕洛蒂（Vincéntius Pallotti），司铎，天主教使徒工作会（Sociétas Apostolátus Cathólici）的创立者。他以著作与行动，激励所有在基督内受洗者的圣召，奋力投身于服务教会的事业（1850年）。
+
+**12\*.** 在法国的波尔多（Burdígala in Gállia），真福纪廉·若瑟·沙米纳德（Guliélmus Ioséphus Chaminade），司铎。他在隐密中长久怀牧灵热忱勇敢履职，竭力聚合平信徒，推广对荣福童贞玛利亚的敬礼与海外传教事业，为此创立了无染原罪玛利亚孝女会（Institútum Filiárum a María Immaculáta）与玛利亚会（Sociétas Maríæ）（1850年）。
+
+**13\*.** 在阿根廷安第斯山的胡宁地区（Junín Andárum in Argentína），真福劳拉·维库尼亚（Laura Vicuña），童贞。她生于智利的圣地亚哥城（urbs Sancti Iacóbi），曾就读于进教之佑圣母会（Institútum Maríæ Auxiliatrícis），十三岁时为母亲的归化将自己的生命奉献给天主（1904年）。
+
+**14\*.** 在意大利加尔达的小卡斯泰洛（Parvum Castéllum Gardæ in Itália），真福若瑟·纳西姆贝尼（Ioséphus Nascimbeni），司铎，圣家小姊妹会（Institútum Parvárum Sorórum a Sacra Família）的创立者（1922年）。
+
+**15\*.** 在奥地利的维也纳（Vindóbona in Austria），真福拉斯洛·巴蒂亚尼-施特拉特曼（Ladisláus Batthyány-Strattmann）。他身为一家之主，无论在家庭抑或公民社会中，皆以生活与行事的圣德见证福音，以真正基督徒的精神持守医生之名与尊严，满怀爱德悉心看护病患，为此创办了多所医院（valetudinária），摒弃一切虚荣，唯收容贫穷和匮乏的人（1931年）。
+
+### 一月二十二日校注
+
+1. **第1条（圣味增爵执事）**：拉丁 OCR 缺首字母 S（作 *ancti Vincéntii*），且 *imperatóris* 后误带多余字符 `ć`（*imperatórisć*），*prǽmium* 误识为 *prámium*，正文据 2004 年版完整拉丁赞辞（*Sancti Vincéntii, diáconi Cæsaraugustáni et mártyris, qui in persecutióne Diocletiáni imperatóris...*）补全并校正。圣名从万有真原一月二十二日瞻礼单“圣味增爵”；萨拉戈萨、巴伦西亚、戴克里先均沿用全书定译。“拉肢刑架”译拉丁 *ecúleus*，“烧红铁片”译 *láminæ candéntes*。拉丁作 *Hispánia Carthaginénsis*（西班牙迦太基行省，戴克里先行政改制后治所在新迦太基即今卡塔赫纳）。拉丁 2004 年版保留 *invíctus*（“坚不可屈”），未见 1956 年版所载总督达齐亚诺（Dacianus）之名。西语参校本在本条首段后误夹入一月二十一日法国拉瓦尔十四位真福殉道者的第 1 号附注（*Juan Bautista Triquerie* 等），且略去 *invíctus* 一词，正文从拉丁。年代 304 年据西语本。
+2. **第2条（圣瓦莱里奥）**：Valerius 依后缀规则译“瓦莱里奥”，与九月十五日第 4 条殉道者同名异人；萨拉戈萨在拉丁此处属西班牙塔拉戈纳行省（*Hispánia Tarraconénsis*）。*Concílium Illiberitánum Primum* 指约 305 年前后召开的厄尔维拉（Elvira / Illiberis）会议，正文按拉丁译“第一次伊利贝里斯会议”。拉丁仅言“被逐往流放”（*in exsílium pulsus est*），西语本作“死于流放”（*murió en el destierro*），正文从拉丁。年代 305 或 315 年据西语本（305/315）。
+3. **第3条（圣高登齐奥）**：Gaudentius 依全书 `-ntius` 通例（如 *Fulgéntius* → 富尔根齐奥，*Constántius* → 康斯坦齐奥）译“高登齐奥”，香港圣德肋撒堂圣人表另见“高登雪”；诺瓦拉（Novara）为今意大利城市，从通行地名；利古里亚沿用全书。*epíscopus habétur* 保留限定词译“被视为……主教”。年代约 418 年据西语本（*c. 418*）。
+4. **第4条（圣亚纳斯大削）**：Anastasius 遵循 `data/glossary.tsv` 定译“亚纳斯大削”，以区别于“亚大纳削”（Athanasius）；万有真原一月二十二日瞻礼单另作“圣亚纳大削”。巴勒斯坦的凯撒勒雅沿用全书及思高圣经“凯撒勒雅”（宗十1）。波斯王 Chosroes 即萨珊王朝霍斯劳二世（Khosrow II），从世俗通行译名。波斯的色尔爵波利斯（*Sergiópolis in Pérside*）指他受难之地贝特萨洛埃（Bethsaloe，今伊拉克基尔库克一带）及后来安葬他的圣色尔爵修院附近，并非叙利亚幼发拉底河畔的同名城（Resafa）；西语参校本括注“今伊朗”（*hoy Irán*），地理有误，正文不取。年代 628 年据西语本。
+5. **第5条（圣巴尔纳多）**：Barnardus 依 `-us` → `-o` 译“巴尔纳多”，维埃纳沿用一月一日、三日条，*deposítio* 译“安放圣髑”。*Cárolus Magnus imperátor* 译“查理曼皇帝”（亦称查理大帝）。罗芒修院（Romans-sur-Isère）与昂布罗奈修院（Ambronay）分别沿伊泽尔河（Isère）与法国罗讷-阿尔卑斯古地名译写；拉丁仅作“在阿尔卑斯”（*in Alpibus*），西语本补“法国”，正文从拉丁。年代 842 年据西语本。
+6. **第6条（圣多明我）**：拉齐奥、多明我均从全书定译，索拉（Sora）为拉齐奥城镇，按今日通行地名译写；*ad regulárem vitam réddidit* 译“重归守规生活”。年代 1031 年据西语本；他属十世纪至十一世纪圣人，未见 2004 年后新的封圣变动。
+7. **第7条（真福玛利亚·曼奇尼）**：近世（十四至十五世纪）意大利人，Mancini 从意大利语译“曼奇尼”，比萨与伊特鲁里亚沿用全书定译，圣加大利纳沿用核心定译。2004 年版为真福：1855 年 8 月 2 日由教宗庇护九世确认敬礼，据查至今仍为真福。拉丁 OCR 末词 *práfuit* 为 *prǽfuit* 误识，按词形校。年代 1431 年据西语本。
+8. **第8条（真福安多尼·德拉基耶萨）**：近世意大利多明我会士，della Chiesa 从意大利语译“德拉基耶萨”，科莫（Como）与伦巴第沿用全书。*vita reguláris* 译“守规生活”，西语本作 *vida cenobítica*，正文从拉丁。2004 年版为真福：1819 年 5 月 15 日由教宗庇护七世确认敬礼（宣福），据查至今仍为真福。年代 1459 年据西语本。
+9. **第9条（真福威廉·帕滕森）**：近世英格兰殉道司铎，Patenson 从英语译“帕滕森”，教名及伊丽莎白一世女王、泰伯恩均沿用全书（见十二月一日、十二月十日条）。他于 1592 年 1 月 22 日在伦敦泰伯恩受刑，1929 年 12 月 15 日由教宗庇护十一世宣福，据查至今仍为真福，加入英格兰殉道者追踪。年代 1592 年据西语本。
+10. **第10条（圣方济各·希尔·德·费德里克与圣玛窦·阿隆索·德·莱西尼亚纳）**：二人为西班牙籍多明我会传教士，依项目规则，在越外籍传教士从本土西文名译写（不收入 `data/east_asia_names.tsv` 汉字推定表）；西语姓氏另作 Leciniana，拉丁底本作 Leziniana（OCR 属格作 *Matthái*，主格校作 *Matthǽus*）。“东京”（*Tunquínum*）为越南北部历史名称（非日本东京）；郑楹（Trịnh Doanh，1740 至 1767 年主政）为越南后黎朝权臣郑主，“主政时”仿十一月七日第 13 条“郑森主政时”体例。二人于 1745 年 1 月 22 日在东京殉道，1906 年 5 月 20 日由教宗庇护十世宣福，1988 年 6 月 19 日由教宗若望·保禄二世随一百一十七位越南殉道圣人团体封圣（总庆日见十一月二十四日第 1 条），加入越南殉道圣人追踪。年代 1745 年据西语本。
+11. **第11条（圣味增爵·帕洛蒂）**：近世意大利人，Pallotti 从意大利语译“帕洛蒂”（香港圣德肋撒堂圣人表另作“味增爵柏乐天”），教名从定例“味增爵”。修会 *Sociétas Apostolátus Cathólici* 沿用九月二十三日第 16\* 条（真福若瑟·斯塔内克）既有译名“天主教使徒工作会”（亦作 `data/glossary.tsv` 斯塔内克条备注所示），华语教内亦通行称“天主教使徒会”或“帕洛蒂会”。他于 1950 年 1 月 22 日由教宗庇护十二世宣福，1963 年 1 月 20 日由教宗若望二十三世封圣，早于 2004 年版。年代 1850 年据西语本。
+12. **第12条（真福纪廉·若瑟·沙米纳德）**：近世法国人，Guillaume 依全书法国人名先例（如一月二日第 14\* 条“纪廉·勒潘”、九月二十九日第 13 条“纪廉·库尔泰”）译“纪廉”，Chaminade 译“沙米纳德”（华语文献亦常见“夏米纳德”），波尔多沿用全书。*cultus* 对象为荣福童贞玛利亚，依规则译“敬礼”。*Institútum Filiárum a María Immaculáta* 按拉丁词面直译作“无染原罪玛利亚孝女会”（与 `data/glossary.tsv` 十二月二十六日第 6 条西班牙圣味增济亚·玛利亚·洛佩斯·比库尼亚所创同译名女修会并非同一团体，本条为法国沙米纳德所创女修会，FMI）；*Sociétas Maríæ* 沿用全书既有译名“玛利亚会”（参九月十八日、十月十七日条）。他于 2000 年 9 月 3 日由教宗若望·保禄二世宣福，据查至今仍为真福。年代 1850 年据西语本。
+13. **第13条（真福劳拉·维库尼亚）**：近世拉丁美洲人名从西语译“劳拉·维库尼亚”（其姓氏另有作“比库尼亚”者，此处从其通行汉译）；圣地亚哥沿用八月十八日第 16\* 条，*Junín Andárum* 即阿根廷内乌肯省胡宁德洛斯安第斯（Junín de los Andes）。*Institútum Maríæ Auxiliatrícis* 依拉丁词面译“进教之佑圣母会”，在华语慈幼大家庭亦称“进教之佑圣母孝女会”或简称“母佑会”（参七月七日第 16\* 条“进教之佑孝女会”、九月一日第 15\* 条“进教之佑圣母女儿会”及校注“母佑会”，并见 `data/series_tracker.md` 九月一日条）。她生于 1891 年 4 月 5 日，1904 年 1 月 22 日逝世，实年十二岁，拉丁序数 *tértio décimo ætátis anno*（“生命第十三年”）正文按通行习惯译“十三岁时”。她于 1988 年 9 月 3 日由教宗若望·保禄二世宣福，据查至今仍为真福。年代 1904 年据西语本。
+14. **第14条（真福若瑟·纳西姆贝尼）**：近世意大利人，Nascimbeni 从拉丁底本与意大利语译“纳西姆贝尼”（西语本作 Nascimbene）；*Parvum Castéllum Gardæ* 为今意大利威尼托加尔达湖畔布伦佐内（Brenzone）的卡斯特莱托（Castelletto di Brenzone），正文照拉丁形名译“加尔达的小卡斯泰洛”。*Institútum Parvárum Sorórum a Sacra Família* 译“圣家小姊妹会”。他于 1988 年 4 月 17 日由教宗若望·保禄二世宣福，据查至今仍为真福（其共同创立人 Maria Domenica Mantovani 于 2022 年 5 月 15 日封圣，非纳西姆贝尼本人）。年代 1922 年据西语本。
+15. **第15条（真福拉斯洛·巴蒂亚尼-施特拉特曼）**：近世匈牙利贵族兼医师，Ladislaus 从匈牙利语 László 译“拉斯洛”，双姓 Batthyány-Strattmann 译“巴蒂亚尼-施特拉特曼”；维也纳沿用一月一日条。*valetudinária* 在拉丁为复数，西语本作单数 *un hospital*，正文从拉丁作“多所医院”。他于 2003 年 3 月 23 日由教宗若望·保禄二世宣福，据查至今仍为真福。年代 1931 年据西语本。
+16. **西语参校本情况**：拉丁与西语本均为十五条，顺序与星号（第 5、7、8、9、12、13、14、15 条）完全一致。拉丁 OCR 缺第 1 条首字母 S 及多处字母误识；西语 OCR 第 1 条中间误夹入前一日第 1 号附注，且略去 *invíctus*；第 2 条西语增写“死于流放”；第 4 条西语补今地名“今伊朗”有误；第 15 条西语将复数 *valetudinária* 译作单数。西语本补出各条年代，经核均酌采；所补“今某国”现代国名不入正文。
+
+---
+
+## 一月二十三日
+
+**Die 23 ianuárii** · 二月初一前第十日（*Décimo Kaléndas februárii*）
+
+月龄表（*Luna*）：
+
+> a b c d e f g h i k l m n p q r s t u
+> 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+> A B C D E F F G H M N P
+> 21 22 23 24 25 26 26 27 28 29 30 1
+
+**1\.** 在毛里塔尼亚（Mauretánia）的凯撒勒雅（Cæsaréa），圣殉道者塞韦里亚诺（Severiánus）与阿奎拉（Aquila）夫妇，二人被火焚烧而死（三世纪）。
+
+**2\.** 在罗马诺门塔纳道（via Nomentána）的大墓园（cœmetérium Maius），圣女埃梅伦齐亚娜（Emerentiána），殉道者（约四世纪）。
+
+**3\.** 在迦拉达（Galátia）的安基拉（Ancýra），圣克肋孟（Clemens），主教，与圣阿加坦杰洛（Agathángelus），殉道者（四世纪）。
+
+**4\*.** 在坎帕尼亚的特亚诺（Theánum in Campánia），纪念圣阿马削（Amásius），主教（约356年）。
+
+**5\.** 在西班牙的托莱多（Tolétum in Hispánia），圣希尔德丰索（Hildephónsus），主教。他曾任修士及修院院长，后获选为主教；以极明晰优美之文辞著书甚丰，撰拟卓著的礼仪祷文，并以令人赞叹的虔敬热忱敬礼天主之母（Dei Génetrix）、终身童贞荣福玛利亚（667年）。
+
+**6\*.** 在勃艮第（Burgúndia）贝桑松地区的当皮埃尔（Domnipétra in território Bisuntíno），圣迈姆博多（Maimbódus）。他原籍爱尔兰（hibérnus），成为朝圣者与隐修士，相传为强盗所杀（约八世纪）。
+
+**7\.** 在韩国首尔（Seúlum in Coréa），圣郑化卿安德肋（Andréas Chong [Tyong] Hwa-gyǒng），传道员、殉道者。他协助圣范世亨劳楞佐（Lauréntius Imbert）主教，将自家屋舍作为基督徒的避难所，为此惨遭鞭打，终在狱中被绞杀（1840年）。
+
+### 一月二十三日校注
+
+1. **第1条（圣塞韦里亚诺与圣阿奎拉）**：毛里塔尼亚的凯撒勒雅即今阿尔及利亚舍尔沙勒（Cherchell），沿用八月二十六日第 4 条译法，非今日毛里塔尼亚伊斯兰共和国。“塞韦里亚诺”依 `-us` → `-o` 规则；此处 *Aquila* 为其妻子，按教会拉丁语译“阿奎拉”（不与圣经中男性的“阿桂拉”混同）。年代三世纪据西语本（*s. III*）。
+2. **第2条（圣女埃梅伦齐亚娜）**：诺门塔纳道与大墓园均沿用九月十五日、十六日条译法；Emerentiana 按教会拉丁语规则译“埃梅伦齐亚娜”（万有真原圣人传记及香港圣德肋撒堂圣人表作“圣女爱美兰霞”）。年代约四世纪据西语本（*c. s. IV*）；传统上记她约于 304 年在圣女依搦斯墓旁殉道。
+3. **第3条（圣克肋孟与圣阿加坦杰洛）**：迦拉达从思高圣经 2012 修订版（迦一2，不用和合本“加拉太”），与七月十六日第 2 条、九月十三日第 2 条一致（十一月十二日第 2 条旧作“加拉达”待统改）；安基拉暂沿用 `data/glossary.tsv` 与九月十三日第 2 条既有译名（已列入 `STATE.md` 完稿后待统一项）。Clemens 从项目既定“克肋孟”，Agathangelus 依 `-us` → `-o` 译“阿加坦杰洛”。年代四世纪据西语本（*s. IV*）。
+4. **第4条（圣阿马削）**：Amasius 依 `-sius` → `削` 规则译“阿马削”；坎帕尼亚沿用全书，*Theánum* 为今意大利泰亚诺（Teano），沿拉丁形音译“特亚诺”。年代约 356 年据西语本（*c. 356*）。
+5. **第5条（圣希尔德丰索）**：Hildephonsus 依 `-us` → `-o` 译“希尔德丰索”（传统多作伊尔德丰索，香港圣德肋撒堂圣人表作“依德丰苏”）；托莱多（Toledo）沿用全书。西语本在“托莱多”后增写“在塔拉戈纳西班牙”（*en la Hispania Tarraconensis*），拉丁底本仅作 *Toléti in Hispánia*，正文从拉丁。“敬礼”译 *excóluit*，敬礼对象为天主之母圣玛利亚；“天主之母”为项目固定称号，保留“之”字。年代 667 年据西语本。
+6. **第6条（圣迈姆博多）**：Maimbodus 依 `-us` → `-o` 译“迈姆博多”；*Domnipétra* 即今法国弗朗什-孔泰地区的当皮埃尔莱布瓦（Dampierre-les-Bois），属贝桑松及古勃艮第地区。*natióne hibérnus* 译“原籍爱尔兰”，*tráditur* 译“相传”。年代约八世纪据西语本（*c. s. VIII*）。
+7. **第7条（圣郑化卿安德肋）**：属一百零三位韩国殉道圣人团体（总庆日见九月二十日第 1 条），于 1925 年 7 月 5 日由教宗庇护十一世宣福，1984 年 5 月 6 日由教宗若望·保禄二世封圣。韩国天主教中央协议会及 Goodnews 天主教信息网（*catholic.or.kr*）记其韩文名为 정화경 안드레아，因早期教会史料未确载其名字汉字而将汉字标作“鄭--”（即“化卿”汉字未见确凿原始汉文文献）；中文维基百科及华语教会资料普遍写作“郑化卿”（另见“郑华庆”），正文暂从通用汉字写作“圣郑化卿安德肋”以与本系列体例相合，并在此标明名讳汉字可信度待原始档案核实。圣范世亨劳楞佐即法国籍巴黎外方传教会第二任朝鲜代牧区主教 Laurent-Joseph-Marius Imbert，传教名沿用九月二十一日第 14 条与 `data/glossary.tsv` 定译。另按，万有真原一月二十三日瞻礼单另列中华圣人“圣白小满”，但 2004 年版《罗马殉道圣人录》本日并未收录，故正文不增。年代 1840 年据西语本。
+8. **西语参校本情况**：拉丁与西语本均为七条，顺序与星号（第 4、6 条）一致。第 5 条西语补 *en la Hispania Tarraconensis*，第 7 条西语将 `Hwa-gyǒng` 略作 `Hwagyong`（缺连字符与短音符），正文从拉丁。西语补出各条年代，经核酌采。
+
+---
+
+## 一月二十四日
+
+**Die 24 ianuárii** · 二月初一前第九日（*Nono Kaléndas februárii*）
+
+月龄表（*Luna*）：
+
+> a b c d e f g h i k l m n p q r s t u
+> 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21
+> A B C D E F F G H M N P
+> 22 23 24 25 26 27 27 28 29 30 1 2
+
+**1\.** 纪念圣方济各·沙雷（Francíscus de Sales），日内瓦（Genéva）主教、教会圣师。他是灵魂的真牧者，引领众多离异的弟兄重归天主教共融，著书教导基督徒敬虔与爱慕天主，并与圣若翰纳·尚达尔（Ioánna de Chantal）共同创立了圣母往见会（Ordo Visitatiónis）。他在里昂（Lugdúnum）谦卑居留，于十二月二十八日将灵魂交还天主，并于此日在安纳西（Annécium）安葬（1623年）。
+
+**2\.** 在翁布里亚的福利尼奥（Fulgínium in Umbria），圣斐利齐亚诺（Feliciánus），被视为该地区的首任主教（约三世纪）。
+
+**3\.** 在里昂高卢的特鲁瓦地区（pagus Trecénsis in Gállia Lugdunénsi），圣萨比尼亚诺（Sabiniánus），殉道者（三世纪）。
+
+**4\.** 在叙利亚的安提约基雅（Antiochía in Sýria），圣巴比拉（Bábylas），主教的蒙难。他在德西乌斯（Décius）皇帝迫害期间，屡以受难与酷刑光荣天主后，戴着铁镣（他还吩咐将铁镣与自己的遗体一同埋葬）光荣走完生命终点。相传与他一同受难的还有三名少年，即乌尔巴诺（Urbánus）、普里利达诺（Prilidánus）与埃波洛诺（Epolónus），皆是他曾在基督信仰中教导过的（250年）。
+
+**5\.** 在意大利皮切诺的钦戈利（Cíngulum in Picéno Itáliæ），圣埃克苏佩兰齐奥（Exsuperántius），主教（约五世纪）。
+
+**6\*.** 在伦巴第米兰附近的比纳斯科（Binácum prope Mediolánum in Langobárdia），真福保拉·甘巴拉·科斯塔（Paula Gambara Costa），寡妇。她隶属圣方济各第三会（Tértius Ordo Sancti Francísci），忍耐粗暴丈夫并引领其归化，且始终对穷人卓著地施行爱德（1515年）。
+
+**7\*.** 在英格兰的伦敦（Londínium in Anglia），真福殉道者威廉·艾尔兰（Guliélmus Ireland），耶稣会（Sociétas Iesu）司铎，及他的仆人若望·格罗夫（Ioánnes Grove）。二人在查理二世国王（Cárolus rex Secúndus）治下遭诬告犯叛国罪，在泰伯恩（Tybúrnum）为基督承受殉道（1679年）。
+
+**8\*.** 在法国沙特尔（Carnútum）地区的桑维尔村（Sainville），真福玛利亚·普塞潘（María Poussepin），童贞。她为协助灵魂的牧者、培育少女并救助贫病之人，创立了圣母奉献仁爱多明我修女会（Institútum Sorórum Dominicárum a Caritáte a Præsentatióne Beátæ Maríæ Vírginis）（1744年）。
+
+**9\*.** 在波兰谢德尔采（Siedlce）地区的普拉图林村（Pratulin），真福味增爵·莱沃纽克（Vincéntius Lewoniuk）及十二位同伴<sup>1</sup>，殉道者。他们既不为威吓所屈，亦不为利诱动摇，不肯脱离天主教会，终因拒绝交出本堂区钥匙，手无寸铁遭杀害或身受致命重伤（1874年）。
+
+**10\*.** 在罗马，真福弟茂德（若瑟）·贾卡尔多（Timótheus [Ioséphus] Giaccardo），司铎。他在圣保禄宗徒善会（Pia Sociétas a Sancto Paulo）内培育众多门徒，善用恰当的社会传播工具，向世界宣讲福音（1948年）。
+
+### 一月二十四日校注
+
+1. **第1条（圣方济各·沙雷）**：拉丁 OCR 因页首装饰大写缺失，自 `doctóris Ecclésiæ` 起；西语 OCR 亦残缺开头为 `M d ay doctor de la Iglesia`。正文据完整 2004 年版拉丁赞辞（*Memória sancti Francísci de Sales, epíscopi Genevénsis et doctóris Ecclésiæ*）及万有真原一月二十四日瞻礼单补全；“圣方济各·沙雷”沿用 `data/glossary.tsv`、八月十二日第 1 条与十二月二十八日第 5 条定译（万有真原另作“撒肋爵”）。圣若翰纳·尚达尔之全称见八月十二日第 1 条“圣若翰纳·方济加·尚达尔”，此处从本条拉丁省称；“圣母往见会”与“安纳西”沿用既有译名（八月十二日校注作安讷西，十二月二十八日作安纳西，今从通行城市名“安纳西”）。圣方济各·沙雷实于 1622 年 12 月 28 日逝世于里昂（参十二月二十八日第 5 条），翌年 1623 年 1 月 24 日安葬于安纳西；西语参校本正文误作“1621年12月28日”，条末年代又误标“1622”，均早一年，正文依史实记本条安葬年代为 1623 年。他于 1661 年 12 月 28 日颁布宣福诏书（1662 年 1 月 8 日举行宣福礼），1665 年 4 月 19 日由教宗亚历山大七世封圣。
+2. **第2条（圣斐利齐亚诺）**：Felicianus 沿用十月二十九日第 1 条与十一月十九日第 3 条既定“斐利齐亚诺”译名（“斐利谦”在全书及瞻礼单用于女性圣名 *Felícitas*，如十一月二十三日第 3 条及三月七日，不宜混同）；福利尼奥（Foligno）与翁布里亚沿用一月四日、五日条。*epíscopus … habétur* 保留限定词“被视为”。年代约三世纪据西语本（*c. s. III*）。
+3. **第3条（圣萨比尼亚诺）**：Sabinianus 依 `-us` → `-o` 译“萨比尼亚诺”；特鲁瓦、里昂高卢均沿用全书定译。年代三世纪据西语本（*s. III*）。
+4. **第4条（圣巴比拉及三少年）**：叙利亚、安提约基雅均从思高圣经（参宗十一26、十三1），德西乌斯沿用全书。Babylas 译“巴比拉”，Urbanus 沿用教宗“乌尔巴诺”（八月条等亦作乌尔巴诺），Prilidanus、Epolonus 依拉丁后缀译写。*referúntur* 译“相传”。年代 250 年据西语本（历史考订亦有作 251 年者）。
+5. **第5条（圣埃克苏佩兰齐奥）**：钦戈利（Cingoli）沿用九月二十七日第 6\* 条译名；Exsuperantius 依 `-ntius` → `齐奥` 规则译“埃克苏佩兰齐奥”。年代约五世纪据西语本（*c. s. V*）。
+6. **第6条（真福保拉·甘巴拉·科斯塔）**：近世（十五至十六世纪）意大利人，姓氏从意大利语；保拉沿用 `data/glossary.tsv` 定译。*Binácum* 今意大利米兰省比纳斯科（Binasco），现存城镇从今日通行名。她于 1845 年 8 月 14 日由教宗额我略十六世确认敬礼，据查至今仍为真福。年代 1515 年据西语本。
+7. **第7条（真福威廉·艾尔兰与若望·格罗夫）**：近世英格兰殉道者，均于 1679 年因“天主教阴谋”冤案在泰伯恩受刑。拉丁 *proditiónis crímine* 译“叛国罪”，西语本作 *sedición*（“煽动叛乱”），正文从拉丁；“仆人”译 *fámulus*，沿用十一月十二日第 8 条先例。二人于 1929 年 12 月 15 日由教宗庇护十一世宣福，据查至今仍为真福，加入英格兰殉道者追踪。年代 1679 年据西语本。
+8. **第8条（真福玛利亚·普塞潘）**：近世法国修女，Poussepin 从法语译“普塞潘”（教会传记亦见“布瑟班”）。沙特尔沿用九月四日第 4\* 条（拉丁 *Carnútum*）。*Institútum Sorórum Dominicárum a Caritáte a Præsentatióne Beátæ Maríæ Vírginis* 依 `data/glossary.tsv` 与十一月二十一日第 1 条“圣母奉献日”（*Præsentátio Beátæ Maríæ Vírginis*）定译原则译作“圣母奉献仁爱多明我修女会”（华语亦见译作“圣母献堂仁爱修女会”或“献主圣母仁爱多明我修女会”，不用“献主”以免与“献主于圣殿”混同）。她于 1994 年 11 月 20 日由教宗若望·保禄二世宣福，据查至今仍为真福。年代 1744 年据西语本。
+9. **第9条（真福味增爵·莱沃纽克及十二位同伴）**：近世波兰希腊礼天主教殉道者（普拉图林殉道者），1874 年因抵制沙俄当局强行并入东正教、守护圣堂而遇害。*inérmes*（“手无寸铁地”）为拉丁独有，西语本省略，正文保留。莱沃纽克及十二位同伴于 1996 年 10 月 6 日由教宗若望·保禄二世宣福，据查至今仍为真福。<sup>1</sup>拉丁底本第 9 条脚注号作 `²`，正文及西语 OCR 均未收录脚注正文；经查阅 2004 年版拉丁底本书末索引，十二位同伴姓名全数可核，按拉丁索引原拼写并附波兰语常规拼写差异说明如下：真福达尼尔·卡尔马什（*Daniel Karmasz*）、路加·博伊科（*Lucas Bojko*）、巴尔多禄茂·奥瑟皮乌克（*Bartholomǽus Osypiuk*）、奥努弗里奥·瓦西卢克（*Onúphrius Wasiluk*，波兰语作 Onufry Wasyluk）、斐理伯·基里卢克（*Philíppus Kiryluk*，波兰语作 Filip Geryluk）、康斯坦丁·博伊科（*Constantínus Bojko*）、弥额尔·尼切福罗·赫里丘克（*Míchael Nicéphorus Hryciuk*，波兰语常作 Anicet / Nicefor Hryciuk）、依纳爵·弗兰丘克（*Ignátius Franczuk*，波兰语作 Ignacy Frańczuk）、若望·安杰尤克（*Ioánnes Andrzejuk*）、康斯坦丁·卢巴舒克（*Constantínus Łubaszuk / Lubaszuk*，索引作 *Łubaszuk* 与 *Constantinus Lubaszuk*，波兰语作 Konstanty Łukaszuk）、马克西莫·哈夫里卢克（*Máximus Hawryluk*）与弥额尔·瓦夫日舒克（*Míchael Wawrzyszuk*）。年代 1874 年据西语本。
+10. **第10条（真福弟茂德·贾卡尔多）**：近世意大利人，本名 Giuseppe Giaccardo，会名 Timoteo 从教名定例“弟茂德”，姓氏 Giaccardo 从意大利语译“贾卡尔多”（亦见“吉亚卡尔多”）。*Pia Sociétas a Sancto Paulo* 沿用十一月二十六日第 14\* 条（真福雅各伯·雅培理）“圣保禄宗徒善会”译法（一般亦称“圣保禄会”或“圣保禄修会”）。他于 1989 年 10 月 22 日由教宗若望·保禄二世宣福，据查至今仍为真福。年代 1948 年据西语本。
+11. **西语参校本情况**：拉丁与西语本均为十条，顺序与星号（第 6、7、8、9、10 条）一致。第 1 条两本 OCR 均缺开头，且西语本误载逝世年为 1621、条末年代为 1622，已据史实正为 1622 年逝、1623 年安葬；第 7 条西语将“叛国罪”作“煽动叛乱”；第 9 条西语省略 *inérmes*（“手无寸铁地”），脚注名单两本 OCR 均未录，已据拉丁索引补齐。西语补出年代（第 2 至 10 条）均经核实酌采。
+
+---
+
+## 一月二十五日
+
+**Die 25 ianuárii** · 二月初一前第八日（*Octávo Kaléndas februárii*）
+
+月龄表（*Luna*）：
+
+> a b c d e f g h i k l m n p q r s t u
+> 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22
+> A B C D E F F G H M N P
+> 23 24 25 26 27 28 28 29 30 1 2 3
+
+**1\.** 圣保禄宗徒归化（Conversío sancti Pauli, Apóstoli）庆日（Festum）。当他在大马士革（Damáscus）附近赶路、犹向主的门徒口吐恐吓和凶杀之气时，耶稣亲自在途中向他光荣显现，并拣选了他，使他充满圣神，在外邦人中宣讲救恩的福音，并为基督的名受许多苦。
+
+**2\.** 纪念圣阿纳尼雅（Ananías），主的门徒，他在大马士革为归化后的保禄付洗（一世纪）。
+
+**3\*.** 在坎帕尼亚的波佐利（Putéoli in Campánia），圣阿尔特马（Arthémas），殉道者（三至四世纪）。
+
+**4\.** 在迦太基（Carthágo），圣阿吉莱奥（Agiléus），殉道者；在他的忌日（dies natális），圣奥斯定（Augustínus）曾在这位殉道者自己的大殿内向民众发表关于他的讲道（三至四世纪）。
+
+**5\.** 在卡帕多细雅的纳齐盎（Naziánzus in Cappadócia），圣国瑞（Gregórius）主教的忌日（natális），他的纪念于一月二日举行（389年）。
+
+**6\.** 纪念圣布雷塔尼翁（Bretánnio），斯基泰的托米斯（Tomis in Scýthia）主教。他在信奉亚略派的瓦伦斯（Valens）皇帝治下，英勇与之抗争，以令人赞叹的圣德与对公教信仰的热忱大放异彩（四世纪）。
+
+**7\.** 在埃及特拜德（Thebáis Ægýpti）的塔本内西（Tabennési），圣帕莱蒙（Palǽmon），独修隐士。他恒常专务祈祷与刻苦生活，曾是圣帕科米奥（Pachómius）的师傅（四世纪）。
+
+**8\.** 在阿基坦的奥弗涅（Arvérna in Aquitánia），圣普莱耶克托（Præiéctus），主教，与天主的人圣阿马里诺（Amarínus），二人都遭该城显贵杀害（676年）。
+
+**9\.** 在佛兰德的马尔希耶讷（Marciána in Flándria），斯塔沃洛与马尔梅迪修院（monastérium Stabulénse et Malmundariénse）院长圣波波（Poppo）。他在洛塔林吉亚（Lotharíngia）的许多修院中推广了克吕尼的守规生活（1048年）。
+
+**10\*.** 在德国施瓦本的乌尔姆（Ulma in Suévia Germániæ），真福亨利·苏索（Henrícus Suso），多明我会（Ordo Prædicatórum）司铎。他忍耐无数烦扰与病痛，著有论永恒智慧之书，并勤勉宣讲至甘美的耶稣圣名（1366年）。
+
+**11\*.** 在意大利皮切诺的阿曼多拉（Amándula in Picéno Itáliæ），真福安多尼·米廖拉蒂（Antónius Migliorati），圣奥斯定隐修会（Ordo Eremitárum Sancti Augustíni）司铎（1450年）。
+
+**12\*.** 在伦巴第的曼托瓦（Mántua in Langobárdia），真福阿尔坎杰拉（埃莱奥诺拉）·吉尔拉尼（Archángela [Eleonóra] Girlani），加尔默罗会（Ordo Carmelitárum）童贞，帕尔马（Parma）会院女院长，及曼托瓦修院的创立者（1495年）。
+
+**13\*.** 在西班牙的托尔托萨（Dertósa in Hispánia），真福厄玛奴耳·多明戈·索尔（Emmanúel Domingo y Sol），司铎。他为培养司铎圣召，创立了教区工人司铎善会（Sociétas Sacerdótum Operariórum）（1909年）。
+
+**14\*.** 在意大利的亚历山德里亚（Alexandría in Itália），真福玛利亚·安多尼娅（德肋撒）·格里洛（María Antónia [Terésia] Grillo），女修会士。她守寡后怀慈悲心担起穷人的需要，变卖一切所有，创立了天主上智小姊妹会（Congregátio Parvárum Sorórum a Divína Providéntia）（1944年）。
+
+**15\*.** 在德国巴伐利亚慕尼黑附近的达豪（Dachánum）集中营内，真福安多尼·希维亚代克（Antónius Świadek），司铎、殉道者。战时，他在否定一切人性与基督徒尊严之学说的追随者面前捍卫信仰，领受了不朽的荣冠（1945年）。
+
+### 一月二十五日校注
+
+1. **第1条（圣保禄宗徒归化）**：庆节名从万有真原一月二十五日瞻礼单“圣保禄宗徒归化”。拉丁 OCR 缺首字母 F（作 *estum*），且 `apud Damá-` 与 `discípulos Dómini` 之间因装饰大写排版漏行，西语 OCR 亦自 `Damasco` 始残缺开头。经核 2004 年版完整拉丁赞辞，原文作 *Festum Conversiónis sancti Pauli, Apóstoli, cui, apud Damáscum cum iter fáceret, adhuc spirans minis et cæde in discípulos Dómini, ipse Iesus in via se gloriósum revelávit eúmque elégit, ut, Spíritu Sancto replétus, Evangélium salútis in géntibus nuntiáret, pro Christi nómine multa pátiens.* 正文据此补足，并参宗九1、15至16之思高圣经 2012 修订版措辞（“向主的门徒口吐恐吓和凶杀之气”“外邦人”“为我的名字该受多么大的苦”）。西语参校本于条末补出 *c. 67*（约 67 年），该年份系圣保禄宗徒传统殉道年代，并非其往大马士革途中归化之年（通常约在主后 33 至 36 年间），故正文不列年代以免混淆。
+2. **第2条（圣阿纳尼雅）**：阿纳尼雅与大马士革均从思高圣经（宗九10）。年代一世纪据西语本（*s. I*）。
+3. **第3条（圣阿尔特马）**：波佐利为意大利城市，依 `AGENTS.md` 规则从俗（不取圣经地名体例）；Arthemas 译“阿尔特马”。年代三至四世纪据西语本（*s. III/IV*）。
+4. **第4条（圣阿吉莱奥）**：Agileus 依 `-us` → `-o` 译“阿吉莱奥”；拉丁 *in ipsíus basílica* 指这位殉道者自己的大殿，正文明确译出以免与圣奥斯定混淆；圣奥斯定沿用既有译名，指奥斯定就该殉道者所讲的讲道辞（Sermo 305A / Denis 13）。年代三至四世纪据西语本（*s. III/IV*）。
+5. **第5条（圣国瑞·纳祥忌日）**：纳齐盎与卡帕多细雅沿用一月二日第 1 条及思高圣经（宗二9）。人名沿用一月二日第 1 条定译“圣国瑞”（该日校注第 1 条已注明“国瑞·纳祥”与八月、十一月条“额我略·纳齐盎”待全书完稿后统改）。西语参校本误将本条年代作 `379`（实为圣巴西略卒年），今据一月二日第 1 条及史实（约 389 至 390 年卒）正作 389 年。
+6. **第6条（圣布雷塔尼翁）**：Bretannio 译“布雷塔尼翁”；“斯基泰的托米斯”沿用九月十五日第 4 条（即今罗马尼亚黑海沿岸的康斯坦察 Constanța）。西语参校本误注“今乌克兰”（*hoy Ucrania*），地理不实，正文不采。亚略派（*ariánus*）与瓦伦斯皇帝均从全书通行译法。拉丁 OCR 条首粘连作 `6.Commemorátio`，已校。年代四世纪据西语本（*s. IV*）。
+7. **第7条（圣帕莱蒙）**：埃及、特拜德沿用 `data/glossary.tsv`（不用忒拜德）及一月五日第 1 条；拉丁 OCR 将 *Ægýpti* 误识为 *Egýpti*、*Palǽmonis* 误识为 *Palámonis*，正文取正字 *Ægýpti* 与 *Palǽmon*。圣帕科米奥沿用十一月二十五日第 4 条定译；Palaemon 译“帕莱蒙”。塔本内西（Tabennesi）为上埃及尼罗河东岸地名。年代四世纪据西语本（*s. IV*）。
+8. **第8条（圣普莱耶克托与圣阿马里诺）**：奥弗涅与阿基坦沿用一月四日第 2\* 条，Praejectus 与 Amarinus 依 `-us` → `-o` 规则译写。年代 676 年据西语本。
+9. **第9条（圣波波）**：马尔希耶讷（Marchiennes）今属法国北部，古属佛兰德伯国；西语参校本注“今 Bélgica”（今比利时），不确，正文从拉丁作佛兰德。斯塔沃洛与马尔梅迪沿用九月三日第 10\* 条译名；洛塔林吉亚沿用九月四日第 7\* 条；克吕尼沿用一月一日第 10 条，*observántia* 译“守规生活”。拉丁 OCR 条末误作逗号 `diffúdit,`，已正作句号。年代 1048 年据西语本。
+10. **第10条（真福亨利·苏索）**：近世（十四世纪）德意志神秘神学家，本名 Heinrich Seuse，中文通称“亨利·苏索”；施瓦本沿用全书定译，乌尔姆（Ulm）从今日通行城市名。其著作《永恒智慧书》即本条所指。他于 1831 年 4 月 16 日（公开法令颁布于 4 月 22 日）由教宗额我略十六世确认敬礼，据查至今仍为真福。年代 1366 年据西语本。
+11. **第11条（真福安多尼·米廖拉蒂）**：近世意大利隐修会司铎，Migliorati 从意大利语译“米廖拉蒂”；阿曼多拉（Amandola）与皮切诺（Piceno）依意大利地名及全书定例；*Ordo Eremitárum Sancti Augustíni* 沿用九月三日第 14\* 条“圣奥斯定隐修会”。他于 1759 年 7 月 11 日由教宗克肋孟十三世确认敬礼，据查至今仍为真福。年代 1450 年据西语本。
+12. **第12条（真福阿尔坎杰拉·吉尔拉尼）**：近世意大利加尔默罗会修女，原名 Eleonora Girlani；曼托瓦（Mantova）沿用八月十八日第 10\* 条。*prioríssa* 译“女院长”。她于 1864 年 10 月 1 日由教宗庇护九世确认敬礼，据查至今仍为真福。年代 1495 年据西语本。
+13. **第13条（真福厄玛奴耳·多明戈·索尔）**：近世西班牙人，教名从定例“厄玛奴耳”；依项目规则，西班牙语人名中 `y` 连接词省略不译，故 Domingo y Sol 译“多明戈·索尔”。托尔托萨（Dertosa / Tortosa）沿用八月十八日第 14\* 条。*Sociétas Sacerdótum Operariórum* 沿用九月四日第 12\* 条“教区工人司铎善会”。他于 1987 年 3 月 29 日由教宗若望·保禄二世宣福，据查至今仍为真福。年代 1909 年据西语本。
+14. **第14条（真福玛利亚·安多尼娅·格里洛）**：近世意大利女修会创立者（俗称 Teresa Grillo Michel，教名与会名分置括注）。亚历山德里亚（Alessandria）为意大利皮埃蒙特城市，依底本标明“在意大利”，以区别于埃及的“亚历山大里亚”。*Congregátio Parvárum Sorórum a Divína Providéntia* 译“天主上智小姊妹会”。她于 1998 年 5 月 24 日由教宗若望·保禄二世宣福，据查至今仍为真福。年代 1944 年据西语本。
+15. **第15条（真福安多尼·希维亚代克）**：近世波兰籍殉道司铎，Świadek 从波兰语译“希维亚代克”（西语 OCR 略去重音号作 Swiadek）；*immarcescíbilem … corónam*（“不朽的荣冠”）典出思高圣经 2012 修订版伯前五4（“你们必领受那不朽的荣冠”，不用和合本/新教常见“永不凋谢”）。“否定一切人性与基督徒尊严的学说”指纳粹主义。他于 1999 年 6 月 13 日由教宗若望·保禄二世随第二次世界大战一百零八位波兰殉道者团体宣福，据查至今仍为真福，加入达豪集中营及二战殉道者追踪。年代 1945 年据西语本。
+16. **西语参校本情况**：拉丁与西语本均为十五条，顺序与星号（第 3、10 至 15 条）完全一致。第 1 条两本 OCR 均缺开头，西语条末误系殉道年 c. 67；第 5 条西语年代误作 379；第 6 条西语注“今乌克兰”误；第 9 条西语注“今比利时”误且拉丁条末误作逗号。西语所补其余年代（第 2 至 4、6 至 15 条）经核酌采。
+
+---
+
+## 一月二十六日
+
+**Die 26 ianuárii** · 二月初一前第七日（*Séptimo Kaléndas februárii*）
+
+月龄表（*Luna*）：
+
+> a b c d e f g h i k l m n p q r s t u
+> 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
+> A B C D E F F G H M N P
+> 24 25 26 27 28 29 29 30 1 2 3 4
+
+**1\.** 纪念圣弟茂德（Timótheus）与圣弟铎（Titus），主教。他们是圣保禄宗徒的门徒及其宗徒职务上的助手，一位主持厄弗所（Éphesus）教会，另一位主持克里特（Creta）教会；寄给他们的书信载有智慧的劝谕，用以培育牧人与信友（一世纪）。
+
+**2\.** 在努米底亚的希波雷吉奥（Hippo Régius in Numídia），圣特奥革内（Theógenes），殉道者；圣奥斯定（Augustínus）曾关于他发表讲道（约257年）。
+
+**3\.** 在犹大的白冷（Béthlehem Iudæ），圣女保拉（Paula），寡妇，安眠于主（dormítio）。她出身极显贵的元老世家，弃绝尘世，将财富分施穷人后，与其女真福童贞欧斯托基乌姆（Eustóchium）一同退隐至主的马槽旁（404年）。
+
+**4\*.** 在耶路撒冷（Hierosólyma），圣克塞诺丰（Xenophon）与圣玛利亚（María），及二人的儿子圣若望（Ioánnes）与圣阿尔卡迪奥（Arcádius）。相传他们弃绝元老尊位与广博产业，怀同样炽热心志在圣城（Cívitas Sancta）发愿度隐修生活（六世纪）。
+
+**5\*.** 在勃艮第的熙笃（Cistércium in Burgúndia），圣阿尔贝里科（Alberícus），院长。他作为莫莱姆（Molísma）最初一批修士之一来到“新修院”（Novum Monastérium），继而获选为该院院长并治理之，怀着对会规与弟兄的真挚热爱，倾尽心力致力于隐修士的规章（1109年）。
+
+**6\*.** 在挪威的尼达罗斯（Nidarósia in Norvégia），圣奥斯定（厄于斯泰因）·埃兰松（Augustínus [Eystein] Erlandssön），主教。他竭尽勤勉兴盛所托付的教会，并有力捍卫她抵御诸侯王公（1188年）。
+
+**7\*.** 在法国的昂热（Andégavum in Gállia），真福玛利亚·德·拉迪夫（María de la Dive），殉道者。她守寡后，在法国动乱（gállica perturbátio）中因坚守对教会的忠诚而遭斩首（1794年）。
+
+**8\*.** 在德国巴伐利亚的慕尼黑（Monáchium Baváriæ in Germánia）附近，真福弥额尔·科扎尔（Míchael Kozal），弗沃茨瓦韦克（Vladislávia）辅理主教、殉道者。他在邪恶的纳粹政权治下，为捍卫信仰与教会自由，怀不屈忍耐遭流放至达豪（Dachánum）集中营内的灭绝营（campus exítii）三年，直至完成殉道（1943年）。
+
+### 一月二十六日校注
+
+1. **第1条（圣弟茂德与圣弟铎）**：瞻礼名从万有真原一月二十六日瞻礼单与核心译名作“圣弟茂德与圣弟铎”（万有真原连接词作“及”）。拉丁 OCR 因装饰大写与断行而残缺开头，作 `remória sanctórum Timóthei et Titi, episcopórum, qui, stolátu,`（“Memória”缺首字，且漏去 *discípuli sancti Pauli Apóstoli et adiutóres eius in aposto-*），*prǽfuit* 亦误识为 *práfuit*；西语 OCR 同样自 `apóstol san Pablo` 起残缺开头。正文据 2004 年版完整拉丁赞辞（*Memória sanctórum Timóthei et Titi, episcopórum, qui, discípuli sancti Pauli Apóstoli et adiutóres eius in apostolátu, alter Ecclésiæ Ephesínæ, alter vero Creténsi præfuit…*）补全。厄弗所与克里特从思高圣经 2012 修订版（参弗一1；铎一5）。拉丁 *pro pastórum et fidélium institutióne* 兼指培育牧人与信友；西语本作 *para los pastores, en vista de la formación de los fieles*，少译“信友”为并列培育对象，正文从拉丁。年代一世纪据西语本（*s. I*）。
+2. **第2条（圣特奥革内）**：Theogenes 沿用一月三日第 6 条既定译名“特奥革内”（二人同名异人）；努米底亚沿用十一月二十五日第 5 条，希波雷吉奥即圣奥斯定所在的希波（今阿尔及利亚安纳巴 Annaba）。年代约 257 年据西语本（*c. 257*）。
+3. **第3条（圣女保拉）**：犹大的白冷沿用思高圣经 2012 修订版（玛二1）及九月二十八日第 7 条写法（该条亦纪念圣保拉之女圣欧斯托基乌姆）。欧斯托基乌姆沿用九月二十八日第 7 条定译；该条拉丁作 *beáta virgo Eustóchium*（此处“真福”系古代教会敬辞，并非指未封圣之真福品，正文比照九月二十三日第 3 条直译拉丁 *beátus* 保留“真福”，并在此说明）。拉丁 OCR *sǽculo* 误作 *sáculo*，*vírgine* 误作 *vírgiņe*，已校。年代 404 年据西语本。
+4. **第4条（圣克塞诺丰、圣玛利亚及二子）**：耶路撒冷从思高圣经（玛二1）及十二月三十一日第 5 条；本条正文属格作 *Xenofóntis*，主格据 2004 年版拉丁底本书末索引作 *Xenophon*（古希腊名 Ξενοφῶν），译“克塞诺丰”，Arcadius 依 `-ius` → `-io` 译“阿尔卡迪奥”。*narrántur* 译“相传”。年代六世纪据西语本（*s. VI*）。
+5. **第5条（圣阿尔贝里科）**：Albericus 依 `-cus` → `-co` 译“阿尔贝里科”；熙笃（Cîteaux）与莫莱姆（Molesme）分别沿用八月二十日第 1 条及八月二十七日第 10\* 条译名。年代 1109 年据西语本。
+6. **第6条（圣奥斯定·埃兰松）**：挪威人名 Øystein Erlendsson 在拉丁底本作 *Augustínus (Eystein) Erlandssön*；奥斯定沿用核心定译，尼达罗斯（Nidaros）即今挪威特隆赫姆（Trondheim）。西语参校本擅增 *como primer obispo*（“作为首任主教”），不仅拉丁底本无此语，亦与史实不符（厄于斯泰因实为 1161 至 1188 年在位的第二任尼达罗斯总主教），正文严从拉丁，不取西语增文。他于 1229 年在尼达罗斯教省会议上获地方尊为圣人，2001 年礼仪修订正式收入《罗马殉道圣人录》作圣品。年代 1188 年据西语本。
+7. **第7条（真福玛利亚·德·拉迪夫）**：近世法国殉道妇女，拉丁 *gállica perturbátio* 依全书定例直译“法国动乱”（西语作“法国大革命”），昂热沿用全书。她于 1794 年 1 月 26 日在昂热附近受刑，1984 年 2 月 19 日由教宗若望·保禄二世随昂热九十九位殉道者团体宣福，据查至今仍为真福。年代 1794 年据西语本。
+8. **第8条（真福弥额尔·科扎尔）**：近世波兰籍殉道主教，Michał Kozal 按教名定例与波兰语译“弥额尔·科扎尔”；弗沃茨瓦韦克（Włocławek，拉丁 *Vladislávia*）为波兰教区，西语本作 Wloclawek。*campus exítii* 依十二月一日第 12\* 条译“灭绝营”。他于 1987 年 6 月 14 日由教宗若望·保禄二世在华沙宣福，据查至今仍为真福，加入达豪集中营及二战殉道者追踪。年代 1943 年据西语本。
+9. **西语参校本情况**：拉丁与西语本均为八条，顺序与星号（第 4 至 8 条）完全一致。第 1 条两本 OCR 均缺开头，且西语略去培育对象中之“信友”并列结构；第 6 条西语错增“首任主教”，已被排除；第 7 条西语漏标人名括注与将“法国动乱”意译为“法国大革命”。西语补出各条年代，经核酌采。
+
+---
+
+## 一月二十七日
+
+**Die 27 ianuárii** · 二月初一前第六日（*Sexto Kaléndas februárii*）
+
+月龄表（*Luna*）：
+
+> a b c d e f g h i k l m n p q r s t u
+> 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
+> A B C D E F F G H M N P
+> 25 26 27 28 29 30 30 1 2 3 4 5
+
+**1\.** 圣女安琪拉·梅里奇（Ángela Merici），童贞。她起初领受圣方济各第三会（Tértius Ordo Sancti Francísci）会衣，聚集女童，以爱德善工教导她们；随后以圣女乌尔苏拉（Úrsula）之名创立女子修会，托付该会于世俗中修习成全生活，并在主的道路上教导少女；终在伦巴第（Langobárdia）的布雷西亚（Bríxia）交出灵魂（1540年）。
+
+**2\.** 在拉齐奥（Látium）的索拉（Sora），纪念圣尤里安（Iuliánus），殉道者；相传他在安敦宁（Antonínus）皇帝时期蒙难（约二世纪）。
+
+**3\.** 在里昂高卢（Gállia Lugdunénsis）的勒芒（Cenómanum），圣尤里安（Iuliánus）；他被视为该城的首任主教（三世纪）。
+
+**4\*.** 在科西嘉岛（ínsula Córsica）的马里亚纳（Mariána），纪念圣女德沃塔（Devóta），童贞、殉道者（约300年）。
+
+**5\.** 在高卢锡斯特龙地区（in agro Gálliæ Sistariénsi）的博东修院（monastérium Bodacénse），圣马里奥（Márius），院长（约550年）。
+
+**6\.** 在罗马圣伯多禄大殿旁（Romæ apud sanctum Petrum），教宗圣维达（Vitaliánus）安放圣髑（deposítio）；他以格外的热忱关心盎格鲁人（Angli）的救恩（672年）。
+
+**7\*.** 在勃艮第（Burgúndia）的托内尔（Ternodórum），奥尔良主教（epíscopus Aurelianénsis）圣德奥多里科（Theodorícus）善终（tránsitus）；他在前往朝拜诸宗徒之墓的途中辞世（1022年）。
+
+**8\*.** 在高卢（Gállia）的沙特尔（Carnútum），布列塔尼（Británnia Minor）多勒（Dol）的执事圣吉尔杜伊诺（Gilduínus）善终（tránsitus）。他尚在青年即获选为主教，却在教宗圣额我略七世（Gregórius papa Séptimus）面前自认不配而辞却如此尊荣；继而自罗马返程途中，于此地染上高热，结束了人世的旅途（1077年）。
+
+**9\*.** 同在高卢（Gállia）的泰鲁阿讷（Taruánna），真福若望（Ioánnes），主教。他原为律修咏经司铎，接掌莫里尼主教座（sedes Morinénsis），任内三十余年力抵买卖圣职者，并创立八座修院，兼有咏经司铎与隐修士的（1130年）。
+
+**10\*.** 在伦巴第（Langobárdia）科莫（Comum）附近的里瓦圣维塔莱（Ripa Sancti Vitális），真福曼弗雷多·塞塔拉（Manfrédus Settala），司铎、隐修士（1217年）。
+
+**11\*.** 在法国（Gállia）的昂热（Andégavum），真福罗莎莉·迪韦尔迪耶·德·拉索里尼埃（Rosalía du Verdier de la Sorinière），该城加尔瓦略修院（monastérium Calvárii）的童贞、殉道者。法国动乱肆虐之际，她因基督宗教遭仇恨而被判处死刑（1794年）。
+
+**12\.** 在乌干达（Ugánda）门戈（Mengo）附近，圣若望·玛利亚（Ioánnes María）的蒙难；他因心智成熟，得绰号“穆泽伊”，即“长老”（Muzei seu Senex）。他身为国王仆役，成为基督徒后在迫害中不肯逃避，反主动于国王姆旺加（Mwanga，底本作 Mwenga）首席大臣面前宣认对基督的信德，遂遭斩首殒命，成为这场迫害的最后一位牺牲者（1887年）。
+
+**13\.** 在西班牙巴伦西亚省（Valéntia Hispániæ província）的希莱特镇（óppidum Gilet），圣恩里克·德·奥索·塞尔韦略（Henrícus de Ossó y Cervelló），司铎。为推动女童教育，他创立了圣德肋撒会（Sociétas Sanctæ Terésiæ）；后来被迫离开该会，在方济各小兄弟会（Fratres Minóres）会院度过余生（1896年）。
+
+**14\*.** 在立陶宛（Lithuánia）的考纳斯（Káuna），真福乔治·马图莱蒂斯（Geórgius Matulaitis），维尔纽斯（Vilna）主教，后任立陶宛宗座视察员（missus apostólicus）；他创立了玛利亚圣职会（Congregátio Clericórum Marianórum）及童贞圣母玛利亚无染原罪贫穷修女会（Congregátio Sorórum Páuperum ab Immaculáta Conceptióne Beátæ Maríæ Vírginis）（1927年）。
+
+### 一月二十七日校注
+
+1. **第1条（圣女安琪拉·梅里奇）**：拉丁 OCR 首部缺失数字与首字母（`1. S`），仅存 `anctæ Angelæ Merici...`，且在 `Tértii Ordinis` 后残存孤立字母 `D`（系印刷/识别残留，不译）；西语 OCR 同样缺首字母（`anta Ángela...`）。正文据 2004 年版完整赞辞及西语补全。圣女中文译名按项目既定要求及教会通用译法作“圣女安琪拉·梅里奇”（万有真原一月二十七日瞻礼单简称“圣女安琪拉”）。圣女乌尔苏拉沿用七月九日第6\*条“圣乌尔苏拉修女会”译名；圣方济各第三会与“爱德善工”沿用一月各条用语。安琪拉·梅里奇（1474–1540）于 1768 年 4 月 30 日由教宗克肋孟十三世宣福，1807 年 5 月 24 日由教宗庇护七世封圣，2004 年版为圣。年代 1540 年据西语参校本。
+2. **第2条（索拉的圣尤里安）**：拉丁 OCR 完全脱漏本条（正文自第1条直跳第3条），但拉丁书末索引保留 `Iulianus, m. Soræ, 27 ian., 2 (ca. s. II)`，且西语参校本完整载有第2条。正文依据 2004 年版拉丁全文（`2. Soræ in Látio, commemorátio sancti Iuliáni, mártyris, qui témpore Antoníni imperatóris passus esse narrátur.`）及西语参校本、索引补译。索拉位于意大利拉齐奥大区弗罗西诺内省；尤里安按 `AGENTS.md` 核心已定译名作“尤里安”；安敦宁（Antonínus）皇帝指罗马皇帝安敦宁·庇护（138–161 年在位），按世俗通行译法处理。年代约二世纪据拉丁索引与西语本（*c. s. II*）。
+3. **第3条（勒芒的圣尤里安）**：*Cenómanum* 为今法国勒芒（Le Mans），按现存城市从通行译名规则作“勒芒”；*Gállia Lugdunénsis* 沿用一月一日、三日译名“里昂高卢”。本条圣尤里安为勒芒初代主教，与第2条索拉的殉道者尤里安同名不同人。年代三世纪据西语本（*s. III*）。
+4. **第4\*条（圣女德沃塔）**：马里亚纳（Mariana）为科西嘉岛东北部古城，今属法国卢恰纳（Lucciana）一带；圣女德沃塔为科西嘉与摩纳哥公国主保圣人，古来受敬礼，非近代封圣程序产物。年代约300年据西语本（*c. 300*）。
+5. **第5条（圣马里奥）**：*Márius* 沿用十二月三十一日第7\*条与 `data/glossary.tsv` 定译“马里奥”；西语本作 `san Mario o Marino, abad`，多出别名 *Marino*，正文从拉丁底本。*monastérium Bodacénse* 即法国上普罗旺斯锡斯特龙（Sisteron）教区一带的博东修院（Abbaye de Bodon），位于今圣梅（Saint-May）附近。年代约550年据西语本（*c. 550*）。
+6. **第6条（教宗圣维达）**：*Vitaliánus*（657–672 年在位）依 `AGENTS.md` 采用香港教区档案处《历任教宗》既定译名“维达”（本录九月十九日第8条此前按拉丁音译作“教宗圣维塔利亚诺”，建议后续统一）；*deposítio* 按定式译“安放圣髑”。他曾派遣圣戴多禄前往英格兰任坎特伯雷总主教，故赞辞称其“以格外的热忱关心盎格鲁人的救恩”。年代672年据西语本。
+7. **第7\*条（圣德奥多里科）**：*Theodorícus* 仿“德奥多罗”（一月二日第4条）及 `-cus → -co` 规则译“德奥多里科”；*Ternodórum* 即今法国勃艮第托内尔（Tonnerre），*Aurelianénsis* 为奥尔良（Orléans）。*ad límina Apostolórum* 指前往罗马朝拜宗徒圣伯多禄与圣保禄之墓。年代1022年据西语本。
+8. **第8\*条（圣吉尔杜伊诺）**：*Carnútum* 即今法国沙特尔（Chartres），沿用十二月二十三日第4\*条译名；*Británnia Minor* 沿用一月三日、五日译名“布列塔尼”；*Dolénsis* 指布列塔尼的多勒（Dol-de-Bretagne）。*Gregórius papa Séptimus* 依万有真原瞻礼单（五月二十五日）与项目教宗名体系作“教宗圣额我略七世”。十一世纪高卢语境按全书通例作“高卢”。年代1077年据西语本。
+9. **第9\*条（真福若望）**：*Taruánna* 即今法国加来海峡省泰鲁阿讷（Thérouanne），拉丁 *sedes Morinénsis* 即以莫里尼人命名的泰鲁阿讷/莫里尼主教座；*canónicus reguláris* 译“律修咏经司铎”，沿用七月二十一日第6\*条及十二月二十三日第4\*–5\*条译法（本录九月十七日第9条此前作“正规咏经司铎”，建议后续统一）；*octo monastéria tam canonicórum quam monachórum* 指分别属于咏经司铎或隐修士的八座修院；*simoníaci* 译“买卖圣职者”（行西满恶习者）。此位真福若望（俗称 John of Warneton，约 1065–1130）系自古受地方敬礼（未查得近代教宗正式确认敬礼诏书日期），2004 年版作真福，据查至今仍为真福。年代1130年据西语本。
+10. **第10\*条（真福曼弗雷多·塞塔拉）**：*Ripa Sancti Vitális* 即今瑞士提契诺州科莫湖/卢加诺湖畔的里瓦圣维塔莱（Riva San Vitale），历史上属伦巴第与科莫（Comum）教区管辖；*Manfrédus Settala* 按教会拉丁语及意大利语作“曼弗雷多·塞塔拉”。他于 1217 年去世后，1387 年科莫主教曾迁葬其圣髑，系自古受地方敬礼（未见近代教宗正式宣福诏书），2004 年版作真福，据查至今仍为真福。年代1217年据西语本。
+11. **第11\*条（真福罗莎莉·迪韦尔迪耶·德·拉索里尼埃）**：近世法国人名从法语（Rosalie du Verdier de la Sorinière），拉丁及书末索引均作 `de la Sorinière`，西语参校本误拼作 `de la Solinière`，正文从拉丁；西语本地名泛作“安茹地区（región de Anjou）”，拉丁明确作城市昂热（`Andégavi ... eiúsdem civitátis`），正文从拉丁并按法国大革命语境译 *Gállia* 为“法国”。*gállica perturbátio* 按一月一日、二日译“法国动乱”；*cápitis damnáta est* 直译“被判处死刑”（西语参校本作 *fue degollada*“被斩首”，实则法国大革命时期处以断头台极刑，正文忠实从拉丁）。她属昂热九十九位殉道者团体，1984 年 2 月 19 日由教宗若望·保禄二世宣福，至今仍为真福。年代1794年据西语本。
+12. **第12条（圣若望·玛利亚·穆泽伊）**：卢干达语 `Muzeyi/Muzeeyi` 意即“长者、长老”（拉丁 `Senex`），拉丁底本与西语本将布甘达国王姆旺加二世（Mwanga II）均误拼作 `Mwenga`，正文依 `AGENTS.md` 事实错误规则修改为“姆旺加”并括注 `Mwenga`。若望·玛利亚·穆泽伊为二十二位乌干达殉道圣人中最后一位遇害者（1887 年 1 月 27 日在门戈被斩首），1920 年 6 月 6 日由教宗本笃十五世宣福，1964 年 10 月 18 日由教宗保禄六世封圣。年代1887年据西语本。
+13. **第13条（圣恩里克·德·奥索·塞尔韦略）**：近世西班牙人，姓名依西语并依 `AGENTS.md` 规则省略连接词 `y`。希莱特（Gilet）沿用 `data/series_tracker.md` 九月二十七日追踪条既定译名。他于 1876 年在塔拉戈纳创立的修会通称为“圣德肋撒耶稣会”（Societas Sanctae Teresiae a Iesu，STJ），此处依拉丁简名译“圣德肋撒会”；*ex qua póstea amótus* 译“后来被迫离开该会”（他曾被自己所创修会免去管理职权并离开团体）。1979 年 10 月 14 日由教宗若望·保禄二世宣福，1993 年 6 月 16 日由教宗若望·保禄二世在马德里封圣，2004 年版为圣。年代1896年据西语本。
+14. **第14\*条（真福乔治·马图莱蒂斯）**：近世立陶宛圣职人员（立陶宛语 Jurgis Matulaitis-Matulevičius，1871–1927），教名按定例及全书先例作“乔治”（立陶宛语作尤尔吉斯）；*missus apostólicus* 对应西语 *Visitador Apostólico*，译“宗座视察员”。他实于 1909 年秘密复兴并重组 1670 年由圣斯坦尼斯瓦夫·帕普钦斯基创立的“圣母无原罪司铎会”（Congregatio Clericorum Marianorum ab Immaculata Conceptione，MIC），拉丁与西语此处均径作“创立”（*fundávit* / *fundador*），正文忠实从拉丁；第二座修会“童贞圣母玛利亚无染原罪贫穷修女会”则由他于 1918 年在立陶宛创立（“无染原罪”从一月五日第12\*条体例；西语本作 *Congregación de Hermanas bajo el título de la Santísima Virgen María Inmaculada*，省略了“贫穷”与“无染原罪始胎”）。他于 1987 年 6 月 28 日由教宗若望·保禄二世宣福，至今仍为真福。年代1927年据西语本。
+15. **西语参校本情况**：本日西语版完整收录十四条（包含拉丁 OCR 漏掉的第2条）；两本均缺第1条首字母（西语还把第13条拆为两段），拉丁第1条残存孤立字母 `D`。第11\*条西语人名作 `Solinière` 且地名作 `Anjou`，第12条两本同将 `Mwanga` 误拼作 `Mwenga`，第14\*条西语略去第二修会名中的 *Páuperum* 与 *Conceptióne*；西语各条补出的年代（及今国名补注）经核实后仅采用年代，今国名不入正文。
+
+---
+
+## 一月二十八日
+
+**Die 28 ianuárii** · 二月初一前第五日（*Quinto Kaléndas februárii*）
+
+月龄表（*Luna*）：
+
+> a b c d e f g h i k l m n p q r s t u
+> 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
+> A B C D E F F G H M N P
+> 26 27 28 29 30 1 1 2 3 4 5 6
+
+**1\.** 纪念圣多玛斯·阿奎那（Thomas de Aquino），多明我会（Ordo Prædicatórum）司铎、教会圣师。他蒙赐极高超的理智恩赐，借祈祷与著作将卓越智慧传授于人。奉教宗真福额我略十世（Gregórius papa Décimus）亲自召请，赴第二次里昂大公会议（Concílium Ecuménicum Lugdunénse Secúndum）途中，于三月七日在拉齐奥（Látium）的福萨诺瓦修院（monastérium Fossænóvæ）辞世；多年后，其遗体于本日迁往图卢兹（Tolósa）（1274年）。
+
+**2\.** 在纽斯特里亚（Néustria）朗格勒（Língones）附近的雷奥姆修院（monastérium Reománse），圣若望（Ioánnes），司铎，献身于天主的人；他按圣玛加略会规（Régula sancti Macárii）聚集了修士们（约554年）。
+
+**3\.** 纪念圣雅各伯（Iacóbus），巴勒斯坦（Palæstína）的隐修士；他为作补赎，曾长久隐身在一座坟墓中（六世纪）。
+
+**4\.** 在西班牙新卡斯蒂利亚（Nova Castélla Hispániæ）的昆卡（Concha Valéria），圣尤里安（Iuliánus），主教。该城从摩尔人（Mauri）手中收复后，他作为第二任主教光耀教会，将教会财物施舍穷人，并借亲手劳作谋取每日的食物（约1207年）。
+
+**5\*.** 在伊特鲁里亚（Etrúria）比萨（Pisæ）附近的圣弗雷迪亚诺修院（Sanctus Frediánus），真福巴尔多禄茂·阿尤塔米克里斯托（Bartholomǽus Aiutamicristo），卡马尔多利会（Ordo Camaldulénsium）会士（1224年）。
+
+**6\*.** 在法国布列塔尼地区（Británnia Minor, Gálliæ régio）的普莱万村（vicus Plévin），真福儒里安·莫努瓦尔（Iuliánus Maunoir），耶稣会（Sociétas Iesu）司铎；他在该省乡野村落与城镇间，四十二载全身心致力于传教事业（1683年）。
+
+**7\.** 在中国（Sínæ）贵州省（província Guizhou）毛口（Maokou），圣林昭亚加大（Agatha Lin Zhao），童贞，圣卢廷美热罗尼莫（Hierónymus Lu Tingmei）与圣王炳老楞佐（Lauréntius Wang Bing），殉道者；他们身为传道员，在文宗显皇帝（Wenzongxian）治下因基督徒身份遭告发，终被斩首（1858年）。
+
+**8\.** 在中国（Sínæ）山东省南部（província Shandong meridionális）戴家庄（Daijiazhuang），圣福若瑟，圣言会（Sociétas a Verbo Divíno）司铎；他在该地区不倦辛劳，致力于福传事业（1908年）。
+
+**9\*.** 在西班牙巴伦西亚地区（pagus Valentínus Hispániæ）的皮卡森特市（cívitas Picassent），真福玛利亚·路易莎·蒙特西诺斯·奥尔杜尼亚（María Aloýsia Montesinos Orduña），童贞、殉道者；针对信仰的迫害肆虐之际，她借殉道得以分享基督的胜利（1937年）。
+
+**10\*.** 在俄罗斯（Rússia）西伯利亚省（província Sibiriána）托木斯克（Tomíscum）附近的哈尔斯克镇（óppidum Kharsk）拘留营（campus detentiónis），真福奥林匹娅（奥尔加）·比达（Olýmpia [Olga] Bidà），圣若瑟修女会（Congregátio Sorórum Sancti Ioseph）童贞、殉道者；她在迫害信仰的政权治下，为爱基督忍受了一切磨难（1952年）。
+
+### 一月二十八日校注
+
+1. **第1条（圣多玛斯·阿奎那）**：拉丁 OCR 缺失开头，仅自 `Prædicatórum et Ecclésiæ doctóris...` 起，且将 *prǽditus* 误识为 `práditus`；西语 OCR 亦缺前段（`. Predicadores y doctor de la Iglesia...`）。正文据 2004 年版完整赞辞（`1. Memória sancti Thomæ de Aquino, presbýteri ex Ordine Prædicatórum et Ecclésiæ doctóris...`）补全。圣人译名依 `data/glossary.tsv`、万有真原一月二十八日瞻礼单，并与本录序言及十一月十五日第1条既定用例统一作“圣多玛斯·阿奎那”（有别于本录他处按教名定例作“多默”的同名圣人）；`Ordo Prædicatórum` 依 `data/glossary.tsv` 定译“多明我会”（不用“道明会”）；“大公会议”从核心定式；教宗真福额我略十世按万有真原与全书额我略世系体例译写；*Fossanóva*（福萨诺瓦）位于今拉齐奥普里韦尔诺附近；*Tolósa* 即法国图卢兹。拉丁 *oratiónibus* 译“祈祷”，西语参校本作 *discursos*（“言论/讲道”），正文从拉丁。他于 1274 年 3 月 7 日逝世，1323 年 7 月 18 日由教宗若望二十二世封圣，圣髑于 1369 年 1 月 28 日迁往图卢兹。年代 1274 年据西语参校本。
+2. **第2条（雷奥姆的圣若望）**：*monastérium Reománse* 即今法国勃艮第科多尔省穆蒂耶圣让（Moutiers-Saint-Jean）古雷奥姆修院；朗格勒（Língones）与纽斯特里亚（Néustria）沿用一月四日、五日译名；圣玛加略沿用一月六日与 `data/glossary.tsv` 译名。拉丁 *qui mónachos ... congregávit* 意为“聚集了修士们”，西语作 *presidió durante tiempo una comunidad monástica*（“主持了一座隐修团体”），正文忠实从拉丁。年代约554年据西语本（*c. 554*）。
+3. **第3条（巴勒斯坦的圣雅各伯）**：巴勒斯坦沿用七月、十二月各条通译；*sepúlcro* 译“坟墓”。年代六世纪据西语本（*s. VI*）。
+4. **第4条（昆卡的圣尤里安）**：*Concha Valéria* 为中世纪教区拉丁名（整合古罗马城 Valéria 与新主教座城 Concha 即今西班牙昆卡 Cuenca），按现存城市通行名作“昆卡”并保留拉丁原文；新卡斯蒂利亚（Nova Castélla）与一月三十日第8\*条旧卡斯蒂利亚（Vetus Castélla）相对。圣尤里安（约 1127–1208）于 1594 年 10 月 18 日由教宗克肋孟八世封圣。西语本年代作约1207年（*c. 1207*），近世文献多作 1208 年 1 月 28 日逝世，正文酌采西语“约1207年”。
+5. **第5\*条（真福巴尔多禄茂·阿尤塔米克里斯托）**：伊特鲁里亚沿用 `data/glossary.tsv` 定译（不用厄特鲁里亚）；比萨从通行名；圣弗雷迪亚诺修院（San Frediano）在比萨附近塞蒂莫（Settimo）；卡马尔多利会（Ordo Camaldulénsium）沿用天主教传统会名。他于 1224 年 1 月 28 日安逝，1857 年 9 月 10 日经教宗庇护九世确认敬礼（宣福），至今仍为真福。年代1224年据西语本。
+6. **第6\*条（真福儒里安·莫努瓦尔）**：近世法国人名（Julien Maunoir，1606–1683），依本土法语作“莫努瓦尔”，洗名按近世法国先例（参 `data/glossary.tsv` 圣伯多禄·儒里安·爱麦）作“儒里安”（区别于古代及中世纪拉丁名“尤里安”）；普莱万（Plévin）位于今法国布列塔尼阿摩尔滨海省，十七世纪 *Gállia* 按近世语境译“法国”。他被称为“布列塔尼宗徒”，1951 年 5 月 20 日由教宗庇护十二世宣福，至今仍为真福。年代1683年据西语本。
+7. **第7条（中华殉道圣人：圣林昭、圣卢廷美与圣王炳）**：三人均属一百二十位中华殉道圣人团体（1909 年 5 月 2 日由教宗庇护十世宣福，2000 年 10 月 1 日由教宗若望·保禄二世封圣）。人名与教名依 `AGENTS.md` 及香港教区档案处“120位中华殉道圣人”名录核实，中国籍圣人教名置于姓名之后：圣林昭亚加大（1817–1858，贞女/传道员，按全书 *Agatha* 通译作亚加大）、圣卢廷美热罗尼莫（约 1811–1858，传道员，按 `AGENTS.md` 核心规则作热罗尼莫）、圣王炳老楞佐（1802–1858，传道员，*Laurentius* 按全书中国及普世圣人定译作老楞佐；万有真原一月二十九日瞻礼单仅列代表性圣人“圣王炳”）。清文宗显皇帝即咸丰帝（1850–1861 年在位）；三人于 1858 年 1 月 28 日在贵州郎岱厅毛口（Maokou，今贵州省六枝特区毛口乡一带）被斩首殉道。年代1858年据西语本。须更新 `data/series_tracker.md` 并回补 `content/07-jul.md` 七月九日第1条交叉索引。
+8. **第8条（圣福若瑟）**：圣福若瑟（拉丁 *Ioséphus Freinademetz*，奥地利南蒂罗尔籍圣言会士 Josef Freinademetz，1852–1908），为在华著名传教士，依 `AGENTS.md` 第3条规定正文径用通行中文传教名“圣福若瑟”，不于正文附西文括注；圣言会（Societas a Verbo Divino，SVD）沿用十二月八日第11\*条定译。戴家庄在今山东省济宁市任城区（戴庄），他于 1908 年 1 月 28 日在此因照料斑疹伤寒病人染疫安逝。1975 年 10 月 19 日由教宗保禄六世宣福，2003 年 10 月 5 日由教宗若望·保禄二世与圣言会会祖圣杨生同日封圣。2004 年拉丁底本已作圣且无星号（西语参校本仍印作 `8*. beato`，系未依 2003 年封圣更新的旧本），正文从拉丁底本。年代1908年据西语本。建议将“福若瑟”追加至 `data/east_asia_names.tsv` 与 `data/glossary.tsv`。
+9. **第9\*条（真福玛利亚·路易莎·蒙特西诺斯·奥尔杜尼亚）**：近世西班牙人名（María Luisa Montesinos Orduña，1901–1937），拉丁 *Aloýsia* 对应西语 *Luisa*，沿用十二月六日第7\*条“路易莎”译法；*pagus Valentínus* 译“巴伦西亚地区”，皮卡森特（Picassent）今属西班牙巴伦西亚省。她为天主教进行会平信徒，于西班牙内战宗教迫害中殉道，2001 年 3 月 11 日由教宗若望·保禄二世随西班牙二百三十三位殉道者宣福，至今仍为真福。拉丁句末逗号（`facta est,`）为排印/OCR 误差，译文按句号结束。年代1937年据西语本。
+10. **第10\*条（真福奥林匹娅·比达）**：乌克兰希腊礼天主教圣若瑟修女会（Congregatio Sororum Sancti Ioseph，沿用八月二十六日第14\*条定译，有别于一月一日第17\*条波兰拉丁礼同名女修会）修女（乌克兰语 Олімпія [Ольга] Біда，1903–1952），1950 年遭苏联政权流放至西伯利亚托木斯克（Tomsk）州莫尔恰诺沃区哈尔斯克（Kharsk/Kharisk）村，1952 年 1 月 23 日因病苦与劳役逝世（另有部分资料作 1 月 28 日）。2001 年 6 月 27 日由教宗若望·保禄二世在利沃夫宣福（二十八位乌克兰希腊礼天主教殉道者团体），至今仍为真福。年代1952年据西语本。
+11. **西语参校本情况**：两本本日均为十条，顺序一致；除第1条均缺开头、第8条西语仍作 `8*. beato` 外，第1条 *oratiónibus* 译作 *discursos*、第9\*条拉丁误印逗号与第2条意译差异如上述。西语各条补出的年代（及今国名补注）仅采用年代，今国名不入正文。
+
+---
+
+## 一月二十九日
+
+**Die 29 ianuárii** · 二月初一前第四日（*Quarto Kaléndas februárii*）
+
+月龄表（*Luna*）：
+
+> a b c d e f g h i k l m n p q r s t u
+> 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26
+> A B C D E F F G H M N P
+> 27 28 29 30 1 2 2 3 4 5 6 7
+
+**1\.** 在奥斯若恩（Osrhoéne）的埃德萨（Edéssa），圣萨尔贝利奥（Sarbélius），司铎，及他的姐妹圣女贝拜娅（Bebáia），殉道者；据传他们由圣巴尔西迈奥（Barsimǽus）主教引领受洗，并为基督蒙难（约250年）。
+
+**2\.** 在罗马诺门塔纳大道（via Nomentána）上的大墓园（cœmetérium Maius），圣帕皮亚（Pápias）与圣毛罗（Maurus），军人、殉道者（约三世纪）。
+
+**3\.** 在翁布里亚（Umbria）的佩鲁贾（Perúsia），圣康斯坦齐奥（Constántius），主教（约三世纪）。
+
+**4\.** 在叙利亚（Sýria）的安提约基雅（Antiochía），圣尤文定（Iuventínus）与圣玛克西米诺（Maximínus），殉道者；他们在叛教者尤里安（Iuliánus Apóstata）皇帝治下获得殉道的冠冕（363年）。
+
+**5\.** 在比利时高卢（Gállia Bélgica）的特里尔（Tréveri），圣瓦莱里奥（Valérius），主教；他是执掌该教座的第二任主教（三世纪末）。
+
+**6\.** 在叙利亚（Sýria）的安提约基雅（Antiochía）附近，圣阿弗拉阿特（Aphraátes），独修者（anachoréta）。他生于波斯人（Persæ）中并受教其间，追随贤士足迹在白冷（Béthlehem）归依上主；继而前往埃德萨（Edéssa），退居城墙外一间小屋；终在安提约基雅，以讲道与著作捍卫公教信仰，抵御亚略派（ariáni）（约378年）。
+
+**7\*.** 在布列塔尼（Británnia Minor），圣吉尔达（Gildas），绰号“智者”（Sápiens），院长。他撰文论及不列颠的毁灭（de excídio Británniæ），痛哭本族灾难，斥责王公与圣职人员的败坏；相传他面向大海建立了吕伊修院（Rhuvigiénse monastérium），终在瓦特岛（ínsula Horáta）去世（570年）。
+
+**8\.** 在阿基坦（Aquitánia）的布尔日（Biturígæ），圣苏尔皮齐奥·塞韦罗（Sulpícius Sevérus），主教，出身高卢元老贵族阶层；图尔的圣额我略（sanctus Gregórius Turonénsis）曾赞扬他的智慧、牧灵关怀及重振纪律的热忱（591年）。
+
+**9\*.** 在伊特鲁里亚（Etrúria）的佛罗伦萨（Floréntia），真福维拉娜·德·博蒂（Villána de Bottis），一家之母。她弃绝世俗生活，求得圣多明我补赎姊妹会（Soróres de Pæniténtia Sancti Domínici）会衣，在默想被钉十字架的基督与严苦生活上卓然出众，甚至在街头为穷人行乞布施（1361年）。
+
+**10\*.** 在波兰（Polónia）比亚韦斯托克市（urbs Bialostocénsis），真福博莱斯瓦娃·玛利亚·拉门特（Bolesláva María Lament），童贞。她在政局变革之际创立圣家传教修女会（Congregátio Sorórum Missionariárum a Sacra Família），以促进基督徒的合一、扶助被遗弃者，并以基督徒精神培育女童（1946年）。
+
+### 一月二十九日校注
+
+1. **第1条（圣萨尔贝利奥与圣女贝拜娅）**：奥斯若恩（Osrhoéne）与埃德萨（Edéssa，今土耳其尚勒乌尔法）沿用十月二十九日第5条、十一月二十九日第5条译名。*Barsimǽus* 即明日（一月三十日）第2条的埃德萨主教圣巴尔西迈奥；*soróris eius* 译“他的姐妹”；拉丁 *ferúntur*（据传）表明早年殉道传说的口述性质，西语本省去“据传”，正文从拉丁。年代约250年据西语本（*c. 250*）。
+2. **第2条（圣帕皮亚与圣毛罗）**：诺门塔纳大道与大墓园沿用九月十六日第4条译法；*Pápias* 译“帕皮亚”（与一月三十一日第2条格林多殉道者帕皮亚同名不同人），*Maurus* 沿用十二月等条“毛罗”。年代约三世纪据西语本（*c. s. III*）。
+3. **第3条（圣康斯坦齐奥）**：翁布里亚与佩鲁贾沿用七月十日第10\*条译名；*Constántius* 按教会拉丁语音译及全书既有先例（参一月一日“富尔根齐奥”、七月五日“多默齐奥”）作“康斯坦齐奥”，以区别于皇帝名“君士坦丁”与“君士坦提乌斯”。年代约三世纪据西语本（*c. s. III*）。
+4. **第4条（圣尤文定与圣玛克西米诺）**：安提约基雅、叙利亚均属中东地区圣经地名，从思高圣经（参宗十一26、玛四24、宗十五23）；叛教者尤里安（Iuliánus Apóstata）沿用 `data/glossary.tsv` 定译。*Iuventínus* 依 `-tinus → 定` 规则译“尤文定”；*Maximínus* 依 `-us → -o` 译“玛克西米诺”。年代363年据西语本。
+5. **第5条（圣瓦莱里奥）**：比利时高卢（Gállia Bélgica）与特里尔（Tréveri）沿用七月七日、九月三日译法；*Valérius* 按 `-ius → -io` 译“瓦莱里奥”。西语参校本在本条末括注 `(hoy Luxemburgo)`（今卢森堡），实误，特里尔今属德国莱茵兰-普法尔茨州，正文不取此误注。年代三世纪末据西语本（*s. III ex.*）。
+6. **第6条（圣阿弗拉阿特）**：叙利亚、安提约基雅、白冷均从思高圣经（参玛二1、宗十一26）；“贤士”（magi）从思高玛二1及一月六日第1条。“独修者”译 *anachoréta*，沿用九月三日第6条；“亚略派”（ariáni）沿用一月一日第6条。圣阿弗拉阿特（Syriac: Aphrahat，又译阿弗拉哈特，被称为“波斯贤士”）生于波斯，后赴埃德萨（今土耳其境内）及叙利亚安提约基雅，捍卫尼西亚正统信仰；西语本末句略去拉丁的 *Antiochíæ demum*（“最后在安提约基雅”），正文忠实保留。年代约378年据西语本（*c. 378*）。
+7. **第7\*条（圣吉尔达）**：*Británnia Minor* 沿用一月三日、五日译名“布列塔尼”；*cognoménto Sapiéntis* 仿一月五日第5条“绰号‘忏悔者’”译为“绰号‘智者’”。其传世著作即《论不列颠的毁灭》（*De excídio et conquéstu Británniæ*），痛斥不列颠诸王与圣职人员之恶行；拉丁此处作介词短语 *de excídio Británniæ scripsit*，正文忠实直译，不作书名号；*Rhuvigiénse monastérium* 即今法国布列塔尼圣吉尔达德吕伊（Saint-Gildas-de-Rhuys）修院，*ínsula Horáta* 即外海的瓦特岛（Île d'Houat）。拉丁句末 *fertur*（相传）统摄建院与逝世二事，西语本直陈为史实而略“相传”，正文从拉丁保留。年代570年据西语本。
+8. **第8条（圣苏尔皮齐奥·塞韦罗）**：布尔日（Biturígæ）与阿基坦沿用七月四日、十月二十九日译名；*Sulpícius* 按拉丁词干仿“辛普利齐奥”译“苏尔皮齐奥”。本条圣人（卒于 591 年）系六世纪布尔日主教，图尔的圣额我略在《法兰克人史》中盛赞其德行，不同于四至五世纪著有《圣玛尔定传》的阿基坦作家苏尔皮齐奥·塞韦罗。年代591年据西语本。
+9. **第9\*条（真福维拉娜·德·博蒂）**：佛罗伦萨与伊特鲁里亚沿用全书定译；维拉娜（意大利语 Villana delle Botti，1332–1361）出身佛罗伦萨富商之家，守寡前后悔悟俗世生活而入圣多明我第三会／圣多明我补赎姊妹会（*Soróres de Pæniténtia Sancti Domínici*，会名沿用九月四日第9\*条定译）；*matrisfamílias* 沿用一月一日第11条“一家之母”。1824 年 3 月 27 日经教宗良十二世确认敬礼（宣福），据查至今仍为真福。年代1361年据西语本。
+10. **第10\*条（真福博莱斯瓦娃·玛利亚·拉门特）**：近世波兰人，按波兰语 Bolesława Maria Lament（1862–1946）译写；比亚韦斯托克（Białystok）在波兰东北部。她于 1905 年创立圣家传教修女会（Congregatio Sororum Missionariarum a Sacra Familia），服务俄波边境动荡时局下的基督徒合一、贫弱及女童教育；*inter rerum publicárum mutatiónes* 直译“在政局变革之际”。1991 年 6 月 5 日由教宗若望·保禄二世在比亚韦斯托克宣福，至今仍为真福。年代1946年据西语本。
+11. **西语参校本与独有条目说明**：拉丁底本本日共十条；西语参校本除第1–10条外，末尾另增第11条“纪念圣塞拉诺或塞拉诺主教，自十一世纪起安葬于奥维耶多主教座堂（年代不详）”（`11. Conmemoración de san Serrano o Serano, obispo, que desde el siglo XI está sepultado en la catedral de Oviedo (s. inc.).`）。按 `AGENTS.md` 规则，西语独有地方敬礼条目不译入正文，只记于此。其余第5条西语今国名误注、第1/6/7条拉丁细节删省如前各注所述。
+
+---
+
+## 一月三十日
+
+**Die 30 ianuárii** · 二月初一前第三日（*Tértio Kaléndas februárii*）
+
+月龄表（*Luna*）：
+
+> a b c d e f g h i k l m n p q r s t u
+> 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
+> A B C D E F F G H M N P
+> 28 29 30 1 2 3 3 4 5 6 7 8
+
+**1\.** 在耶路撒冷（Hierosólyma），圣玛弟亚（Matthías），主教；他为基督忍受诸多磨难后，最终在平安中安息（二世纪）。
+
+**2\.** 在奥斯若恩（Osrhoéne）的埃德萨（Edéssa），圣巴尔西迈奥（Barsimǽus），主教。相传他在德西乌斯（Décius）皇帝治下因对基督的信德而遭鞭打，迫害过后获释出狱，遂倾尽全力将余生岁月用于治理托付给他的教会（三世纪）。
+
+**3\.** 在罗马，纪念圣女玛尔蒂娜（Martína）；教宗杜努（Donus）以她的名义在罗马广场（forum románum）奉献了一座大殿（677年）。
+
+**4\.** 在高卢巴黎地区（pagus Gálliæ Parisiénsis）马恩河畔的谢勒（Cala ad Mátronam），圣妇巴蒂弟（Bathíldis）。她身为王后，依吕克瑟伊（Luxoviénsis）惯例在圣本笃会规下创立多座修院；夫君克洛维二世（Clodovéus Secúndus）去世后，执掌法兰克人王国（regnum Francórum）政务，并在其子执政期间，于谨守修会会规的生活中度过最后岁月（680年）。
+
+**5\.** 在纽斯特里亚（Néustria）的莫伯日（Malbódium），圣女阿尔德贡达（Aldegúndis），女院长，生活于达戈贝尔特王（Dagobértus）时期（约684年）。
+
+**6\.** 在伦巴第（Langobárdia）的帕维亚（Pápia），圣阿尔门塔里奥（Armentárius），主教；他将由利乌特普兰德王（Liutprándus）迁来的圣奥斯定（Augustínus）遗体，隆重安放在金天圣伯多禄大殿（basílica Sancti Petri in Cǽlo Aureo）（731年以后）。
+
+**7\.** 圣特奥菲洛（Theóphilus），绰号“青年”（Iúvenis），殉道者的蒙难。他身为基督徒舰队统帅，在塞浦路斯（Cyprus）附近遭敌俘获，押赴撒拉逊人（Saracéni）最高首领哈伦（Arun）面前；因馈赠与威吓皆不能动摇其志使之背弃基督，遂遭利剑斩杀（792年）。
+
+**8\*.** 在西班牙旧卡斯蒂利亚地区（Vetus Castélla, Hispániæ régio）的布尔戈斯（Burgi），圣阿德莱尔莫（Adelélmus），院长；他将圣若望小堂（sacéllum Sancti Ioánnis）连同济贫客舍改建为一座修院（1097年）。
+
+**9\*.** 在爱尔兰（Hibérnia）的都柏林（Eblána），真福方济各·泰勒（Francíscus Taylor）殉道者善终（tránsitus）。他身为一家之父，因天主教信仰系狱七载，饱受磨难与衰老之苦，终在国王詹姆斯一世（Iacóbus rex Primus）治下完成殉道（1621年）。
+
+**10\.** 在托斯卡纳（Túscia）的维泰博（Vitérbium），圣女雅钦大·马里斯科蒂（Hyacíntha Mariscotti），圣方济各正规第三会（Tértius Ordo Reguláris Sancti Francísci）童贞。她先前十五年沉湎于虚浮的享乐，后来改度极严苦的修道生活，并创办善会以安慰老人及朝拜圣体（1640年）。
+
+**11\*.** 在皮埃蒙特（Subalpíni）的都灵（Augústa Taurinórum），真福巴斯弟盎·瓦尔弗雷（Sebastiánus Valfré），祈祷所会（Congregátio Oratórii）司铎。他全心投身援助穷人、病人与狱中囚徒，并以友谊与热切爱德引领许多人归向基督（1710年）。
+
+**12\.** 在韩国（Coréa）首尔（Seúlum），圣许协保禄（Paulus Hǒ Hyõb），殉道者。他身为军人，因宣认信仰被捕受刑，体力不支而似乎动摇；然他深自痛悔，随即便在审判官面前坚认对基督的信德，遂长期系狱，终遭击打遍体鳞伤而死（1840年）。
+
+**13\.** 在东京（Tunquínum，越南北部），圣匡多默，司铎、殉道者；他在嗣德帝迫害期间以不屈心志宣认自己是基督徒，遂被押入监牢，在十字架前屈膝而被斧砍死（1860年）。
+
+**14\.** 在墨西哥（Méxicum）的瓜达拉哈拉（Guadalaxára），圣达味·加尔万（Dávid Galván），司铎、殉道者。在墨西哥教难期间，他因维护婚姻的圣德，未经审判便遭一名士兵枪杀，赢得光荣的冠冕（1915年）。
+
+**15\*.** 在比利时（Bélgium）的马洛讷（Malónna），圣穆蒂安·玛利亚（类思）·维约（Muciánus María [Aloýsius] Wiaux），基督学校修士会（Fratres Scholárum Christianárum）修士；他几乎毕生以极大的坚毅与恒久的欢悦勤勉投入青年教育（1917年）。
+
+**16\*.** 同在比利时（Bélgium）的马雷德苏圣本笃修院（monastérium Sancti Benedícti de Maretíolo），真福高隆巴（若瑟）·马尔米翁（Colúmba [Ioséphus] Marmion）。他生于爱尔兰（Hibérnia），领受司铎圣秩，后获立为圣本笃会（Ordo Sancti Benedícti）院长；身为修院之父与灵魂导师，以生活圣德、灵修教导及雄辩言辞卓然生辉（1923年）。
+
+**17\*.** 在西班牙（Hispánia）的托伦特村（vicus Torrent），真福加尔默拉·加西亚·莫永（Carméla García Moyón），殉道者。她热心教导基督徒要理，在宗教迫害中因对基督的信德遭受凌辱并被活活烧死（1937年）。
+
+**18\*.** 在波兰（Polónia）的格德申市（cívitas Gdeszyn），真福齐格蒙特·皮萨尔斯基（Sigismúndus Pisarski），司铎、殉道者。战争期间，因在迫害者面前毫不肯背弃信仰，他在当地堂区附近被枪杀（1943年）。
+
+### 一月三十日校注
+
+1. **第1条（耶路撒冷的圣玛弟亚）**：耶路撒冷与玛弟亚从思高圣经（耶路撒冷参玛二1，玛弟亚参宗一23–26）。本条为二世纪耶路撒冷主教（约 120 年前后在位），并非十二宗徒之一的圣玛弟亚宗徒（庆日五月十四日）。年代二世纪据西语参校本（*s. II*）。
+2. **第2条（圣巴尔西迈奥）**：即昨日第1条为圣萨尔贝利奥与圣女贝拜娅施洗的埃德萨主教；德西乌斯沿用全书皇帝定译。拉丁 *refértur*（据传／相传）统摄“遭鞭打”与“出狱后治理教会”两段不定式从句，西语本略去“相传”，正文保留。年代三世纪据西语本（*s. III*）。
+3. **第3条（圣女玛尔蒂娜）**：*Donus papa* 依 `AGENTS.md` 采用香港教区档案处《历任教宗》既定译名“杜努”（676–678 年在位），另有音译“多诺”。本条纪念的并非玛尔蒂娜三世纪传说中的受难本身，而是教宗杜努在古罗马广场（Forum Romanum）献堂（今圣路加与圣玛尔蒂娜堂前身）之日；西语本所补 677 年即教宗杜努任内献堂时期，正文酌采并说明于此。
+4. **第4条（圣妇巴蒂弟）**：译名从万有真原一月三十日瞻礼单“圣妇巴蒂弟”（另有音译巴蒂尔德）。拉丁 *Calæ ad Mátronam* 即今法国马恩河畔谢勒（Chelles），*Luxoviénsis* 为吕克瑟伊（Luxeuil）修院；克洛维二世（Clovis II，637–657）依世俗通行法兰克王名译写。拉丁作复数 *cœnóbia*（多座修院，指她创建的科尔比与谢勒等修院），西语本缩为单数 *un cenobio* 且末句增写“退隐至前述修院”，正文均忠实从拉丁。年代680年据西语本。
+5. **第5条（圣女阿尔德贡达）**：*Malbódium* 即今法国北部莫伯日（Maubeuge），属纽斯特里亚；达戈贝尔特（Dagobert）依法兰克王名译写；*abbatíssa* 依核心定式译“女院长”。年代约684年据西语本（*c. 684*）。
+6. **第6条（圣阿尔门塔里奥）**：帕维亚（Pápia）与伦巴第沿用全书译名；*Armentárius* 依 `-ius → -io` 规则译“阿尔门塔里奥”。伦巴第国王利乌特普兰德（Liutprand，712–744 年在位）于八世纪二十年代将圣奥斯定圣髑自撒丁岛迎至帕维亚金天圣伯多禄大殿（San Pietro in Ciel d'Oro）。西语本年代作 `d. 731`，西语 `d.` 为 *después de*（……以后），正文据此译为“731年以后”。
+7. **第7条（圣特奥菲洛）**：*Theóphilus* 沿用七月等条“特奥菲洛”，*cognoménto Iúvenis* 译“绰号‘青年’”；塞浦路斯从思高圣经（宗十三4）及一月六日第6条译名。*Arun* 指阿拔斯王朝哈里发哈伦·拉希德（Harun al-Rashid），拉丁只作 *Arun*（西语补全名与“哈里发”头衔），正文忠实从拉丁；“撒拉逊人”沿用九月十六日第7条。年代792年据西语本。
+8. **第8\*条（圣阿德莱尔莫）**：*Burgi* 即今西班牙布尔戈斯（Burgos）；*Adelélmus*（西班牙通名 San Lesmes，法语 Aleaume，卒于 1097 年）生于法国卢丹（Loudun），于布尔戈斯主持圣若望修院与朝圣客舍（*xenodochíum* 译“济贫客舍”）。按古代传统列为圣人（未经过近代形式封圣程序），2004 年拉丁底本与西语本均标星号。年代1097年据西语本。
+9. **第9\*条（真福方济各·泰勒）**：*Eblána* 沿用一月五日第11\*条与十一月条译名“都柏林”；*Francíscus Taylor* 从近世爱尔兰/英语名 Francis Taylor；*paterfamílias* 仿 *matrisfamílias* 译“一家之父”；国王詹姆斯一世（James I，1603–1625 年在位）沿用 `data/series_tracker.md` 译法。**底本年份勘误**：拉丁书末索引与西语参校本均将本条年代错作 `1584`，与“国王詹姆斯一世治下”直接矛盾；经核查圣座与爱尔兰殉道者史料，曾任都柏林市长的泰勒系于 **1621 年 1 月 30 日**在都柏林城堡狱中殉道，并于 1992 年 9 月 27 日由教宗若望·保禄二世随爱尔兰殉道者宣福（至今仍为真福）。正文依事实更正为“1621年”。
+10. **第10条（圣女雅钦大·马里斯科蒂）**：*Túscia* 沿用七月三十一日第9\*条译名“托斯卡纳”，*Vitérbium* 依今日通行城市名作“维泰博”；雅钦大为近世意大利人 Giacinta Mariscotti（1585–1640），洗名依万有真原瞻礼单（八月十七日）“圣雅钦多”对应作“雅钦大”，隶属圣方济各正规第三会（TOR）。*sanctam Eucharístiam* 直译“圣体”。她于 1726 年由教宗本笃十三世宣福，1807 年 5 月 24 日由教宗庇护七世封圣（亦有部分英语资料作 5 月 14 日），2004 年版为圣。年代1640年据西语本。
+11. **第11\*条（真福巴斯弟盎·瓦尔弗雷）**：*Subalpíni*（阿尔卑斯山麓地区）依十二月十九日第3\*条既定体例译“皮埃蒙特”；*Sebastiánus* 依教名定例作“巴斯弟盎”（同 `data/glossary.tsv` 圣南履灌巴斯弟盎）；*Congregátio Oratórii* 即圣斐理伯·内利创立的“祈祷所会”（俗称奥拉托里会，沿用八月三十日第10\*条及十二月十三日第10\*条定译）。瓦尔弗雷（1629–1710）长期在都灵服务，1834 年 7 月 15 日（亦有资料作 8 月 31 日）由教宗额我略十六世宣福，至今仍为真福。年代1710年据西语本。
+12. **第12条（圣许协保禄）**：韩国一百零三位殉道圣人之一（共同纪念见九月二十日第1条），韩文名 허협 바오로，汉字 **許協**（韩国天主教主教团资料作許協，偶见别名误记作許壬；1795/1796–1840），原籍首尔，任职训练都监军人；1840 年 1 月 30 日因长期监禁与酷刑伤重卒于狱中。1925 年 7 月 5 日由教宗庇护十一世宣福，1984 年 5 月 6 日由教宗若望·保禄二世在首尔封圣。年代1840年据西语本。建议追加至 `data/east_asia_names.tsv` 与 `data/glossary.tsv`。
+13. **第13条（圣匡多默）**：越南一百一十七位殉道圣人之一（1951 年 4 月 29 日由教宗庇护十二世宣福，1988 年 6 月 19 日由教宗若望·保禄二世封圣）。拉丁 OCR 将“嗣德”误识为 `T Đúc`，依西语（*Tu Duc*）及历史定名确认为“嗣德帝”（Tự Đức）；*secúri interféctus* 译“被斧砍死”，西语本作 *decapitado con un hacha*（“用斧斩首”），正文忠实从拉丁。依 `AGENTS.md`“不在正文中嵌入越南拉丁字母”及越南帝王定名规则，正文仅作“圣匡多默”与“嗣德帝”（与十二月十八日第6条、十二月二十一日第5条体例一致），拉丁与越语拼写移入本注。拉丁底本仅列其圣名与单名 *Thomas Khuông*，不含姓氏，按 `AGENTS.md` 及七月十二日“圣庆伯多禄”先例，正文不增入姓氏，仅推单名“匡”：
+    - 越语全名作 Tôma Ngô Túc Khuông（约 1780–1860，多明我第三会司铎，兴安省人），越南教会资料汉字常作“吳肅匡”。拉丁文单名“匡 = Khuông”可信度为**中等偏高**（标准汉越对应常作匡，偶见康、框、筐等同音候选，尚待核对阮朝行刑档案或 MEP 殉道画汉字原件）。建议更新 `data/east_asia_names.tsv`、`data/glossary.tsv` 及 `data/series_tracker.md`。
+14. **第14条（圣达味·加尔万）**：近世墨西哥司铎，教名达味从全书定例；*plumbis cæsus* 译“遭……枪杀”。他于 1915 年 1 月 30 日在瓜达拉哈拉殉道，1992 年 11 月 22 日由教宗若望·保禄二世宣福，2000 年 5 月 21 日同二十五位墨西哥殉道者共同封圣，2004 年版为圣。年代1915年据西语本。
+15. **第15\*条（圣穆蒂安·玛利亚·维约）**：近世比利时基督学校修士会（拉丁 *Fratres Scholárum Christianárum*，沿用 `data/series_tracker.md` 与十月九日第14条译名）会士，法语原名 Mutien-Marie [Louis-Joseph] Wiaux（1841–1917）；中文主名按香港教区与喇沙会既定称谓“圣穆蒂安-玛利”统一为“圣穆蒂安·玛利亚（类思）·维约”（圣母玛利亚教名全书用“玛利亚”，本名 *Aloýsius* 依 `data/glossary.tsv` 定例用“类思”；括号形式仿十二月各条由圆括号改方括号）。西语参校本省略了本名 *Aloysii* 且将姓氏误印为 *Viaux*，正文从拉丁。他于 1977 年 10 月 30 日由教宗保禄六世宣福，1989 年 12 月 10 日由教宗若望·保禄二世封圣；2004 年版已作 `sancti`，惟保留星号。年代1917年据西语本。
+16. **第16\*条（真福高隆巴·马尔米翁）**：爱尔兰裔本笃会（Ordo Sancti Benedícti）马雷德苏修院（Maredsous，今比利时那慕尔省；拉丁 *Maretíolum*）院长（俗名 Joseph Marmion，1858–1923）；修名 *Colúmba* 沿用 `data/glossary.tsv` 定译“高隆巴”。他于 2000 年 9 月 3 日由教宗若望·保禄二世宣福，至今仍为真福。年代1923年据西语本。
+17. **第17\*条（真福加尔默拉·加西亚·莫永）**：拉丁 OCR 本条编号错识为 `$1 7 ^ { * }$`，正文恢复为 **17\*.**。生于法国南特、后居西班牙巴伦西亚省托伦特（Torrent）的传道员（1888–1937），2001 年 3 月 11 日由教宗若望·保禄二世随西班牙二百三十三位殉道者宣福，至今仍为真福。拉丁 *violáta* 忠实译为“遭受凌辱”。年代1937年据西语本。
+18. **第18\*条（真福齐格蒙特·皮萨尔斯基）**：近世波兰司铎（Zygmunt Pisarski，1902–1943），教名沿用一月一日第17\*条“齐格蒙特”；格德申（Gdeszyn）在波兰卢布林省。他于 1999 年 6 月 13 日由教宗若望·保禄二世随一百零八位波兰二战殉道者团体宣福，至今仍为真福。年代1943年据西语本。
+19. **西语参校本情况**：两本本日均为十八条，顺序与星号一致；第9\*条两本均沿袭 `1584` 误年，第13条拉丁 OCR 越南帝王号缺损，第15\*条西语漏 *Aloysii* 且误印 *Viaux*，第17\*条拉丁 OCR 编号格式异常，均已核正并记如上；其余西语补出的年代酌采（第6条 `d. 731` 作“731年以后”）。
+
+---
+
+## 一月三十一日
+
+**Die 31 ianuárii** · 二月初一前第二日（*Prídie Kaléndas februárii*）
+
+月龄表（*Luna*）：
+
+> a b c d e f g h i k l m n p q r s t u
+> 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
+> A B C D E F F G H M N P
+> 29 30 1 2 3 4 4 5 6 7 8 9
+
+**1\.** 纪念圣若望·鲍思高（Ioánnes Bosco），司铎。他历经艰苦童年，祝圣为司铎后，倾注全部精力培育青少年，创立了慈幼会（Sociétas Salesiána），又得圣玛利亚·多明我·玛萨利洛（María Domínica Mazzarello）协助，创立了圣母进教之佑孝女会（Institútum Filiárum Maríæ Auxiliatrícis），以技艺与基督徒生活教导青年。诸多善工于其身上圆满成就后，他于本日在意大利（Itália）都灵（Augústa Taurinórum）虔诚迁往永恒的筵席（1888年）。
+
+**2\.** 在阿哈雅（Acháia）的格林多（Corínthus），圣维克托里诺（Victorínus）、圣维克多（Victor）、圣尼切福罗（Nicéphorus）、圣克劳狄（Cláudius）、圣迪奥多罗（Diodórus）、圣塞拉皮翁（Serápio）与圣帕皮亚（Pápias），殉道者；相传他们在德西乌斯（Décius）皇帝治下受尽种种酷刑，完成了殉道（约250年）。
+
+**3\.** 纪念埃及（Ægýptus）亚历山大里亚（Alexandría）的殉道者圣梅特拉诺（Metránus）。在德西乌斯（Décius）皇帝治下，因他不肯依异教徒之命口出亵渎之言，围观者残暴殴打他，并在城外用乱石将他砸死（约249年）。
+
+**4\.** 同在亚历山大里亚（Alexandría），圣奇罗（Cyrus）与圣若望（Ioánnes），殉道者；他们为宣认基督，历经诸多酷刑后被斩首（四世纪）。
+
+**5\.** 在艾米利亚（Æmília）的摩德纳（Mútina），圣杰米尼亚诺（Geminiánus），主教；他引领自己的教会脱离亚略派（ariáni）的谬误，归向正统信仰（四世纪）。
+
+**6\.** 在波斯（Persis），阿尔贝拉（Arbéla）主教圣亚巴郎（Abrahás）的蒙难；在波斯王沙普尔（Sapor）治下，他奉命敬拜太阳而拒绝，遂遭斩首（345年）。
+
+**7\.** 在利古里亚（Ligúria）的诺瓦拉（Novária），圣儒略（Iúlius），司铎（四世纪初）。
+
+**8\.** 在罗马，纪念圣女玛尔切拉（Marcélla），寡妇；正如圣热罗尼莫（Hierónymus）所记，她轻弃财富与贵族尊荣，反因贫穷与谦卑而变得更加高贵（410年）。
+
+**9\*.** 在爱尔兰（Hibérnia）的芬斯（Ferna），圣迈多克，又名艾达诺（Mædhoc seu Aidánus），主教；他在该地创立修院，并以极度的严苦生活著称（约626年）。
+
+**10\*.** 在纽斯特里亚（Néustria）的库唐斯辖区（territórium Constantiénse），埃夫勒（Ebroícæ）主教圣瓦尔多（Waldus）（七世纪）。
+
+**11\*.** 在奥地利福拉尔贝格（Vorarlberg；拉丁底本作巴伐利亚南部 Bavária meridionáli）朗克韦尔（Rangvíla）附近的圣维克多山（Mons Sancti Victóris），圣欧瑟伯（Eusébius）。他生于爱尔兰（Hibérnia），为基督出外朝圣，后在圣加洛修院（cœnóbium Sancti Galli）成为修士，最终成为隐修士（884年）。
+
+**12\*.** 在罗马，真福路多维加·阿尔贝托尼（Ludovíca Albertoni）。她虔诚以基督徒道德培育子女，夫逝后加入圣方济各第三会（Tértius Ordo Sancti Francísci），倾力救助穷人，以致由富足变得赤贫（1533年）。
+
+**13\.** 在坎帕尼亚（Campánia）的那不勒斯（Neápolis），圣方济各·沙勿略·玛利亚·比安基（Francíscus Xavérius María Bianchi），圣保禄正规司铎修会（Ordo Clericórum Regulárium Sancti Pauli）司铎；他赋有神秘神恩，引领许多人随其一同在福音恩宠下度生活（1815年）。
+
+**14\.** 在韩国（Coréa），圣朴宗源奥斯定（Augustínus Pak Chǒng-wǒn），传道员，与五位同伴<sup>1</sup>，殉道者；他们饱受多种酷刑后，以无畏的坚毅宣认基督信仰，终以斩首光荣了天主（1840年）。
+
+### 一月三十一日校注
+
+1. **第1条（圣若望·鲍思高）**：拉丁 OCR 首部脱落至 `tutiónem omnes vires...`，西语 OCR 首部脱落至 `niñez áspera...`；正文据 2004 年版完整拉丁赞辞（`1. Memória sancti Ioánnis Bosco, presbýteri, qui puerítiam egit ásperam et, sacérdos ordinátus, in adulescéntium institutiónem omnes vires cóntulit...`）补全，并保留 `latin_ocr.md` 末句（西语参校本在第一句中亦增写“在意大利都灵”，末句又作 *voló al cielo*“飞往天上”；部分网络转引本末句亦误作 `Romæ`，而本底本与西语参校本末句均作都灵 *Augústæ Taurinórum*，正合鲍思高 1888 年 1 月 31 日卒于都灵之史实，且底本末句只作 *dapes ætérnas*“永恒的筵席”，不带“天上”）。中文主名按项目既定与万有真原传统作“圣若望·鲍思高”（万有真原简称“圣鲍思高”）；慈幼会（SDB）共同创办的女性修会依香港母佑会官方及十二月二十六日第6条校注所引体例作“圣母进教之佑孝女会”（俗称母佑会）；圣女玛利亚·多明我·玛萨利洛按 `AGENTS.md` 多明我译名定例与万有真原（五月十三日）、香港母佑会定名“玛萨利洛”综合译写。鲍思高于 1929 年 6 月 2 日由教宗庇护十一世宣福，1934 年 4 月 1 日复活主日由教宗庇护十一世封圣。年代1888年据西语参校本。
+2. **第2条（格林多七位殉道圣人）**：格林多与阿哈雅均从思高圣经（参宗十八1、12，格前一2、格后一1）。七人名字依拉丁语后缀及既有译名体系作维克托里诺、维克多（同九月十六日第4条）、尼切福罗、克劳狄（同十一月八日第1条）、迪奥多罗、塞拉皮翁（同七月十三日第4条）、帕皮亚（同一月二十九日第2条）。德西乌斯从世俗通行译法；*narrántur* 译“相传”。年代约250年据西语本（*c. 250*）。
+3. **第3条（圣梅特拉诺）**：埃及与亚历山大里亚从思高圣经（参玛二13、宗六9、宗十八24）。*Metránus* 依 `-us → -o` 译“梅特拉诺”；*collisérunt* 译“殴打”；*lapídibus oppréssum interemérunt* 译“用乱石……砸死”。年代约249年据西语本（*c. 249*）。
+4. **第4条（圣奇罗与圣若望）**：亚历山大里亚从思高圣经。*Cyrus* 仿本录既定“奇里亚科”（九月十九日第11\*条）、“奇里亚加”（七月六日第2\*条）依教会拉丁语译“奇罗”（中文教史亦见济罗、居鲁士、基罗斯等译法）；二人为早期著名医士殉道圣人。年代四世纪据西语本（*s. IV*）。
+5. **第5条（圣杰米尼亚诺）**：摩德纳（Mútina）与艾米利亚（Æmília）沿用通行译名；*Geminiánus* 依 `-us → -o` 译“杰米尼亚诺”。“亚略派”沿用一月一日第6条，“正统信仰”直译 *orthodóxa fides*。拉丁 *ab arianórum erróre ... duxit*（引领……脱离亚略派的谬误，归向正统信仰），西语本作 *protegió ... del error de los arrianos y la mantuvo en la fe ortodoxa*（“护卫……免受谬误并使之保持在正统信仰中”），正文忠实从拉丁。年代四世纪据西语本（*s. IV*）。
+6. **第6条（阿尔贝拉的圣亚巴郎）**：*Abrahás* 沿用十月二十九日第5条“亚巴郎”；阿尔贝拉（Arbéla，今伊拉克埃尔比勒）在古代属美索不达米亚及波斯萨珊王朝势力范围，波斯从思高圣经（参艾一3）及全书通译；波斯王沙普尔二世（Shapur II，309–379 年在位）按世俗史学译名作“沙普尔”。*solem adoráre* 从思高圣经申四19“敬拜”日月星辰之用词（区别于朝拜基督及圣体所用的“朝拜”）。年代345年据西语本。
+7. **第7条（圣儒略）**：诺瓦拉（Novária）与利古里亚（Ligúria）从全书译法；*Iúlius* 按天主教既定圣名与教宗名（如一月二十日/四月十二日圣儒略一世）译“儒略”，区别于 `Iuliánus` 之“尤里安”。年代四世纪初据西语本（*s. IV in.*）。
+8. **第8条（圣女玛尔切拉）**：*Marcélla* 依教会拉丁语仿“马尔切洛”（一月一日第7\*条）译“玛尔切拉”；圣热罗尼莫沿用核心定译（参热罗尼莫《书信》一百二十七追悼玛尔切拉）。年代410年据西语本。
+9. **第9\*条（圣迈多克／艾达诺）**：*Ferna* 即今爱尔兰韦克斯福德郡芬斯（Ferns）；圣迈多克（爱尔兰语 Máedóc，亦称 Aidan/Mogue）卒于七世纪前期，修院创立于芬斯。年代约626年据西语本（*c. 626*）。
+10. **第10\*条（圣瓦尔多）**：*territórium Constantiénse* 指纽斯特里亚的库唐斯（Coutances）辖区，*Ebroícæ* 为埃夫勒（Évreux）；西语本于人名旁补出别名 *o Gaudo*（法语 Saint Gaud），正文从拉丁仅作“瓦尔多”。年代七世纪据西语本（*s. VII*）。
+11. **第11\*条（圣欧瑟伯）**：*Eusébius* 按 `AGENTS.md` 核心已定译名作“欧瑟伯”；*cœnóbium Sancti Galli* 即今瑞士圣加仑（St. Gallen）修院，依圣加洛定名译“圣加洛修院”。**地理勘误**：朗克韦尔（Rankweil，古名 *Rangwíla*）与圣维克多山（Viktorsberg）实位于今奥地利西部福拉尔贝格州（Vorarlberg），并非德国或巴伐利亚；因该区历史上长期与施瓦本及巴伐利亚教政关系密切（十九世纪初亦一度划归巴伐利亚王国），拉丁底本归于“巴伐利亚南部”（*in Bavária meridionáli*），而西语本虽写出 *en Vorarlberg*，仍沿袭归入 *Baviera meridional* 且误注 `hoy Alemania`（今德国）。正文依 `AGENTS.md` 事实错误规则改作“奥地利福拉尔贝格”并括注拉丁底本原文。年代884年据西语本。
+12. **第12\*条（真福路多维加·阿尔贝托尼）**：近世罗马贵妇（Ludovica Albertoni，1474–1533），姓氏按意大利语译“阿尔贝托尼”，教名作“路多维加”；1671 年 1 月 28 日经教宗克肋孟十世确认敬礼（宣福），至今仍为真福。年代1533年据西语本。
+13. **第13条（圣方济各·沙勿略·玛利亚·比安基）**：近世意大利人（Francesco Saverio Maria Bianchi，1743–1815），圣保禄正规司铎修会（即巴尔纳伯会，沿用七月五日第1条定译）司铎，被称为“那不勒斯的宗徒”；`práditus` 依词形校为 *prǽditus*。1893 年 2 月 22 日（亦有资料作 2 月 23 日）由教宗良十三世宣福，1951 年 10 月 21 日由教宗庇护十二世封圣，2004 年版为圣。年代1815年据西语本。
+14. **第14条（圣朴宗源奥斯定及五位同伴）**：六人均为韩国一百零三位殉道圣人团体成员（1925 年 7 月 5 日宣福，1984 年 5 月 6 日由教宗若望·保禄二世在首尔封圣；共同纪念见九月二十日第1条）。圣朴宗源奥斯定（박종원 아우구스티노，汉字 朴宗源，1793–1840，传道员）与同伴于 1840 年 1 月 31 日在首尔堂岘（당고개，Danggogae）被斩首殉道。拉丁底本正文保留脚注号 `³`（西语作 `3`），两份 OCR 均未收录脚注名单；本日仅此一处附注，故译文顺次改标为 <sup>1</sup>。<sup>1</sup>同伴名单依 `sources/latin_ocr.md` 书末人名索引（标明 `31 ian., 14 n. (1840)`）并参考韩国天主教会汉字名录补列如下：
+    - 圣洪秉周伯多禄（Petrus Hong Pyǒng-ju / 홍병주 베드로，汉字 洪秉周，传道员）；
+    - 圣权珍伊亚加大（Agatha Kwǒn Chin-i / 권진이 아가타，汉字 權珍伊）；
+    - 圣李琼伊亚加大（Agatha Yi Kyǒng-i / 이경이 아가타，汉字 李瓊伊）；
+    - 圣孙小碧玛达肋纳（Magdalena Son So-byǒg / 손소벽 막달레나，汉字 孫小碧，十二月二十九日纪念的圣崔昌洽伯多禄之妻）；
+    - 圣李仁德玛利亚（Maria Yi In-dǒg / 이인덕 마리아，汉字 李仁德）。
+    以上诸人汉字均据韩国天主教资料及中文维基百科核对，待见原始汉字案卷进一步印证。年代1840年据西语本。
+15. **西语参校本情况**：两本本日均为十四条，顺序与星号（第9、10、11、12条）一致；第1条两本均缺开头且西语末句作 *voló al cielo*，第5条西语表述略有差异，第14条两本均未收脚注同伴名单，第11条西语误注 `hoy Alemania`，第13条西语作 *Xavier*；西语补出的年代经核实后酌采。
 
 ---
