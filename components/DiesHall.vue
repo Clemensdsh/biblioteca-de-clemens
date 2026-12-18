@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// 礼仪日（/dies/）聚合页：一行一个礼，每行是当日礼仪日、现有阅读页的按钮、当日圣人录第一条。
+// 今日礼仪（/dies/）聚合页：一行一个礼，每行是当日礼仪日、现有阅读页的按钮、当日圣人录第一条。
 // 阅读页的内容不在这里重做，按钮沿用 config/halls.ts 里已有的。
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { diesRows, linksOf } from '../config/dies'

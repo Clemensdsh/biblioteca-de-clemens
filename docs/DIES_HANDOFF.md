@@ -1,10 +1,10 @@
-# 礼仪日聚合页（/dies/）交接
+# 今日礼仪聚合页（/dies/）交接
 
 最后更新：2026-12-18。状态：已实现并在浏览器看过，**未提交**。
 
 ## 这是什么
 
-首页最前的「礼仪日」按钮进入 `/dies/`，是一个**聚合入口**，不重做各阅读页的内容。页面从上到下：
+首页四个馆按钮中间（圣人馆与汉文馆之间，五个居中一行）的「今日礼仪」按钮进入 `/dies/`，是一个**聚合入口**，不重做各阅读页的内容。页面从上到下：
 
 1. 十字莲花 logo、公历日期与星期、前一天 / 选日期 / 今天 / 后一天。
 2. 月历（可折叠，标题“月历（罗马礼）”）：显示所选日期所在月份，每格是当天**现行礼**的礼仪日，上拉丁下中文，再加等级（节日、庆日底色加深；平日的拉丁名只留 `Feria quarta`，季节周次在中文那行）；点一格跳到那天；‹ › 换月。无圆圈、圆点装饰（用户要求删掉）。
@@ -25,7 +25,7 @@
 | `features/dies/oldRite.ts` | 1962：读 `public/data/officium1962/years/YYYY/months/MM.json` |
 | `scripts/dies/build-martyrology-first.mjs` | 生成 `public/data/dies/martyrology-first.json` |
 | `features/dies/dies.test.ts` | 测试（18 项） |
-| `valaxy.config.ts` | 首页按钮（`pages` 最前加了「礼仪日」） |
+| `valaxy.config.ts` | 首页按钮（`pages` 里在圣人馆与汉文馆之间插了「今日礼仪」；名字是用户定的，不叫“礼仪日”，以免与“礼仪馆”混淆） |
 | `vite.config.ts` | `isClientOnlyRoute` 加了 `/dies`、`/dies/`（页面依赖浏览器当天日期，不做 SSG 预渲染） |
 
 ## 怎么改

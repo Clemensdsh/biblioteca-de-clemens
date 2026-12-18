@@ -77,10 +77,15 @@ export default defineValaxyConfig<UserThemeConfig>({
     ],
 
     // home buttons come from config/halls.ts (same source as the hall pages)
-    pages: [
-      { name: '礼仪日', url: '/dies/', icon: 'i-ri-calendar-event-line', color: '#9A3F35' },
-      ...halls.map(({ name, url, icon, color }) => ({ name, url, icon, color })),
-    ],
+    // 「今日礼仪」插在四个馆的中间（礼仪馆、圣人馆 | 今日礼仪 | 汉文馆、教父馆）
+    pages: (() => {
+      const hallButtons = halls.map(({ name, url, icon, color }) => ({ name, url, icon, color }))
+      return [
+        ...hallButtons.slice(0, 2),
+        { name: '今日礼仪', url: '/dies/', icon: 'i-ri-calendar-line', color: '#FF8C00' },
+        ...hallButtons.slice(2),
+      ]
+    })(),
 
     footer: {
       since: 0,

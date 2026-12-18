@@ -92,7 +92,7 @@ describe('日期工具', () => {
   })
 })
 
-describe('礼仪日页的版面配置', () => {
+describe('今日礼仪页的版面配置', () => {
   it('每个按钮都能在 halls.ts 里找到，名称、网址、图标沿用，颜色统一成「每日圣人录」的颜色', () => {
     const all = halls.flatMap(hall => hall.links ?? [])
     const unified = all.find(item => item.url === '/martyrology/')!.color

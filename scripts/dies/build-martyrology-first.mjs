@@ -1,4 +1,4 @@
-// 礼仪日页用：把《殉道圣人录》每天的第一条抽出来，写成 public/data/dies/martyrology-first.json，
+// 今日礼仪页用：把《殉道圣人录》每天的第一条抽出来，写成 public/data/dies/martyrology-first.json，
 // 页面就不必加载 1.5 MB 的译稿全文。键是“MM-DD”，值是 { zh?, la? }：
 //   zh：中文译稿（pages/martyrologium-translation/index.md）的第一条，译稿尚未译到的日期没有；
 //   la：拉丁原文（public/data/martyrology/bilingual/MM.json）的第一条，全年都有。

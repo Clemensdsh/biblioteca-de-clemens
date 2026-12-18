@@ -1,4 +1,4 @@
-// 礼仪日页的日期小工具。日期一律是本地日历日 “YYYY-MM-DD”，不经过时区换算。
+// 今日礼仪页的日期小工具。日期一律是本地日历日 “YYYY-MM-DD”，不经过时区换算。
 
 export function localDate(date = new Date()): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`

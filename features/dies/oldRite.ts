@@ -1,4 +1,4 @@
-// 礼仪日页“1962 年礼”一行的数据：取罗马大日课的月索引（public/data/officium1962/years/YYYY/months/MM.json）。
+// 今日礼仪页“1962 年礼”一行的数据：取罗马大日课的月索引（public/data/officium1962/years/YYYY/months/MM.json）。
 // 站内目前只有拉丁标题，没有中文名称，所以名称原样显示拉丁，等级（一至四等）换成中文。
 
 export interface OldRiteDay {

@@ -1,4 +1,4 @@
-// 礼仪日页“现行礼”一行的数据：从时辰礼仪的年表（public/data/liturgia-horarum/years/YYYY.json）
+// 今日礼仪页“现行礼”一行的数据：从时辰礼仪的年表（public/data/liturgia-horarum/years/YYYY.json）
 // 和各礼仪日的小文件（cels/<hash>.json）取当日的礼仪日、纪念和等级，只取标题，不取经文。
 // 中文名称与等级沿用时辰礼仪页的规则（features/liturgiaHorarum/titleZh.ts）。
 
