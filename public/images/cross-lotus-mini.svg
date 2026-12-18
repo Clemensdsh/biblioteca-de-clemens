@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="十字莲花">
+  <title>十字莲花（简化）</title>
+  <g fill="#fff" stroke="#1f1f1f" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- 莲花：左右两瓣加中瓣 -->
+    <path d="M50 90 C30 92 14 84 9 70 C26 68 42 75 50 90 Z"/>
+    <path d="M50 90 C70 92 86 84 91 70 C74 68 58 75 50 90 Z"/>
+    <path d="M50 90 C37 81 37 66 50 52 C63 66 63 81 50 90 Z"/>
+    <!-- 十字 -->
+    <path d="M43 6 H57 V26 H77 V40 H57 V58 H43 V40 H23 V26 H43 Z"/>
+  </g>
+</svg>

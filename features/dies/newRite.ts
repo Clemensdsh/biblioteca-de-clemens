@@ -10,7 +10,7 @@ const RANK = /^(.*?),?\s+(sollemnitas|festum|memoria(?: ad libitum)?|pro commemo
 export interface DayCelebration {
   /** 中文名称；没有对应中文时为拉丁标题 */
   name: string
-  /** 节日、庆日、必行纪念、自由纪念、追念；平日和主日没有 */
+  /** 节日、庆日、必行纪念、自由纪念；平日和主日没有（拉丁 pro commemoratione 也写自由纪念，见 rankZh） */
   rank: string
   /** 圣咏集第几周（平日、主日才有） */
   psalter: string
@@ -27,13 +27,22 @@ function shortLatin(main: string): string {
   return /^(Feria \w+|Sabbatum),/.test(main) ? main.slice(0, main.indexOf(',')) : main
 }
 
+/**
+ * 等级词。拉丁数据里的 pro commemoratione（出现在四旬期平日与 12 月 17–31 日这些优先日子）
+ * 表示该日的纪念降为只作纪念，实际等同自由纪念；现行罗马礼没有“共纪念”，所以这里写自由纪念
+ * （时辰礼仪页仍沿用它自己的“追念”）。
+ */
+function rankZh(tail: string): string {
+  return tail === 'pro commemoratione' ? RANK_ZH['memoria ad libitum'] : (RANK_ZH[tail] ?? '')
+}
+
 export function describeCelebration(latin: string, date: string, isDefault = false): DayCelebration {
   const match = RANK.exec(latin)
   const main = match?.[1] ?? latin
   const tail = match?.[2] ?? ''
   return {
     name: celebrationNameZh(main) ?? titleZh(main, date) ?? latin,
-    rank: RANK_ZH[tail] ?? '',
+    rank: rankZh(tail),
     psalter: psalterWeekZh(tail) ?? '',
     latin,
     latinName: shortLatin(main),

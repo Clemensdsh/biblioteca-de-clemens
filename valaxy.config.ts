@@ -77,15 +77,12 @@ export default defineValaxyConfig<UserThemeConfig>({
     ],
 
     // home buttons come from config/halls.ts (same source as the hall pages)
-    // 「今日礼仪」插在四个馆的中间（礼仪馆、圣人馆 | 今日礼仪 | 汉文馆、教父馆）
-    pages: (() => {
-      const hallButtons = halls.map(({ name, url, icon, color }) => ({ name, url, icon, color }))
-      return [
-        ...hallButtons.slice(0, 2),
-        { name: '今日礼仪', url: '/dies/', icon: 'i-ri-calendar-line', color: '#FF8C00' },
-        ...hallButtons.slice(2),
-      ]
-    })(),
+    // 「今日礼仪」放最前；首页（components/YunPrologueSquare.vue）把它单独排第一行并用十字莲花图标，
+    // 其余四个馆排下一行；这里的图标只给全屏菜单等其他用到 pages 的地方
+    pages: [
+      { name: '今日礼仪', url: '/dies/', icon: 'i-ri-sun-line', color: '#FF8C00' },
+      ...halls.map(({ name, url, icon, color }) => ({ name, url, icon, color })),
+    ],
 
     footer: {
       since: 0,

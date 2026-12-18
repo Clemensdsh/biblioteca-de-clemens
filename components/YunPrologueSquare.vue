@@ -77,12 +77,18 @@ const showContent = ref(false)
         <YunSocialLinks />
 
         <div
-          class="mt-4 flex-center w-72 md:w-150 m-auto gap-2"
+          class="hall-links mt-4 flex-center m-auto gap-2"
           flex="~ wrap"
         >
           <slot />
+          <!-- 「今日礼仪」独占第一行，下面一行是各馆 -->
+          <AppLink class="dies-entry" to="/dies/" title="今日礼仪">
+            <img src="/images/cross-lotus-mini.svg" alt="" width="44" height="44">
+            <span>今日礼仪</span>
+          </AppLink>
+          <span class="hall-break" />
           <YunSiteLinkItem
-            v-for="item, i in themeConfig.pages"
+            v-for="item, i in themeConfig.pages.filter(p => p.url !== '/dies/')"
             :key="i" :page="item"
           />
         </div>
@@ -95,6 +101,47 @@ const showContent = ref(false)
 // use scoped for css injection
 @use 'sass:map';
 @use 'valaxy-theme-yun/styles/vars.scss' as *;
+
+// 首页入口按钮：宽屏五个排一行（居中），窄屏自动换行
+.hall-links {
+  width: min(48rem, 94vw);
+}
+
+// 换行占位：把后面的各馆推到下一行
+.hall-break {
+  flex-basis: 100%;
+  height: 0;
+}
+
+.dies-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 1.4rem 0.4rem 1rem;
+  border: 2px solid currentcolor;
+  border-radius: 0.6rem;
+  background: transparent;
+  backdrop-filter: none;
+  color: #000; // 亮色黑、暗色白，与其他四个按钮的默认字色一致
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  transition: all 0.2s;
+
+  &:hover {
+    background: transparent;
+  }
+
+  img {
+    display: block;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+:global(html.dark) .dies-entry {
+  color: #fff;
+}
 
 .yun-square {
   transition: all 0.8s map.get($cubic-bezier, 'ease-in');

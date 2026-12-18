@@ -57,7 +57,7 @@ describe('现行礼的名称与等级', () => {
 
   it('一天有多项时各自带自己的等级（自由纪念写在平日之后）', () => {
     const memorial = describeCelebration('Ss. Septem Fundatorum Ordinis Servorum B. M. V. pro commemoratione', '2027-02-17')
-    expect(memorial.rank).toBe('追念')
+    expect(memorial.rank).toBe('自由纪念')
   })
 
   it('没有中文名称时退回拉丁标题', () => {

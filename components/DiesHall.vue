@@ -423,14 +423,12 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
   font-weight: 700;
 }
 
-// 每格：上拉丁、下中文，各最多两行
+// 每格：上拉丁、下中文，完整显示、放不下就换行（格子随内容变高，不截断）
 .dies-cell-la,
 .dies-cell-zh {
+  display: block;
   width: 100%;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  overflow-wrap: anywhere;
   line-height: 1.25;
 }
 
@@ -467,6 +465,62 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
 .dies-cell-selected {
   border-color: var(--va-c-primary);
   box-shadow: 0 0 0 1px var(--va-c-primary);
+}
+
+// 按月历容器宽度（不是屏幕宽度）收紧：手机和非标准窗口比例都适用
+.dies-month {
+  container-type: inline-size;
+}
+
+// 每格不够宽：去掉拉丁名，中文名单行
+@container (max-width: 720px) {
+  .dies-cell {
+    min-height: 4.6rem;
+    padding: 0.25rem 0.3rem;
+  }
+
+  .dies-cell-la {
+    display: none;
+  }
+
+  .dies-cell-zh {
+    font-size: 0.8rem;
+  }
+
+  .dies-cell-rank {
+    font-size: 0.72rem;
+  }
+}
+
+// 更窄（手机）：只留日期数字，节日/庆日用底色区分；选中某天后，上方“当日”区域会写全名
+@container (max-width: 540px) {
+  .dies-cell {
+    min-height: 2.8rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.15rem 0;
+  }
+
+  .dies-cell-zh,
+  .dies-cell-rank {
+    display: none;
+  }
+
+  .dies-cell-day {
+    font-size: 1rem;
+  }
+
+  .dies-cell-high {
+    background: color-mix(in srgb, var(--va-c-primary) 32%, transparent);
+  }
+
+  .dies-cell-feast {
+    background: color-mix(in srgb, var(--va-c-primary) 16%, transparent);
+  }
+
+  .dies-grid td {
+    padding: 1px;
+  }
 }
 
 .dies-row {
@@ -578,5 +632,14 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
   font-size: 1.05rem;
   font-weight: 700;
   color: var(--va-c-text-light);
+}
+</style>
+
+<style lang="scss">
+// 这页的卡片不要毛玻璃：站点全局给 .yun-card 加了 backdrop-filter 和半透明底，这里改成纯色
+html .yun-card:has(.dies),
+html.dark .yun-card:has(.dies) {
+  backdrop-filter: none !important;
+  background: var(--va-c-bg) !important;
 }
 </style>
