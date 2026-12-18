@@ -1,0 +1,67 @@
+# 礼仪日聚合页（/dies/）交接
+
+最后更新：2026-12-18。状态：已实现并在浏览器看过，**未提交**。
+
+## 这是什么
+
+首页最前的「礼仪日」按钮进入 `/dies/`，是一个**聚合入口**，不重做各阅读页的内容。页面从上到下：
+
+1. 十字莲花 logo、公历日期与星期、前一天 / 选日期 / 今天 / 后一天。
+2. 月历（可折叠，标题“月历（罗马礼）”）：显示所选日期所在月份，每格是当天**现行礼**的礼仪日，上拉丁下中文，再加等级（节日、庆日底色加深；平日的拉丁名只留 `Feria quarta`，季节周次在中文那行）；点一格跳到那天；‹ › 换月。无圆圈、圆点装饰（用户要求删掉）。
+3. 一行一个礼：罗马礼（行标题旁不加字）、罗马礼 1962、西班牙礼（哥特日课）。每行有当日礼仪日、阅读页按钮、「每日圣人」（圣人录里该日期的第一条）。按钮颜色统一取「每日圣人录」的橙色（`config/dies.ts` 的 `linksOf` 覆盖，不改 `halls.ts`；礼仪馆原来的暗红在深色背景上看不清）。
+
+页面以 URL `?date=YYYY-MM-DD` 记住日期；没有该参数时用浏览器本地今天。
+
+## 文件地图
+
+| 文件 | 作用 |
+| --- | --- |
+| `pages/dies/index.md` | 页面壳，只放 `<DiesHall />` |
+| `components/DiesHall.vue` | 全部界面与状态（日期、月历、三行） |
+| `config/dies.ts` | 版面配置：`diesRows`（每个礼一行）；`linksOf(row)` 按网址从 `config/halls.ts` 取按钮 |
+| `features/dies/cycle.ts` | 读经年：主日 A/B/C、平日 I/II，本地算 |
+| `features/dies/date.ts` | 日期小工具、`monthGrid`（月历格子，星期日在前） |
+| `features/dies/newRite.ts` | 现行礼：读 `public/data/liturgia-horarum/` 的年表与 `cels/*.json`；中文名与等级沿用 `features/liturgiaHorarum/titleZh.ts` |
+| `features/dies/oldRite.ts` | 1962：读 `public/data/officium1962/years/YYYY/months/MM.json` |
+| `scripts/dies/build-martyrology-first.mjs` | 生成 `public/data/dies/martyrology-first.json` |
+| `features/dies/dies.test.ts` | 测试（18 项） |
+| `valaxy.config.ts` | 首页按钮（`pages` 最前加了「礼仪日」） |
+| `vite.config.ts` | `isClientOnlyRoute` 加了 `/dies`、`/dies/`（页面依赖浏览器当天日期，不做 SSG 预渲染） |
+
+## 怎么改
+
+- **加一个礼**：在 `config/dies.ts` 的 `diesRows` 加一行（`key` 的类型也要加），再在 `DiesHall.vue` 的三个 `v-if="row.key === …"` 分支里加它的“当日礼仪日”那一段。
+- **改按钮**：只改 `config/halls.ts`；`diesRows[].links` 里的网址必须是 halls.ts 里已有的按钮，否则 `linksOf` 抛错（测试会拦）。
+- **圣人录首条数据**：译稿 `pages/martyrologium-translation/index.md` 有更新后重跑 `node scripts/dies/build-martyrology-first.mjs`（需要 Node 22.18+/24，直接 import `.ts`）。
+
+## 数据现状与限制
+
+- **现行礼**：时辰礼仪年表覆盖 2021–2036，超出范围页面显示“站内暂无该日的现行礼数据”，月历显示“站内暂无该月的现行礼数据”。
+- **1962 年礼**：目前**只有 2026 年**；其他年份显示“站内暂无该日的 1962 年礼数据”。2027 年等由用户另行针对 officium1962 项目生成（`pnpm officium1962:build-year`），生成后本页不用改。只有拉丁标题，没有中文名；等级由 `~ I. classis` 换成一至四等（一二三等瞻礼的“等”，不写“级”）。
+- **每日圣人**（模块标题；不叫“当日第一条”，因为圣人录是前一天念的，不是当日念的）：现行礼行显示中文译稿里该日期的第一条，译稿只有 1 月和 7–12 月（215 天），2–6 月显示拉丁原文并注明“中译尚未完成”。**1962 行只显示拉丁文**（`diesRows` 的 `martyrologyLatinOnly`），取该日期的第一条（即前一天 Prima 宣读的那条）。注意这份拉丁文是站内现有的 2004 版《殉道圣人录》，**不是** 1962 年礼实际使用的旧版圣人录，内容可能与旧版不同；将来有 1962 版圣人录数据，改 `scripts/dies/build-martyrology-first.mjs` 和这一行即可。
+- **哥特日课**：只有按钮，没有逐日信息。
+- **月历只显示现行礼**；1962 的月历要等多年数据齐了再考虑。月历每次换月会并发请求该月每天的 `cels/*.json`（约 20 KB 一个，之后走浏览器缓存）。
+- **不做**（用户定）：礼仪色、圣像（版权）。
+
+## 踩过的坑
+
+1. 站点全局样式 `.markdown-body span[lang]`、`div[lang]` 等会把带 `lang` 属性的 span/div 整个 `display:none`。组件里拉丁文用 `<i lang="la">` 或 `<p lang="la">`，不要用 `<span lang>`。
+2. 开发服务器（`pnpm dev`，端口 4859）有一次没有热更新我后面的编辑，改了组件看不到变化时先重启服务。
+3. 无头 Chrome 截图要换全新的 `--user-data-dir`，否则可能读到旧缓存模块。
+4. 4 月以后“将临期 12 月 17–24 日”这类按日期命名的平日名称是 `titleZh.ts` 的既有规则，不是 bug。
+
+## 验证情况
+
+- `npx vitest run features/dies`：18 项通过。包括：读经年与年表 2021–2036 逐日一致；标题与等级转换；配置里的按钮全部能在 halls.ts 找到；圣人录数据 366 天齐全；月历格子。
+- 浏览器（Chrome 无头截图）看过：2026-12-17、2026-03-19、2027-02-17、2027-03-10/19 以及首页按钮（月历改版后再看过 2027-03-10）。
+- 全量 `npx vitest run` 另有 7 项失败 + `artifacts/scratch/vue-render/render.spec.ts` 加载失败，**去掉本功能对 `valaxy.config.ts` 的改动后是同一批，均为原有失败**（`features/officium1962/homepageEntry.test.ts` 等还在找首页改成分馆之前的写法）。
+- `tsc -p tsconfig.typecheck.json` 本身报 TS5103（`ignoreDeprecations` 值无效），没有可用的类型检查结果；`.vue` 文件也不在其范围内。
+- **没跑过** `pnpm build`（SSG 构建），所以 `/dies/` 在生产构建下的表现没验证；已按客户端页面加入 `isClientOnlyRoute`，构建前后需确认。
+
+## 待办
+
+- 2027 年 1962 数据（用户另行处理）。
+- 跑一次 `pnpm build` 确认 `/dies/` 正常。
+- 译稿补译 2–6 月后重跑圣人录首条脚本。
+- 哥特日课逐日信息；1962 行中文名称。
+- 修或更新 `homepageEntry.test.ts` 等原有失败的测试（与本功能无关）。

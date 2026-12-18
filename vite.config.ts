@@ -23,6 +23,8 @@ export default {
 
 function isClientOnlyRoute(route: string) {
   return [
+    '/dies',
+    '/dies/',
     '/martyrology',
     '/martyrology/',
     '/officium-1962',

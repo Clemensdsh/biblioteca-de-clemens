@@ -77,7 +77,10 @@ export default defineValaxyConfig<UserThemeConfig>({
     ],
 
     // home buttons come from config/halls.ts (same source as the hall pages)
-    pages: halls.map(({ name, url, icon, color }) => ({ name, url, icon, color })),
+    pages: [
+      { name: '礼仪日', url: '/dies/', icon: 'i-ri-calendar-event-line', color: '#9A3F35' },
+      ...halls.map(({ name, url, icon, color }) => ({ name, url, icon, color })),
+    ],
 
     footer: {
       since: 0,

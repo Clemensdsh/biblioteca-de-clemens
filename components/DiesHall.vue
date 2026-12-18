@@ -1,0 +1,582 @@
+<script setup lang="ts">
+// 礼仪日（/dies/）聚合页：一行一个礼，每行是当日礼仪日、现有阅读页的按钮、当日圣人录第一条。
+// 阅读页的内容不在这里重做，按钮沿用 config/halls.ts 里已有的。
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { diesRows, linksOf } from '../config/dies'
+import { cyclesOf } from '../features/dies/cycle'
+import { addDays, dateZh, isDate, localDate, monthGrid, weekdayZh } from '../features/dies/date'
+import { type DayCelebration, loadNewRiteDay, loadNewRiteMonth } from '../features/dies/newRite'
+import { loadOldRiteDay, type OldRiteDay } from '../features/dies/oldRite'
+import { loadJson } from '../utils/loadJson'
+
+type FirstEntries = Record<string, { zh?: string, la?: string }>
+
+const date = ref(localDate())
+const newRite = ref<DayCelebration[]>([])
+const newRiteError = ref('')
+const oldRite = ref<OldRiteDay>()
+const oldRiteError = ref('')
+const firstEntries = ref<FirstEntries>({})
+let sequence = 0
+
+const cycles = computed(() => cyclesOf(date.value))
+const monthDay = computed(() => date.value.slice(5))
+const firstEntry = computed(() => firstEntries.value[monthDay.value])
+// 默认采用的礼仪日排最前，其余纪念接在后面
+const celebrations = computed(() => [...newRite.value].sort((a, b) => Number(b.isDefault) - Number(a.isDefault)))
+
+async function load() {
+  const mine = ++sequence
+  newRite.value = []
+  newRiteError.value = ''
+  oldRite.value = undefined
+  oldRiteError.value = ''
+  const [current, old] = await Promise.allSettled([loadNewRiteDay(date.value), loadOldRiteDay(date.value)])
+  if (mine !== sequence)
+    return
+  if (current.status === 'fulfilled')
+    newRite.value = current.value
+  else
+    newRiteError.value = '站内暂无该日的现行礼数据。'
+  if (old.status === 'fulfilled')
+    oldRite.value = old.value
+  else
+    oldRiteError.value = '站内暂无该日的 1962 年礼数据。'
+}
+
+function setDate(value: string, push = true) {
+  if (!isDate(value) || value === date.value)
+    return
+  date.value = value
+  if (push) {
+    const url = new URL(window.location.href)
+    url.searchParams.set('date', value)
+    window.history.pushState({}, '', url)
+  }
+}
+
+function fromUrl() {
+  const wanted = new URLSearchParams(window.location.search).get('date')
+  date.value = isDate(wanted) ? wanted : localDate()
+}
+
+// 月历：显示所选日期所在的月份，每格是当天现行礼的默认礼仪日。换月才重新取数据，同月内点选不重取。
+const WEEK_HEAD = ['日', '一', '二', '三', '四', '五', '六']
+const monthKey = computed(() => date.value.slice(0, 7))
+const grid = computed(() => monthGrid(Number(date.value.slice(0, 4)), Number(date.value.slice(5, 7))))
+const monthTitle = computed(() => `${date.value.slice(0, 4)}年${Number(date.value.slice(5, 7))}月`)
+const monthData = ref<Record<string, DayCelebration[]>>({})
+const monthError = ref('')
+const today = localDate()
+let monthSequence = 0
+
+async function loadMonth() {
+  const mine = ++monthSequence
+  monthError.value = ''
+  try {
+    const data = await loadNewRiteMonth(Number(date.value.slice(0, 4)), Number(date.value.slice(5, 7)))
+    if (mine === monthSequence)
+      monthData.value = data
+  }
+  catch {
+    if (mine === monthSequence) {
+      monthData.value = {}
+      monthError.value = '站内暂无该月的现行礼数据。'
+    }
+  }
+}
+
+function shiftMonth(amount: number) {
+  const [year, month] = [Number(date.value.slice(0, 4)), Number(date.value.slice(5, 7))]
+  const target = new Date(year, month - 1 + amount, 1, 12)
+  // 保持日号，目标月没有这一天（如 31 日）就落在月末
+  const last = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate()
+  const day = Math.min(Number(date.value.slice(8, 10)), last)
+  setDate(localDate(new Date(target.getFullYear(), target.getMonth(), day, 12)))
+}
+
+/** 格子里的主名称：默认礼仪日；它是平日而另有纪念时，显示纪念更有信息量 */
+function cellMain(items: DayCelebration[] | undefined): DayCelebration | undefined {
+  if (!items?.length)
+    return undefined
+  const main = items.find(item => item.isDefault) ?? items[0]
+  return main.rank ? main : (items.find(item => item.rank) ?? main)
+}
+const cellClass = (item?: DayCelebration) => ({
+  'dies-cell-high': item?.rank === '节日',
+  'dies-cell-feast': item?.rank === '庆日',
+})
+
+// 日期变了（选择、前后一天、浏览器后退）就重新取数据；挂载时日期没变则手动取一次
+watch(date, load)
+watch(monthKey, loadMonth)
+onMounted(async () => {
+  const before = date.value
+  fromUrl()
+  if (date.value === before)
+    load()
+  loadMonth() // 月份若也变了，watch 会再触发一次，结果以最后一次为准
+  window.addEventListener('popstate', fromUrl)
+  try {
+    firstEntries.value = await loadJson<FirstEntries>('/data/dies/martyrology-first.json')
+  }
+  catch {
+    // 没有圣人录数据时，各行只是不显示那一段
+  }
+})
+onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
+</script>
+
+<template>
+  <div class="dies">
+    <header class="dies-head">
+      <img class="dies-logo" src="/images/cross-lotus.svg" alt="十字莲花" width="72" height="72">
+    </header>
+
+    <section class="dies-common" aria-label="日期">
+      <div class="dies-date">
+        <span class="dies-date-main">{{ dateZh(date) }}</span>
+        <span class="dies-date-week">{{ weekdayZh(date) }}</span>
+      </div>
+      <div class="dies-nav">
+        <button type="button" aria-label="前一天" @click="setDate(addDays(date, -1))">
+          ‹ 前一天
+        </button>
+        <input :value="date" type="date" aria-label="选择日期" @change="setDate(($event.target as HTMLInputElement).value)">
+        <button type="button" @click="setDate(localDate())">
+          今天
+        </button>
+        <button type="button" aria-label="后一天" @click="setDate(addDays(date, 1))">
+          后一天 ›
+        </button>
+      </div>
+    </section>
+
+    <details class="dies-month" open>
+      <summary>月历（罗马礼）</summary>
+      <div class="dies-month-nav">
+        <button type="button" aria-label="上个月" @click="shiftMonth(-1)">
+          ‹
+        </button>
+        <span class="dies-month-title">{{ monthTitle }}</span>
+        <button type="button" aria-label="下个月" @click="shiftMonth(1)">
+          ›
+        </button>
+      </div>
+      <p v-if="monthError" class="dies-muted">
+        {{ monthError }}
+      </p>
+      <table class="dies-grid">
+        <thead>
+          <tr>
+            <th v-for="head in WEEK_HEAD" :key="head" :class="{ 'dies-sun': head === '日' }">
+              {{ head }}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="(week, index) in grid" :key="index">
+            <td v-for="(cell, column) in week" :key="column">
+              <button
+                v-if="cell"
+                type="button"
+                class="dies-cell"
+                :class="[cellClass(cellMain(monthData[cell])), { 'dies-cell-selected': cell === date, 'dies-cell-today': cell === today, 'dies-sun': column === 0 }]"
+                :title="(monthData[cell] ?? []).map(item => `${item.name}${item.rank ? `（${item.rank}）` : ''}`).join('\n')"
+                @click="setDate(cell)"
+              >
+                <span class="dies-cell-day">{{ Number(cell.slice(8)) }}</span>
+                <template v-if="cellMain(monthData[cell])">
+                  <i class="dies-cell-la" lang="la">{{ cellMain(monthData[cell])!.latinName }}</i>
+                  <span class="dies-cell-zh">{{ cellMain(monthData[cell])!.name }}</span>
+                  <span v-if="cellMain(monthData[cell])!.rank" class="dies-cell-rank">{{ cellMain(monthData[cell])!.rank }}</span>
+                </template>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </details>
+
+    <section v-for="row in diesRows" :key="row.key" class="dies-row" :class="`dies-row-${row.key}`">
+      <div class="dies-row-head">
+        <span class="dies-row-title">{{ row.title }}</span>
+        <span v-if="row.subtitle" class="dies-row-sub">{{ row.subtitle }}</span>
+      </div>
+
+      <div v-if="row.key === 'current'" class="dies-day">
+        <ul v-if="celebrations.length" class="dies-celebrations">
+          <li v-for="item in celebrations" :key="item.latin" :class="{ 'dies-minor': !item.isDefault }">
+            <span class="dies-name">{{ item.name }}</span>
+            <span v-if="item.rank" class="dies-rank">{{ item.rank }}</span>
+            <span v-if="item.psalter" class="dies-psalter">{{ item.psalter }}</span>
+          </li>
+        </ul>
+        <p v-else-if="newRiteError" class="dies-muted">
+          {{ newRiteError }}
+        </p>
+        <p v-else class="dies-muted">
+          加载中…
+        </p>
+        <p class="dies-cycle">
+          主日读经 {{ cycles.sunday }} 年 · 平日读经 {{ cycles.weekday }} 年
+        </p>
+      </div>
+
+      <div v-else-if="row.key === 'rite1962'" class="dies-day">
+        <p v-if="oldRite" class="dies-celebrations-one">
+          <!-- 用 <i> 而不是 <span lang>：站点样式 `.markdown-body span[lang]` 会把带 lang 的 span 整个隐藏 -->
+          <i class="dies-name dies-latin" lang="la">{{ oldRite.title }}</i>
+          <span v-if="oldRite.classLabel" class="dies-rank">{{ oldRite.classLabel }}</span>
+        </p>
+        <p v-else-if="oldRiteError" class="dies-muted">
+          {{ oldRiteError }}
+        </p>
+        <p v-else class="dies-muted">
+          加载中…
+        </p>
+      </div>
+
+      <div v-else class="dies-day">
+        <p class="dies-muted">
+          暂无逐日信息。
+        </p>
+      </div>
+
+      <div class="dies-links">
+        <YunSiteLinkItem v-for="link in linksOf(row)" :key="link.url" :page="link" />
+      </div>
+
+      <div v-if="row.martyrology && firstEntry" class="dies-martyrology">
+        <div class="dies-martyrology-head">
+          每日圣人
+        </div>
+        <!-- 1962 行：站内没有 1962 版圣人录译文，直接取当日第一条的拉丁原文 -->
+        <p v-if="row.martyrologyLatinOnly" class="dies-latin" lang="la">
+          {{ firstEntry.la }}
+        </p>
+        <p v-else-if="firstEntry.zh">
+          {{ firstEntry.zh }}
+        </p>
+        <template v-else-if="firstEntry.la">
+          <p class="dies-latin" lang="la">
+            {{ firstEntry.la }}
+          </p>
+          <p class="dies-muted">
+            此日的中译尚未完成，暂显拉丁原文。
+          </p>
+        </template>
+      </div>
+    </section>
+  </div>
+</template>
+
+<style lang="scss" scoped>
+.dies {
+  max-width: 54rem;
+  margin: 0 auto;
+}
+
+.dies-head {
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.dies-logo {
+  display: block;
+  margin: 0 auto 0.25rem;
+}
+
+.dies-common {
+  text-align: center;
+  padding: 0.75rem 0 1rem;
+  border-bottom: 1px solid var(--va-c-divider);
+}
+
+.dies-date-main {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.dies-date-week {
+  margin-left: 0.6rem;
+  color: var(--va-c-text-light);
+}
+
+.dies-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+
+  button,
+  input {
+    padding: 0.2rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid var(--va-c-divider);
+    color: var(--va-c-text-light);
+    background: transparent;
+    font-size: 0.9rem;
+  }
+
+  button {
+    cursor: pointer;
+    transition: all var(--va-transition-duration, 0.2s);
+
+    &:hover {
+      color: white;
+      background: var(--va-c-primary);
+      border-color: var(--va-c-primary);
+    }
+  }
+}
+
+.dies-month {
+  margin-top: 1rem;
+
+  summary {
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--va-c-text-light);
+  }
+}
+
+.dies-month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0.5rem 0;
+
+  button {
+    padding: 0 0.7rem;
+    border: 0;
+    color: var(--va-c-text-light);
+    background: transparent;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--va-c-primary);
+    }
+  }
+}
+
+.dies-month-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.dies-grid {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 0;
+  display: table;
+
+  th {
+    padding: 0.3rem 0;
+    font-size: 0.95rem;
+    font-weight: 400;
+    text-align: center;
+    color: var(--va-c-text-light);
+    background: transparent;
+    border: 0;
+  }
+
+  td {
+    padding: 2px;
+    border: 0;
+    background: transparent;
+  }
+}
+
+.dies-sun {
+  color: var(--va-c-primary);
+}
+
+.dies-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 6.6rem;
+  padding: 0.3rem 0.4rem;
+  border: 1px solid var(--va-c-divider);
+  border-radius: 0.2rem;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all var(--va-transition-duration, 0.2s);
+
+  &:hover {
+    border-color: var(--va-c-primary);
+  }
+}
+
+.dies-cell-day {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+// 每格：上拉丁、下中文，各最多两行
+.dies-cell-la,
+.dies-cell-zh {
+  width: 100%;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.dies-cell-la {
+  margin-top: 0.1rem;
+  font-size: 0.78rem;
+  color: var(--va-c-text-light);
+}
+
+.dies-cell-zh {
+  margin-top: 0.1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.dies-cell-rank {
+  margin-top: auto;
+  font-size: 0.8rem;
+  color: var(--va-c-primary);
+}
+
+.dies-cell-high {
+  background: color-mix(in srgb, var(--va-c-primary) 18%, transparent);
+}
+
+.dies-cell-feast {
+  background: color-mix(in srgb, var(--va-c-primary) 8%, transparent);
+}
+
+.dies-cell-today .dies-cell-day {
+  color: var(--va-c-primary);
+}
+
+.dies-cell-selected {
+  border-color: var(--va-c-primary);
+  box-shadow: 0 0 0 1px var(--va-c-primary);
+}
+
+.dies-row {
+  margin-top: 1.25rem;
+  padding: 0.9rem 1.1rem 1rem;
+  border: 1px solid var(--va-c-divider);
+  border-radius: 0.6rem;
+}
+
+.dies-row-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--va-c-divider);
+}
+
+.dies-row-title {
+  font-family: var(--va-font-serif, serif);
+  font-weight: 900;
+  font-size: 1.55rem;
+  color: var(--va-c-primary);
+}
+
+.dies-row-sub {
+  font-size: 1.05rem;
+  color: var(--va-c-text-light);
+}
+
+.dies-day {
+  margin: 0.75rem 0 0.25rem;
+}
+
+.dies-celebrations {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0.2rem 0;
+    font-size: 1.45rem;
+    font-weight: 700;
+  }
+
+  .dies-minor {
+    font-size: 1.2rem;
+    font-weight: 400;
+  }
+}
+
+.dies-celebrations-one {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.dies-rank,
+.dies-psalter {
+  margin-left: 0.5rem;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--va-c-text-light);
+}
+
+.dies-rank {
+  padding: 0 0.45rem;
+  border: 1px solid var(--va-c-primary);
+  border-radius: 999px;
+  color: var(--va-c-primary);
+}
+
+.dies-cycle {
+  margin: 0.4rem 0 0;
+  font-size: 1.05rem;
+  color: var(--va-c-text-light);
+}
+
+.dies-muted {
+  margin: 0.25rem 0;
+  font-size: 1.05rem;
+  color: var(--va-c-text-light);
+}
+
+.dies-latin {
+  font-style: italic;
+}
+
+.dies-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.75rem;
+  margin: 0.75rem 0;
+  padding: 0.5rem 0;
+  border-top: 1px dashed var(--va-c-divider);
+  border-bottom: 1px dashed var(--va-c-divider);
+}
+
+.dies-martyrology {
+  font-size: 1.15rem;
+  line-height: 1.75;
+
+  p {
+    margin: 0.3rem 0;
+  }
+}
+
+.dies-martyrology-head {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--va-c-text-light);
+}
+</style>

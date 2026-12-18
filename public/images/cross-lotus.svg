@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="十字莲花">
+  <title>十字莲花</title>
+  <g fill="#fff" stroke="#1f1f1f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+    <!-- 须弥座 -->
+    <path d="M12 96 L19 85 H81 L88 96 Z"/>
+    <path fill="none" stroke-width="1.1" d="M16 90.5 H84"/>
+    <!-- 莲花：外瓣、内瓣、中瓣 -->
+    <path d="M50 85 C34 89 18 84 13 73 C26 71 42 75 50 85 Z"/>
+    <path d="M50 85 C66 89 82 84 87 73 C74 71 58 75 50 85 Z"/>
+    <path d="M50 85 C38 85 27 77 26 64 C37 65 47 73 50 85 Z"/>
+    <path d="M50 85 C62 85 73 77 74 64 C63 65 53 73 50 85 Z"/>
+    <path d="M50 85 C41 80 41 69 50 59 C59 69 59 80 50 85 Z"/>
+    <!-- 景教式十字：四臂外张 -->
+    <path d="M45 33 L45 22 L40 10 L60 10 L55 22 L55 33 L66 33 L78 28 L78 48 L66 43 L55 43 L55 54 L60 66 L40 66 L45 54 L45 43 L34 43 L22 48 L22 28 L34 33 Z"/>
+  </g>
+</svg>
