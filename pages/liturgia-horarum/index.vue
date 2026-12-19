@@ -5,6 +5,7 @@ import LhHour from '../../components/liturgiaHorarum/LhHour.vue'
 import MissaleMass from '../../components/missale/MissaleMass.vue'
 import MartyrologyRite from '../../components/martyrology/MartyrologyRite.vue'
 import { seasonDay } from '../../features/missale/calendar'
+import { riteForReadingDate } from '../../features/martyrology/rite'
 import { combinationNotes, LAUDES_AFTER_OL, leadFilter, olFilter, unavailableReason } from '../../features/coniunctio/rules'
 import { defaultHourSlug } from '../../features/liturgiaHorarum/defaultHour'
 import { celebrationNameZh, psalterWeekZh, RANK_ZH, saintNameZh, titleZh } from '../../features/liturgiaHorarum/titleZh'
@@ -221,6 +222,16 @@ const msAllowed = computed(() => !isMartyrology.value && MARTYROLOGY_AFTER.inclu
 const msToggleOn = computed(() => ms.value && msAllowed.value)
 /** 圣人录接在本页内容之后：连接选项里选了圣人录，或勾了“加圣人录” */
 const msOn = computed(() => msToggleOn.value || (combo.value.ms && !isMartyrology.value) || (isMartyrology.value && combo.value.laudes))
+/**
+ * 时辰自己的结语（降福、“请赞美上主”）只有在圣人录真正诵读、并由圣人录的结尾承担时才省略（程序第 1、6 条）。
+ * 圣周星期四、五、六不诵读（程序第 8 条），圣周星期三只宣报日期并说明从略：这些日子时辰照常以自己的结语结束，否则整个时辰没有结尾。
+ */
+const msTrimsHourEnd = computed(() => {
+  if (!msOn.value || !isDate(date.value))
+    return false
+  const [y, m, d] = date.value.split('-').map(Number)
+  return riteForReadingDate(new Date(y, m - 1, d)).mode === 'normal'
+})
 /** 圣人录标签页选了“加晨祷”时，主体是晨祷（含可能的诵读日课）；否则没有时辰主体 */
 const mainHour = computed(() => isMartyrology.value ? (combo.value.laudes ? laudesHour.value : undefined) : currentHour.value)
 function setMs(on: boolean) {
@@ -487,9 +498,9 @@ function selectCelebration(event: Event) {
         <h3 class="lh-combo-title" lang="la">{{ olHour.name_la }}<span v-if="display !== 'latin'" lang="zh-CN"> · {{ olHour.name_zh }}</span></h3>
         <LhHour :key="`${day.date}-${celebration}-ol`" :hour="olHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :show-posture="showPosture" :saint-name="saintName" :show-bio="false" :omit="olFilter({ inv: Boolean(invHour), followed: true }).omit" />
         <h3 class="lh-combo-title" lang="la">{{ laudesHour.name_la }}<span v-if="display !== 'latin'" lang="zh-CN"> · {{ laudesHour.name_zh }}</span></h3>
-        <LhHour :key="`${day.date}-${celebration}-laudes`" :hour="laudesHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :show-posture="showPosture" :saint-name="saintName" :show-bio="bioHours.has('mrch')" :omit="LAUDES_AFTER_OL.omit" :trim-end="msOn" />
+        <LhHour :key="`${day.date}-${celebration}-laudes`" :hour="laudesHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :show-posture="showPosture" :saint-name="saintName" :show-bio="bioHours.has('mrch')" :omit="LAUDES_AFTER_OL.omit" :trim-end="msTrimsHourEnd" />
       </template>
-      <LhHour v-else :key="`${day.date}-${celebration}-${hour}`" :hour="mainHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :show-posture="showPosture" :saint-name="saintName" :show-bio="bioHours.has(mainHour.code)" :omit="leadFilter(Boolean(invHour) && (mainHour.code === 'mpc' || mainHour.code === 'mrch')).omit" :trim-end="msOn" />
+      <LhHour v-else :key="`${day.date}-${celebration}-${hour}`" :hour="mainHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :show-posture="showPosture" :saint-name="saintName" :show-bio="bioHours.has(mainHour.code)" :omit="leadFilter(Boolean(invHour) && (mainHour.code === 'mpc' || mainHour.code === 'mrch')).omit" :trim-end="msTrimsHourEnd" />
       <!-- 接在本时辰结束祷词之后的圣人录 -->
       <MartyrologyRite v-if="msOn" :reading-date="date" :form="hour === 'laudes' || isMartyrology ? 'laudes' : 'minor'" :hour-zh="hourZh" :display="display" />
       </template>
