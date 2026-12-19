@@ -11,7 +11,7 @@ export interface ScoreOptions {
 export function renderGabc(gabc: string, options: ScoreOptions): Promise<string> {
   const ctxt = new ChantContext()
   ctxt.textColor = options.color
-  ctxt.setFont('Georgia, "Times New Roman", serif', 16)
+  ctxt.setFont('Georgia, "Times New Roman", serif', 21)
   ctxt.setRubricColor(options.color)
   ctxt.neumeLineColor = options.color
   ctxt.staffLineColor = options.color
