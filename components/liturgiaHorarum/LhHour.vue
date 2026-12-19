@@ -6,6 +6,8 @@ import { nameSaint } from '../../features/liturgiaHorarum/nameSlots'
 import { type AlignedGroup, alignPsalm, PSALM_KEY, splitZhPsalm } from '../../features/liturgiaHorarum/align'
 import { checkManual, latinUnits, manualGroups } from '../../features/liturgiaHorarum/manualAlign'
 import { splitPsalms } from '../../features/psalmTone/psalmHtml'
+import { latinEndings, pointedGroups, pointLatinPsalm } from '../../features/psalmTone/latinTone'
+import type { LatinPointed } from '../../features/psalmTone/latinTone'
 import { pointBody, zhToneAllowed } from '../../features/psalmTone/zhPsalm'
 import { ZH_TONES, zhToneGabc } from '../../features/psalmTone/zhTones'
 import { applyZhOverrides } from '../../features/psalmTone/overrides'
@@ -227,7 +229,9 @@ onMounted(() => {
 function zhToneEligible(row: ZhRow) {
   return props.display === 'chinese' && row.zh?.[0] === 't' && zhToneAllowed(row.key)
 }
-const zhToneOf = (row: ZhRow) => (zhToneEligible(row) ? zhToneChoice[row.key!] ?? '' : '')
+const zhToneOf = (row: ZhRow) => (props.display === 'parallel' ? (parToneEligible(row) ? ZH_TONES[Number(parTone[row.key!]) - 1]?.name ?? '' : '') : zhToneEligible(row) ? zhToneChoice[row.key!] ?? '' : '')
+/** the check mode and the start-of-every-verse flag belong to the Chinese view */
+const zhCheckOn = computed(() => props.display === 'chinese' && zhCheck.value)
 
 async function loadZhScore(name: string) {
   const tone = ZH_TONES.find(t => t.name === name)
@@ -255,7 +259,17 @@ function setZhFlag(name: 'startEvery' | 'check', on: boolean) {
 }
 
 /** the lines of a Chinese psalm with a tone: each body line's HTML (its characters marked), where the score goes, and what is to be told */
+const zhLinesCache = new WeakMap<ZhRow, { sig: string, over: ZhOverrideEntry[], val: ReturnType<typeof zhToneLinesOf> }>()
 function zhToneLines(row: ZhRow) {
+  const sig = [zhToneOf(row), zhStartEvery.value, props.zhVersion].join('|')
+  const hit = zhLinesCache.get(row)
+  if (hit && hit.sig === sig && hit.over === zhOver.value)
+    return hit.val
+  const val = zhToneLinesOf(row)
+  zhLinesCache.set(row, { sig, over: zhOver.value, val })
+  return val
+}
+function zhToneLinesOf(row: ZhRow) {
   const tone = ZH_TONES.find(t => t.name === zhToneOf(row))!
   const formatted = formatZh(row.key ?? '', zhBody(row), row.la)
   const bodyAt = formatted.map((line, i) => (line.cls === 'body' ? i : -1)).filter(i => i >= 0)
@@ -275,8 +289,147 @@ function zhToneLines(row: ZhRow) {
     }),
     notes: pointed.notes,
     rows: pointed.rows,
+    /** per body line, its HTML (or null where it is shown as it is) */
+    bodyHtml: pointed.html,
   }
 }
+
+// ---- the parallel view: one tone for the pair ----
+// The reader chooses one tone (1-8) for a psalm; the Latin is pointed in that tone by jgabc's rules and the Chinese in the
+// same tone of 《天路妙音》, each by its own text's verses. The two are not made to match: where the verse-by-verse pairing
+// does not hold, the Latin block and the Chinese block stand side by side as they are, each pointed on its own.
+const PAR_STORE = 'liturgiaHorarum.parallelTone.v1:'
+const PAR_END_STORE = 'liturgiaHorarum.parallelTone.v1.ending:'
+const parTone = reactive<Record<string, string>>({})
+const parEnding = reactive<Record<string, string>>({})
+const parEndings = reactive<Record<number, string[]>>({})
+const parLatin = reactive<Record<string, LatinPointed>>({})
+const parRows = new Map<string, ZhRow>()
+const parInflight = new Set<string>()
+
+onMounted(() => {
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const name = localStorage.key(i) ?? ''
+      if (name.startsWith(PAR_STORE) && zhToneAllowed(name.slice(PAR_STORE.length)))
+        parTone[name.slice(PAR_STORE.length)] = localStorage.getItem(name) ?? ''
+      else if (name.startsWith(PAR_END_STORE))
+        parEnding[name.slice(PAR_END_STORE.length)] = localStorage.getItem(name) ?? ''
+    }
+  } catch {}
+  for (const key of Object.keys(parTone)) {
+    const row = parRows.get(key)
+    if (parTone[key] && row)
+      prepareParallel(row)
+  }
+})
+
+/** a psalm row of the parallel view: a Latin psalm with its Chinese text */
+function parToneEligible(row: ZhRow) {
+  return props.display === 'parallel' && row.zh?.[0] === 't' && zhToneAllowed(row.key) && /^\s*<div class="psalm">/.test(row.la)
+}
+/** called by the template for each psalm row: remembers it so that a tone restored from this device is prepared once the page is up */
+function parTouch(row: ZhRow) {
+  parRows.set(row.key!, row)
+  if (parTone[row.key!] && !parLatinOf(row))
+    queueMicrotask(() => prepareParallel(row))
+  return ''
+}
+const parNumber = (row: ZhRow) => Number(parTone[row.key!] ?? 0)
+const hashOf = (s: string) => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36) }
+/** the ending used: the reader's if the tone has it, else the tone's first */
+function parEndingOf(row: ZhRow) {
+  const list = parEndings[parNumber(row)]
+  if (!list)
+    return null
+  const mine = parEnding[row.key!]
+  return mine && list.includes(mine) ? mine : list[0] ?? ''
+}
+function parLatinId(row: ZhRow) {
+  const ending = parEndingOf(row)
+  return ending === null ? '' : `${parNumber(row)}|${ending}|${row.key}|${hashOf(row.la)}`
+}
+const parLatinOf = (row: ZhRow): LatinPointed | null => (parToneEligible(row) && parNumber(row) ? parLatin[parLatinId(row)] ?? null : null)
+
+async function prepareParallel(row: ZhRow) {
+  const num = parNumber(row)
+  if (!num)
+    return
+  const flight = `${row.key}|${num}|${parEnding[row.key!] ?? ''}`
+  if (parInflight.has(flight))
+    return
+  parInflight.add(flight)
+  const tone = ZH_TONES[num - 1]
+  loadZhScore(tone.name)
+  loadZhOverrides()
+  try {
+    if (!parEndings[num])
+      parEndings[num] = await latinEndings(num)
+    const id = parLatinId(row)
+    if (id && !parLatin[id])
+      parLatin[id] = await pointLatinPsalm(row.la, num, parEndingOf(row) ?? '')
+  } catch (error) {
+    const id = parLatinId(row)
+    if (id)
+      parLatin[id] = { html: null, svg: '', problem: `拉丁调式无法显示：${String(error)}` }
+  } finally {
+    parInflight.delete(flight)
+  }
+}
+
+function setParTone(row: ZhRow, value: string) {
+  parTone[row.key!] = value
+  try { value ? localStorage.setItem(PAR_STORE + row.key, value) : localStorage.removeItem(PAR_STORE + row.key) } catch {}
+  if (value)
+    prepareParallel(row)
+}
+function setParEnding(row: ZhRow, value: string) {
+  parEnding[row.key!] = value
+  try { localStorage.setItem(PAR_END_STORE + row.key, value) } catch {}
+  prepareParallel(row)
+}
+
+const parGroupCache = new Map<string, string[] | null>()
+/** the Latin of group g of the verse-by-verse pairing, pointed, or null (show it as it is) */
+function parLatinGroup(row: ZhRow, g: number): string | null {
+  const pointed = parLatinOf(row)?.html
+  const groups = aligned(row)
+  if (!pointed || !groups)
+    return null
+  const id = parLatinId(row)
+  if (!parGroupCache.has(id))
+    parGroupCache.set(id, pointedGroups(pointed, groups.map(x => x.la)))
+  return parGroupCache.get(id)?.[g] ?? null
+}
+const parLatinWhole = (row: ZhRow) => parLatinOf(row)?.html ?? null
+
+const parZhCache = new WeakMap<ZhRow, { lines: ReturnType<typeof zhToneLines>, map: Array<Array<string | null>> }>()
+/** per group of the pairing, per Chinese line: its pointed HTML (the whole psalm is pointed once, then cut where the pairing cut it) */
+function parZhGroup(row: ZhRow, g: number): Array<string | null> {
+  const groups = aligned(row)
+  if (!groups || !zhToneOf(row))
+    return []
+  const lines = zhToneLines(row)
+  let hit = parZhCache.get(row)
+  if (!hit || hit.lines !== lines) {
+    let at = 0
+    const map = groups.map(group => (group.kind === 'verse' || group.kind === 'doxology'
+      ? group.zh.map((text) => {
+          for (let i = at; i < lines.body.length; i++) {
+            if (lines.body[i].trim() === text.trim()) {
+              at = i + 1
+              return lines.bodyHtml[i]
+            }
+          }
+          return null
+        })
+      : []))
+    hit = { lines, map }
+    parZhCache.set(row, hit)
+  }
+  return hit.map[g] ?? []
+}
+
 /** the biographical note's rows, at the top of the hour's first block, when not shown here */
 function hiddenRow(part: Part, index: number, n: number) {
   if (index !== 0 || props.showBio)
@@ -383,11 +536,30 @@ function noteBefore(block: string, n: number) {
       <div v-else-if="display === 'latin'" class="lh-text" v-html="latinHtml(part, index)" />
       <template v-else-if="texts(blockId(part)).some(row => row.zh || rubricOf(row))">
         <template v-for="(row, n) in texts(blockId(part))" :key="n">
+          <!-- the parallel view: one tone for the pair (Latin and Chinese each pointed on their own), the two scores in a row of their own -->
+          <div v-if="parToneEligible(row)" class="lh-choice lh-tone-bar no-print" lang="zh-CN" :data-par="parTouch(row)">
+            <span>圣咏调式</span>
+            <select :value="parTone[row.key!] ?? ''" @change="setParTone(row, ($event.target as HTMLSelectElement).value)">
+              <option value="">不显示</option>
+              <option v-for="(tone, i) in ZH_TONES" :key="tone.name" :value="String(i + 1)">第{{ tone.name }}调</option>
+            </select>
+            <template v-if="parNumber(row) && (parEndings[parNumber(row)]?.length ?? 0) > 1">
+              <span>拉丁终止式</span>
+              <select :value="parEndingOf(row) ?? ''" @change="setParEnding(row, ($event.target as HTMLSelectElement).value)">
+                <option v-for="ending in parEndings[parNumber(row)]" :key="ending" :value="ending">{{ ending }}</option>
+              </select>
+            </template>
+            <span v-if="parLatinOf(row)?.problem" class="lh-tone-note">{{ parLatinOf(row)!.problem }}</span>
+          </div>
+          <div v-if="parToneEligible(row) && parNumber(row) && (parLatinOf(row)?.svg || zhScore[zhToneOf(row)])" class="lh-parallel lh-pair lh-pair-score no-print">
+            <div class="lh-text"><div v-if="parLatinOf(row)?.svg" class="lh-tone-score" v-html="parLatinOf(row)!.svg" /></div>
+            <div class="lh-zh-column"><div v-if="zhScore[zhToneOf(row)]" class="lh-zh-score" v-html="zhScore[zhToneOf(row)]" /></div>
+          </div>
           <template v-if="hiddenRow(part, index, n)" />
           <!-- a psalm paired verse by verse: one grid row per verse (stacked on a phone) -->
           <template v-else-if="aligned(row)">
             <div v-for="(group, g) in aligned(row)!" :key="g" class="lh-parallel lh-pair" :class="`lh-pair-${group.kind}`">
-              <div class="lh-text" lang="la" v-html="group.la" />
+              <div class="lh-text" lang="la" v-html="parLatinGroup(row, g) ?? group.la" />
               <div class="lh-zh-column">
                 <p v-if="g === 0 && noteBefore(blockId(part), n)" class="lh-zh-note">〔{{ noteBefore(blockId(part), n) }}〕</p>
                 <p v-for="(text, k) in (g === 0 ? rubricOf(row)?.before : [])" :key="`rb${k}`" class="lh-zh-rubric">{{ text }}</p>
@@ -395,14 +567,17 @@ function noteBefore(block: string, n: number) {
                   <p v-for="(line, lineNo) in formatZh(row.key!, group.zh.join('\n'), group.la)" :key="lineNo" :class="`lh-zh-${line.cls === 'label' ? 'body' : line.cls}`">{{ line.text }}</p>
                 </template>
                 <template v-else>
-                  <p v-for="(line, lineNo) in group.zh" :key="lineNo" class="lh-zh-body" :class="{ 'lh-zh-cont': zhContinues(group.zh, lineNo) }">{{ line }}</p>
+                  <template v-for="(line, lineNo) in group.zh" :key="lineNo">
+                    <p v-if="parZhGroup(row, g)[lineNo]" class="lh-zh-body lh-zh-tone" :class="{ 'lh-zh-cont': zhContinues(group.zh, lineNo) }" v-html="parZhGroup(row, g)[lineNo]" />
+                    <p v-else class="lh-zh-body" :class="{ 'lh-zh-cont': zhContinues(group.zh, lineNo) }">{{ line }}</p>
+                  </template>
                 </template>
                 <p v-for="(text, k) in (g === aligned(row)!.length - 1 ? rubricOf(row)?.after : [])" :key="`ra${k}`" class="lh-zh-rubric">{{ text }}</p>
               </div>
             </div>
           </template>
           <div v-else-if="display === 'parallel' || row.zh || row.key === '@title' || rubricOf(row) || hymnWithoutChinese(row)" :class="[display === 'parallel' ? 'lh-parallel' : '', { 'lh-title-row': row.key === '@title' }]">
-            <div v-if="display === 'parallel'" class="lh-text" lang="la" v-html="row.la" />
+            <div v-if="display === 'parallel'" class="lh-text" lang="la" v-html="parLatinWhole(row) ?? row.la" />
             <div class="lh-zh-column">
               <p v-if="row.key === '@title' && 'title' in part" class="lh-zh-title">{{ chineseTitle(part.title, blockId(part)) }}</p>
               <p v-else-if="row.zh && row.zh[0] === 'm'" class="lh-zh-note">〔{{ note(row.zh) }}〕</p>
@@ -425,20 +600,20 @@ function noteBefore(block: string, n: number) {
                   </template>
                 </div>
                 <template v-if="zhToneOf(row)">
-                  <div class="lh-zh-tone" :class="{ 'is-check': zhCheck }">
+                  <div class="lh-zh-tone" :class="{ 'is-check': zhCheckOn }">
                     <template v-for="(item, lineNo) in zhToneLines(row).lines" :key="lineNo">
-                      <div v-if="item.score && zhScore[zhToneOf(row)]" class="lh-zh-score" v-html="zhScore[zhToneOf(row)]" />
+                      <div v-if="item.score && display === 'chinese' && zhScore[zhToneOf(row)]" class="lh-zh-score" v-html="zhScore[zhToneOf(row)]" />
                       <p v-if="item.html !== null" class="lh-zh-body" v-html="item.html" />
                       <p v-else :class="item.line.cls === 'label' ? 'lh-zh-body' : `lh-zh-${item.line.cls}`"><template v-if="item.line.cls === 'label'"><span class="lh-zh-label">{{ item.line.text }}</span><span>{{ item.line.content }}</span></template><template v-else>{{ item.line.text }}</template></p>
                     </template>
-                    <ol v-if="zhCheck" class="lh-zh-check-list">
+                    <ol v-if="zhCheckOn" class="lh-zh-check-list">
                       <li v-for="r in zhToneLines(row).rows" :key="r.verse">
                         {{ r.lines.join(' / ') }}<br>
                         <template v-if="r.parts">起始「{{ r.parts.start || '—' }}」折转「{{ r.parts.flex || '—' }}」中止「{{ r.parts.mediant }}」终止「{{ r.parts.term }}」</template>
                         <template v-else>未点：{{ r.issues.join('；') }}</template>
                       </li>
                     </ol>
-                    <ZhToneEditor v-if="zhCheck" :version="zhToneLines(row).version" :psalm="row.key!" :body="zhToneLines(row).body" :rows="zhToneLines(row).rows" @saved="loadZhOverrides" />
+                    <ZhToneEditor v-if="zhCheckOn" :version="zhToneLines(row).version" :psalm="row.key!" :body="zhToneLines(row).body" :rows="zhToneLines(row).rows" @saved="loadZhOverrides" />
                   </div>
                 </template>
                 <template v-else>
@@ -592,6 +767,11 @@ function noteBefore(block: string, n: number) {
 .lh-zh-tone.is-check :deep(.zt-term) { background: color-mix(in srgb, #ef4444 22%, transparent); }
 .lh-zh-score { max-width: 100%; margin: 0.4rem 0 0.8rem; overflow-x: auto; -webkit-overflow-scrolling: touch; line-height: 0; }
 .lh-zh-score :deep(svg) { max-width: none; fill: currentColor; }
+/* the parallel view's tone bar and its row of two scores (the Latin score as in PsalmTone.vue) */
+.lh-tone-bar { flex-wrap: wrap; gap: 0.4rem 0.6rem; align-items: center; }
+.lh-tone-bar .lh-tone-note { color: var(--lh-red); }
+.lh-pair-score .lh-tone-score { max-width: 100%; margin: 0.4rem 0 0.8rem; overflow-x: auto; -webkit-overflow-scrolling: touch; line-height: 0; }
+.lh-pair-score .lh-tone-score :deep(svg) { max-width: none; fill: currentColor; }
 .lh-zh-check-list { margin: 0.4rem 0; padding-left: 1.6rem; font-size: 0.82em; color: var(--va-c-text-light); }
 
 .lh-zh-missing {
