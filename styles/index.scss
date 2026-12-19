@@ -157,19 +157,6 @@ html.dark {
   }
 }
 
-// 首页「今日礼仪」入口：字和框随主题，亮色黑、暗色白（与上面几个馆的按钮一致）
-.yun-square-container .dies-entry,
-.yun-square-container .dies-entry * {
-  color: #000 !important;
-  -webkit-text-fill-color: #000 !important;
-}
-
-html.dark .yun-square-container .dies-entry,
-html.dark .yun-square-container .dies-entry * {
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
-}
-
 // Keep the six primary home destinations in one consistent grid. The daily
 // martyrology remains the independent destination below them.
 .yun-square-container .info > div:has(> .link-item[href="/officium-1962/"]) {

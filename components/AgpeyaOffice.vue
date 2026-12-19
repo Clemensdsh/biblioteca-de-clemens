@@ -244,11 +244,19 @@ html.dark .ag-page { --lh-red: #ee9d97; --lh-heading: #f0b3ad; }
 .ag-icon-button:hover, .ag-command:hover, .ag-hour-tabs button:hover, .ag-seg button:hover { border-color: var(--lh-red); }
 .ag-icon-button:focus-visible, .ag-command:focus-visible, .ag-hour-tabs button:focus-visible, .ag-seg button:focus-visible, .ag-page input:focus-visible { outline: 3px solid var(--va-c-primary); outline-offset: 2px; }
 
-.ag-hour-tabs { display: flex; flex-wrap: nowrap; gap: 0.3rem; margin-top: 0.8rem; overflow-x: auto; scrollbar-width: thin; }
-.ag-hour-tabs button { flex: 1 0 4.5rem; display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 0.4rem 0.1rem; font-size: 0.8rem; white-space: nowrap; }
-.ag-hour-tabs small { color: var(--va-c-text-light); font-size: 0.7rem; }
+/* 时辰标签与罗马大日课页同一形式：宽屏一行均分，手机两列；中文名在上、英文名小字在下 */
+.ag-hour-tabs { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 0.3rem; margin-top: 0.8rem; }
+.ag-hour-tabs button { min-width: 0; padding: 0.4rem 0.25rem; overflow-wrap: break-word; }
+.ag-hour-tabs small { display: block; font-size: 0.72em; font-weight: 400; line-height: 1.2; opacity: 0.85; }
 .ag-hour-tabs button.is-current { border-color: var(--lh-red); background: color-mix(in srgb, var(--lh-red) 12%, var(--va-c-bg)); color: var(--lh-red); font-weight: 700; }
-.ag-hour-tabs button.is-current small { color: var(--lh-red); }
+/* 按工具栏自身宽度（本页有左右侧栏，不能按窗口）：放不下 9 个一行时排成 3×3；
+   手机两列，与罗马大日课页相同，最后一个（杂祷）占满一行 */
+.ag-tools { container-type: inline-size; }
+@container (width < 46rem) { .ag-tools .ag-hour-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container (width < 30rem) {
+  .ag-tools .ag-hour-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ag-tools .ag-hour-tabs button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 
 .ag-status { max-width: 46rem; margin: 1rem auto; padding: 0.75rem 1rem; border-left: 3px solid var(--va-c-primary); background: color-mix(in srgb, var(--va-c-primary) 8%, transparent); }
 
@@ -305,8 +313,5 @@ html.dark .ag-page { --lh-red: #ee9d97; --lh-heading: #f0b3ad; }
 .ag-foot { max-width: 46rem; margin: 1rem auto 0; color: var(--va-c-text-light); font-family: var(--va-font-sans, system-ui, sans-serif); font-size: 0.78rem; text-align: center; }
 @media (max-width: 760px) {
   .ag-page { overflow-x: clip; }
-  .ag-hour-tabs { gap: 0.15rem; }
-  .ag-hour-tabs button { flex: 1 0 4.3rem; font-size: 0.78rem; }
-  .ag-hour-tabs small { display: none; }
 }
 </style>

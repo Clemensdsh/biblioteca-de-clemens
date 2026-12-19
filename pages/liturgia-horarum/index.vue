@@ -713,31 +713,26 @@ function selectCelebration(event: Event) {
   outline-offset: 2px;
 }
 
-/* 标签始终排成一行（现在有 8 个，含“圣人录”）：宽屏均分，窄屏时整行可横向滑动，不换行 */
+/* 时辰标签与罗马大日课页同一形式：宽屏 8 个一行均分，手机两列；拉丁名在上、中文名小字在下 */
 .lh-hour-tabs {
-  display: flex;
-  flex-wrap: nowrap;
-  justify-content: flex-start;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 0.3rem;
   margin-block: 0.75rem;
-  overflow-x: auto;
-  scrollbar-width: thin;
 }
 
 .lh-hour-tabs button {
-  flex: 1 0 5.6rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   min-width: 0;
-  padding: 0.4rem 0.15rem;
-  font-size: 0.82rem;
-  white-space: nowrap;
+  padding: 0.4rem 0.25rem;
+  overflow-wrap: break-word;
 }
 
 .lh-hour-tabs small {
-  color: var(--va-c-text-light);
-  font-size: 0.72rem;
+  display: block;
+  font-size: 0.72em;
+  font-weight: 400;
+  line-height: 1.2;
+  opacity: 0.85;
 }
 
 .lh-hour-tabs button.is-current {
@@ -876,29 +871,9 @@ html.dark .lh-page {
     overflow-x: clip;
   }
 
-  /* 手机：8 个标签排成一行、全部可见——只显示中文名（拉丁名放不下），均分宽度 */
+  /* 手机：两列，与罗马大日课页相同 */
   .lh-hour-tabs {
-    gap: 0.15rem;
-  }
-
-  .lh-hour-tabs button {
-    flex: 1 1 0;
-    max-width: none;
-    padding: 0.4rem 0.05rem;
-    white-space: normal;
-  }
-
-  .lh-hour-tabs .lh-tab-la {
-    display: none;
-  }
-
-  /* 四个字的“诵读日课”在窄屏放不下一行：均衡折成两行（诵读／日课），其余按钮等高 */
-  .lh-hour-tabs small {
-    color: inherit;
-    font-size: 0.74rem;
-    line-height: 1.2;
-    text-align: center;
-    text-wrap: balance;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .lh-date-field {

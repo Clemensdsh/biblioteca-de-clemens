@@ -81,9 +81,16 @@ const showContent = ref(false)
           flex="~ wrap"
         >
           <slot />
-          <!-- 「今日礼仪」独占第一行，下面一行是各馆 -->
-          <AppLink class="dies-entry" to="/dies/" title="今日礼仪">
-            <img src="/images/cross-lotus-mini.svg" alt="" width="44" height="44">
+          <!-- 「今日礼仪」独占第一行，下面一行是各馆；按钮样式同 YunSiteLinkItem，图标用聚合页的十字莲花 logo -->
+          <AppLink
+            class="link-item dies-entry inline-flex-center gap-2 transition rounded-lg text-xl p-2 md:(text-lg p-2) lg:(text-xl p-3) text-$va-c-text"
+            bg="white/5 dark:black/5"
+            inline-flex
+            to="/dies/"
+            title="今日礼仪"
+            hover="bg-white/80 dark:bg-black/80"
+          >
+            <img class="dies-icon" src="/images/cross-lotus.svg" alt="" width="72" height="72">
             <span>今日礼仪</span>
           </AppLink>
           <span class="hall-break" />
@@ -113,34 +120,11 @@ const showContent = ref(false)
   height: 0;
 }
 
-.dies-entry {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.4rem 1.4rem 0.4rem 1rem;
-  border: 2px solid currentcolor;
-  border-radius: 0.6rem;
-  background: transparent;
-  backdrop-filter: none;
-  color: #000; // 亮色黑、暗色白，与其他四个按钮的默认字色一致
-  font-size: 1.6rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  transition: all 0.2s;
-
-  &:hover {
-    background: transparent;
-  }
-
-  img {
-    display: block;
-    width: 2.75rem;
-    height: 2.75rem;
-  }
-}
-
-:global(html.dark) .dies-entry {
-  color: #fff;
+// 聚合页 logo 缩小作图标，比其他按钮的线条图标略大一点，免得细节看不清
+.dies-icon {
+  display: block;
+  width: 1.5em;
+  height: 1.5em;
 }
 
 .yun-square {
