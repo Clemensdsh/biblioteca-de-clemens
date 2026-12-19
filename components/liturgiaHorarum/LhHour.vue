@@ -275,8 +275,6 @@ function zhToneLines(row: ZhRow) {
     }),
     notes: pointed.notes,
     rows: pointed.rows,
-    /** the verses left as they are (待审): the rules could not place the tone with certainty */
-    unpointed: pointed.rows.filter(r => r.issues.length).length,
   }
 }
 /** the biographical note's rows, at the top of the hour's first block, when not shown here */
@@ -433,8 +431,6 @@ function noteBefore(block: string, n: number) {
                       <p v-if="item.html !== null" class="lh-zh-body" v-html="item.html" />
                       <p v-else :class="item.line.cls === 'label' ? 'lh-zh-body' : `lh-zh-${item.line.cls}`"><template v-if="item.line.cls === 'label'"><span class="lh-zh-label">{{ item.line.text }}</span><span>{{ item.line.content }}</span></template><template v-else>{{ item.line.text }}</template></p>
                     </template>
-                    <p v-if="zhToneLines(row).unpointed" class="lh-zh-note">本篇共 {{ zhToneLines(row).rows.length }} 节，其中 {{ zhToneLines(row).unpointed }} 节待审，显示原文，不点词。</p>
-                    <p v-for="(note, k) in zhToneLines(row).notes" :key="k" class="lh-zh-note">{{ note.verse ? `第 ${note.verse} 节` : '' }}{{ note.kind === 'warning' ? '提示' : note.verse ? '未点词' : '' }}：{{ note.text }}</p>
                     <ol v-if="zhCheck" class="lh-zh-check-list">
                       <li v-for="r in zhToneLines(row).rows" :key="r.verse">
                         {{ r.lines.join(' / ') }}<br>
