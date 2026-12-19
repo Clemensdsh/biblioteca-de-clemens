@@ -12,8 +12,8 @@ import { ZH_TONES } from './zhTones'
 type Version = 'hkdlc' | 'wanyou'
 const COUNTS: Record<Version, { texts: number, verses: number, pointed: Record<string, number>, kinds: Partial<Record<ReviewKind, number>> }> = {
   // pointed: verses pointed per tone (tone IV has a few more parts too short); kinds: the structural kinds (every tone) and 'weak' (tone VIII)
-  hkdlc: { texts: 309, verses: 3241, pointed: { I: 3094, IV: 3088, VIII: 3094 }, kinds: { 'unsure-end': 121, 'no-mediant': 24, 'multi-mediant': 2, 'weak': 93 } },
-  wanyou: { texts: 311, verses: 3277, pointed: { I: 3133, IV: 3126, VIII: 3133 }, kinds: { 'unsure-end': 110, 'no-mediant': 33, 'multi-mediant': 1, 'weak': 96 } },
+  hkdlc: { texts: 309, verses: 3241, pointed: { I: 3213, IV: 3207, VIII: 3213 }, kinds: { 'unsure-end': 2, 'no-mediant': 24, 'multi-mediant': 2, 'weak': 99 } },
+  wanyou: { texts: 311, verses: 3277, pointed: { I: 3241, IV: 3234, VIII: 3241 }, kinds: { 'unsure-end': 2, 'no-mediant': 33, 'multi-mediant': 1, 'weak': 102 } },
 }
 
 function scan(version: Version) {

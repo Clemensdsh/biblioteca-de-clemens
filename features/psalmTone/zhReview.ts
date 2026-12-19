@@ -10,7 +10,7 @@ export const REVIEW_KINDS = {
   'no-second': '中止之后没有下半句',
   'multi-flex': '多折转',
   'bad-mark': '行末标记不认识',
-  'unsure-end': '下半句末行不以句末标点结尾（节末不确定）',
+  'unsure-end': '下半句有多行，末行不以句末标点结尾（节末不确定）',
   'short': '半句字数不够',
   'weak': '「的、了、之」落在终止式末两字（已点词，只提示）',
 } as const
