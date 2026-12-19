@@ -6,7 +6,7 @@ import { nameSaint } from '../../features/liturgiaHorarum/nameSlots'
 import { type AlignedGroup, alignPsalm, PSALM_KEY, splitZhPsalm } from '../../features/liturgiaHorarum/align'
 import { checkManual, latinUnits, manualGroups } from '../../features/liturgiaHorarum/manualAlign'
 import { splitPsalms } from '../../features/psalmTone/psalmHtml'
-import { pointBody, ZH_TONE_PSALMS } from '../../features/psalmTone/zhPsalm'
+import { pointBody, zhToneAllowed } from '../../features/psalmTone/zhPsalm'
 import { ZH_TONES, zhToneGabc } from '../../features/psalmTone/zhTones'
 import { applyZhOverrides } from '../../features/psalmTone/overrides'
 import type { ZhOverrideEntry } from '../../features/psalmTone/overrides'
@@ -193,7 +193,7 @@ function latinSegments(part: Part, index: number) {
   return segments.some(segment => segment.kind === 'psalm') ? segments : null
 }
 
-// ---- Chinese psalm tones (on trial: Psalm 4 only, see features/psalmTone/zhPsalm.ts) ----
+// ---- Chinese psalm tones (every psalm; verses the rules cannot place are shown as they are, see features/psalmTone/zhReview.ts) ----
 const ZH_TONE_STORE = 'liturgiaHorarum.zhTone.v1:'
 const zhToneChoice = reactive<Record<string, string>>({})
 const zhScore = reactive<Record<string, string>>({})
@@ -208,8 +208,13 @@ async function loadZhOverrides() {
 
 onMounted(() => {
   try {
-    for (const key of ZH_TONE_PSALMS)
-      zhToneChoice[key] = localStorage.getItem(ZH_TONE_STORE + key) ?? ''
+    // every psalm's tone choice stored on this device (the keys are PSALM_KEYs: ZALM4, CHVAL_..., FIX:...)
+    for (let i = 0; i < localStorage.length; i++) {
+      const name = localStorage.key(i) ?? ''
+      const key = name.slice(ZH_TONE_STORE.length)
+      if (name.startsWith(ZH_TONE_STORE) && zhToneAllowed(key))
+        zhToneChoice[key] = localStorage.getItem(name) ?? ''
+    }
     zhStartEvery.value = localStorage.getItem(`${ZH_TONE_STORE}startEvery`) === '1'
     zhCheck.value = new URLSearchParams(location.search).has('zhToneCheck') || localStorage.getItem(`${ZH_TONE_STORE}check`) === '1'
   } catch {}
@@ -220,7 +225,7 @@ onMounted(() => {
 })
 
 function zhToneEligible(row: ZhRow) {
-  return props.display === 'chinese' && row.zh?.[0] === 't' && Boolean(row.key) && ZH_TONE_PSALMS.includes(row.key!)
+  return props.display === 'chinese' && row.zh?.[0] === 't' && zhToneAllowed(row.key)
 }
 const zhToneOf = (row: ZhRow) => (zhToneEligible(row) ? zhToneChoice[row.key!] ?? '' : '')
 
@@ -270,6 +275,8 @@ function zhToneLines(row: ZhRow) {
     }),
     notes: pointed.notes,
     rows: pointed.rows,
+    /** the verses left as they are (待审): the rules could not place the tone with certainty */
+    unpointed: pointed.rows.filter(r => r.issues.length).length,
   }
 }
 /** the biographical note's rows, at the top of the hour's first block, when not shown here */
@@ -426,6 +433,7 @@ function noteBefore(block: string, n: number) {
                       <p v-if="item.html !== null" class="lh-zh-body" v-html="item.html" />
                       <p v-else :class="item.line.cls === 'label' ? 'lh-zh-body' : `lh-zh-${item.line.cls}`"><template v-if="item.line.cls === 'label'"><span class="lh-zh-label">{{ item.line.text }}</span><span>{{ item.line.content }}</span></template><template v-else>{{ item.line.text }}</template></p>
                     </template>
+                    <p v-if="zhToneLines(row).unpointed" class="lh-zh-note">本篇共 {{ zhToneLines(row).rows.length }} 节，其中 {{ zhToneLines(row).unpointed }} 节待审，显示原文，不点词。</p>
                     <p v-for="(note, k) in zhToneLines(row).notes" :key="k" class="lh-zh-note">{{ note.verse ? `第 ${note.verse} 节` : '' }}{{ note.kind === 'warning' ? '提示' : note.verse ? '未点词' : '' }}：{{ note.text }}</p>
                     <ol v-if="zhCheck" class="lh-zh-check-list">
                       <li v-for="r in zhToneLines(row).rows" :key="r.verse">

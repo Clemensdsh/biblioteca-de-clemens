@@ -20,6 +20,8 @@ const FLEX = new Set(['†', '＋'])
 const SENTENCE_END = /[。][\u201D\u300D\u300F\u2019\uFF09)]*$/
 /** a line that ends the second part of a verse */
 const SECOND_END = /[。！？；][\u201D\u300D\u300F\u2019\uFF09)]*$/
+/** the issue of a verse whose second half does not end at a sentence end (待审: the end of the verse is not certain) */
+export const UNSURE_END = '下半句末行不以句末标点结尾，可能属于下一节，节末不确定'
 const LETTER = /[\p{L}\p{N}]/u
 /** particles that should not fall on the last two characters of a termination: reported, never changed */
 const WEAK = new Set(['的', '了', '之'])
@@ -118,6 +120,10 @@ export function groupVerses(lines: string[]): Verse[] {
       verse.issues.push('中止之后没有下半句')
     if (flexInFirst > 1)
       verse.issues.push(`一节有 ${flexInFirst} 个折转`)
+    // the second half was cut at the next marked line, not at a sentence end: its last line may belong to the next verse
+    // (one verse's half split over two lines, or a verse that goes on), so the termination could fall on the wrong characters
+    if (mediants === 1 && verse.second.length && !SECOND_END.test(verse.second.at(-1)!.text))
+      verse.issues.push(UNSURE_END)
     if (verse.first.some(l => /[\p{L}]/u.test(l.trailing)))
       verse.issues.push('行末标记不是 * ※ † ＋')
   }

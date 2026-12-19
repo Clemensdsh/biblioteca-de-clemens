@@ -4,12 +4,13 @@ import { lineHtml, parseLine, pointVerses } from './zhPoint'
 import type { Options } from './zhPoint'
 import type { ZhApplied } from './overrides'
 import type { ZhTone } from './zhTones'
+import { PSALM_KEY } from '../liturgiaHorarum/align'
 
 /**
- * Psalms that may take a Chinese tone. The tones are on trial: Psalm 4 (ZALM4, tone VIII confirmed; tone III to try) and
- * Psalm 45 (ZALM45_I, with a †; tone VII to try) only, until the tones have been sung and confirmed; the other psalms are not marked in bulk.
+ * Every psalm and canticle of the page may take a Chinese tone (the key is a PSALM_KEY). A verse the rules cannot place with certainty
+ * is shown as it is, with the reason, and listed for review (zhReview.ts, docs/psalm-tones-review/): see zhPoint.ts.
  */
-export const ZH_TONE_PSALMS: readonly string[] = ['ZALM4', 'ZALM45_I']
+export const zhToneAllowed = (key: string | null | undefined): boolean => Boolean(key) && PSALM_KEY.test(key!)
 
 export interface VerseNote { verse: number, kind: 'issue' | 'warning', text: string }
 
