@@ -37,6 +37,7 @@ export const halls: Hall[] = [
       { name: '时辰礼仪', url: '/liturgia-horarum/', icon: 'i-ri-book-open-line', color: '#9A3F35' },
       { name: '弥撒礼仪', url: '/missale-romanum/', icon: 'i-ri-book-open-line', color: '#9A3F35' },
       { name: '哥特日课', url: '/breviarium-gothicum/', icon: 'i-ri-book-open-line', color: '#8C5A2B' },
+      { name: '科普特日课', url: '/agpeya/', icon: 'i-ri-book-open-line', color: '#9A3F35' },
       { name: '星期六纪念圣母', url: '/posts/saturday-memorial-of-our-lady-office/', icon: 'i-ri-book-open-line', color: '#9A3F35' },
     ],
     sections: ['礼规与弥撒', '罗马日课', '时辰礼仪'],
