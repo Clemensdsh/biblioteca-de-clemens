@@ -80,7 +80,8 @@ export function parseSection(sec) {
         if (CONCL_RE.test(s) && !tgt.concl) { tgt.concl = s; if (!blk.alt) blk.closed = true; else blk.alt.closed = true; if (!blk.alt) { /* 主块结束 */ } continue }
         if (blk.alt && blk.alt.closed) { blk.closed = true; pending.push(line); continue }
         // 进堂咏/领主咏之后的编号礼规（“7. Dicitur Glória in excélsis. Dum cantatur…”，圣周四）不是咏词：块到此为止
-        if ((blk.key === 'introit' || blk.key === 'communion') && (/^\d{1,3}\.\s+\p{Lu}/u.test(s) || /^[A-ZÆŒ ]{6,}$/.test(s))) { blk.closed = true; continue }
+        // 同理，咏词后单行的礼规（“Non dicitur Glória in excélsis.”“Dicitur Credo.”）也不是咏词
+        if ((blk.key === 'introit' || blk.key === 'communion') && (/^\d{1,3}\.\s+\p{Lu}/u.test(s) || /^[A-ZÆŒ ]{6,}$/.test(s) || /^(?:Non )?[Dd]ic(?:itur|untur)\b/.test(s))) { blk.closed = true; continue }
         tgt.lines.push(s)
         continue
       }

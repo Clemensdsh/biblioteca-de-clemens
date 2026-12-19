@@ -3,13 +3,13 @@
   2021,
   2036
  ],
- "forms": 459,
+ "forms": 461,
  "sources": {
   "tempore": 206,
-  "sanctis": 2791,
+  "sanctis": 2736,
   "bmv-sabbato": 341,
-  "post2002": 118,
-  "post2002-pending": 26
+  "post2002": 145,
+  "post2002-pending": 54
  },
  "sizes": {
   "commune": [
@@ -17,67 +17,67 @@
    104691
   ],
   "post2002": [
-   9,
-   9187
+   11,
+   10680
   ],
   "sanctis-01": [
    14,
-   13179
+   13149
   ],
   "sanctis-07": [
    19,
-   18095
+   18035
   ],
   "sanctis-08": [
    29,
-   35057
+   34907
   ],
   "sanctis-09": [
    18,
-   27135
+   27015
   ],
   "sanctis-02": [
    14,
-   11732
+   11672
   ],
   "sanctis-10": [
    18,
-   22805
+   22745
   ],
   "sanctis-11": [
    22,
-   27479
+   27389
   ],
   "sanctis-12": [
    15,
-   19570
+   19450
   ],
   "sanctis-03": [
    9,
-   8751
+   8691
   ],
   "sanctis-04": [
    15,
-   9760
+   9730
   ],
   "sanctis-05": [
    18,
-   19016
+   18926
   ],
   "sanctis-06": [
    19,
-   24307
+   24187
   ],
   "tempore": [
    184,
-   433224
+   431868
   ]
  },
  "zhCoverage": {
   "taiwan": 1083,
   "wanyou": 1161,
   "any": 1207,
-  "sections": 1749
+  "sections": 1751
  },
  "ingest": {
   "masses": {

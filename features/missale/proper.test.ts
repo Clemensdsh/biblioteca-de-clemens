@@ -37,11 +37,27 @@ describe('每日专有经文', () => {
     expect(introit?.id).toBe('commune:25') // 进堂咏取共同篇
   })
 
-  it('待补拉丁的庆典不退回时期格式', async () => {
+  it('待补拉丁的庆典不退回时期格式，而是整台回退共同篇（页面注明）', async () => {
     const year = JSON.parse(readFileSync(join(root, 'data/missale/proper/days/2025.json'), 'utf8')) as Record<string, any>
     const [date, entry] = Object.entries(year).find(([, e]) => e.c.some((c: any) => c.pending))!
     const cel = entry.c.find((c: any) => c.pending)
-    expect(choicesFor(await loader.day(date) as any, cel.t)).toEqual([])
+    const choices = choicesFor(await loader.day(date) as any, cel.t)
+    expect(choices.length).toBeGreaterThan(0)
+    expect(choices.every(c => c.id.startsWith('commune:'))).toBe(true)
+  })
+
+  it('瓜达卢佩圣母（12 月 12 日）不再错配到圣母访亲的格式', async () => {
+    const day = await loader.day('2026-12-12')
+    const cel = day!.c.find(c => /Guadalupe/.test(c.t))!
+    expect(cel.pending).toBeTruthy()
+    expect(cel.o.every(o => o.i.startsWith('commune:'))).toBe(true)
+  })
+
+  it('进堂咏不夹带“Non dicitur Glória”之类的礼规行', async () => {
+    const day = await loader.day('2026-12-13')
+    const forms = await loader.forms(day!.t)
+    for (const form of forms.values())
+      expect(form.la.introit?.lines.some(l => /^(Non )?[Dd]ic(itur|untur)\b/.test(l))).toBe(false)
   })
 
   it('每个选项的格式 id 都能找到', async () => {

@@ -548,6 +548,10 @@ watch(() => props.cel, (v) => { if (props.embedded && v !== undefined && day.val
       <p v-if="hoursError" role="alert">{{ hoursError }}</p>
     </section>
 
+    <section v-if="pendingTitle" class="mr-status" role="note" lang="zh-CN">
+      <p>本日“{{ pendingTitle }}”的专有拉丁经文（集祷经等）尚未取得官方文本，本站不用二手转录；下面各节整台回退为所列的共同篇经文，并非本纪念日的专有祷词。</p>
+    </section>
+
     <section class="mr-day" aria-label="日期与礼仪日">
       <div v-if="!embedded" class="mr-day-tools no-print">
         <button class="mr-icon-button" type="button" :disabled="!date || !range || date <= range.from" aria-label="前一天" title="前一天" @click="load(addDays(date, -1))">

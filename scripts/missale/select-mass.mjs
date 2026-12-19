@@ -28,6 +28,12 @@ export function massOptions(date, cel, opts = {}) {
     return { source: 'bmv-sabbato', options: commune.slice(2, 12).map((f, k) => ({ label: `bmv#${k + 2}`, form: f, kind: 'commune', index: k + 2, id: `commune:${k + 2}`, common: 'beatæ Mariæ Virginis' })) }
   // 2021 年新增“Ss. Marthæ, Mariæ et Lazari”会按名称词重叠错配到 2002 年的“S. Marthæ”，须先查 post2002
   if (/Lazari/.test(cel.title_la)) { const p = post2002(date, cel.title_la); if (p) return p }
+  // 日历名称与 post2002 条目完全一致（Loreto、Guadalupe 等）：先查 post2002，否则 findSanctis 会按“Beatæ Mariæ Virginis”词重叠错配到 5 月 31 日的圣母访亲等格式
+  const exact = post2002(date, cel.title_la, true)
+  if (exact) return exact
+  // 圣母教会之母（移动纪念日，2018 年增补；经文在弥撒经书“圣母votive弥撒”B 项，尚未接入）：回退圣母共同篇并标明
+  if (/Ecclesiæ Matris/.test(cel.title_la))
+    return { source: 'post2002-pending', options: fallbackBmv(), pending: { title_la: cel.title_la } }
   const s = findSanctis(date, cel.title_la)
   if (s) return { source: 'sanctis', options: s.forms.flatMap(x => optionsOf(x.form, x.i).map(o => ({ label: x.label, form: o.form, kind: o.kind, index: o.index, id: o.id, base: o.base, common: o.kind === 'commune' ? o.label : undefined }))) }
   const p = post2002(date, cel.title_la)
@@ -38,10 +44,14 @@ export function massOptions(date, cel, opts = {}) {
 // ---- 2002 年版之后新增的纪念日（resources/missale/post2002.json）----
 const POST = JSON.parse(readFileSync(join(here, '..', '..', 'resources', 'missale', 'post2002.json'), 'utf8'))
 const key = s => norm(s).replace(/\bj/g, 'i').split(' ').filter(w => w.length >= 4 || /^[xvi]+$/.test(w))
-function post2002(date, titleLa) {
+const commonOptions = text => communeFromText(text).flatMap(r => r.candidates.map(c => ({ label: r.label, form: commune[c], kind: 'commune', index: c, id: `commune:${c}`, common: r.label })))
+const fallbackBmv = () => commonOptions('beatæ Mariæ Virginis')
+function post2002(date, titleLa, strict = false) {
   const md = date.slice(5)
   const t = key(titleLa)
-  const hit = list => list.find(x => x.md === md && key(x.title_la).some(w => t.includes(w) && !['papae', 'virginis', 'presbyteri'].includes(w)))
+  const hit = list => list.find(x => x.md === md && (strict
+    ? norm(x.title_la) === norm(titleLa)
+    : key(x.title_la).some(w => t.includes(w) && !['papae', 'virginis', 'presbyteri'].includes(w))))
   const it = hit(POST.items)
   if (it) {
     // 只有集祷经是官方文本；其余祷词与对经取自共同篇/平日（见 status）。formulary 形状与 missal-la.json 的块一致。
@@ -52,7 +62,8 @@ function post2002(date, titleLa) {
     return { source: 'post2002', options: opts }
   }
   const pe = hit(POST.pending)
-  if (pe) return { source: 'post2002-pending', options: [], pending: pe }
+  // 官方文本未取得：整台回退各自的共同篇（页面上方注明，见 MissaleMass 的 fallbackNotice）；不用二手转录
+  if (pe) return { source: 'post2002-pending', options: commonOptions(pe.common ?? 'beatæ Mariæ Virginis'), pending: pe }
   return null
 }
 

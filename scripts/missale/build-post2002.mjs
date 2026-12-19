@@ -33,9 +33,9 @@ for (const m of META) {
 }
 // 尚未取得官方文本的条目（按用户定：找不到就留空，不自拟）
 const pending = [
-  { md: '09-23', title_la: 'S. Pii de Pietrelcina, presbyteri', need: '官方文本未取到；仅有博客转录', candidates: 'textosparalaliturgia.blogspot.com/2015/06/missale-romanum-s-pii-de-pietrelcina.html' },
+  { md: '09-23', title_la: 'S. Pii de Pietrelcina, presbyteri', common: 'pastorum: pro uno pastore, vel sanctorum: pro religiosis', need: '官方文本未取到；仅有博客转录', candidates: 'textosparalaliturgia.blogspot.com/2015/06/missale-romanum-s-pii-de-pietrelcina.html' },
   { md: '09-12', title_la: 'Ss. Nominis Beatæ Mariæ Virginis', need: '官方文本未取到；仅有博客转录', candidates: 'textosparalaliturgia.blogspot.com/2014/09/missale-romanum-sanctissimi-nominis-mari.html' },
-  { md: '12-09', title_la: 'S. Ioannis Didaci Cuauhtlatoatzin', need: '官方文本未取到；仅有博客转录', candidates: 'textosparalaliturgia.blogspot.com/2015/06/missale-romanum-s-ioannis-didaci.html' },
+  { md: '12-09', title_la: 'S. Ioannis Didaci Cuauhtlatoatzin', common: 'sanctorum: pro laicis', need: '官方文本未取到；仅有博客转录', candidates: 'textosparalaliturgia.blogspot.com/2015/06/missale-romanum-s-ioannis-didaci.html' },
   { md: '12-12', title_la: 'Beatæ Mariæ Virginis de Guadalupe', need: '官方文本未取到；仅有二手站点', candidates: 'breviarium.info' },
 ]
 // ---- 扫描件官方附件（2026-12-08 本机 PaddleOCR，`post2002-ocr.py`；OCR 误读 quésumus/sáculi 按拉丁正字改为 quǽsumus/sǽculi）----
