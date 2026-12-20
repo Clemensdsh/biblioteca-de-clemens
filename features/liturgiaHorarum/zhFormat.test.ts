@@ -44,4 +44,13 @@ describe('formatZh', () => {
     expect(formatZh('_X_BENEDIKTUS', '正文', '<p>Ad Benedictus, ant.</p>')[0].text).toBe('对经 ')
     expect(formatZh('unknown', '眾：內容', '')[0]).toEqual({ cls: 'label', text: '眾：', content: '內容' })
   })
+  it('marks the Colossians canticle quotation as an italic idea line with its source', () => {
+    expect(formatZh('ZALM_X', '圣歌\n哥1:12-20\n“基督是超越万物的长子，是首先从死者中复活的。”\n感谢天父，※', '').map(l => [l.cls, l.text])).toEqual([
+      ['title', '圣歌 哥1:12-20'],
+      ['idea', '“基督是超越万物的长子，是首先从死者中复活的。”（哥1:15, 18）'],
+      ['body', '感谢天父，※'],
+    ])
+    expect(formatZh('ZALM_X', '聖歌哥1:12-20\n「基督是超越萬物的長子，是首先從死者中復活的。」\n感謝天父，※', '').map(l => l.cls)).toEqual(['title', 'idea', 'body'])
+  })
 })
+

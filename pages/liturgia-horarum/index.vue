@@ -488,7 +488,7 @@ function selectCelebration(event: Event) {
       <template v-else-if="mainHour">
       <template v-if="invHour && !combo.missa">
         <h3 class="lh-combo-title" lang="la">{{ invHour.name_la }}<span v-if="display !== 'latin'" lang="zh-CN"> · {{ invHour.name_zh }}</span></h3>
-        <LhHour :key="`${day.date}-${celebration}-inv`" :hour="invHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :show-posture="showPosture" :saint-name="saintName" :show-bio="false" />
+        <LhHour :key="`${day.date}-${celebration}-inv`" :hour="invHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :zh-version="chineseVersion" :show-posture="showPosture" :saint-name="saintName" :show-bio="false" />
       </template>
       <template v-if="combo.missa">
         <MissaleMass :key="`${day.date}-${celebration}-${plus}`" embedded :date="day.date" :cel="celebration" :display="display" :hours="{ ol: combo.ol, laudes: true }" :inv="inv" />
@@ -496,11 +496,11 @@ function selectCelebration(event: Event) {
       <template v-else-if="combo.ol && combo.laudes && olHour && laudesHour">
         <p v-for="(line, k) in comboNotes" :key="k" class="lh-combo-note no-print" lang="zh-CN">{{ line }}</p>
         <h3 class="lh-combo-title" lang="la">{{ olHour.name_la }}<span v-if="display !== 'latin'" lang="zh-CN"> · {{ olHour.name_zh }}</span></h3>
-        <LhHour :key="`${day.date}-${celebration}-ol`" :hour="olHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :show-posture="showPosture" :saint-name="saintName" :show-bio="false" :omit="olFilter({ inv: Boolean(invHour), followed: true }).omit" />
+        <LhHour :key="`${day.date}-${celebration}-ol`" :hour="olHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :zh-version="chineseVersion" :show-posture="showPosture" :saint-name="saintName" :show-bio="false" :omit="olFilter({ inv: Boolean(invHour), followed: true }).omit" />
         <h3 class="lh-combo-title" lang="la">{{ laudesHour.name_la }}<span v-if="display !== 'latin'" lang="zh-CN"> · {{ laudesHour.name_zh }}</span></h3>
-        <LhHour :key="`${day.date}-${celebration}-laudes`" :hour="laudesHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :show-posture="showPosture" :saint-name="saintName" :show-bio="bioHours.has('mrch')" :omit="LAUDES_AFTER_OL.omit" :trim-end="msTrimsHourEnd" />
+        <LhHour :key="`${day.date}-${celebration}-laudes`" :hour="laudesHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :zh-version="chineseVersion" :show-posture="showPosture" :saint-name="saintName" :show-bio="bioHours.has('mrch')" :omit="LAUDES_AFTER_OL.omit" :trim-end="msTrimsHourEnd" />
       </template>
-      <LhHour v-else :key="`${day.date}-${celebration}-${hour}`" :hour="mainHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :show-posture="showPosture" :saint-name="saintName" :show-bio="bioHours.has(mainHour.code)" :omit="leadFilter(Boolean(invHour) && (mainHour.code === 'mpc' || mainHour.code === 'mrch')).omit" :trim-end="msTrimsHourEnd" />
+      <LhHour v-else :key="`${day.date}-${celebration}-${hour}`" :hour="mainHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :zh-version="chineseVersion" :show-posture="showPosture" :saint-name="saintName" :show-bio="bioHours.has(mainHour.code)" :omit="leadFilter(Boolean(invHour) && (mainHour.code === 'mpc' || mainHour.code === 'mrch')).omit" :trim-end="msTrimsHourEnd" />
       <!-- 接在本时辰结束祷词之后的圣人录 -->
       <MartyrologyRite v-if="msOn" :reading-date="date" :form="hour === 'laudes' || isMartyrology ? 'laudes' : 'minor'" :hour-zh="hourZh" :display="display" />
       </template>

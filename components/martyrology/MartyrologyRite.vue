@@ -95,7 +95,22 @@ watch(() => props.readingDate, async () => {
 const readingN = ref(0) // 0 = 不念短读经
 const prayerN = ref(0) // 0 = 开场程式“Sancta María et omnes Sancti…”
 const closing = ref<'benedicamus' | 'blessing'>('benedicamus')
-// 诵读方式：个人（独自，或无圣秩人员主持）不念
+// 诵读方式：共同诵读（有司铎、执事或平信徒主持、会众在场）用降福与遣散程式／“请赞美上主”；个人诵读（独自）祷词照念，
+// 只以降福一句结束。选择记在本机浏览器里。
+const COMMON_KEY = 'martyrology-common'
+const common = ref(false)
+if (typeof localStorage !== 'undefined') {
+  try {
+    common.value = localStorage.getItem(COMMON_KEY) === '1'
+  }
+  catch {}
+}
+watch(common, (on) => {
+  try {
+    localStorage.setItem(COMMON_KEY, on ? '1' : '0')
+  }
+  catch {}
+})
 watch([frame, () => props.readingDate], () => {
   if (frame.value)
     readingN.value = defaultReadingNumbers(date.value, readingDates(frame.value))[0] ?? 0
@@ -127,7 +142,16 @@ const blessing = computed(() => {
   const { la, zh } = spoken(4)
   return la.length === 7 && zh.length === 9 ? { la, zh: [zh.slice(0, 3).join(''), ...zh.slice(3)] } : { la, zh }
 })
-// 个人诵读的结语：只取 { la: ['V. Benedicámus Dómino.', 'R. Deo grátias.'], zh: ['领：请赞美上主。', '应：感谢天主。'] }
+const BENEDICAMUS = { la: ['V. Benedicámus Dómino.', 'R. Deo grátias.'], zh: ['领：请赞美上主。', '应：感谢天主。'] }
+// 个人诵读的结语：降福程式（第 4 条）只取第一句“Dóminus nos benedícat…／愿全能的天主降福我们……”，不要对会众的遣散
+// （“凡诸信者灵魂……”“祝大家平安”），后接“阿们”。中文译稿把这一句拆成了三行，接成一行才与拉丁对齐。
+const soloBlessing = computed(() => {
+  const { la, zh } = spoken(4)
+  return {
+    la: [...la.slice(0, 1), 'R. Amen.'],
+    zh: [zh.slice(0, la.length === 7 && zh.length === 9 ? 3 : 1).join(''), '应：阿们。'],
+  }
+})
 
 // ---- 移动庆节：说明性的块（“Deinde pronuntiatur …”）是礼仪指示，不是要念的文字
 const movable = computed(() => rite.value.movable ? frame.value?.movable.find(item => item.n === rite.value.movable) : undefined)
@@ -186,7 +210,7 @@ const position = computed(() => props.form !== 'standalone' && rite.value.mode !
   : props.form === 'laudes'
   ? '接在晨祷结束祷词之后（《诵读程序》第 1 条）。晨祷自己的结语改由下面圣人录的结尾承担，所以上面晨祷只显示到结束祷词的“阿们”。个人诵读以“愿全能的天主降福我们……”一句结束，共同诵读才用降福与遣散程式。'
   : props.form === 'minor'
-    ? `接在${props.hourZh ?? '小时辰'}结束祷词之后（《诵读程序》第 5、6 条）。末尾加短句；共同举行时继以“请赞美上主”及惯常的应答，或用降福程式（个人诵读到短句即止）。`
+    ? `接在${props.hourZh ?? '小时辰'}结束祷词之后（《诵读程序》第 5、6 条）。末尾加短句；共同举行时继以“请赞美上主”及惯常的应答，或用降福程式；个人诵读只以“愿全能的天主降福我们……”一句降福结束。`
     : '时辰礼仪之外诵读（《诵读程序》第 13–17 条）：会众聚集后，诵读者径直从次日的日期开始。此位置原是已取消的第一时辰经（Prima）。')
 </script>
 
@@ -267,9 +291,11 @@ const position = computed(() => props.form !== 'standalone' && rite.value.mode !
         <!-- 小时辰之后：末尾加“请赞美上主”及惯常应答，或降福程式（程序第 6 条） -->
         <template v-if="form === 'minor' && !common">
           <!-- 个人诵读：小时辰的“请赞美上主”只在共同举行时加（时辰礼仪里写明 saltem in celebratione communi），个人诵读到短句即止 -->
-          <p class="mr-rubric" lang="zh-CN">
-            个人诵读：到此结束，不加“请赞美上主”与遣散。共同举行时才加（请在上方勾选“共同诵读”）。
+          <p class="mr-rubric no-print" lang="zh-CN">
+            个人诵读：不加“请赞美上主”与遣散，只以降福一句结束。共同举行时才加（请在上方勾选“共同诵读”）。
           </p>
+          <MrTitle la="BENEDICTIO" zh="降福" :display="display" />
+          <MrPair :la="soloBlessing.la" :zh="soloBlessing.zh" :display="display" />
         </template>
         <template v-else-if="form === 'minor'">
           <MrTitle la="DIMISSIO" zh="遣散" :display="display" />

@@ -2,6 +2,8 @@ export type ZhLine = { cls: 'title' | 'subtitle' | 'idea' | 'ref' | 'label' | 'r
 
 const reference = /^(?:參閱|参阅|參照|参照)?\s*[\u3400-\u9fff]{1,8}\s*\d+[：:]\s*\d/ 
 
+const COLOSSIANS_IDEA = /^[“「]基督是超越[万萬]物的長?长?子，是首先[从從]死者中復?复?活的。[”」]$/
+
 export function formatZh(key: string, text: string, latinFragment: string): ZhLine[] {
   // The 万有真原 source carries section tags ("--sd start--", "--cd start--", "--wd start--") after some
   // hymns; whatever follows one is the next section's text (e.g. the Benedictus), which has its own row.
@@ -49,6 +51,9 @@ export function formatZh(key: string, text: string, latinFragment: string): ZhLi
     }
     if (/^[“「].*[”」].*[（(].*[）)]$/.test(lines[0] || ''))
       add('idea', lines.shift()!)
+    // 哥1:12-20 圣歌的引言在两个版本里都没印出处；出处（哥1:15, 18）依拉丁副标题 primogenitus omnis creaturæ / ex mortuis 补上
+    else if (result.length && COLOSSIANS_IDEA.test(lines[0] || ''))
+      add('idea', `${lines.shift()}（哥1:15, 18）`)
     if (/^[壹貳贰參叁肆伍陸陆柒捌玖拾]+$/.test(lines[0] || ''))
       add('title', lines.shift()!)
   }

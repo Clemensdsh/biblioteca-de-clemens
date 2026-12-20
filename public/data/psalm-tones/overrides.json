@@ -1,0 +1,178 @@
+{
+  "version": 2,
+  "latin": [
+    {
+      "psalm": "",
+      "from": 1,
+      "to": 1,
+      "hash": "0e384132482e6f",
+      "text": "Cantémus Dómino: † glorióse enim magnificátus est, * † equum et ascensórem deiécit in mare.",
+      "cuts": [
+        {
+          "verse": 1,
+          "after": 1,
+          "mark": "†"
+        },
+        {
+          "verse": 1,
+          "after": 5,
+          "mark": "*"
+        }
+      ],
+      "note": "a \"†\" directly after \"*\" is dropped; the other marks cut"
+    },
+    {
+      "psalm": "",
+      "from": 5,
+      "to": 5,
+      "hash": "17723e53b419a1",
+      "text": "Sanctus, * Sanctus, * Sanctus * Dóminus Deus Sábaoth.",
+      "cuts": [],
+      "skip": true,
+      "note": "three \"*\" in one verse (Te Deum: Sanctus, * Sanctus, * Sanctus *): which one is the mediant is not decided"
+    },
+    {
+      "psalm": "Psalmus 107 (108)",
+      "from": 1,
+      "to": 1,
+      "hash": "12f5950abbdbfe",
+      "text": "Parátum cor meum, Deus, † parátum cor meum, * † cantábo et psallam. Euge, glória mea!",
+      "cuts": [
+        {
+          "verse": 1,
+          "after": 3,
+          "mark": "†"
+        },
+        {
+          "verse": 1,
+          "after": 6,
+          "mark": "*"
+        }
+      ],
+      "note": "a \"†\" directly after \"*\" is dropped; the other marks cut"
+    },
+    {
+      "psalm": "Psalmus 116 (117)",
+      "from": 1,
+      "to": 1,
+      "hash": "1f2fe164c26127",
+      "text": "Laudáte Dóminum, omnes gentes, * † collaudáte eum, omnes pópuli.",
+      "cuts": [
+        {
+          "verse": 1,
+          "after": 3,
+          "mark": "*"
+        }
+      ],
+      "note": "a \"†\" directly after \"*\" is dropped; the other marks cut"
+    },
+    {
+      "psalm": "Psalmus 147 (147 B)",
+      "from": 1,
+      "to": 1,
+      "hash": "00cf8d68f6afbf",
+      "text": "Lauda, Ierúsalem, Dóminum; * † colláuda Deum tuum, Sion.",
+      "cuts": [
+        {
+          "verse": 1,
+          "after": 2,
+          "mark": "*"
+        }
+      ],
+      "note": "a \"†\" directly after \"*\" is dropped; the other marks cut"
+    },
+    {
+      "psalm": "Psalmus 148",
+      "from": 1,
+      "to": 1,
+      "hash": "1cfd4a74378d7f",
+      "text": "Laudáte Dóminum de cælis, * † laudáte eum in excélsis.",
+      "cuts": [
+        {
+          "verse": 1,
+          "after": 3,
+          "mark": "*"
+        }
+      ],
+      "note": "a \"†\" directly after \"*\" is dropped; the other marks cut"
+    },
+    {
+      "psalm": "Psalmus 64 (65)",
+      "from": 1,
+      "to": 1,
+      "hash": "08d8968867b0a1",
+      "text": "Te decet hymnus, Deus, in Sion; * † et tibi reddétur votum in Ierúsalem.",
+      "cuts": [
+        {
+          "verse": 1,
+          "after": 5,
+          "mark": "*"
+        }
+      ],
+      "note": "a \"†\" directly after \"*\" is dropped; the other marks cut"
+    },
+    {
+      "psalm": "Psalmus 80 (81)",
+      "from": 1,
+      "to": 1,
+      "hash": "1362f5ee7650cc",
+      "text": "Exsultáte Deo adiutóri nostro, * † iubiláte Deo Iacob.",
+      "cuts": [
+        {
+          "verse": 1,
+          "after": 3,
+          "mark": "*"
+        }
+      ],
+      "note": "a \"†\" directly after \"*\" is dropped; the other marks cut"
+    },
+    {
+      "psalm": "Psalmus 92 (93)",
+      "from": 1,
+      "to": 1,
+      "hash": "1589da2ed0262f",
+      "text": "Dóminus regnávit! Decórem indútus est; * † indútus est Dóminus, fortitúdine præcínxit se.",
+      "cuts": [
+        {
+          "verse": 1,
+          "after": 4,
+          "mark": "*"
+        }
+      ],
+      "note": "a \"†\" directly after \"*\" is dropped; the other marks cut"
+    },
+    {
+      "psalm": "Psalmus 96 (97)",
+      "from": 1,
+      "to": 1,
+      "hash": "06dbc445dbda14",
+      "text": "Dóminus regnávit! Exsúltet terra, * † læténtur ínsulæ multæ.",
+      "cuts": [
+        {
+          "verse": 1,
+          "after": 3,
+          "mark": "*"
+        }
+      ],
+      "note": "a \"†\" directly after \"*\" is dropped; the other marks cut"
+    }
+  ],
+  "zh": [
+    {
+      "version": "wanyou",
+      "psalm": "ZALM4",
+      "from": 18,
+      "to": 19,
+      "hash": "0d2248afb1bec1",
+      "text": "上主，我一躺下，就安然入睡，\n因为你使我平安顺遂。",
+      "marks": [
+        {
+          "line": 18,
+          "mark": "※"
+        }
+      ],
+      "note": "万有真原圣咏 4 第 9 节漏印中止：补在「上主，我一躺下，就安然入睡，」行末，不改源文本",
+      "basis": "香港本同一节（聖詠4 第 9 节）该行行末有 *：「上主，我一躺下，就安然入睡，*」；拉丁 Ps 4,9「In pace in idípsum dórmiam et requiéscam, * quóniam tu, Dómine, singuláriter in spe constituísti me.」同位置有 *；万有真原其余各节都有 ※。位置同香港本（用户 2026-12-16 定）。"
+    }
+  ]
+}
