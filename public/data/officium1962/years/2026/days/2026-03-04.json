@@ -2094,8 +2094,71 @@
           "order": 24
         },
         {
-          "blockId": "shared-4bb9a4bf9dc8aa86988f",
+          "blockId": "shared-522826927383bae14027",
           "occurrenceId": "office-1962-2026-03-04-laudes-commemoratio-1",
+          "occurrenceMetadata": {
+            "metadata": {
+              "commemorationTitle": "Commemoratio S. Casimiri Confessoris",
+              "includesAntiphon": true,
+              "includesCollect": true,
+              "majorHour": {
+                "antiphonSource": {
+                  "path": "web/www/horas/Ordinarium/Laudes.txt",
+                  "section": "Antiphona",
+                  "transformation": [
+                    "getordinarium",
+                    "specials",
+                    "parse-laudes-block"
+                  ],
+                  "upstreamCommit": "515a213f79951c563be4f599ca591c63aa63bb6d"
+                },
+                "capitulumSource": {
+                  "path": "web/www/horas/Ordinarium/Laudes.txt",
+                  "section": "Capitulum",
+                  "transformation": [
+                    "getordinarium",
+                    "specials",
+                    "parse-laudes-block"
+                  ],
+                  "upstreamCommit": "515a213f79951c563be4f599ca591c63aa63bb6d"
+                },
+                "collectSource": {
+                  "path": "web/www/horas/Ordinarium/Laudes.txt",
+                  "section": "Preces Feriales{habentur}",
+                  "transformation": [
+                    "getordinarium",
+                    "specials",
+                    "parse-laudes-block"
+                  ],
+                  "upstreamCommit": "515a213f79951c563be4f599ca591c63aa63bb6d"
+                },
+                "concurrenceResolvedByUpstream": false,
+                "gospelCanticle": "benedictus",
+                "hour": "laudes",
+                "hymnSource": {
+                  "path": "web/www/horas/Ordinarium/Laudes.txt",
+                  "section": "Hymnus",
+                  "transformation": [
+                    "getordinarium",
+                    "specials",
+                    "parse-laudes-block"
+                  ],
+                  "upstreamCommit": "515a213f79951c563be4f599ca591c63aa63bb6d"
+                },
+                "psalmodySource": "ferial-psalter"
+              },
+              "sourceKind": "proper"
+            },
+            "originalId": "office-1962-2026-03-04-laudes-commemoratio-1",
+            "title": "Commemoratio S. Casimiri Confessoris",
+            "type": "commemoration",
+            "warnings": []
+          },
+          "order": 25
+        },
+        {
+          "blockId": "shared-4bb9a4bf9dc8aa86988f",
+          "occurrenceId": "office-1962-2026-03-04-laudes-commemoratio-2",
           "occurrenceMetadata": {
             "metadata": {
               "commemorationTitle": "Commemoratio S. Lucii I Papæ et Martyris",
@@ -2149,12 +2212,12 @@
               },
               "sourceKind": "proper"
             },
-            "originalId": "office-1962-2026-03-04-laudes-commemoratio-1",
+            "originalId": "office-1962-2026-03-04-laudes-commemoratio-2",
             "title": "Commemoratio S. Lucii I Papæ et Martyris",
             "type": "commemoration",
             "warnings": []
           },
-          "order": 25
+          "order": 26
         },
         {
           "blockId": "shared-666de7270420228fcc44",
@@ -2214,7 +2277,7 @@
             "type": "blessing",
             "warnings": []
           },
-          "order": 26
+          "order": 27
         }
       ],
       "sourceRefs": [

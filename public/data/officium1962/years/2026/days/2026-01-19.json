@@ -2089,8 +2089,71 @@
           "order": 24
         },
         {
-          "blockId": "shared-a4bdea3e558a2f989148",
+          "blockId": "shared-689c552980c0bf01c815",
           "occurrenceId": "office-1962-2026-01-19-laudes-commemoratio-1",
+          "occurrenceMetadata": {
+            "metadata": {
+              "commemorationTitle": "Commemoratio Ss. Marii, Marthæ, Audifacis, et Abachum Martyrum",
+              "includesAntiphon": true,
+              "includesCollect": true,
+              "majorHour": {
+                "antiphonSource": {
+                  "path": "web/www/horas/Ordinarium/Laudes.txt",
+                  "section": "Antiphona",
+                  "transformation": [
+                    "getordinarium",
+                    "specials",
+                    "parse-laudes-block"
+                  ],
+                  "upstreamCommit": "515a213f79951c563be4f599ca591c63aa63bb6d"
+                },
+                "capitulumSource": {
+                  "path": "web/www/horas/Ordinarium/Laudes.txt",
+                  "section": "Capitulum",
+                  "transformation": [
+                    "getordinarium",
+                    "specials",
+                    "parse-laudes-block"
+                  ],
+                  "upstreamCommit": "515a213f79951c563be4f599ca591c63aa63bb6d"
+                },
+                "collectSource": {
+                  "path": "web/www/horas/Ordinarium/Laudes.txt",
+                  "section": "Oratio{ex Proprio de Tempore}",
+                  "transformation": [
+                    "getordinarium",
+                    "specials",
+                    "parse-laudes-block"
+                  ],
+                  "upstreamCommit": "515a213f79951c563be4f599ca591c63aa63bb6d"
+                },
+                "concurrenceResolvedByUpstream": false,
+                "gospelCanticle": "benedictus",
+                "hour": "laudes",
+                "hymnSource": {
+                  "path": "web/www/horas/Ordinarium/Laudes.txt",
+                  "section": "Hymnus",
+                  "transformation": [
+                    "getordinarium",
+                    "specials",
+                    "parse-laudes-block"
+                  ],
+                  "upstreamCommit": "515a213f79951c563be4f599ca591c63aa63bb6d"
+                },
+                "psalmodySource": "ferial-psalter"
+              },
+              "sourceKind": "proper"
+            },
+            "originalId": "office-1962-2026-01-19-laudes-commemoratio-1",
+            "title": "Commemoratio Ss. Marii, Marthæ, Audifacis, et Abachum Martyrum",
+            "type": "commemoration",
+            "warnings": []
+          },
+          "order": 25
+        },
+        {
+          "blockId": "shared-a4bdea3e558a2f989148",
+          "occurrenceId": "office-1962-2026-01-19-laudes-commemoratio-2",
           "occurrenceMetadata": {
             "metadata": {
               "commemorationTitle": "Commemoratio S. Canuti Regis et Martyrum",
@@ -2144,12 +2207,12 @@
               },
               "sourceKind": "proper"
             },
-            "originalId": "office-1962-2026-01-19-laudes-commemoratio-1",
+            "originalId": "office-1962-2026-01-19-laudes-commemoratio-2",
             "title": "Commemoratio S. Canuti Regis et Martyrum",
             "type": "commemoration",
             "warnings": []
           },
-          "order": 25
+          "order": 26
         },
         {
           "blockId": "shared-666de7270420228fcc44",
@@ -2209,7 +2272,7 @@
             "type": "blessing",
             "warnings": []
           },
-          "order": 26
+          "order": 27
         }
       ],
       "sourceRefs": [

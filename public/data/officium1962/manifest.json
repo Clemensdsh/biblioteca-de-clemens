@@ -1,18 +1,23 @@
 {
   "availableYears": [
     {
-      "checksum": "f9718ff4bf1ff10d1bfa56b0db4e1915753ca2456dc837a6a68816feb86c25b3",
+      "checksum": "fd61c880c6c383022f3faa8e388060efeb2ce2f5b5e3f8465a0e03c7b2f9ce5f",
       "path": "years/2026/manifest.json",
       "year": 2026
+    },
+    {
+      "checksum": "13d9ae5a757367a3b4734a581f702f0e0c73ce995abc4f250977af694c67933f",
+      "path": "years/2027/manifest.json",
+      "year": 2027
     }
   ],
   "experimentalPath": "experimental/",
-  "generatedAt": "2026-10-04T00:14:16.277Z",
+  "generatedAt": "2026-12-20T04:28:06.843Z",
   "generatorVersion": "phase6-year-builder-v1",
   "reportsPath": "reports/",
   "schemaVersion": "officium1962.v1",
   "shared": {
-    "checksum": "8b9514eef9128067037b2d36228c15f2cad614392673028576ef0b2eecd89451",
+    "checksum": "70b4319a6369551f18909aa0fc9b909ce94f9ddffe8c000eb2077876c74f0bf9",
     "path": "shared/manifest.json"
   },
   "upstreamCommit": "515a213f79951c563be4f599ca591c63aa63bb6d"

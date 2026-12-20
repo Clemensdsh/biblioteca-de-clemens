@@ -3,7 +3,7 @@
 ## Production Surface
 
 - Public URL: `https://clemensdsh.xyz/officium-1962/`
-- Current release year: 2026 only
+- Current release years: 2026, 2027 (see Adding A Year)
 - Schema: `officium1962.v1`
 - Upstream commit: `515a213f79951c563be4f599ca591c63aa63bb6d`
 - Release data: `public/data/officium1962/manifest.json`, `shared/`, and `years/2026/`
@@ -82,14 +82,27 @@ Restore `public/data/officium1962/manifest.json`, `shared/`, and `years/2026/` t
 
 ## Adding A Year
 
-Generation is a maintainer operation, not a production runtime dependency. Use the pinned ignored upstream checkout and local generation toolchain:
+Generation is a maintainer operation, not a production runtime dependency. It needs Docker (image `biblioteca-do-upstream:515a213f`) and the pinned ignored checkout `vendor/divinum-officium`.
+
+`build-year.mjs` packages one year only: run without `--out` it deletes `shared/` and writes a root manifest listing only that year, which breaks every other published year. To publish several years (done for 2026 + 2027 on 2026-12-20):
 
 ```text
-pnpm officium1962:build-year --year=YYYY --hours=all-supported --resume --strict
-pnpm officium1962:validate-year --year=YYYY
+# build each year into its own directory (never straight into public/data)
+node scripts/officium1962/build-year.mjs --year=2026 --hours=all-supported --resume --strict --out=.work/o1962-2026
+node scripts/officium1962/build-year.mjs --year=2027 --hours=all-supported --resume --strict --out=.work/o1962-2027
+# union the shared blocks, copy the years, write the root manifest last
+node scripts/officium1962/merge-years.mjs --years=2026,2027
+node scripts/officium1962/validate-year.mjs --year=2026
+node scripts/officium1962/validate-year.mjs --year=2027
+node scripts/officium1962/compare-year-sample.mjs          # restores the 2026 sample oracle report
+node scripts/officium1962/psalms-zh-build.mjs              # Chinese day headings for the new year
 ```
 
-The current builder was validated as a single-year 2026 release pipeline. Before publishing another year, rebuild/package every retained year as one coherent shared-block release, verify root `availableYears`, all year manifests, checksums, orphan count, and annual oracle samples. Do not merge only a new `years/YYYY/` directory into the current shared manifest. Publish referenced files first and the root manifest last.
+- A full year is 2,920 Perl runs (~24 s per day serial). To go faster, run several `build-year` processes on disjoint `--from/--to` ranges with `--resume` and throwaway `--out` dirs (they share `.cache/officium1962/structured/YEAR/`), then one full-year `--resume` run assembles from the cache in ~3 minutes.
+- Do not trust an old cache after changing the parser: the 2026-10-03 release was built with `--resume` over stale cache entries and 78 days (missing Lauds commemorations, wrong Compline psalms on some eves, etc.) only became right in the 2026-12-20 rebuild. Delete `.cache/officium1962/` when the parser or `do-export.pl` changes.
+- `merge-years.mjs` refuses to drop a year that is already published; list every year to keep.
+- `validate-year.mjs` counts a shared block as orphaned only if no published year uses it.
+- The offline translation corpus (`resources/officium1962-latin`, `translationCorpus.test.ts`) is tied to 2026 and to the 2026-10 release; it was not re-extracted in the 2026-12-20 rebuild.
 
 ## Functional Boundaries
 

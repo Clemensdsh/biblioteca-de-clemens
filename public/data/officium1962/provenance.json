@@ -8,9 +8,10 @@
     "features/prima1962/",
     "public/data/prima1962/"
   ],
-  "generatedAt": "2026-10-04T00:14:16.277Z",
+  "generatedAt": "2026-12-20T04:28:06.843Z",
   "generatedYears": [
-    2026
+    2026,
+    2027
   ],
   "generatorVersion": "phase6-year-builder-v1",
   "includedDirectories": [

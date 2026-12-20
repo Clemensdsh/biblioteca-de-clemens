@@ -2060,11 +2060,10 @@
           "order": 23
         },
         {
-          "blockId": "shared-82c9521c437591ad46a4",
+          "blockId": "shared-a47c616a87de629c25fc",
           "occurrenceId": "office-1962-2026-03-06-laudes-oratio",
           "occurrenceMetadata": {
             "metadata": {
-              "includesBenedicamusDomino": false,
               "majorHour": {
                 "antiphonSource": {
                   "path": "web/www/horas/Ordinarium/Laudes.txt",
@@ -2119,6 +2118,69 @@
             "warnings": []
           },
           "order": 24
+        },
+        {
+          "blockId": "shared-1b076e4e265553490443",
+          "occurrenceId": "office-1962-2026-03-06-laudes-commemoratio-1",
+          "occurrenceMetadata": {
+            "metadata": {
+              "commemorationTitle": "Commemoratio Ss. Perpetuæ et Felicitatis Martyrum",
+              "includesAntiphon": true,
+              "includesCollect": true,
+              "majorHour": {
+                "antiphonSource": {
+                  "path": "web/www/horas/Ordinarium/Laudes.txt",
+                  "section": "Antiphona",
+                  "transformation": [
+                    "getordinarium",
+                    "specials",
+                    "parse-laudes-block"
+                  ],
+                  "upstreamCommit": "515a213f79951c563be4f599ca591c63aa63bb6d"
+                },
+                "capitulumSource": {
+                  "path": "web/www/horas/Ordinarium/Laudes.txt",
+                  "section": "Capitulum",
+                  "transformation": [
+                    "getordinarium",
+                    "specials",
+                    "parse-laudes-block"
+                  ],
+                  "upstreamCommit": "515a213f79951c563be4f599ca591c63aa63bb6d"
+                },
+                "collectSource": {
+                  "path": "web/www/horas/Ordinarium/Laudes.txt",
+                  "section": "Preces Feriales{habentur}",
+                  "transformation": [
+                    "getordinarium",
+                    "specials",
+                    "parse-laudes-block"
+                  ],
+                  "upstreamCommit": "515a213f79951c563be4f599ca591c63aa63bb6d"
+                },
+                "concurrenceResolvedByUpstream": false,
+                "gospelCanticle": "benedictus",
+                "hour": "laudes",
+                "hymnSource": {
+                  "path": "web/www/horas/Ordinarium/Laudes.txt",
+                  "section": "Hymnus",
+                  "transformation": [
+                    "getordinarium",
+                    "specials",
+                    "parse-laudes-block"
+                  ],
+                  "upstreamCommit": "515a213f79951c563be4f599ca591c63aa63bb6d"
+                },
+                "psalmodySource": "ferial-psalter"
+              },
+              "sourceKind": "proper"
+            },
+            "originalId": "office-1962-2026-03-06-laudes-commemoratio-1",
+            "title": "Commemoratio Ss. Perpetuæ et Felicitatis Martyrum",
+            "type": "commemoration",
+            "warnings": []
+          },
+          "order": 25
         },
         {
           "blockId": "shared-666de7270420228fcc44",
@@ -2178,7 +2240,7 @@
             "type": "blessing",
             "warnings": []
           },
-          "order": 25
+          "order": 26
         }
       ],
       "sourceRefs": [

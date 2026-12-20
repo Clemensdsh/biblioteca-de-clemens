@@ -1,0 +1,66 @@
+{
+  "exact": 2920,
+  "fullOracleFixtures": {
+    "completorium": {
+      "blockExact": 113,
+      "dateHourExact": 7,
+      "mismatch": 0,
+      "unresolved": 0
+    },
+    "majorHours": {
+      "blockExact": 234,
+      "dateHourExact": 14,
+      "mismatch": 0,
+      "unresolved": 0
+    },
+    "matutinum": {
+      "blockExact": 1632,
+      "dateHourExact": 29,
+      "mismatch": 0,
+      "unresolved": 0
+    },
+    "minorHours": {
+      "blockExact": 305,
+      "dateHourExact": 28,
+      "mismatch": 0,
+      "unresolved": 0
+    }
+  },
+  "generatedAt": "2026-12-20T04:28:06.843Z",
+  "legalOmissions": 0,
+  "lightweightComparisonCount": 2920,
+  "method": "Full Phase 2-5 oracle reports remain exact. Annual lightweight comparison records structured output hashes during deterministic generation; fixed annual sample dates are available for full oracle comparison.",
+  "mismatch": 0,
+  "normalizedEquivalent": 0,
+  "sampledDateHourCount": 192,
+  "sampledOracleDates": [
+    "2026-01-06",
+    "2026-01-18",
+    "2026-02-08",
+    "2026-02-18",
+    "2026-03-19",
+    "2026-03-29",
+    "2026-04-02",
+    "2026-04-05",
+    "2026-05-14",
+    "2026-05-24",
+    "2026-06-04",
+    "2026-06-29",
+    "2026-07-19",
+    "2026-07-20",
+    "2026-08-15",
+    "2026-08-23",
+    "2026-09-14",
+    "2026-09-27",
+    "2026-10-18",
+    "2026-10-25",
+    "2026-11-01",
+    "2026-11-02",
+    "2026-12-08",
+    "2026-12-25"
+  ],
+  "schemaVersion": "officium1962.v1",
+  "unresolved": 0,
+  "upstreamCommit": "515a213f79951c563be4f599ca591c63aa63bb6d",
+  "warningCount": 0
+}

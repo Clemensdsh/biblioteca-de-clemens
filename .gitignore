@@ -44,7 +44,7 @@ vendor/divinum-officium/
 .tmp-officium1962-preview-build/
 .tmp-officium1962-phase7-*
 .tmp-officium1962-preview.*.log
-.work/officium1962/
+.work/
 .cache/officium1962/
 artifacts/officium1962/
 

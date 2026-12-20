@@ -84,104 +84,91 @@
           "order": 5
         },
         {
-          "blockId": "shared-f11a8f623dc912319829",
-          "occurrenceId": "office-1962-2026-05-23-completorium-psalm-87-full-1",
+          "blockId": "shared-df26f7a8e50328ec1124",
+          "occurrenceId": "office-1962-2026-05-23-completorium-psalm-4-full-1",
           "occurrenceMetadata": {
             "metadata": {
               "antiphonKey": "alleluja-alleluja-alleluja",
               "gloriaPatriOmitted": false,
               "includesGloriaPatri": true,
               "includesRequiemAeternam": false,
-              "psalmNumber": "87",
-              "psalmSourceNumber": "87",
+              "psalmNumber": "4",
+              "psalmSourceNumber": "4",
               "verses": [
-                "87:2 Dómine, Deus salútis meæ: * in die clamávi, et nocte coram te.",
-                "87:3 Intret in conspéctu tuo orátio mea: * inclína aurem tuam ad precem meam:",
-                "87:4 Quia repléta est malis ánima mea: * et vita mea inférno appropinquávit.",
-                "87:5 Æstimátus sum cum descendéntibus in lacum: * factus sum sicut homo sine adjutório, inter mórtuos liber.",
-                "87:6 Sicut vulneráti dormiéntes in sepúlcris, quorum non es memor ámplius: * et ipsi de manu tua repúlsi sunt.",
-                "87:7 Posuérunt me in lacu inferióri: * in tenebrósis, et in umbra mortis.",
-                "87:8 Super me confirmátus est furor tuus: * et omnes fluctus tuos induxísti super me.",
-                "87:9 Longe fecísti notos meos a me: * posuérunt me abominatiónem sibi.",
-                "87:9 Tráditus sum, et non egrediébar: * óculi mei languérunt præ inópia.",
-                "87:10 Clamávi ad te, Dómine, tota die: * expándi ad te manus meas.",
-                "87:11 Numquid mórtuis fácies mirabília: * aut médici suscitábunt, et confitebúntur tibi?",
-                "87:12 Numquid narrábit áliquis in sepúlcro misericórdiam tuam, * et veritátem tuam in perditióne?",
-                "87:13 Numquid cognoscéntur in ténebris mirabília tua, * et justítia tua in terra obliviónis?",
-                "87:14 Et ego ad te, Dómine, clamávi: * et mane orátio mea prævéniet te.",
-                "87:15 Ut quid, Dómine, repéllis oratiónem meam: * avértis fáciem tuam a me?",
-                "87:16 Pauper sum ego, et in labóribus a juventúte mea: * exaltátus autem, humiliátus sum et conturbátus.",
-                "87:17 In me transiérunt iræ tuæ: * et terróres tui conturbavérunt me.",
-                "87:18 Circumdedérunt me sicut aqua tota die: * circumdedérunt me simul.",
-                "87:19 Elongásti a me amícum et próximum: * et notos meos a miséria."
+                "4:2a Cum invocárem exaudívit me Deus justítiæ meæ: * in tribulatióne dilatásti mihi.",
+                "4:2b Miserére mei, * et exáudi oratiónem meam.",
+                "4:3 Fílii hóminum, úsquequo gravi corde? * ut quid dilígitis vanitátem, et quǽritis mendácium?",
+                "4:4 Et scitóte quóniam mirificávit Dóminus sanctum suum: * Dóminus exáudiet me cum clamávero ad eum.",
+                "4:5 Irascímini, et nolíte peccáre: † quæ dícitis in córdibus vestris, * in cubílibus vestris compungímini.",
+                "4:6 Sacrificáte sacrifícium justítiæ, † et speráte in Dómino. * Multi dicunt: Quis osténdit nobis bona?",
+                "4:7 Signátum est super nos lumen vultus tui, Dómine: * dedísti lætítiam in corde meo.",
+                "4:8 A fructu fruménti, vini, et ólei sui * multiplicáti sunt.",
+                "4:9 In pace in idípsum * dórmiam, et requiéscam;",
+                "4:10 Quóniam tu, Dómine, singuláriter in spe * constituísti me."
               ]
             },
-            "originalId": "office-1962-2026-05-23-completorium-psalm-87-full-1",
-            "title": "Psalmus 87 [1]",
+            "originalId": "office-1962-2026-05-23-completorium-psalm-4-full-1",
+            "title": "Psalmus 4 [1]",
             "type": "psalm",
             "warnings": []
           },
           "order": 6
         },
         {
-          "blockId": "shared-ff034f5610ee45a30803",
-          "occurrenceId": "office-1962-2026-05-23-completorium-psalm-102-1-12-2",
+          "blockId": "shared-144b0cb15e51b2361ff3",
+          "occurrenceId": "office-1962-2026-05-23-completorium-psalm-90-full-2",
           "occurrenceMetadata": {
             "metadata": {
               "gloriaPatriOmitted": false,
               "includesGloriaPatri": true,
               "includesRequiemAeternam": false,
-              "psalmNumber": "102",
-              "psalmSourceNumber": "102",
-              "segment": "1-12",
+              "psalmNumber": "90",
+              "psalmSourceNumber": "90",
               "verses": [
-                "102:1 Bénedic, ánima mea, Dómino: * et ómnia, quæ intra me sunt, nómini sancto ejus.",
-                "102:2 Bénedic, ánima mea, Dómino: * et noli oblivísci omnes retributiónes ejus.",
-                "102:3 Qui propitiátur ómnibus iniquitátibus tuis: * qui sanat omnes infirmitátes tuas.",
-                "102:4 Qui rédimit de intéritu vitam tuam: * qui corónat te in misericórdia et miseratiónibus.",
-                "102:5 Qui replet in bonis desidérium tuum: * renovábitur ut áquilæ juvéntus tua:",
-                "102:6 Fáciens misericórdias Dóminus: * et judícium ómnibus injúriam patiéntibus.",
-                "102:7 Notas fecit vias suas Móysi, * fíliis Israël voluntátes suas.",
-                "102:8 Miserátor, et miséricors Dóminus: * longánimis, et multum miséricors.",
-                "102:9 Non in perpétuum irascétur: * neque in ætérnum comminábitur.",
-                "102:10 Non secúndum peccáta nostra fecit nobis: * neque secúndum iniquitátes nostras retríbuit nobis.",
-                "102:11 Quóniam secúndum altitúdinem cæli a terra: * corroborávit misericórdiam suam super timéntes se.",
-                "102:12 Quantum distat ortus ab occidénte: * longe fecit a nobis iniquitátes nostras."
+                "90:1 Qui hábitat in adjutório Altíssimi, * in protectióne Dei cæli commorábitur.",
+                "90:2 Dicet Dómino: Suscéptor meus es tu, et refúgium meum: * Deus meus sperábo in eum.",
+                "90:3 Quóniam ipse liberávit me de láqueo venántium, * et a verbo áspero.",
+                "90:4 Scápulis suis obumbrábit tibi: * et sub pennis ejus sperábis.",
+                "90:5 Scuto circúmdabit te véritas ejus: * non timébis a timóre noctúrno,",
+                "90:6 A sagítta volánte in die, † a negótio perambulánte in ténebris: * ab incúrsu, et dæmónio meridiáno.",
+                "90:7 Cadent a látere tuo mille, † et decem míllia a dextris tuis: * ad te autem non appropinquábit.",
+                "90:8 Verúmtamen óculis tuis considerábis: * et retributiónem peccatórum vidébis.",
+                "90:9 Quóniam tu es, Dómine, spes mea: * Altíssimum posuísti refúgium tuum.",
+                "90:10 Non accédet ad te malum: * et flagéllum non appropinquábit tabernáculo tuo.",
+                "90:11 Quóniam Ángelis suis mandávit de te: * ut custódiant te in ómnibus viis tuis.",
+                "90:12 In mánibus portábunt te: * ne forte offéndas ad lápidem pedem tuum.",
+                "90:13 Super áspidem, et basilíscum ambulábis: * et conculcábis leónem et dracónem.",
+                "90:14 Quóniam in me sperávit, liberábo eum: * prótegam eum, quóniam cognóvit nomen meum.",
+                "90:15 Clamábit ad me, et ego exáudiam eum: † cum ipso sum in tribulatióne: * erípiam eum et glorificábo eum.",
+                "90:16 Longitúdine diérum replébo eum: * et osténdam illi salutáre meum."
               ]
             },
-            "originalId": "office-1962-2026-05-23-completorium-psalm-102-1-12-2",
-            "title": "Psalmus 102(1-12) [2]",
+            "originalId": "office-1962-2026-05-23-completorium-psalm-90-full-2",
+            "title": "Psalmus 90 [2]",
             "type": "psalm",
             "warnings": []
           },
           "order": 7
         },
         {
-          "blockId": "shared-3c61d8829c95ad720a6b",
-          "occurrenceId": "office-1962-2026-05-23-completorium-psalm-102-13-22-3",
+          "blockId": "shared-4d9a8331a0c534ccc660",
+          "occurrenceId": "office-1962-2026-05-23-completorium-psalm-133-full-3",
           "occurrenceMetadata": {
             "metadata": {
               "gloriaPatriOmitted": false,
               "includesGloriaPatri": true,
               "includesRequiemAeternam": false,
-              "psalmNumber": "102",
-              "psalmSourceNumber": "102",
-              "segment": "13-22",
+              "psalmNumber": "133",
+              "psalmSourceNumber": "133",
               "verses": [
-                "102:13 Quómodo miserétur pater filiórum, misértus est Dóminus timéntibus se: * quóniam ipse cognóvit figméntum nostrum.",
-                "102:14 Recordátus est quóniam pulvis sumus: * homo, sicut fænum dies ejus, tamquam flos agri sic efflorébit.",
-                "102:16 Quóniam spíritus pertransíbit in illo, et non subsístet: * et non cognóscet ámplius locum suum.",
-                "102:17 Misericórdia autem Dómini ab ætérno, * et usque in ætérnum super timéntes eum.",
-                "102:17 Et justítia illíus in fílios filiórum, * his qui servant testaméntum ejus:",
-                "102:18 Et mémores sunt mandatórum ipsíus, * ad faciéndum ea.",
-                "102:19 Dóminus in cælo parávit sedem suam: * et regnum ipsíus ómnibus dominábitur.",
-                "102:20 Benedícite Dómino, omnes Ángeli ejus: * poténtes virtúte, faciéntes verbum illíus, ad audiéndam vocem sermónum ejus.",
-                "102:21 Benedícite Dómino, omnes virtútes ejus: * minístri ejus, qui fácitis voluntátem ejus.",
-                "102:22 Benedícite Dómino, ómnia ópera ejus: * in omni loco dominatiónis ejus, bénedic, ánima mea, Dómino."
+                "133:1a Ecce nunc benedícite Dóminum, * omnes servi Dómini:",
+                "133:1b Qui statis in domo Dómini, * in átriis domus Dei nostri.",
+                "133:2 In nóctibus extóllite manus vestras in sancta, * et benedícite Dóminum.",
+                "133:3 Benedícat te Dóminus ex Sion, * qui fecit cælum et terram."
               ]
             },
-            "originalId": "office-1962-2026-05-23-completorium-psalm-102-13-22-3",
-            "title": "Psalmus 102(13-22) [3]",
+            "originalId": "office-1962-2026-05-23-completorium-psalm-133-full-3",
+            "title": "Psalmus 133 [3]",
             "type": "psalm",
             "warnings": []
           },
@@ -189,14 +176,14 @@
         },
         {
           "blockId": "shared-19f512b3db42186d72c7",
-          "occurrenceId": "office-1962-2026-05-23-completorium-psalm-102-13-22-3-antiphon-close",
+          "occurrenceId": "office-1962-2026-05-23-completorium-psalm-133-full-3-antiphon-close",
           "occurrenceMetadata": {
             "metadata": {
               "antiphonKey": "alleluja-alleluja-alleluja",
               "position": "after-psalmody",
               "repeated": true
             },
-            "originalId": "office-1962-2026-05-23-completorium-psalm-102-13-22-3-antiphon-close",
+            "originalId": "office-1962-2026-05-23-completorium-psalm-133-full-3-antiphon-close",
             "title": "Antiphona repetita",
             "type": "antiphon",
             "warnings": []

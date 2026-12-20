@@ -53,11 +53,11 @@
           "order": 3
         },
         {
-          "blockId": "shared-93930883d143a6a9b039",
+          "blockId": "shared-7c33632f89228a6a2412",
           "occurrenceId": "office-1962-2026-01-31-completorium-deus-in-adjutorium",
           "occurrenceMetadata": {
             "metadata": {
-              "includesAlleluia": true,
+              "includesAlleluia": false,
               "includesGloriaPatri": true
             },
             "originalId": "office-1962-2026-01-31-completorium-deus-in-adjutorium",

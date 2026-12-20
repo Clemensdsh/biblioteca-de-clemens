@@ -173,11 +173,11 @@
           "order": 8
         },
         {
-          "blockId": "shared-4d7225a5ffe9a89a2ddf",
+          "blockId": "shared-ffd4cd457b26fcf07a52",
           "occurrenceId": "office-1962-2026-04-07-completorium-nunc-dimittis-antiphon-open",
           "occurrenceMetadata": {
             "metadata": {
-              "antiphonKey": "salva-nos-domine-vigilantes-custodi-nos-dormientes-ut-vigilemus-cum-christo-et-requiescamus-in-pace-alleluja",
+              "antiphonKey": "alleluja-alleluja-alleluja-alleluja",
               "position": "before-canticle",
               "repeated": true
             },
@@ -193,7 +193,7 @@
           "occurrenceId": "office-1962-2026-04-07-completorium-nunc-dimittis",
           "occurrenceMetadata": {
             "metadata": {
-              "antiphonKey": "salva-nos-domine-vigilantes-custodi-nos-dormientes-ut-vigilemus-cum-christo-et-requiescamus-in-pace-alleluja",
+              "antiphonKey": "alleluja-alleluja-alleluja-alleluja",
               "canticle": "Nunc dimittis",
               "includesGloriaPatri": true,
               "source": "Luc. 2:29-32",
@@ -212,11 +212,11 @@
           "order": 10
         },
         {
-          "blockId": "shared-8faf762154b6ec0a162e",
+          "blockId": "shared-a547d03f92e9d1d31541",
           "occurrenceId": "office-1962-2026-04-07-completorium-nunc-dimittis-antiphon-close",
           "occurrenceMetadata": {
             "metadata": {
-              "antiphonKey": "salva-nos-domine-vigilantes-custodi-nos-dormientes-ut-vigilemus-cum-christo-et-requiescamus-in-pace-alleluja",
+              "antiphonKey": "alleluja-alleluja-alleluja-alleluja",
               "position": "after-canticle",
               "repeated": true
             },

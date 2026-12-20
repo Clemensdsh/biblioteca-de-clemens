@@ -2034,11 +2034,10 @@
           "order": 23
         },
         {
-          "blockId": "shared-2662446aa1c418e23401",
+          "blockId": "shared-3c89ae6c654e9e6d249d",
           "occurrenceId": "office-1962-2026-12-16-laudes-oratio",
           "occurrenceMetadata": {
             "metadata": {
-              "includesBenedicamusDomino": false,
               "majorHour": {
                 "antiphonSource": {
                   "path": "web/www/horas/Ordinarium/Laudes.txt",
@@ -2093,6 +2092,69 @@
             "warnings": []
           },
           "order": 24
+        },
+        {
+          "blockId": "shared-9bc10c33327baab445ed",
+          "occurrenceId": "office-1962-2026-12-16-laudes-commemoratio-1",
+          "occurrenceMetadata": {
+            "metadata": {
+              "commemorationTitle": "Commemoratio S. Eusebii Episcopi et Martyris",
+              "includesAntiphon": true,
+              "includesCollect": true,
+              "majorHour": {
+                "antiphonSource": {
+                  "path": "web/www/horas/Ordinarium/Laudes.txt",
+                  "section": "Antiphona",
+                  "transformation": [
+                    "getordinarium",
+                    "specials",
+                    "parse-laudes-block"
+                  ],
+                  "upstreamCommit": "515a213f79951c563be4f599ca591c63aa63bb6d"
+                },
+                "capitulumSource": {
+                  "path": "web/www/horas/Ordinarium/Laudes.txt",
+                  "section": "Capitulum",
+                  "transformation": [
+                    "getordinarium",
+                    "specials",
+                    "parse-laudes-block"
+                  ],
+                  "upstreamCommit": "515a213f79951c563be4f599ca591c63aa63bb6d"
+                },
+                "collectSource": {
+                  "path": "web/www/horas/Ordinarium/Laudes.txt",
+                  "section": "Preces Feriales{habentur}",
+                  "transformation": [
+                    "getordinarium",
+                    "specials",
+                    "parse-laudes-block"
+                  ],
+                  "upstreamCommit": "515a213f79951c563be4f599ca591c63aa63bb6d"
+                },
+                "concurrenceResolvedByUpstream": false,
+                "gospelCanticle": "benedictus",
+                "hour": "laudes",
+                "hymnSource": {
+                  "path": "web/www/horas/Ordinarium/Laudes.txt",
+                  "section": "Hymnus",
+                  "transformation": [
+                    "getordinarium",
+                    "specials",
+                    "parse-laudes-block"
+                  ],
+                  "upstreamCommit": "515a213f79951c563be4f599ca591c63aa63bb6d"
+                },
+                "psalmodySource": "ferial-psalter"
+              },
+              "sourceKind": "proper"
+            },
+            "originalId": "office-1962-2026-12-16-laudes-commemoratio-1",
+            "title": "Commemoratio S. Eusebii Episcopi et Martyris",
+            "type": "commemoration",
+            "warnings": []
+          },
+          "order": 25
         },
         {
           "blockId": "shared-666de7270420228fcc44",
@@ -2152,7 +2214,7 @@
             "type": "blessing",
             "warnings": []
           },
-          "order": 25
+          "order": 26
         }
       ],
       "sourceRefs": [

@@ -68,11 +68,11 @@
           "order": 4
         },
         {
-          "blockId": "shared-3a5aa3f6e90fbce4d49f",
+          "blockId": "shared-c211c7400c933012f3f7",
           "occurrenceId": "office-1962-2026-05-30-completorium-psalmody-1-antiphon-open",
           "occurrenceMetadata": {
             "metadata": {
-              "antiphonKey": "alleluja-alleluja-alleluja",
+              "antiphonKey": "miserere-mihi-domine-et-exaudi-orationem-meam",
               "position": "before-psalmody",
               "repeated": false
             },
@@ -88,7 +88,7 @@
           "occurrenceId": "office-1962-2026-05-30-completorium-psalm-4-full-1",
           "occurrenceMetadata": {
             "metadata": {
-              "antiphonKey": "alleluja-alleluja-alleluja",
+              "antiphonKey": "miserere-mihi-domine-et-exaudi-orationem-meam",
               "gloriaPatriOmitted": false,
               "includesGloriaPatri": true,
               "includesRequiemAeternam": false,
@@ -175,11 +175,11 @@
           "order": 8
         },
         {
-          "blockId": "shared-19f512b3db42186d72c7",
+          "blockId": "shared-3f90a00c1972167f43a1",
           "occurrenceId": "office-1962-2026-05-30-completorium-psalm-133-full-3-antiphon-close",
           "occurrenceMetadata": {
             "metadata": {
-              "antiphonKey": "alleluja-alleluja-alleluja",
+              "antiphonKey": "miserere-mihi-domine-et-exaudi-orationem-meam",
               "position": "after-psalmody",
               "repeated": true
             },
@@ -241,14 +241,14 @@
           "order": 11
         },
         {
-          "blockId": "shared-74c169e88896c7b904d6",
+          "blockId": "shared-d71b075d1873bf243ba4",
           "occurrenceId": "office-1962-2026-05-30-completorium-responsorium-breve",
           "occurrenceMetadata": {
             "metadata": {
-              "incipit": "℟.br. In manus tuas, Dómine, comméndo spíritum meum, * Allelúja, allelúja.",
+              "incipit": "℟.br. In manus tuas, Dómine, * Comméndo spíritum meum.",
               "includesGloriaPatri": true,
-              "repeat": "℟. In manus tuas, Dómine, comméndo spíritum meum, * Allelúja, allelúja.",
-              "response": "℟. In manus tuas, Dómine, comméndo spíritum meum, * Allelúja, allelúja.",
+              "repeat": "℟. In manus tuas, Dómine, * Comméndo spíritum meum.",
+              "response": "℟. In manus tuas, Dómine, * Comméndo spíritum meum.",
               "seasonalVariant": "ordinary",
               "versicle": "℣. Redemísti nos, Dómine, Deus veritátis."
             },
@@ -260,12 +260,12 @@
           "order": 12
         },
         {
-          "blockId": "shared-20f0959b48e3ff5b01a2",
+          "blockId": "shared-69bfa95060f74691c88a",
           "occurrenceId": "office-1962-2026-05-30-completorium-versus-custodi-nos",
           "occurrenceMetadata": {
             "metadata": {
-              "response": "℟. Sub umbra alárum tuárum prótege nos, allelúja.",
-              "versicle": "℣. Custódi nos, Dómine, ut pupíllam óculi, allelúja."
+              "response": "℟. Sub umbra alárum tuárum prótege nos.",
+              "versicle": "℣. Custódi nos, Dómine, ut pupíllam óculi."
             },
             "originalId": "office-1962-2026-05-30-completorium-versus-custodi-nos",
             "title": "Versus",
@@ -275,11 +275,11 @@
           "order": 13
         },
         {
-          "blockId": "shared-4d7225a5ffe9a89a2ddf",
+          "blockId": "shared-c02280c53183d43effff",
           "occurrenceId": "office-1962-2026-05-30-completorium-nunc-dimittis-antiphon-open",
           "occurrenceMetadata": {
             "metadata": {
-              "antiphonKey": "salva-nos-domine-vigilantes-custodi-nos-dormientes-ut-vigilemus-cum-christo-et-requiescamus-in-pace-alleluja",
+              "antiphonKey": "salva-nos-domine-vigilantes-custodi-nos-dormientes-ut-vigilemus-cum-christo-et-requiescamus-in-pace",
               "position": "before-canticle",
               "repeated": true
             },
@@ -295,7 +295,7 @@
           "occurrenceId": "office-1962-2026-05-30-completorium-nunc-dimittis",
           "occurrenceMetadata": {
             "metadata": {
-              "antiphonKey": "salva-nos-domine-vigilantes-custodi-nos-dormientes-ut-vigilemus-cum-christo-et-requiescamus-in-pace-alleluja",
+              "antiphonKey": "salva-nos-domine-vigilantes-custodi-nos-dormientes-ut-vigilemus-cum-christo-et-requiescamus-in-pace",
               "canticle": "Nunc dimittis",
               "includesGloriaPatri": true,
               "source": "Luc. 2:29-32",
@@ -314,11 +314,11 @@
           "order": 15
         },
         {
-          "blockId": "shared-8faf762154b6ec0a162e",
+          "blockId": "shared-abf8210b194d7aeccd8f",
           "occurrenceId": "office-1962-2026-05-30-completorium-nunc-dimittis-antiphon-close",
           "occurrenceMetadata": {
             "metadata": {
-              "antiphonKey": "salva-nos-domine-vigilantes-custodi-nos-dormientes-ut-vigilemus-cum-christo-et-requiescamus-in-pace-alleluja",
+              "antiphonKey": "salva-nos-domine-vigilantes-custodi-nos-dormientes-ut-vigilemus-cum-christo-et-requiescamus-in-pace",
               "position": "after-canticle",
               "repeated": true
             },
@@ -372,13 +372,13 @@
           "order": 19
         },
         {
-          "blockId": "shared-bde3bffc66fa1eee1de4",
+          "blockId": "shared-c1956558bb31619d65d0",
           "occurrenceId": "office-1962-2026-05-30-completorium-marian-antiphon",
           "occurrenceMetadata": {
             "metadata": {
-              "antiphonKey": "regina-caeli",
+              "antiphonKey": "salve-regina",
               "includesPrayer": true,
-              "seasonalVariant": "regina-caeli"
+              "seasonalVariant": "salve-regina"
             },
             "originalId": "office-1962-2026-05-30-completorium-marian-antiphon",
             "title": "Antiphona finalis B.M.V.",
@@ -388,7 +388,7 @@
           "order": 20
         },
         {
-          "blockId": "shared-980ac2eb54eff6ccc0bb",
+          "blockId": "shared-f59cb8538b4a29fab4e6",
           "occurrenceId": "office-1962-2026-05-30-completorium-divinum-auxilium",
           "occurrenceMetadata": {
             "metadata": {

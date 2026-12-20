@@ -68,11 +68,11 @@
           "order": 4
         },
         {
-          "blockId": "shared-842e5f53d8316cae6506",
+          "blockId": "shared-c211c7400c933012f3f7",
           "occurrenceId": "office-1962-2026-08-14-completorium-psalmody-1-antiphon-open",
           "occurrenceMetadata": {
             "metadata": {
-              "antiphonKey": "voce-mea-ad-dominum-clamavi-neque-obliviscetur-misereri-deus",
+              "antiphonKey": "miserere-mihi-domine-et-exaudi-orationem-meam",
               "position": "before-psalmody",
               "repeated": false
             },
@@ -84,114 +84,106 @@
           "order": 5
         },
         {
-          "blockId": "shared-777cb28e6652713a4cd6",
-          "occurrenceId": "office-1962-2026-08-14-completorium-psalm-76-2-13-1",
+          "blockId": "shared-df26f7a8e50328ec1124",
+          "occurrenceId": "office-1962-2026-08-14-completorium-psalm-4-full-1",
           "occurrenceMetadata": {
             "metadata": {
-              "antiphonKey": "voce-mea-ad-dominum-clamavi-neque-obliviscetur-misereri-deus",
+              "antiphonKey": "miserere-mihi-domine-et-exaudi-orationem-meam",
               "gloriaPatriOmitted": false,
               "includesGloriaPatri": true,
               "includesRequiemAeternam": false,
-              "psalmNumber": "76",
-              "psalmSourceNumber": "76",
-              "segment": "2-13",
+              "psalmNumber": "4",
+              "psalmSourceNumber": "4",
               "verses": [
-                "76:2 Voce mea ad Dóminum clamávi: * voce mea ad Deum, et inténdit mihi.",
-                "76:3 In die tribulatiónis meæ Deum exquisívi, mánibus meis nocte contra eum: * et non sum decéptus.",
-                "76:4 Rénuit consolári ánima mea, * memor fui Dei, et delectátus sum, et exercitátus sum: et defécit spíritus meus.",
-                "76:5 Anticipavérunt vigílias óculi mei: * turbátus sum, et non sum locútus.",
-                "76:6 Cogitávi dies antíquos: * et annos ætérnos in mente hábui.",
-                "76:7 Et meditátus sum nocte cum corde meo, * et exercitábar, et scopébam spíritum meum.",
-                "76:8 Numquid in ætérnum proíciet Deus: * aut non appónet ut complacítior sit adhuc?",
-                "76:9 Aut in finem misericórdiam suam abscíndet, * a generatióne in generatiónem?",
-                "76:10 Aut obliviscétur miseréri Deus? * aut continébit in ira sua misericórdias suas?",
-                "76:11 Et dixi: Nunc cœpi: * hæc mutátio déxteræ Excélsi.",
-                "76:12 Memor fui óperum Dómini: * quia memor ero ab inítio mirabílium tuórum.",
-                "76:13 Et meditábor in ómnibus opéribus tuis: * et in adinventiónibus tuis exercébor."
+                "4:2a Cum invocárem exaudívit me Deus justítiæ meæ: * in tribulatióne dilatásti mihi.",
+                "4:2b Miserére mei, * et exáudi oratiónem meam.",
+                "4:3 Fílii hóminum, úsquequo gravi corde? * ut quid dilígitis vanitátem, et quǽritis mendácium?",
+                "4:4 Et scitóte quóniam mirificávit Dóminus sanctum suum: * Dóminus exáudiet me cum clamávero ad eum.",
+                "4:5 Irascímini, et nolíte peccáre: † quæ dícitis in córdibus vestris, * in cubílibus vestris compungímini.",
+                "4:6 Sacrificáte sacrifícium justítiæ, † et speráte in Dómino. * Multi dicunt: Quis osténdit nobis bona?",
+                "4:7 Signátum est super nos lumen vultus tui, Dómine: * dedísti lætítiam in corde meo.",
+                "4:8 A fructu fruménti, vini, et ólei sui * multiplicáti sunt.",
+                "4:9 In pace in idípsum * dórmiam, et requiéscam;",
+                "4:10 Quóniam tu, Dómine, singuláriter in spe * constituísti me."
               ]
             },
-            "originalId": "office-1962-2026-08-14-completorium-psalm-76-2-13-1",
-            "title": "Psalmus 76(2-13) [1]",
+            "originalId": "office-1962-2026-08-14-completorium-psalm-4-full-1",
+            "title": "Psalmus 4 [1]",
             "type": "psalm",
             "warnings": []
           },
           "order": 6
         },
         {
-          "blockId": "shared-cf839353366bd1fe37ec",
-          "occurrenceId": "office-1962-2026-08-14-completorium-psalm-76-14-21-2",
+          "blockId": "shared-144b0cb15e51b2361ff3",
+          "occurrenceId": "office-1962-2026-08-14-completorium-psalm-90-full-2",
           "occurrenceMetadata": {
             "metadata": {
               "gloriaPatriOmitted": false,
               "includesGloriaPatri": true,
               "includesRequiemAeternam": false,
-              "psalmNumber": "76",
-              "psalmSourceNumber": "76",
-              "segment": "14-21",
+              "psalmNumber": "90",
+              "psalmSourceNumber": "90",
               "verses": [
-                "76:14 Deus, in sancto via tua: quis Deus magnus sicut Deus noster? * tu es Deus qui facis mirabília.",
-                "76:15 Notam fecísti in pópulis virtútem tuam: * redemísti in brácchio tuo pópulum tuum, fílios Jacob et Joseph.",
-                "76:17 Vidérunt te aquæ, Deus, vidérunt te aquæ: * et timuérunt, et turbátæ sunt abýssi.",
-                "76:18 Multitúdo sónitus aquárum: * vocem dedérunt nubes.",
-                "76:18 Étenim sagíttæ tuæ tránseunt: * vox tonítrui tui in rota.",
-                "76:19 Illuxérunt coruscatiónes tuæ orbi terræ: * commóta est, et contrémuit terra.",
-                "76:20 In mari via tua, et sémitæ tuæ in aquis multis: * et vestígia tua non cognoscéntur.",
-                "76:21 Deduxísti sicut oves pópulum tuum, * in manu Móysi et Aaron."
+                "90:1 Qui hábitat in adjutório Altíssimi, * in protectióne Dei cæli commorábitur.",
+                "90:2 Dicet Dómino: Suscéptor meus es tu, et refúgium meum: * Deus meus sperábo in eum.",
+                "90:3 Quóniam ipse liberávit me de láqueo venántium, * et a verbo áspero.",
+                "90:4 Scápulis suis obumbrábit tibi: * et sub pennis ejus sperábis.",
+                "90:5 Scuto circúmdabit te véritas ejus: * non timébis a timóre noctúrno,",
+                "90:6 A sagítta volánte in die, † a negótio perambulánte in ténebris: * ab incúrsu, et dæmónio meridiáno.",
+                "90:7 Cadent a látere tuo mille, † et decem míllia a dextris tuis: * ad te autem non appropinquábit.",
+                "90:8 Verúmtamen óculis tuis considerábis: * et retributiónem peccatórum vidébis.",
+                "90:9 Quóniam tu es, Dómine, spes mea: * Altíssimum posuísti refúgium tuum.",
+                "90:10 Non accédet ad te malum: * et flagéllum non appropinquábit tabernáculo tuo.",
+                "90:11 Quóniam Ángelis suis mandávit de te: * ut custódiant te in ómnibus viis tuis.",
+                "90:12 In mánibus portábunt te: * ne forte offéndas ad lápidem pedem tuum.",
+                "90:13 Super áspidem, et basilíscum ambulábis: * et conculcábis leónem et dracónem.",
+                "90:14 Quóniam in me sperávit, liberábo eum: * prótegam eum, quóniam cognóvit nomen meum.",
+                "90:15 Clamábit ad me, et ego exáudiam eum: † cum ipso sum in tribulatióne: * erípiam eum et glorificábo eum.",
+                "90:16 Longitúdine diérum replébo eum: * et osténdam illi salutáre meum."
               ]
             },
-            "originalId": "office-1962-2026-08-14-completorium-psalm-76-14-21-2",
-            "title": "Psalmus 76(14-21) [2]",
+            "originalId": "office-1962-2026-08-14-completorium-psalm-90-full-2",
+            "title": "Psalmus 90 [2]",
             "type": "psalm",
             "warnings": []
           },
           "order": 7
         },
         {
-          "blockId": "shared-762123d47d3d29a7f8bc",
-          "occurrenceId": "office-1962-2026-08-14-completorium-psalm-85-full-3",
+          "blockId": "shared-4d9a8331a0c534ccc660",
+          "occurrenceId": "office-1962-2026-08-14-completorium-psalm-133-full-3",
           "occurrenceMetadata": {
             "metadata": {
               "gloriaPatriOmitted": false,
               "includesGloriaPatri": true,
               "includesRequiemAeternam": false,
-              "psalmNumber": "85",
-              "psalmSourceNumber": "85",
+              "psalmNumber": "133",
+              "psalmSourceNumber": "133",
               "verses": [
-                "85:1 Inclína, Dómine, aurem tuam, et exáudi me: * quóniam inops, et pauper sum ego.",
-                "85:2 Custódi ánimam meam, quóniam sanctus sum: * salvum fac servum tuum, Deus meus, sperántem in te.",
-                "85:3 Miserére mei, Dómine, quóniam ad te clamávi tota die: * lætífica ánimam servi tui, quóniam ad te, Dómine, ánimam meam levávi.",
-                "85:5 Quóniam tu, Dómine, suávis, et mitis: * et multæ misericórdiæ ómnibus invocántibus te.",
-                "85:6 Áuribus pércipe, Dómine, oratiónem meam: * et inténde voci deprecatiónis meæ.",
-                "85:7 In die tribulatiónis meæ clamávi ad te: * quia exaudísti me.",
-                "85:8 Non est símilis tui in diis, Dómine: * et non est secúndum ópera tua.",
-                "85:9 Omnes gentes quascúmque fecísti, vénient, et adorábunt coram te, Dómine: * et glorificábunt nomen tuum.",
-                "85:10 Quóniam magnus es tu, et fáciens mirabília: * tu es Deus solus.",
-                "85:11 Deduc me, Dómine, in via tua, et ingrédiar in veritáte tua: * lætétur cor meum ut tímeat nomen tuum.",
-                "85:12 Confitébor tibi, Dómine, Deus meus, in toto corde meo, * et glorificábo nomen tuum in ætérnum:",
-                "85:13 Quia misericórdia tua magna est super me: * et eruísti ánimam meam ex inférno inferióri.",
-                "85:14 Deus, iníqui insurrexérunt super me, et synagóga poténtium quæsiérunt ánimam meam: * et non proposuérunt te in conspéctu suo.",
-                "85:15 Et tu, Dómine, Deus miserátor et miséricors, * pátiens, et multæ misericórdiæ, et verax,",
-                "85:16 Réspice in me, et miserére mei, * da impérium tuum púero tuo: et salvum fac fílium ancíllæ tuæ.",
-                "85:17 Fac mecum signum in bonum, ut vídeant qui odérunt me, et confundántur: * quóniam tu, Dómine, adjuvísti me, et consolátus es me."
+                "133:1a Ecce nunc benedícite Dóminum, * omnes servi Dómini:",
+                "133:1b Qui statis in domo Dómini, * in átriis domus Dei nostri.",
+                "133:2 In nóctibus extóllite manus vestras in sancta, * et benedícite Dóminum.",
+                "133:3 Benedícat te Dóminus ex Sion, * qui fecit cælum et terram."
               ]
             },
-            "originalId": "office-1962-2026-08-14-completorium-psalm-85-full-3",
-            "title": "Psalmus 85 [3]",
+            "originalId": "office-1962-2026-08-14-completorium-psalm-133-full-3",
+            "title": "Psalmus 133 [3]",
             "type": "psalm",
             "warnings": []
           },
           "order": 8
         },
         {
-          "blockId": "shared-3f01c977b1c2c1b12f00",
-          "occurrenceId": "office-1962-2026-08-14-completorium-psalm-85-full-3-antiphon-close",
+          "blockId": "shared-3f90a00c1972167f43a1",
+          "occurrenceId": "office-1962-2026-08-14-completorium-psalm-133-full-3-antiphon-close",
           "occurrenceMetadata": {
             "metadata": {
-              "antiphonKey": "voce-mea-ad-dominum-clamavi-neque-obliviscetur-misereri-deus",
+              "antiphonKey": "miserere-mihi-domine-et-exaudi-orationem-meam",
               "position": "after-psalmody",
               "repeated": true
             },
-            "originalId": "office-1962-2026-08-14-completorium-psalm-85-full-3-antiphon-close",
+            "originalId": "office-1962-2026-08-14-completorium-psalm-133-full-3-antiphon-close",
             "title": "Antiphona repetita",
             "type": "antiphon",
             "warnings": []

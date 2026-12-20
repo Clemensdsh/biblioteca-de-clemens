@@ -21,7 +21,7 @@
       "path": "days/2026-01-02.json"
     },
     {
-      "checksum": "ef3b4ff4caf88d271e964ae54cefa10e1e49d4b80d45c88758264b85ad69c52b",
+      "checksum": "cb7065d5bf748d08499447a80bb829d74e6482b9eff9036a0edf18a8b3632a80",
       "date": "2026-01-03",
       "path": "days/2026-01-03.json"
     },
@@ -31,7 +31,7 @@
       "path": "days/2026-01-04.json"
     },
     {
-      "checksum": "419c4182ae11eb8d482cf5a2f560b0001247bda78d24366a55d1b31784274faf",
+      "checksum": "b588cca546cd0d0ee7eb47093ed741553b23d8d18f7964275b2dd2408d85782c",
       "date": "2026-01-05",
       "path": "days/2026-01-05.json"
     },
@@ -56,7 +56,7 @@
       "path": "days/2026-01-09.json"
     },
     {
-      "checksum": "85c3eaa5b28c5d42f0e037cf2b176bc1f5ec19719b06112b48aabd0a0b7e3697",
+      "checksum": "6fa095a6b4f7c67d75b957941ee1d36282e611576081bd205245d441c23c2c15",
       "date": "2026-01-10",
       "path": "days/2026-01-10.json"
     },
@@ -101,7 +101,7 @@
       "path": "days/2026-01-18.json"
     },
     {
-      "checksum": "71ff86e1dd154652b610b202287a1921f95fb1b257a8ffbb153bcb0d45131d42",
+      "checksum": "b005309d9655b7f011f6507ee0128dcc251c2e7e40915e3c9a75ab36fb5bdb59",
       "date": "2026-01-19",
       "path": "days/2026-01-19.json"
     },
@@ -161,7 +161,7 @@
       "path": "days/2026-01-30.json"
     },
     {
-      "checksum": "96ca6061521038e139c04d7f50755e5603633209bb9b87b28075e2d06ec672c8",
+      "checksum": "9471f6cdf6cca0ad76d5e70918878e35473aa64ce0c3862070c4308ecff707c1",
       "date": "2026-01-31",
       "path": "days/2026-01-31.json"
     },
@@ -176,7 +176,7 @@
       "path": "days/2026-02-02.json"
     },
     {
-      "checksum": "9521b25927f61f254b068d5e579f1064fc69ef71f8cb60697d8bea95de6a7f35",
+      "checksum": "27527065d611212684f61a30f4437ce3e55976d0b70f8846f3a888753ec4ce70",
       "date": "2026-02-03",
       "path": "days/2026-02-03.json"
     },
@@ -231,7 +231,7 @@
       "path": "days/2026-02-13.json"
     },
     {
-      "checksum": "bb08123332a08bfbae67fa142e4cd1834774ea5772d17abfbbbe7f6e7d9b3cd0",
+      "checksum": "da1e45ec57686cee88fd6ff4cefdcd5be7433c581646e27e61f7c755635d6ecf",
       "date": "2026-02-14",
       "path": "days/2026-02-14.json"
     },
@@ -276,7 +276,7 @@
       "path": "days/2026-02-22.json"
     },
     {
-      "checksum": "097cc436890ea0b0a812821003653c4ddab187b2a5bf0177144d51bba5b19a04",
+      "checksum": "906c11c7a517d91494f2eac77bd197b268f9665c73158ac716978b37be37e6c3",
       "date": "2026-02-23",
       "path": "days/2026-02-23.json"
     },
@@ -296,7 +296,7 @@
       "path": "days/2026-02-26.json"
     },
     {
-      "checksum": "44216ae04513658efaa229c5b0888feb0fd054bb5ee6cd15399623afddfa9b30",
+      "checksum": "e6d5bb0e093d81932134dadd6922d555b12fa23fea7c920d33d5e2ea62163a11",
       "date": "2026-02-27",
       "path": "days/2026-02-27.json"
     },
@@ -321,7 +321,7 @@
       "path": "days/2026-03-03.json"
     },
     {
-      "checksum": "8baf3012e218d743a2941b257a7d418d32fefa1ab22d00136fb00a7c51fdb2bc",
+      "checksum": "7fe822ae7da975f2891aa5827e84cd9488781d22187fef63d5c508e8ad9209ca",
       "date": "2026-03-04",
       "path": "days/2026-03-04.json"
     },
@@ -331,12 +331,12 @@
       "path": "days/2026-03-05.json"
     },
     {
-      "checksum": "220ae2b1161efe1e86ce50d25452cd081afaf8eb990a644e18f214095027d719",
+      "checksum": "2cdf19e8e09c06b15b21fcbdfa3ca988c6e10af28b2b1cda0c811dd2c6af66f3",
       "date": "2026-03-06",
       "path": "days/2026-03-06.json"
     },
     {
-      "checksum": "a90e9d136a240f7c259da1723d977909d43a7232ea53fb313d3ba3356e6fe8c9",
+      "checksum": "c8044b12226d2a43df73ce29400667e10c674bf0f7548e7d1cecb3b1b3471eb7",
       "date": "2026-03-07",
       "path": "days/2026-03-07.json"
     },
@@ -346,12 +346,12 @@
       "path": "days/2026-03-08.json"
     },
     {
-      "checksum": "0a8f9c81fa32673643cfce735cdf0b24c2e9cbf111eaa71ab6bcad4411dccb95",
+      "checksum": "bf365693261c52ed744112d83ae634ec02a0b093368238e034e451dd79fca451",
       "date": "2026-03-09",
       "path": "days/2026-03-09.json"
     },
     {
-      "checksum": "a005c27d5b164ba8f46fe1fc581049d7aa75bb1f19dfb0291a00019da04c6a31",
+      "checksum": "eb89f618248220baff5e5a25e497b5c4422436fd4626420ed4e6239b0fbc9dc2",
       "date": "2026-03-10",
       "path": "days/2026-03-10.json"
     },
@@ -361,7 +361,7 @@
       "path": "days/2026-03-11.json"
     },
     {
-      "checksum": "72484f37db42a712617be3bff4286fce4750c1b856a13af699a496a2f30e31a4",
+      "checksum": "18241e68993277d8d55b70478e4aa7ef46cbe29710e330bb0a2faac1f549944d",
       "date": "2026-03-12",
       "path": "days/2026-03-12.json"
     },
@@ -386,12 +386,12 @@
       "path": "days/2026-03-16.json"
     },
     {
-      "checksum": "ff40dee744da07cacaef075169d64cb0b8b3ec8cf0037e49ddfa5ff1a4e2d3fa",
+      "checksum": "dd0ecaf2253dac7be37a407699d9bf0c59dfcfe8624fb4d9fdd634d9a674e33e",
       "date": "2026-03-17",
       "path": "days/2026-03-17.json"
     },
     {
-      "checksum": "e37167ecc90b639a20bb46962ea5c71dc28a39ae7684bd484be1fe6b594185fc",
+      "checksum": "5c5197d40a086fad3e736c0bb1d346065d1f567c31511a8dc88feb48d004cf2e",
       "date": "2026-03-18",
       "path": "days/2026-03-18.json"
     },
@@ -406,7 +406,7 @@
       "path": "days/2026-03-20.json"
     },
     {
-      "checksum": "5a77d2e3b43c0bc3d93726c5673b2a740672a489682c0fa623b779bdc799c536",
+      "checksum": "bf29812318b24c87b90203a173b8a050bed19960fbd65526fc75b83dd7ba55da",
       "date": "2026-03-21",
       "path": "days/2026-03-21.json"
     },
@@ -421,7 +421,7 @@
       "path": "days/2026-03-23.json"
     },
     {
-      "checksum": "ff1d41ac4e6b15ea35f09e102a0a54c9189f92e22334ea0e25cca5df0a0f9696",
+      "checksum": "d18f863a458c4a37040ca354c35990eb3546f567bd3e24679dc64f48e090c52b",
       "date": "2026-03-24",
       "path": "days/2026-03-24.json"
     },
@@ -436,12 +436,12 @@
       "path": "days/2026-03-26.json"
     },
     {
-      "checksum": "db9314c82a765aa6256c18866429a2cd37b6a444abf231a6451dab7e1b5ed9dd",
+      "checksum": "8c8271756fd5c331b8828a4b351f63418d9996419f9c32bf2948c6f540ed2705",
       "date": "2026-03-27",
       "path": "days/2026-03-27.json"
     },
     {
-      "checksum": "2134ca502e8b97152cc2409cb73d444b3badae23b16b1b589f433fe162209ef4",
+      "checksum": "1d708a179f2eb003495e4ba4ca23265f5a015f34b3b22ad0c58b8ddfdbfe7516",
       "date": "2026-03-28",
       "path": "days/2026-03-28.json"
     },
@@ -481,37 +481,37 @@
       "path": "days/2026-04-04.json"
     },
     {
-      "checksum": "d7311e3fdd3c54bcd5eed626e9e583ce85e413e5a6982286fbe13eb069ce7506",
+      "checksum": "d99a971a00c15873f6900aacd8db712194deeb5c0be1cfbb5eb258eac5f7ca03",
       "date": "2026-04-05",
       "path": "days/2026-04-05.json"
     },
     {
-      "checksum": "3d88215f27ba39f90c84ea6b85a9c1dd1e14684a39d01db8ebbc7687c1958f3b",
+      "checksum": "ae957a5e97e0a13e706efed05b9035114a17f5c72f5fcae270a1babfde1695b7",
       "date": "2026-04-06",
       "path": "days/2026-04-06.json"
     },
     {
-      "checksum": "e80f1827d0410d4ede6f0a7dc69638b40d50977a65936478b1b7ec8fb8f8320a",
+      "checksum": "55c14f61dbf96d20e20e68c332b6cb99c08aa18b285d46f09248ac125900f65b",
       "date": "2026-04-07",
       "path": "days/2026-04-07.json"
     },
     {
-      "checksum": "e9ad0300cdbfabebef04ef43cad1bfadfe2c638a54e4a9992e26209c966c4701",
+      "checksum": "638cc15d350613981d27415a114adc7d88425878dccb5778a66c1a38e4da7b82",
       "date": "2026-04-08",
       "path": "days/2026-04-08.json"
     },
     {
-      "checksum": "92681f299c20d4006ea7ec359d9461e32f0fe721c0b8864b41d82bcc2469c9f7",
+      "checksum": "0cc7a9d9d57505d77908ee0885ace4318e77720571cd582788c8b519f8a51c23",
       "date": "2026-04-09",
       "path": "days/2026-04-09.json"
     },
     {
-      "checksum": "ec84ce1da5f8241519c4b867ee89c7c42b1f552a4fb697f2f3255134065b64e8",
+      "checksum": "443705575f95daa8faa435d6dd819eaf660f4a83a0e22892d5b0edad73470262",
       "date": "2026-04-10",
       "path": "days/2026-04-10.json"
     },
     {
-      "checksum": "c89234e30d21b36050527808e8f3e13cd047eea7530af2ba093575279eeb5111",
+      "checksum": "36d8b754f52aa9632a9bbed844dc9c50fe2943d9da8d4ec3b860e9ddfa2e9ce9",
       "date": "2026-04-11",
       "path": "days/2026-04-11.json"
     },
@@ -541,7 +541,7 @@
       "path": "days/2026-04-16.json"
     },
     {
-      "checksum": "022491c24dae15e100a694182f64a3ea90868b969e49147a00c2824cfdf3f49c",
+      "checksum": "19de52499670ead86650f6fedd46c98c83261466a6fc081930b0163058846a12",
       "date": "2026-04-17",
       "path": "days/2026-04-17.json"
     },
@@ -571,7 +571,7 @@
       "path": "days/2026-04-22.json"
     },
     {
-      "checksum": "d2efb27e2ec9fd99ccef926686d79ec6b77eea3d704d5295963ef49025ee94aa",
+      "checksum": "1be51fcc90e50dbbfbf832134cf656cd659bd05a987003091086035abac8ea4d",
       "date": "2026-04-23",
       "path": "days/2026-04-23.json"
     },
@@ -581,7 +581,7 @@
       "path": "days/2026-04-24.json"
     },
     {
-      "checksum": "0ec0e870714ebcacc5e619f33640b621c7ac9193cc569974292e42a1fa44f8f9",
+      "checksum": "aff3667d5f0bb2f085d27203c0ad304c10cb9f0728badf29f47d0e403b15bb0c",
       "date": "2026-04-25",
       "path": "days/2026-04-25.json"
     },
@@ -606,7 +606,7 @@
       "path": "days/2026-04-29.json"
     },
     {
-      "checksum": "a0d1d96af153e9df345a649360c6bb74d7bcdff1f4c35c8e1355aae41e022b4e",
+      "checksum": "2858d7395cafe80e2b4d7149e69fb412b486cba94ae26ff139eb36e8e6170237",
       "date": "2026-04-30",
       "path": "days/2026-04-30.json"
     },
@@ -621,7 +621,7 @@
       "path": "days/2026-05-02.json"
     },
     {
-      "checksum": "9232fb2d6114a1ddcf22c5d0b0d9ac83f3bd452b358e8580d665f6bcd69d62ed",
+      "checksum": "7e97344a9bc111113630f44ac8560a8b3788aad695986d6338ba4a25db8f57f8",
       "date": "2026-05-03",
       "path": "days/2026-05-03.json"
     },
@@ -671,7 +671,7 @@
       "path": "days/2026-05-12.json"
     },
     {
-      "checksum": "993c2ac2d9d613c3b228cc456ab13b60c2b6601814398e2993901cf0c91ca3af",
+      "checksum": "35f555d0d481329e304d45690029f636893512ba0771b9f8cd0b2c72dcdc88ca",
       "date": "2026-05-13",
       "path": "days/2026-05-13.json"
     },
@@ -691,7 +691,7 @@
       "path": "days/2026-05-16.json"
     },
     {
-      "checksum": "a2277446e31a9f09dbdb1d7aad6c4b809bd0ca2fd21f569d2737cb2340503a7f",
+      "checksum": "ff4ac46804715d220595204e90b41f9d5d61ec981e92a330bf94ec9bd828dd19",
       "date": "2026-05-17",
       "path": "days/2026-05-17.json"
     },
@@ -721,7 +721,7 @@
       "path": "days/2026-05-22.json"
     },
     {
-      "checksum": "eb5b5f5644bb012bb1e91f7088134b07beb31e40c55d552a4152f21167227ec3",
+      "checksum": "6d1eab6fc9ef9941acbf607b28ed976fcabdffe3f581466d67d3923bc91a43de",
       "date": "2026-05-23",
       "path": "days/2026-05-23.json"
     },
@@ -756,7 +756,7 @@
       "path": "days/2026-05-29.json"
     },
     {
-      "checksum": "d9c50bb1a3f98aaa907953709f3064a0b2c124f30ca070d1760f82afa2e0cdb0",
+      "checksum": "180e2e10c630d7bfcf8f3f05a04d1c3d9e877db1d15e74a12f32d0130ec2af4a",
       "date": "2026-05-30",
       "path": "days/2026-05-30.json"
     },
@@ -771,12 +771,12 @@
       "path": "days/2026-06-01.json"
     },
     {
-      "checksum": "5cf3c84d5c40489b1aa74b196811bbe6b97ec2a612b7c7212c8cbec0af3cec25",
+      "checksum": "8f5617393b2219de9fd6364a1c552f881a5f162fa4204104b487e21ec246048d",
       "date": "2026-06-02",
       "path": "days/2026-06-02.json"
     },
     {
-      "checksum": "facd4779eb94c327901278fe81d71e57808e904d18bc8d1367f6bc255c45b36b",
+      "checksum": "05be193ed077edaf042a0f152b0289a2c9f3fd7823ae5e45a6020e1c16c2de85",
       "date": "2026-06-03",
       "path": "days/2026-06-03.json"
     },
@@ -806,7 +806,7 @@
       "path": "days/2026-06-08.json"
     },
     {
-      "checksum": "417ac8522db699cb8bea3dc5f12d0ce10127f47132ac898972f9c90b86e3bded",
+      "checksum": "2ed78a6fe17eb1c0d4bd2d1696610aaae683bd33812658502fb01b9408f2e434",
       "date": "2026-06-09",
       "path": "days/2026-06-09.json"
     },
@@ -816,7 +816,7 @@
       "path": "days/2026-06-10.json"
     },
     {
-      "checksum": "8b01df846b28478b15fc98d6b84b8b9647e3f2c607213efeb46df0ca424cce01",
+      "checksum": "4a5cec1bb0cb201614de7c0c03687fe9c9fe87cf67788c1a388bc61f41813ce8",
       "date": "2026-06-11",
       "path": "days/2026-06-11.json"
     },
@@ -836,7 +836,7 @@
       "path": "days/2026-06-14.json"
     },
     {
-      "checksum": "a61a8412ba85ba88f70c5e61126de175d6e9dd407cf0d7f0abd69cfef561336c",
+      "checksum": "80ffb8912a201777473b78debf1aa84c5078d3a09dea2f5b1197a9d68f49d8f7",
       "date": "2026-06-15",
       "path": "days/2026-06-15.json"
     },
@@ -861,7 +861,7 @@
       "path": "days/2026-06-19.json"
     },
     {
-      "checksum": "3cd3496f325dc620d2042ee3c8a6360e700800211deb364270015ae8a9958062",
+      "checksum": "c4b2be55d33da0cd350d6a90e5c4dce11a080dfbd456356c0cb55c22234cf54f",
       "date": "2026-06-20",
       "path": "days/2026-06-20.json"
     },
@@ -876,7 +876,7 @@
       "path": "days/2026-06-22.json"
     },
     {
-      "checksum": "39fa4e4317a6abfa494a0184766136502fef580d6a5f1091065a3b9c6d45c401",
+      "checksum": "86534cc2c3db1061bc13c5c497db14d501cef763b62fbee400c6f17037df697a",
       "date": "2026-06-23",
       "path": "days/2026-06-23.json"
     },
@@ -911,7 +911,7 @@
       "path": "days/2026-06-29.json"
     },
     {
-      "checksum": "b039f354fec2f1286bc774d226318b551f4289d1126a1270049a4ebb6b7faa3d",
+      "checksum": "e69f9d0bbef1f8cefce2edecf4176983ad82ec64b8012ae3a2a1bfe18f341aa9",
       "date": "2026-06-30",
       "path": "days/2026-06-30.json"
     },
@@ -966,7 +966,7 @@
       "path": "days/2026-07-10.json"
     },
     {
-      "checksum": "d07ef2d9eab51239cab2c60c4c7c8b09eeba7f9d8506643db8387bf15d3c006c",
+      "checksum": "a165eb3cd509c252f2dee119ca7112f5b1152b9f9bf862beb4f9b93a00712337",
       "date": "2026-07-11",
       "path": "days/2026-07-11.json"
     },
@@ -991,12 +991,12 @@
       "path": "days/2026-07-15.json"
     },
     {
-      "checksum": "a977c34056aa8fd97d089a765662a810c5ee8bf3ff2992e923d3f783c15b62ab",
+      "checksum": "5edf945705ae2d262a63584c7fbd85b2cae6ed90e2c2e45f4665e30e88d11065",
       "date": "2026-07-16",
       "path": "days/2026-07-16.json"
     },
     {
-      "checksum": "3142f82f031ea40209b30f86b6cd003e144caf19af0c2d03fedce95e714797d4",
+      "checksum": "8d11a2fb6c7857350d1928af7da3ad01d4283c819823572b9ae5239b56d9dd1d",
       "date": "2026-07-17",
       "path": "days/2026-07-17.json"
     },
@@ -1031,7 +1031,7 @@
       "path": "days/2026-07-23.json"
     },
     {
-      "checksum": "92c84f972f6d2056fdac9eced77e597ad0306cd75c08a7453319fa133dc65143",
+      "checksum": "0f8cfa9ba53472f1e20805abc03f5469071e2894e5f9ff72166fddc380c3d8c7",
       "date": "2026-07-24",
       "path": "days/2026-07-24.json"
     },
@@ -1046,7 +1046,7 @@
       "path": "days/2026-07-26.json"
     },
     {
-      "checksum": "be00549c9be7e11be0ac96ee58fa8ce70d4085660316bfa575ecf4ba90a8d5ea",
+      "checksum": "a972a96ce66352e22ecc9b8c96e94142f511d047804638694e3e74b91111ce42",
       "date": "2026-07-27",
       "path": "days/2026-07-27.json"
     },
@@ -1061,7 +1061,7 @@
       "path": "days/2026-07-29.json"
     },
     {
-      "checksum": "aa5b9b621d8f5f5adfe2752b0343bd26b8a7fce1d8a67f1f6a67d1ba48a5ddbe",
+      "checksum": "bb8d9a4a8b9d9b8fce165fd12be712e0466cd28aa3c3a7d712ad84473eb7f53c",
       "date": "2026-07-30",
       "path": "days/2026-07-30.json"
     },
@@ -1071,7 +1071,7 @@
       "path": "days/2026-07-31.json"
     },
     {
-      "checksum": "1293dc422cc65ef84aca08f735f82a47db0ebf4bb288ff6485a0ae55446c868d",
+      "checksum": "3d19f53568b768fe4dea93fc5810bd32e977675c6dfd485ca19e8c4ff3d90116",
       "date": "2026-08-01",
       "path": "days/2026-08-01.json"
     },
@@ -1121,7 +1121,7 @@
       "path": "days/2026-08-10.json"
     },
     {
-      "checksum": "aae6d6dfae04f29e0c698f6d01f9deba5abf7854c7ec29d14a9b3148da920c6e",
+      "checksum": "f2ae1357adf909c1f6ec588976102211d564ec4c5b25e83a7bea34e7b76bbfab",
       "date": "2026-08-11",
       "path": "days/2026-08-11.json"
     },
@@ -1131,12 +1131,12 @@
       "path": "days/2026-08-12.json"
     },
     {
-      "checksum": "4a6cd5f99fa82ea310dab83dc3d4c63be78a970accbb3d351154c8852b844c9d",
+      "checksum": "62f6fb89f42390bbc3ed71a1983a4ede848c83ea4f8bdec592714c37537e853e",
       "date": "2026-08-13",
       "path": "days/2026-08-13.json"
     },
     {
-      "checksum": "c14e4d32e761ecc5eb8632c814cf4db2e20ecc7e4c397a9517cf37cbbd1919fb",
+      "checksum": "30ba518cd5684976f4997bf7f16ef3f200371a735cfb664b378f19e845787df5",
       "date": "2026-08-14",
       "path": "days/2026-08-14.json"
     },
@@ -1156,7 +1156,7 @@
       "path": "days/2026-08-17.json"
     },
     {
-      "checksum": "e4b536b2f65f8ec94377d8152b892dd087a497aa45175eefa2c29b05665bf471",
+      "checksum": "4d1c77b458731ee11b7d82d0358965bc1eddecdc9fe77d7243a58cb18fb06a38",
       "date": "2026-08-18",
       "path": "days/2026-08-18.json"
     },
@@ -1226,7 +1226,7 @@
       "path": "days/2026-08-31.json"
     },
     {
-      "checksum": "4849fe4e50bb1288d8efb019e8b8229a73c816c941e3af0abc0d2dbbd861b40a",
+      "checksum": "100e3e32d96a5225802fb5d6ebfe4d95b2fab48c83f145d81211502c5d79c679",
       "date": "2026-09-01",
       "path": "days/2026-09-01.json"
     },
@@ -1266,7 +1266,7 @@
       "path": "days/2026-09-08.json"
     },
     {
-      "checksum": "56263a551aaf019df1f5d025701a7514b90e7ad667e3b6f9aaaab5d699e9012b",
+      "checksum": "2e8e3fb7ff524a353714a557d8c1138eea9d189e791a9715ec95d0ba2bc74764",
       "date": "2026-09-09",
       "path": "days/2026-09-09.json"
     },
@@ -1276,7 +1276,7 @@
       "path": "days/2026-09-10.json"
     },
     {
-      "checksum": "fd383ed8f80f7bc61f779c3d659d25958bc9ab79e0173d15448cf359d30e6541",
+      "checksum": "359dfdeab000fe1d12974efd74e269f15e40b223ee58a4331a52c17f12396fb6",
       "date": "2026-09-11",
       "path": "days/2026-09-11.json"
     },
@@ -1306,7 +1306,7 @@
       "path": "days/2026-09-16.json"
     },
     {
-      "checksum": "66a134b9c715b656ee04376beb4b16cc906f051e5b18496c86b5eae3c0fffcc6",
+      "checksum": "0c632ca26111023c01b106985a091ac9ba3487e5e8b8506b8bb21d049eb83a0c",
       "date": "2026-09-17",
       "path": "days/2026-09-17.json"
     },
@@ -1336,12 +1336,12 @@
       "path": "days/2026-09-22.json"
     },
     {
-      "checksum": "e7c06e5a41c9dec78a7a572365c542a320a2e8a5d2b1a179e7a2d2f1cda7511a",
+      "checksum": "1bd7fa22b70ee9a9f4ce2b3847ac1aec28b5b7cb8c4dd17343606fb48b36b4be",
       "date": "2026-09-23",
       "path": "days/2026-09-23.json"
     },
     {
-      "checksum": "5e23a808e2b6a5549d80cd4d8c0332310b1c5e7e5a5bee8f62fbec4550112ba6",
+      "checksum": "b2efd68de9b6075703ca98b407b40b754169f61d1bf89a46c0b2e6e2418d50fb",
       "date": "2026-09-24",
       "path": "days/2026-09-24.json"
     },
@@ -1351,7 +1351,7 @@
       "path": "days/2026-09-25.json"
     },
     {
-      "checksum": "21c4e39f77937768858739d020a1df6a25ad302c1dc62dc78700da27553f9c6f",
+      "checksum": "f84cb1e492979157196e8c25e5807532f69459ba1214689c56324ffdf73297d9",
       "date": "2026-09-26",
       "path": "days/2026-09-26.json"
     },
@@ -1361,7 +1361,7 @@
       "path": "days/2026-09-27.json"
     },
     {
-      "checksum": "adb55088dec2a58d4c9162450e08ace7729d1c46c574b50a67d8420d25a72c42",
+      "checksum": "5dfde334746fa85168c174364cb7fa5dd852c85ba6fc92c4d0f907e7b2beb740",
       "date": "2026-09-28",
       "path": "days/2026-09-28.json"
     },
@@ -1376,7 +1376,7 @@
       "path": "days/2026-09-30.json"
     },
     {
-      "checksum": "e962cd8cb0f64b676f74747b6e2b39f7b3ae5dd78e9593130dde0101d2b38ab8",
+      "checksum": "f111a5c49f2cdfe7940ee2399ec4fc46a68ffdd0ed8269e1eaf19196f7a741be",
       "date": "2026-10-01",
       "path": "days/2026-10-01.json"
     },
@@ -1396,7 +1396,7 @@
       "path": "days/2026-10-04.json"
     },
     {
-      "checksum": "16ed2a5ac187fb964787b5c48c37d4aca87ce1f13c2713b2ce2c626545b2ff38",
+      "checksum": "ea466922889742522857d28ceb4bb24f3153d8bf53ad9a95adfeeaa434cc4e79",
       "date": "2026-10-05",
       "path": "days/2026-10-05.json"
     },
@@ -1476,7 +1476,7 @@
       "path": "days/2026-10-20.json"
     },
     {
-      "checksum": "530c4f3e930f838eb023f68ebf9b55dfd74bdc0fccbbeb0964fb98a1d32ed7bc",
+      "checksum": "dd1dc4f13a2e653a9a5ff9bd1ee7ac419262381c769b7add4e6211c0b370c780",
       "date": "2026-10-21",
       "path": "days/2026-10-21.json"
     },
@@ -1491,7 +1491,7 @@
       "path": "days/2026-10-23.json"
     },
     {
-      "checksum": "80c3de5f16d4e50c65fda80c186620ffde7c21e2d6e80fb2d6cb3fed5998e7e8",
+      "checksum": "41405881949fc180e781c5ff1c436aa8553a7f566ffb0ee12d3fc18938392f22",
       "date": "2026-10-24",
       "path": "days/2026-10-24.json"
     },
@@ -1501,7 +1501,7 @@
       "path": "days/2026-10-25.json"
     },
     {
-      "checksum": "bf5963ea2fba371043834ca0af4a41ea360e0be3e8e1f76ee5a17d166505d852",
+      "checksum": "dff5a966ac147868098ddc86853e476266235cf6b393ea282939a0e1c82966df",
       "date": "2026-10-26",
       "path": "days/2026-10-26.json"
     },
@@ -1526,7 +1526,7 @@
       "path": "days/2026-10-30.json"
     },
     {
-      "checksum": "077df382661320ee980f12b7e0a36edd329bddf634c4e705c562ef1a97b050ba",
+      "checksum": "35aa7c44630b49973852771cded73ae4182485215bdc10560dc6f92a79603805",
       "date": "2026-10-31",
       "path": "days/2026-10-31.json"
     },
@@ -1536,7 +1536,7 @@
       "path": "days/2026-11-01.json"
     },
     {
-      "checksum": "1ce68cefae63c607795872f5f60a20414af4e2929cc723ca21d50ef747e18eaf",
+      "checksum": "443df7be959809a80c575c8603b06f935025188a6e2883f1a21fdfe0bfecfbf8",
       "date": "2026-11-02",
       "path": "days/2026-11-02.json"
     },
@@ -1666,7 +1666,7 @@
       "path": "days/2026-11-27.json"
     },
     {
-      "checksum": "4bf698620de98d22130ae9baf552e587962ac21a332a410b4dc229def793b5fd",
+      "checksum": "b508b3a05981cf0d9ebb5774108af950ffbce9d21849e8eaac2cbb2d31bb4412",
       "date": "2026-11-28",
       "path": "days/2026-11-28.json"
     },
@@ -1701,7 +1701,7 @@
       "path": "days/2026-12-04.json"
     },
     {
-      "checksum": "5c023997dd02dae66d58f76f3e14f5460e53d590c14319cd3562914243d7c255",
+      "checksum": "5db0fc3cd0cc80a717d8f5581ed04b39dc189de9a756c5f8a24fee595c89137f",
       "date": "2026-12-05",
       "path": "days/2026-12-05.json"
     },
@@ -1711,7 +1711,7 @@
       "path": "days/2026-12-06.json"
     },
     {
-      "checksum": "e4285aeca9952c2a5924d7c62e85296a8ff2e90b805866a032f08026eb6633f8",
+      "checksum": "e6c0625ef85a74be8336a50b0a4231b65a13962e202ba4f4f4c15b86db3e305b",
       "date": "2026-12-07",
       "path": "days/2026-12-07.json"
     },
@@ -1726,7 +1726,7 @@
       "path": "days/2026-12-09.json"
     },
     {
-      "checksum": "845ac0cdc9269e97e77bc66a87b09da3831a3c0c0dbdfd5543ac7015cd8257bc",
+      "checksum": "54a9d355f3e0a10f162ab813c1e128c0f2a49caeb2e5f4483c238fb35f2c7ce4",
       "date": "2026-12-10",
       "path": "days/2026-12-10.json"
     },
@@ -1756,7 +1756,7 @@
       "path": "days/2026-12-15.json"
     },
     {
-      "checksum": "1f66448b5f6c7d862397f89bce7417debdaf7e4127625a4b3e9ce62bc7c79f18",
+      "checksum": "28ce77fb2e2ceb3127c19ed637ea0734a05208704d628638a60b4aca14f4ab53",
       "date": "2026-12-16",
       "path": "days/2026-12-16.json"
     },
@@ -1821,7 +1821,7 @@
       "path": "days/2026-12-28.json"
     },
     {
-      "checksum": "86ecb8b94707088786b77816c49416fc873d5418182fbface92c8aae8c8bab28",
+      "checksum": "233dca1009403624b7f33f3f18f2c382ad1c1eb2373b8a6d4727ea4de5e44643",
       "date": "2026-12-29",
       "path": "days/2026-12-29.json"
     },
@@ -1831,12 +1831,12 @@
       "path": "days/2026-12-30.json"
     },
     {
-      "checksum": "0e6652ff21cf3646c9ad8d9094f2e816833f40689d5d4092a2e43a6b80e2dd64",
+      "checksum": "f9e6f583672e6971df58a786e635a68452d08cdf8de2c87a2b355d1280f19a23",
       "date": "2026-12-31",
       "path": "days/2026-12-31.json"
     }
   ],
-  "generatedAt": "2026-10-04T00:14:16.277Z",
+  "generatedAt": "2026-12-20T04:25:04.040Z",
   "generatorVersion": "phase6-year-builder-v1",
   "hourCount": 8,
   "hours": [

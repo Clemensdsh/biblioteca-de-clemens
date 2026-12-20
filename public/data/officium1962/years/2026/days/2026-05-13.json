@@ -84,93 +84,91 @@
           "order": 5
         },
         {
-          "blockId": "shared-41c203f97a8a47c967e3",
-          "occurrenceId": "office-1962-2026-05-13-completorium-psalm-33-2-11-1",
+          "blockId": "shared-df26f7a8e50328ec1124",
+          "occurrenceId": "office-1962-2026-05-13-completorium-psalm-4-full-1",
           "occurrenceMetadata": {
             "metadata": {
               "antiphonKey": "alleluja-alleluja-alleluja",
               "gloriaPatriOmitted": false,
               "includesGloriaPatri": true,
               "includesRequiemAeternam": false,
-              "psalmNumber": "33",
-              "psalmSourceNumber": "33",
-              "segment": "2-11",
+              "psalmNumber": "4",
+              "psalmSourceNumber": "4",
               "verses": [
-                "33:2 Benedícam Dóminum in omni témpore: * semper laus ejus in ore meo.",
-                "33:3 In Dómino laudábitur ánima mea: * áudiant mansuéti, et læténtur.",
-                "33:4 Magnificáte Dóminum mecum: * et exaltémus nomen ejus in idípsum.",
-                "33:5 Exquisívi Dóminum, et exaudívit me: * et ex ómnibus tribulatiónibus meis erípuit me.",
-                "33:6 Accédite ad eum, et illuminámini: * et fácies vestræ non confundéntur.",
-                "33:7 Iste pauper clamávit, et Dóminus exaudívit eum: * et de ómnibus tribulatiónibus ejus salvávit eum.",
-                "33:8 Immíttet Ángelus Dómini in circúitu timéntium eum: * et erípiet eos.",
-                "33:9 Gustáte, et vidéte quóniam suávis est Dóminus: * beátus vir, qui sperat in eo.",
-                "33:10 Timéte Dóminum, omnes sancti ejus: * quóniam non est inópia timéntibus eum.",
-                "33:11 Dívites eguérunt et esuriérunt: * inquiréntes autem Dóminum non minuéntur omni bono."
+                "4:2a Cum invocárem exaudívit me Deus justítiæ meæ: * in tribulatióne dilatásti mihi.",
+                "4:2b Miserére mei, * et exáudi oratiónem meam.",
+                "4:3 Fílii hóminum, úsquequo gravi corde? * ut quid dilígitis vanitátem, et quǽritis mendácium?",
+                "4:4 Et scitóte quóniam mirificávit Dóminus sanctum suum: * Dóminus exáudiet me cum clamávero ad eum.",
+                "4:5 Irascímini, et nolíte peccáre: † quæ dícitis in córdibus vestris, * in cubílibus vestris compungímini.",
+                "4:6 Sacrificáte sacrifícium justítiæ, † et speráte in Dómino. * Multi dicunt: Quis osténdit nobis bona?",
+                "4:7 Signátum est super nos lumen vultus tui, Dómine: * dedísti lætítiam in corde meo.",
+                "4:8 A fructu fruménti, vini, et ólei sui * multiplicáti sunt.",
+                "4:9 In pace in idípsum * dórmiam, et requiéscam;",
+                "4:10 Quóniam tu, Dómine, singuláriter in spe * constituísti me."
               ]
             },
-            "originalId": "office-1962-2026-05-13-completorium-psalm-33-2-11-1",
-            "title": "Psalmus 33(2-11) [1]",
+            "originalId": "office-1962-2026-05-13-completorium-psalm-4-full-1",
+            "title": "Psalmus 4 [1]",
             "type": "psalm",
             "warnings": []
           },
           "order": 6
         },
         {
-          "blockId": "shared-428b9fbbad3940fdff33",
-          "occurrenceId": "office-1962-2026-05-13-completorium-psalm-33-12-23-2",
+          "blockId": "shared-144b0cb15e51b2361ff3",
+          "occurrenceId": "office-1962-2026-05-13-completorium-psalm-90-full-2",
           "occurrenceMetadata": {
             "metadata": {
               "gloriaPatriOmitted": false,
               "includesGloriaPatri": true,
               "includesRequiemAeternam": false,
-              "psalmNumber": "33",
-              "psalmSourceNumber": "33",
-              "segment": "12-23",
+              "psalmNumber": "90",
+              "psalmSourceNumber": "90",
               "verses": [
-                "33:12 Veníte, fílii, audíte me: * timórem Dómini docébo vos.",
-                "33:13 Quis est homo qui vult vitam: * díligit dies vidére bonos?",
-                "33:14 Próhibe linguam tuam a malo: * et lábia tua ne loquántur dolum.",
-                "33:15 Divérte a malo, et fac bonum: * inquíre pacem, et perséquere eam.",
-                "33:16 Óculi Dómini super justos: * et aures ejus in preces eórum.",
-                "33:17 Vultus autem Dómini super faciéntes mala: * ut perdat de terra memóriam eórum.",
-                "33:18 Clamavérunt justi, et Dóminus exaudívit eos: * et ex ómnibus tribulatiónibus eórum liberávit eos.",
-                "33:19 Juxta est Dóminus iis, qui tribuláto sunt corde: * et húmiles spíritu salvábit.",
-                "33:20 Multæ tribulatiónes justórum: * et de ómnibus his liberábit eos Dóminus.",
-                "33:21 Custódit Dóminus ómnia ossa eórum: * unum ex his non conterétur.",
-                "33:22 Mors peccatórum péssima: * et qui odérunt justum, delínquent.",
-                "33:23 Rédimet Dóminus ánimas servórum suórum: * et non delínquent omnes qui sperant in eo."
+                "90:1 Qui hábitat in adjutório Altíssimi, * in protectióne Dei cæli commorábitur.",
+                "90:2 Dicet Dómino: Suscéptor meus es tu, et refúgium meum: * Deus meus sperábo in eum.",
+                "90:3 Quóniam ipse liberávit me de láqueo venántium, * et a verbo áspero.",
+                "90:4 Scápulis suis obumbrábit tibi: * et sub pennis ejus sperábis.",
+                "90:5 Scuto circúmdabit te véritas ejus: * non timébis a timóre noctúrno,",
+                "90:6 A sagítta volánte in die, † a negótio perambulánte in ténebris: * ab incúrsu, et dæmónio meridiáno.",
+                "90:7 Cadent a látere tuo mille, † et decem míllia a dextris tuis: * ad te autem non appropinquábit.",
+                "90:8 Verúmtamen óculis tuis considerábis: * et retributiónem peccatórum vidébis.",
+                "90:9 Quóniam tu es, Dómine, spes mea: * Altíssimum posuísti refúgium tuum.",
+                "90:10 Non accédet ad te malum: * et flagéllum non appropinquábit tabernáculo tuo.",
+                "90:11 Quóniam Ángelis suis mandávit de te: * ut custódiant te in ómnibus viis tuis.",
+                "90:12 In mánibus portábunt te: * ne forte offéndas ad lápidem pedem tuum.",
+                "90:13 Super áspidem, et basilíscum ambulábis: * et conculcábis leónem et dracónem.",
+                "90:14 Quóniam in me sperávit, liberábo eum: * prótegam eum, quóniam cognóvit nomen meum.",
+                "90:15 Clamábit ad me, et ego exáudiam eum: † cum ipso sum in tribulatióne: * erípiam eum et glorificábo eum.",
+                "90:16 Longitúdine diérum replébo eum: * et osténdam illi salutáre meum."
               ]
             },
-            "originalId": "office-1962-2026-05-13-completorium-psalm-33-12-23-2",
-            "title": "Psalmus 33(12-23) [2]",
+            "originalId": "office-1962-2026-05-13-completorium-psalm-90-full-2",
+            "title": "Psalmus 90 [2]",
             "type": "psalm",
             "warnings": []
           },
           "order": 7
         },
         {
-          "blockId": "shared-b5691f590051fe972c8f",
-          "occurrenceId": "office-1962-2026-05-13-completorium-psalm-60-full-3",
+          "blockId": "shared-4d9a8331a0c534ccc660",
+          "occurrenceId": "office-1962-2026-05-13-completorium-psalm-133-full-3",
           "occurrenceMetadata": {
             "metadata": {
               "gloriaPatriOmitted": false,
               "includesGloriaPatri": true,
               "includesRequiemAeternam": false,
-              "psalmNumber": "60",
-              "psalmSourceNumber": "60",
+              "psalmNumber": "133",
+              "psalmSourceNumber": "133",
               "verses": [
-                "60:2 Exáudi, Deus, deprecatiónem meam: * inténde oratióni meæ.",
-                "60:3 A fínibus terræ ad te clamávi: * dum anxiarétur cor meum, in petra exaltásti me.",
-                "60:4 Deduxísti me, quia factus es spes mea: * turris fortitúdinis a fácie inimíci.",
-                "60:5 Inhabitábo in tabernáculo tuo in sǽcula: * prótegar in velaménto alárum tuárum.",
-                "60:6 Quóniam tu, Deus meus, exaudísti oratiónem meam: * dedísti hereditátem timéntibus nomen tuum.",
-                "60:7 Dies super dies regis adícies: * annos ejus usque in diem generatiónis et generatiónis.",
-                "60:8 Pérmanet in ætérnum in conspéctu Dei: * misericórdiam et veritátem ejus quis requíret?",
-                "60:9 Sic psalmum dicam nómini tuo in sǽculum sǽculi: * ut reddam vota mea de die in diem."
+                "133:1a Ecce nunc benedícite Dóminum, * omnes servi Dómini:",
+                "133:1b Qui statis in domo Dómini, * in átriis domus Dei nostri.",
+                "133:2 In nóctibus extóllite manus vestras in sancta, * et benedícite Dóminum.",
+                "133:3 Benedícat te Dóminus ex Sion, * qui fecit cælum et terram."
               ]
             },
-            "originalId": "office-1962-2026-05-13-completorium-psalm-60-full-3",
-            "title": "Psalmus 60 [3]",
+            "originalId": "office-1962-2026-05-13-completorium-psalm-133-full-3",
+            "title": "Psalmus 133 [3]",
             "type": "psalm",
             "warnings": []
           },
@@ -178,14 +176,14 @@
         },
         {
           "blockId": "shared-19f512b3db42186d72c7",
-          "occurrenceId": "office-1962-2026-05-13-completorium-psalm-60-full-3-antiphon-close",
+          "occurrenceId": "office-1962-2026-05-13-completorium-psalm-133-full-3-antiphon-close",
           "occurrenceMetadata": {
             "metadata": {
               "antiphonKey": "alleluja-alleluja-alleluja",
               "position": "after-psalmody",
               "repeated": true
             },
-            "originalId": "office-1962-2026-05-13-completorium-psalm-60-full-3-antiphon-close",
+            "originalId": "office-1962-2026-05-13-completorium-psalm-133-full-3-antiphon-close",
             "title": "Antiphona repetita",
             "type": "antiphon",
             "warnings": []
@@ -1524,11 +1522,10 @@
           "order": 15
         },
         {
-          "blockId": "shared-807fe729c862449f6978",
+          "blockId": "shared-33c12d169d511c259971",
           "occurrenceId": "office-1962-2026-05-13-laudes-oratio",
           "occurrenceMetadata": {
             "metadata": {
-              "includesBenedicamusDomino": false,
               "majorHour": {
                 "antiphonSource": {
                   "path": "web/www/horas/Ordinarium/Laudes.txt",
@@ -1583,6 +1580,69 @@
             "warnings": []
           },
           "order": 16
+        },
+        {
+          "blockId": "shared-56c33c1689527866dfc3",
+          "occurrenceId": "office-1962-2026-05-13-laudes-commemoratio-1",
+          "occurrenceMetadata": {
+            "metadata": {
+              "commemorationTitle": "Commemoratio S. Roberti Bellarmino Episcopi Confessoris et Ecclesiæ Doctoris",
+              "includesAntiphon": true,
+              "includesCollect": true,
+              "majorHour": {
+                "antiphonSource": {
+                  "path": "web/www/horas/Ordinarium/Laudes.txt",
+                  "section": "Antiphona",
+                  "transformation": [
+                    "getordinarium",
+                    "specials",
+                    "parse-laudes-block"
+                  ],
+                  "upstreamCommit": "515a213f79951c563be4f599ca591c63aa63bb6d"
+                },
+                "capitulumSource": {
+                  "path": "web/www/horas/Ordinarium/Laudes.txt",
+                  "section": "Capitulum",
+                  "transformation": [
+                    "getordinarium",
+                    "specials",
+                    "parse-laudes-block"
+                  ],
+                  "upstreamCommit": "515a213f79951c563be4f599ca591c63aa63bb6d"
+                },
+                "collectSource": {
+                  "path": "web/www/horas/Ordinarium/Laudes.txt",
+                  "section": "Oratio{ex Proprio de Tempore}",
+                  "transformation": [
+                    "getordinarium",
+                    "specials",
+                    "parse-laudes-block"
+                  ],
+                  "upstreamCommit": "515a213f79951c563be4f599ca591c63aa63bb6d"
+                },
+                "concurrenceResolvedByUpstream": false,
+                "gospelCanticle": "benedictus",
+                "hour": "laudes",
+                "hymnSource": {
+                  "path": "web/www/horas/Ordinarium/Laudes.txt",
+                  "section": "Hymnus",
+                  "transformation": [
+                    "getordinarium",
+                    "specials",
+                    "parse-laudes-block"
+                  ],
+                  "upstreamCommit": "515a213f79951c563be4f599ca591c63aa63bb6d"
+                },
+                "psalmodySource": "ferial-psalter"
+              },
+              "sourceKind": "proper"
+            },
+            "originalId": "office-1962-2026-05-13-laudes-commemoratio-1",
+            "title": "Commemoratio S. Roberti Bellarmino Episcopi Confessoris et Ecclesiæ Doctoris",
+            "type": "commemoration",
+            "warnings": []
+          },
+          "order": 17
         },
         {
           "blockId": "shared-666de7270420228fcc44",
@@ -1642,7 +1702,7 @@
             "type": "blessing",
             "warnings": []
           },
-          "order": 17
+          "order": 18
         }
       ],
       "sourceRefs": [

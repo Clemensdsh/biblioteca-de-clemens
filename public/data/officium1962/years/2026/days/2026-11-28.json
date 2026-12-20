@@ -385,13 +385,13 @@
           "order": 19
         },
         {
-          "blockId": "shared-c1956558bb31619d65d0",
+          "blockId": "shared-10129e00653ec70edb6a",
           "occurrenceId": "office-1962-2026-11-28-completorium-marian-antiphon",
           "occurrenceMetadata": {
             "metadata": {
-              "antiphonKey": "salve-regina",
+              "antiphonKey": "alma-redemptoris-mater",
               "includesPrayer": true,
-              "seasonalVariant": "salve-regina"
+              "seasonalVariant": "alma-redemptoris-mater"
             },
             "originalId": "office-1962-2026-11-28-completorium-marian-antiphon",
             "title": "Antiphona finalis B.M.V.",
@@ -401,7 +401,7 @@
           "order": 20
         },
         {
-          "blockId": "shared-f59cb8538b4a29fab4e6",
+          "blockId": "shared-d64f56193297c6ff4c50",
           "occurrenceId": "office-1962-2026-11-28-completorium-divinum-auxilium",
           "occurrenceMetadata": {
             "metadata": {

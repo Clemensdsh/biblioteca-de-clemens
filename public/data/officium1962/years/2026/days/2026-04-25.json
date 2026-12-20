@@ -370,6 +370,36 @@
             "warnings": []
           },
           "order": 19
+        },
+        {
+          "blockId": "shared-bde3bffc66fa1eee1de4",
+          "occurrenceId": "office-1962-2026-04-25-completorium-marian-antiphon",
+          "occurrenceMetadata": {
+            "metadata": {
+              "antiphonKey": "regina-caeli",
+              "includesPrayer": true,
+              "seasonalVariant": "regina-caeli"
+            },
+            "originalId": "office-1962-2026-04-25-completorium-marian-antiphon",
+            "title": "Antiphona finalis B.M.V.",
+            "type": "marian-antiphon",
+            "warnings": []
+          },
+          "order": 20
+        },
+        {
+          "blockId": "shared-980ac2eb54eff6ccc0bb",
+          "occurrenceId": "office-1962-2026-04-25-completorium-divinum-auxilium",
+          "occurrenceMetadata": {
+            "metadata": {
+              "formula": "divinum-auxilium"
+            },
+            "originalId": "office-1962-2026-04-25-completorium-divinum-auxilium",
+            "title": "Divinum auxilium",
+            "type": "blessing",
+            "warnings": []
+          },
+          "order": 21
         }
       ],
       "sourceRefs": [

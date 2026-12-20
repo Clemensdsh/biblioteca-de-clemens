@@ -2071,11 +2071,10 @@
           "order": 23
         },
         {
-          "blockId": "shared-b31fedc79d0c336c80a2",
+          "blockId": "shared-9db626312ae0db491966",
           "occurrenceId": "office-1962-2026-03-28-laudes-oratio",
           "occurrenceMetadata": {
             "metadata": {
-              "includesBenedicamusDomino": false,
               "majorHour": {
                 "antiphonSource": {
                   "path": "web/www/horas/Ordinarium/Laudes.txt",
@@ -2130,6 +2129,69 @@
             "warnings": []
           },
           "order": 24
+        },
+        {
+          "blockId": "shared-aeb512a6386c7d229dbf",
+          "occurrenceId": "office-1962-2026-03-28-laudes-commemoratio-1",
+          "occurrenceMetadata": {
+            "metadata": {
+              "commemorationTitle": "Commemoratio S. Joannis a Capistrano Confessoris",
+              "includesAntiphon": true,
+              "includesCollect": true,
+              "majorHour": {
+                "antiphonSource": {
+                  "path": "web/www/horas/Ordinarium/Laudes.txt",
+                  "section": "Antiphona",
+                  "transformation": [
+                    "getordinarium",
+                    "specials",
+                    "parse-laudes-block"
+                  ],
+                  "upstreamCommit": "515a213f79951c563be4f599ca591c63aa63bb6d"
+                },
+                "capitulumSource": {
+                  "path": "web/www/horas/Ordinarium/Laudes.txt",
+                  "section": "Capitulum",
+                  "transformation": [
+                    "getordinarium",
+                    "specials",
+                    "parse-laudes-block"
+                  ],
+                  "upstreamCommit": "515a213f79951c563be4f599ca591c63aa63bb6d"
+                },
+                "collectSource": {
+                  "path": "web/www/horas/Ordinarium/Laudes.txt",
+                  "section": "Oratio{ex Proprio de Tempore}",
+                  "transformation": [
+                    "getordinarium",
+                    "specials",
+                    "parse-laudes-block"
+                  ],
+                  "upstreamCommit": "515a213f79951c563be4f599ca591c63aa63bb6d"
+                },
+                "concurrenceResolvedByUpstream": false,
+                "gospelCanticle": "benedictus",
+                "hour": "laudes",
+                "hymnSource": {
+                  "path": "web/www/horas/Ordinarium/Laudes.txt",
+                  "section": "Hymnus",
+                  "transformation": [
+                    "getordinarium",
+                    "specials",
+                    "parse-laudes-block"
+                  ],
+                  "upstreamCommit": "515a213f79951c563be4f599ca591c63aa63bb6d"
+                },
+                "psalmodySource": "ferial-psalter"
+              },
+              "sourceKind": "proper"
+            },
+            "originalId": "office-1962-2026-03-28-laudes-commemoratio-1",
+            "title": "Commemoratio S. Joannis a Capistrano Confessoris",
+            "type": "commemoration",
+            "warnings": []
+          },
+          "order": 25
         },
         {
           "blockId": "shared-666de7270420228fcc44",
@@ -2189,7 +2251,7 @@
             "type": "blessing",
             "warnings": []
           },
-          "order": 25
+          "order": 26
         }
       ],
       "sourceRefs": [

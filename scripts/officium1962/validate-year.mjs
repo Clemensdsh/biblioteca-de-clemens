@@ -137,7 +137,23 @@ expect(nfcErrorCount === 0, 'Unicode NFC')
 expect(forbiddenSourceCount === 0, 'no forbidden Spanish/Martyrologium1960/missa refs')
 expect(emptyCriticalCount === 0, 'no empty critical blocks')
 
-const orphanBlocks = [...sharedBlocks.keys()].filter(id => !referencedBlocks.has(id))
+// shared/ serves every published year (merge-years.mjs), so a block is an orphan only if no
+// published year uses it
+const releaseReferenced = new Set(referencedBlocks)
+for (const item of rootManifest.availableYears || []) {
+  expect(item.year === year || existsSync(join(releaseRoot, item.path)), `year manifest exists ${item.path}`)
+  if (item.year === year || !existsSync(join(releaseRoot, item.path)))
+    continue
+  const otherRoot = join(releaseRoot, 'years', String(item.year))
+  for (const entry of readJson(join(releaseRoot, item.path)).days || []) {
+    for (const hour of Object.values(readJson(join(otherRoot, entry.path)).hours || {})) {
+      for (const occurrence of hour.occurrences || [])
+        releaseReferenced.add(occurrence.blockId)
+    }
+  }
+}
+expect(rootManifest.availableYears?.some(item => item.year === year), `root manifest lists ${year}`)
+const orphanBlocks = [...sharedBlocks.keys()].filter(id => !releaseReferenced.has(id))
 expect(orphanBlocks.length === 0, 'no orphan shared blocks')
 
 const validation = {

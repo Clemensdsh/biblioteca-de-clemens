@@ -2094,11 +2094,11 @@
           "order": 24
         },
         {
-          "blockId": "shared-d504b1733d0bddd0f592",
+          "blockId": "shared-dc7e7f37dfd8c83acf77",
           "occurrenceId": "office-1962-2026-09-23-laudes-commemoratio-1",
           "occurrenceMetadata": {
             "metadata": {
-              "commemorationTitle": "Commemoratio S. Theclæ Virginis et Martyris",
+              "commemorationTitle": "Commemoratio S. Lini Papæ et Martyris",
               "includesAntiphon": true,
               "includesCollect": true,
               "majorHour": {
@@ -2150,7 +2150,7 @@
               "sourceKind": "proper"
             },
             "originalId": "office-1962-2026-09-23-laudes-commemoratio-1",
-            "title": "Commemoratio S. Theclæ Virginis et Martyris",
+            "title": "Commemoratio S. Lini Papæ et Martyris",
             "type": "commemoration",
             "warnings": []
           },

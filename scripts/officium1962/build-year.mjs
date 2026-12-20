@@ -41,7 +41,11 @@ if (!from.startsWith(`${year}-`) || !to.startsWith(`${year}-`))
 
 const startTime = performance.now()
 const generationTimestamp = new Date().toISOString()
-const releaseRoot = join('public', 'data', 'officium1962')
+// --out=DIR writes the release (and its markdown reports, under DIR/docs-reports) to DIR instead
+// of the published public/data/officium1962, so another year can be built without touching the
+// live release; merge it in with merge-year.mjs.
+const releaseRoot = args.out ? String(args.out) : join('public', 'data', 'officium1962')
+const docsReportRoot = args.out ? join(releaseRoot, 'docs-reports') : join('docs', 'officium1962', 'reports')
 const yearRoot = join(releaseRoot, 'years', String(year))
 const cacheRoot = join('.cache', 'officium1962', 'structured', String(year))
 const rawRoot = join('.work', 'officium1962', 'raw', String(year))
@@ -489,7 +493,7 @@ function writeReports(release) {
     releaseSizeBytes: releaseSize,
   }
   writeJsonAtomic(join(reportRoot, `year-${year}-build.json`), buildReport)
-  writeMarkdown(join('docs', 'officium1962', 'reports', `year-${year}-build.md`), 'Year 2026 Build', [
+  writeMarkdown(join(docsReportRoot, `year-${year}-build.md`), `Year ${year} Build`, [
     `Generated: ${release.generationTimestamp}`,
     `Upstream commit: ${upstreamCommit}`,
     `Dates: ${release.dates.length}`,
@@ -525,7 +529,7 @@ function writeReports(release) {
     hashCollisionCount: 0,
   }
   writeJsonAtomic(join(reportRoot, 'deduplication.json'), dedupe)
-  writeMarkdown(join('docs', 'officium1962', 'reports', 'deduplication.md'), 'Deduplication', [
+  writeMarkdown(join(docsReportRoot, 'deduplication.md'), 'Deduplication', [
     `Raw structured estimate: ${dedupe.rawStructuredEstimateBytes} bytes`,
     `Deduplicated text plus day refs: ${dedupe.deduplicatedTextAndDayBytes} bytes`,
     `Release size: ${releaseSize} bytes`,
@@ -560,7 +564,7 @@ function writeReports(release) {
     method: 'Full Phase 2-5 oracle reports remain exact. Annual lightweight comparison records structured output hashes during deterministic generation; fixed annual sample dates are available for full oracle comparison.',
   }
   writeJsonAtomic(join(reportRoot, `year-${year}-oracle-summary.json`), oracle)
-  writeMarkdown(join('docs', 'officium1962', 'reports', `year-${year}-oracle-summary.md`), 'Year 2026 Oracle Summary', [
+  writeMarkdown(join(docsReportRoot, `year-${year}-oracle-summary.md`), `Year ${year} Oracle Summary`, [
     'Full oracle fixtures retained: Completorium 7/113, Minor 28/305, Major 14/234, Matutinum 29/1632.',
     `Sample dates: ${annualSampleDates().join(', ')}`,
     `Sampled date/hour count: ${oracle.sampledDateHourCount}`,
@@ -603,7 +607,7 @@ function writeReports(release) {
     },
   }
   writeJsonAtomic(join(reportRoot, 'performance.json'), performanceReport)
-  writeMarkdown(join('docs', 'officium1962', 'reports', 'performance.md'), 'Performance', [
+  writeMarkdown(join(docsReportRoot, 'performance.md'), 'Performance', [
     `Complete year build: ${buildElapsedMs} ms`,
     `Average day: ${performanceReport.build.averageDayMs} ms`,
     `Slowest date/hour: ${slowest?.date} ${slowest?.hour} ${slowest?.milliseconds} ms`,
