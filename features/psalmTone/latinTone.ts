@@ -21,7 +21,7 @@ export async function latinEndings(num: number): Promise<string[]> {
   return (await listTones()).find(t => t.name === `${num}.`)?.endings ?? []
 }
 
-export async function pointLatinPsalm(html: string, num: number, ending: string): Promise<LatinPointed> {
+export async function pointLatinPsalm(html: string, num: number, ending: string, width?: number): Promise<LatinPointed> {
   const { listTones, pointVerses, scoreGabc } = await import('./toneClient')
   const choices = toneChoices(await listTones())
   const picked = choices.find(c => c.tone === `${num}.` && c.ending === ending) ?? choices.find(c => c.tone === `${num}.`)
@@ -39,7 +39,7 @@ export async function pointLatinPsalm(html: string, num: number, ending: string)
   let svg = ''
   if (first) {
     const { renderGabc } = await import('./renderScore')
-    svg = await renderGabc(await scoreGabc(first.jtext, picked.tone, picked.ending), { color: 'currentColor' })
+    svg = await renderGabc(await scoreGabc(first.jtext, picked.tone, picked.ending), { color: 'currentColor', width })
   }
   return { html: result.ok ? result.html : null, svg, problem }
 }

@@ -9,6 +9,7 @@ import { applyOverrides, cutsOf, makeEntry, mergeEntries } from '../../features/
 import type { Cut, OverrideEntry } from '../../features/psalmTone/overrides'
 import { pointPsalm } from '../../features/psalmTone/point'
 import { parseVerses, structureProblem } from '../../features/psalmTone/psalmHtml'
+import { scoreWidth, startScoreWidth } from '../../features/psalmTone/scoreWidth'
 import { NO_TONE, toneChoices } from '../../features/psalmTone/tones'
 import type { ToneChoice } from '../../features/psalmTone/tones'
 
@@ -115,8 +116,12 @@ async function apply() {
   }
 }
 
-watch([choice, () => props.html], apply)
-onMounted(() => { if (choice.value) apply() })
+watch([choice, () => props.html, scoreWidth], apply)
+onMounted(() => {
+  startScoreWidth()
+  if (choice.value)
+    apply()
+})
 
 // the score goes over the first verse (after the psalm's title lines), inside the psalm element
 const shown = computed(() => {

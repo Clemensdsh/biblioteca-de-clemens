@@ -1,10 +1,11 @@
 // GABC -> SVG with exsurge (MIT, npm exsurge-ts). Browser only; loaded when a tone is first shown.
 import { ChantContext, ChantScore, Gabc } from 'exsurge-ts'
+import { scoreWidth } from './scoreWidth'
 
 export interface ScoreOptions {
   /** CSS colour of the staff, notes and text: 'currentColor' follows the page's text colour, so the score is readable in dark mode too */
   color: string
-  /** layout width in px; a score wider than its container scrolls sideways */
+  /** layout width in px (default: scoreWidth, the width of the hour): a score that is longer goes on to a second line */
   width?: number
 }
 
@@ -22,7 +23,7 @@ export function renderGabc(gabc: string, options: ScoreOptions): Promise<string>
     try {
       score.performLayoutAsync(ctxt, () => {
         try {
-          score.layoutChantLines(ctxt, options.width ?? 900, () => resolve(score.createSvg(ctxt)))
+          score.layoutChantLines(ctxt, options.width ?? scoreWidth.value, () => resolve(score.createSvg(ctxt)))
         }
         catch (error) { reject(error) }
       })
