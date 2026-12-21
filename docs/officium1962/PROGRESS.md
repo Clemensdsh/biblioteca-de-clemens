@@ -1,10 +1,10 @@
 # Officium Romanum 1962 Progress
 
-Last updated: 2026-07-22
+Last updated: 2026-12-21
 
 ## Current Phase
 
-Phase 0 through Phase 7 and the final production archive are complete. The production feature flag and the single `罗马日课 1962` navigation entry are enabled. The 2026 Latin translation corpus has been extracted as an offline workspace; the production website still displays Latin only.
+**Live Browser Engine Cutover Complete (`officium-engine` v1.0.0)**. Both `/officium-1962/` and `/dies/` (1962 row) now compute any date from **`1900-01-01` to `2199-12-31`** live in the browser against 34 flattened 1960 static JSON shards (5.62 MB uncompressed / 1.68 MB gzip total), decoupled into data (`officium-data` / `bundles/1960`), pure-TS algorithm ([`Clemensdsh/officium-engine`](https://github.com/Clemensdsh/officium-engine)), and frontend viewer (`Office1962Viewer.vue` + content-addressed `psalms-zh` and `li-leisi.json` Chinese overlays).
 
 ## Completed
 
@@ -94,6 +94,12 @@ Phase 0 through Phase 7 and the final production archive are complete. The produ
 - Generated the editable Simplified Chinese translation template without translations, plus CSV, by-type, source, occurrence, duplicate, coverage, and roundtrip views.
 - Added translation merge preservation, deprecated-ID handling, production isolation, stable ID, Unicode, protected-character, forbidden-path, and deterministic output tests.
 - Added `docs/officium1962/TRANSLATION_WORKFLOW.md` and `docs/officium1962/FINAL_CHECKPOINT.md`.
+- **2026-12-20..21 — Pure-TypeScript 1960 Engine & Three-Layer Decoupling (`officium-engine`)**:
+  - Ported the complete Divinum Officium `Rubrics 1960 - 1960` calendar, transfer, occurrence/concurrence, and 8-hour assembly engine (`Precedence ← Horas ← Specials ← Orationes ← Specprima ← Specmatins ← Office`) to zero-dependency TypeScript and verified **96,424 / 96,424** date×hour runs across 33 years (0 diffs against Perl SHA-256 hashes; 7,307 / 7,307 full-text unit runs identical).
+  - Verified structured liturgical block parsing across **5,840 / 5,840** published 2026–2027 hours (0 diffs) and **96,424 / 96,424** 33-year stress runs (0 schema errors, 0 `unknown` blocks, 0 warnings).
+  - Built year-independent Simplified Chinese liturgical headings & Lauds commemorations (`headings.ts` + `headings-dict.ts`, aligned with gCatholic 1962 terminology), verified across **1900–2199 (300 years = 109,573 days)** with 0 empty ranks and 0 untranslated titles/commemorations.
+  - Packaged flattened 1960 data into 34 static shards (`manifest.json`, `core.json`, 32 seasonal/monthly shards; 1.68 MB gzip total) and built `BrowserOfficeClient` with on-demand shard fetching, cross-month `NeedShardError` auto-retry, First Vespers detection, and lightweight daily summaries (`loadDaySummary`).
+  - Wired `/officium-1962/` (`1900–2199`) and `/dies/` (bilingual Chinese + italic Latin + rank + commemorations) to `BrowserOfficeClient`, retaining content-addressed `psalms-zh` and `li-leisi.json` parallel translations; passed 10 Vitest suites (78/78), browser verification across 1962/2025/2026/2028, and full Valaxy SSG `pnpm run build`, and published both [`Clemensdsh/officium-engine`](https://github.com/Clemensdsh/officium-engine) and `biblioteca-de-clemens` `main`.
 
 ## In Progress
 

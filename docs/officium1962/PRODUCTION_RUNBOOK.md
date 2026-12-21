@@ -3,12 +3,16 @@
 ## Production Surface
 
 - Public URL: `https://clemensdsh.xyz/officium-1962/`
-- Current release years: 2026, 2027 (see Adding A Year)
-- Schema: `officium1962.v1`
-- Upstream commit: `515a213f79951c563be4f599ca591c63aa63bb6d`
-- Release data: `public/data/officium1962/manifest.json`, `shared/`, and `years/2026/`
+- Supported date range: **`1900-01-01` through `2199-12-31`** (live browser computation, year-independent)
+- Engine: [`officium-engine`](https://github.com/Clemensdsh/officium-engine) (synced into `features/officium1962/engine/` via `node tools/bundle/sync-to-site.ts <site-root>`)
+- Upstream reference commit: `515a213f79951c563be4f599ca591c63aa63bb6d` (96,424 / 96,424 date×hour runs verified identical to upstream Perl)
+- Runtime data bundles: `public/data/officium1962/bundles/1960/` (`manifest.json`, `core.json`, and 32 on-demand shards under `shards/*.json` — 34 files total, 5.62 MB uncompressed / 1.68 MB gzip), or external static host configured via `VITE_OFFICIUM1960_DATA_URL` (`features/officium1962/engineConfig.ts`)
+- Content-addressed Chinese overlays (year-independent):
+  - `public/data/officium1962/psalms-zh/core.json` + `psalms-zh/NNN.json` (reviewed Sigao psalms, canticles, and fixed liturgical phrases keyed by normalized Latin text)
+  - `public/data/officium1962/li-leisi.json` (17th-century Li Leisi *Breviarium* translation keyed by Latin block/line content)
+  - Liturgical day titles, class ranks (`一等`–`四等`), and Lauds commemorations in Simplified Chinese are computed live for any year (`1900–2199`) by `features/officium1962/engine/zh/headings.ts`
 
-The production runtime downloads release JSON only. It does not use experimental fixtures, raw exports, Perl, Docker, `vendor/divinum-officium`, the public Divinum Officium website, `features/prima1962`, or `/martyrology/` data.
+The production runtime executes pure TypeScript in the browser and downloads only the needed 1960 static shards (~440–600 KB gzip on a cold single-hour load). It does not use Perl, Docker, `vendor/divinum-officium`, the public Divinum Officium website, `features/prima1962`, or `/martyrology/` data. Legacy pre-generated annual files under `public/data/officium1962/years/` and `shared/` are no longer fetched by production routes and are retained only temporarily until final cleanup.
 
 ## Feature Flag
 
@@ -29,10 +33,14 @@ When disabled, the navigation entry disappears and the route displays a clear di
 
 ```text
 pnpm install --frozen-lockfile
-pnpm test
-pnpm officium1962:validate
+pnpm exec vitest run features/officium1962/liveEngine.test.ts features/dies/dies.test.ts features/officium1962/runtime/runtime.test.ts
 pnpm build
-pnpm exec vite build --config playground/officium1962/vite.config.mjs --outDir .tmp-officium1962-preview-build
+```
+
+To sync an updated `officium-engine` checkout or rebuilt 1960 static shards into this repository:
+
+```text
+node /path/to/officium-engine/tools/bundle/sync-to-site.ts Q:/Web-biblioteca/biblioteca-de-clemens
 ```
 
 Run the isolated playground with:
@@ -51,12 +59,10 @@ The audit requires a local Chrome installation. Its screenshots and logs are wri
 
 ## Deployment Verification
 
-1. Verify `/officium-1962/?date=2026-07-22&hour=vesperae` returns HTML on a hard refresh.
-2. Verify the root manifest, year manifest, calendar, a day file, and a shared chunk return `200` with `application/json`.
-3. Verify the page shows the requested civil date and hour after refresh and browser back/forward.
-4. Verify an invalid date and unsupported year display errors instead of substituted content.
-5. Inspect the network log: a normal cold load must fetch only the manifests, calendar, one day document, and required shared chunks.
-6. Run `pnpm officium1962:validate-year --year=2026` and the production browser audit.
+1. Verify `/officium-1962/?date=1962-10-11&hour=laudes` and `/officium-1962/?date=2028-04-16&hour=prima` return HTML and render both Latin and Chinese headings on a hard refresh.
+2. Verify `/data/officium1962/bundles/1960/manifest.json`, `core.json`, and requested `shards/*.json` (or the configured `VITE_OFFICIUM1960_DATA_URL` endpoints) return `200` with valid JSON.
+3. Verify `/dies/?date=1962-10-11` displays both the Chinese liturgical title, rank badge, and italic Latin title in the `罗马礼 1962` row without fetching `psalms.json` or `martyrologium-*.json`.
+4. Verify an invalid date or a year outside `1900–2199` displays a clear Chinese error message instead of substituted content.
 
 Netlify and Vercel cache headers are in `netlify.toml` and `vercel.json`. Root manifests revalidate immediately, year/shared manifests and calendar revalidate after five minutes, and day/chunk files after one hour. Checksums reject mixed or corrupt resources. Ordinal shared chunks are deliberately not immutable.
 
@@ -80,9 +86,11 @@ This rollback does not delete data or touch Prima/Martyrology modules.
 
 Restore `public/data/officium1962/manifest.json`, `shared/`, and `years/2026/` together from the last known-good Git commit, then deploy and purge caches. Never roll back only a manifest or only shared chunks because their checksums and references form one release.
 
-## Adding A Year
+## Legacy Annual Pre-Generation (Superseded)
 
-Generation is a maintainer operation, not a production runtime dependency. It needs Docker (image `biblioteca-do-upstream:515a213f`) and the pinned ignored checkout `vendor/divinum-officium`.
+> **Superseded on 2026-12-21**: Annual pre-generation (`build-year.mjs` / `merge-years.mjs` / `gcatholic-headings.mjs`) is no longer needed for `/officium-1962/` or `/dies/`, as `officium-engine` computes all years `1900–2199` live in the browser. The notes below apply only if regenerating offline 2026–2027 release snapshots.
+
+Generation needs Docker (image `biblioteca-do-upstream:515a213f`) and the pinned ignored checkout `vendor/divinum-officium`.
 
 `build-year.mjs` packages one year only: run without `--out` it deletes `shared/` and writes a root manifest listing only that year, which breaks every other published year. To publish several years (done for 2026 + 2027 on 2026-12-20):
 

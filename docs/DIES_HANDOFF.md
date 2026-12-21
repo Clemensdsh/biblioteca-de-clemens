@@ -1,6 +1,6 @@
 # 今日礼仪聚合页（/dies/）交接
 
-最后更新：2026-12-18。状态：已实现并在浏览器看过，**未提交**。
+最后更新：2026-12-21。状态：已完整实现、通过 `pnpm run build` 生产构建并在浏览器验证，**已提交并推送上线**。
 
 ## 这是什么
 
@@ -22,7 +22,7 @@
 | `features/dies/cycle.ts` | 读经年：主日 A/B/C、平日 I/II，本地算 |
 | `features/dies/date.ts` | 日期小工具、`monthGrid`（月历格子，星期日在前） |
 | `features/dies/newRite.ts` | 现行礼：读 `public/data/liturgia-horarum/` 的年表与 `cels/*.json`；中文名与等级沿用 `features/liturgiaHorarum/titleZh.ts` |
-| `features/dies/oldRite.ts` | 1962：读 `public/data/officium1962/years/YYYY/months/MM.json` |
+| `features/dies/oldRite.ts` | 1962：调用 `officium-engine` 浏览器实时客户端 `loadDaySummary(date)`（`1900–2199` 任意年份，不拉取圣咏与殉道录分片），返回中拉双语标题、等级与晨祷纪念 |
 | `scripts/dies/build-martyrology-first.mjs` | 生成 `public/data/dies/martyrology-first.json` |
 | `features/dies/dies.test.ts` | 测试（18 项） |
 | `valaxy.config.ts` | 首页按钮（`pages` 里把「今日礼仪」放在最前，`components/YunPrologueSquare.vue` 把它单独排第一行、其余四个排下一行；颜色规则在 `styles/index.scss`；名字是用户定的，不叫“礼仪日”，以免与“礼仪馆”混淆） |
@@ -37,7 +37,7 @@
 ## 数据现状与限制
 
 - **现行礼**：时辰礼仪年表覆盖 2021–2036，超出范围页面显示“站内暂无该日的现行礼数据”，月历显示“站内暂无该月的现行礼数据”。
-- **1962 年礼**：目前**只有 2026 年**；其他年份显示“站内暂无该日的 1962 年礼数据”。2027 年等由用户另行针对 officium1962 项目生成（`pnpm officium1962:build-year`），生成后本页不用改。只有拉丁标题，没有中文名；等级由 `~ I. classis` 换成一至四等（一二三等瞻礼的“等”，不写“级”）。
+- **1962 年礼**：已接入浏览器端 TypeScript 实时引擎（[`officium-engine`](https://github.com/Clemensdsh/officium-engine)，数据分片位于 `public/data/officium1962/bundles/1960/` 或外部 `VITE_OFFICIUM1960_DATA_URL`），**支持 `1900–2199` 全 300 年任意日期实时演算**，无需再按年生成数据。卡片同时显示中文礼仪日名称（对齐 gCatholic 1962 特殊形式术语）、等级徽章（一至四等）、斜体拉丁原标题（`<i lang="la">`）以及当日晨祷纪念。
 - **每日圣人**（模块标题；不叫“当日第一条”，因为圣人录是前一天念的，不是当日念的）：现行礼行显示中文译稿里该日期的第一条，译稿只有 1 月和 7–12 月（215 天），2–6 月显示拉丁原文并注明“中译尚未完成”。**1962 行只显示拉丁文**（`diesRows` 的 `martyrologyLatinOnly`），取该日期的第一条（即前一天 Prima 宣读的那条）。注意这份拉丁文是站内现有的 2004 版《殉道圣人录》，**不是** 1962 年礼实际使用的旧版圣人录，内容可能与旧版不同；将来有 1962 版圣人录数据，改 `scripts/dies/build-martyrology-first.mjs` 和这一行即可。
 - **哥特日课**：只有按钮，没有逐日信息。
 - **月历只显示现行礼**；1962 的月历要等多年数据齐了再考虑。月历每次换月会并发请求该月每天的 `cels/*.json`（约 20 KB 一个，之后走浏览器缓存）。
@@ -56,15 +56,16 @@
 - 浏览器（Chrome 无头截图）看过：2026-12-17、2026-03-19、2027-02-17、2027-03-10/19 以及首页按钮（月历改版后再看过 2027-03-10）。
 - 全量 `npx vitest run` 另有 7 项失败 + `artifacts/scratch/vue-render/render.spec.ts` 加载失败，**去掉本功能对 `valaxy.config.ts` 的改动后是同一批，均为原有失败**（`features/officium1962/homepageEntry.test.ts` 等还在找首页改成分馆之前的写法）。
 - `tsc -p tsconfig.typecheck.json` 本身报 TS5103（`ignoreDeprecations` 值无效），没有可用的类型检查结果；`.vue` 文件也不在其范围内。
-- **没跑过** `pnpm build`（SSG 构建），所以 `/dies/` 在生产构建下的表现没验证；已按客户端页面加入 `isClientOnlyRoute`，构建前后需确认。
+- **已跑通** `pnpm build`（Valaxy SSG 生产构建及三步后处理脚本，`dist/` 共 11,835 个文件，0 报错）。
 
 ## 待办
 
-- 2027 年 1962 数据（用户另行处理）。
-- 跑一次 `pnpm build` 确认 `/dies/` 正常。
+- ~~2027 年及跨年份 1962 数据~~（2026-12-21 已由 `officium-engine` 实时引擎覆盖 `1900–2199` 全 300 年）。
+- ~~跑一次 `pnpm build` 确认 `/dies/` 正常~~（2026-12-21 已验证通过并推送上线）。
+- ~~1962 行中文名称~~（2026-12-21 已实现中拉双语、等级与晨祷纪念展示）。
 - 译稿补译 2–6 月后重跑圣人录首条脚本。
-- 哥特日课逐日信息；1962 行中文名称。
-- 修或更新 `homepageEntry.test.ts` 等原有失败的测试（与本功能无关）。
+- 哥特日课逐日信息。
+- 修或更新 `homepageEntry.test.ts` 等原有失败的旧源码模式测试（与本功能无关）。
 
 ## 2026-12-19 补充
 
