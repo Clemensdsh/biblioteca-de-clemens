@@ -224,11 +224,20 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
       </div>
 
       <div v-else-if="row.key === 'rite1962'" class="dies-day">
-        <p v-if="oldRite" class="dies-celebrations-one">
+        <template v-if="oldRite">
+          <p class="dies-celebrations-one">
+            <span v-if="oldRite.titleZh" class="dies-name">{{ oldRite.titleZh }}</span>
+            <i v-else class="dies-name dies-latin" lang="la">{{ oldRite.title }}</i>
+            <span v-if="oldRite.classLabel" class="dies-rank">{{ oldRite.classLabel }}</span>
+          </p>
           <!-- 用 <i> 而不是 <span lang>：站点样式 `.markdown-body span[lang]` 会把带 lang 的 span 整个隐藏 -->
-          <i class="dies-name dies-latin" lang="la">{{ oldRite.title }}</i>
-          <span v-if="oldRite.classLabel" class="dies-rank">{{ oldRite.classLabel }}</span>
-        </p>
+          <p v-if="oldRite.titleZh" class="dies-old-latin">
+            <i class="dies-latin" lang="la">{{ oldRite.title }}</i>
+          </p>
+          <p v-if="oldRite.commemorationsZh?.length" class="dies-cycle">
+            纪念：{{ oldRite.commemorationsZh.join('、') }}
+          </p>
+        </template>
         <p v-else-if="oldRiteError" class="dies-muted">
           {{ oldRiteError }}
         </p>
@@ -575,6 +584,12 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
   margin: 0;
   font-size: 1.45rem;
   font-weight: 700;
+}
+
+.dies-old-latin {
+  margin: 0.25rem 0 0;
+  font-size: 1.1rem;
+  color: var(--va-c-text-light);
 }
 
 .dies-rank,

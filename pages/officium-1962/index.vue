@@ -3,11 +3,11 @@ import { useHead } from '@unhead/vue'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import Office1962Viewer from '../../components/officium1962/Office1962Viewer.vue'
 import { featureFlags } from '../../config/features'
+import { isSupportedOfficiumEngineDate, OFFICIUM_ENGINE_MAX_DATE, OFFICIUM_ENGINE_MIN_DATE } from '../../features/officium1962/engineConfig'
 import { addCivilDays, buildOfficiumSearch, localCivilDate, parseOfficiumQuery } from '../../features/officium1962/pageState'
-import { errorDebugMessage, errorMessageZh, Officium1962Loader, type LoadedOfficeHour, type RootManifest } from '../../features/officium1962/runtime'
-import { isFirstVespersOfNextDay } from '../../features/officium1962/eve'
+import { errorDebugMessage, errorMessageZh, Officium1962Loader, type LiveLoadedOfficeHour } from '../../features/officium1962/runtime'
 import type { LiLeisiData } from '../../features/officium1962/liLeisi'
-import type { PsalmsZhCore, PsalmsZhData } from '../../features/officium1962/psalmsZh'
+import { PSALMS_ZH_SCHEMA, type PsalmsZhCore, type PsalmsZhData } from '../../features/officium1962/psalmsZh'
 import { office1962HourNames, type Office1962Day, type OfficeHourName } from '../../features/officium1962/schema'
 
 const description = 'Rubrics 1960 下的罗马大日课拉丁文在线版，包含 Matutinum、Laudes、Prima、Tertia、Sexta、Nona、Vesperae 和 Completorium。'
@@ -48,8 +48,7 @@ const hourNamesZh: Record<OfficeHourName, string> = {
 }
 
 const enabled = featureFlags.officium1962
-const rootManifest = ref<RootManifest>()
-const loaded = ref<LoadedOfficeHour>()
+const loaded = ref<LiveLoadedOfficeHour>()
 // the next day, when the Vespers (or the Compline after them) shown are its First Vespers
 const eveDay = ref<Office1962Day>()
 const selectedDate = ref('')
@@ -68,12 +67,10 @@ const fontScale = ref(1)
 let loader: Officium1962Loader | undefined
 let loadSequence = 0
 
-const availableYears = computed(() => rootManifest.value?.availableYears.map(item => item.year) || [])
-const selectedYearManifest = computed(() => loaded.value?.yearManifest)
-const minimumDate = computed(() => selectedYearManifest.value?.dateRange.from || `${availableYears.value[0] || 2026}-01-01`)
-const maximumDate = computed(() => selectedYearManifest.value?.dateRange.to || `${availableYears.value.at(-1) || 2026}-12-31`)
-const atFirstDate = computed(() => !selectedDate.value || selectedDate.value <= minimumDate.value)
-const atLastDate = computed(() => !selectedDate.value || selectedDate.value >= maximumDate.value)
+const minimumDate = OFFICIUM_ENGINE_MIN_DATE
+const maximumDate = OFFICIUM_ENGINE_MAX_DATE
+const atFirstDate = computed(() => !selectedDate.value || selectedDate.value <= minimumDate)
+const atLastDate = computed(() => !selectedDate.value || selectedDate.value >= maximumDate)
 const hourIndex = computed(() => office1962HourNames.indexOf(selectedHour.value))
 const prevHour = computed<OfficeHourName | undefined>(() => office1962HourNames[hourIndex.value - 1])
 const nextHour = computed<OfficeHourName | undefined>(() => office1962HourNames[hourIndex.value + 1])
@@ -82,29 +79,7 @@ const warningList = computed(() => [
   ...(loaded.value?.day.warnings || []),
   ...(loaded.value?.hour.warnings || []),
 ])
-const displayDay = computed(() => loaded.value?.day as unknown as Office1962Day | undefined)
-
-// Divinum Officium prints the Vespers a day's concurrence gives, under that day's title: see eve.ts
-// Runs alongside the hour's own loading (not after it): its files are cached and shared with it.
-async function findFirstVespers(date: string, hourName: OfficeHourName): Promise<Office1962Day | undefined> {
-  if (!loader || (hourName !== 'vesperae' && hourName !== 'completorium'))
-    return undefined
-  const next = addCivilDays(date, 1)
-  try {
-    const [vespers, ownLauds, nextLauds] = await Promise.all([
-      loader.loadHour(date, 'vesperae'),
-      loader.loadHour(date, 'laudes'),
-      loader.loadHour(next, 'laudes'),
-    ])
-    return isFirstVespersOfNextDay(vespers.hour.blocks, ownLauds.hour.blocks, nextLauds.hour.blocks, next)
-      ? nextLauds.day as unknown as Office1962Day
-      : undefined
-  }
-  catch {
-    // the next day is not published (the end of the year): keep the day's own title
-    return undefined
-  }
-}
+const displayDay = computed(() => loaded.value?.day)
 
 onMounted(async () => {
   if (!enabled)
@@ -140,9 +115,23 @@ watch(showLi, (value) => {
 })
 watch(fontScale, value => persistPreference('font', String(value)))
 
-/** 圣咏中文失败时返回 undefined（只显示拉丁文） */
-function loadZhFor(hour: LoadedOfficeHour): Promise<PsalmsZhData | undefined> {
-  return loader ? loader.loadPsalmsZhFor(hour.hour.blocks).catch(() => undefined) : Promise.resolve(undefined)
+/** 圣咏中文失败时仍保留引擎算出的当日中文礼仪日抬头与时辰名 */
+function loadZhFor(hour: LiveLoadedOfficeHour): Promise<PsalmsZhData> {
+  const extraHeadings: Record<string, { r: string, t: string, c?: string[] }> = {
+    [hour.day.date]: hour.headingZh,
+    ...(hour.eveDay && hour.eveHeadingZh ? { [hour.eveDay.date]: hour.eveHeadingZh } : {}),
+  }
+  const fallback = (): PsalmsZhData => ({
+    schemaVersion: PSALMS_ZH_SCHEMA,
+    source: 'officium-engine',
+    fixed: {},
+    hourNames: hourNamesZh,
+    headings: extraHeadings,
+    psalms: {},
+  })
+  return loader
+    ? loader.loadPsalmsZhFor(hour.hour.blocks, extraHeadings).catch(fallback)
+    : Promise.resolve(fallback())
 }
 
 // 利类思译本是附加的查阅功能：只在打开开关后才加载，失败时静默忽略
@@ -160,21 +149,18 @@ async function initializeFromUrl(replaceMissingDate: boolean) {
   parameterError.value = ''
   loaded.value = undefined
   try {
-    rootManifest.value = await loader.loadRootManifest()
     const parsed = parseOfficiumQuery(window.location.search)
     selectedHour.value = parsed.hour
     if (parsed.error) {
       parameterError.value = parsed.error === 'invalid-date'
-        ? 'URL 中的日期无效。请选择 2026 年日历中的有效日期。'
+        ? 'URL 中的日期无效。请选择 1900 至 2199 年日历中的有效日期。'
         : 'URL 中的时辰无效。请选择八个已发布时辰之一。'
       return
     }
     const date = parsed.date || localCivilDate()
     selectedDate.value = date
-    const yearAvailable = rootManifest.value.availableYears.some(item => item.year === Number(date.slice(0, 4)))
-    if (!yearAvailable) {
-      if (parsed.date)
-        await loadSelection()
+    if (!isSupportedOfficiumEngineDate(date)) {
+      parameterError.value = '所选日期超出支持范围。请选择 1900 至 2199 年之间的有效日期。'
       return
     }
     if (!parsed.date && replaceMissingDate)
@@ -193,19 +179,22 @@ async function loadSelection() {
   if (!loader || !selectedDate.value)
     return
   const sequence = ++loadSequence
+  if (!isSupportedOfficiumEngineDate(selectedDate.value)) {
+    loaded.value = undefined
+    parameterError.value = '所选日期超出支持范围。请选择 1900 至 2199 年之间的有效日期。'
+    loading.value = false
+    return
+  }
   loading.value = true
   error.value = undefined
   parameterError.value = ''
   try {
-    const [result, eve] = await Promise.all([
-      loader.loadHour(selectedDate.value, selectedHour.value),
-      findFirstVespers(selectedDate.value, selectedHour.value),
-    ])
+    const result = await loader.loadLiveHour(selectedDate.value, selectedHour.value)
     // 只取本时辰用到的几篇圣咏中文；与礼文一起显示，免得版面先单栏后并排
     const zh = showZh.value ? await loadZhFor(result) : undefined
     if (sequence === loadSequence) {
       loaded.value = result
-      eveDay.value = eve
+      eveDay.value = result.eveDay
       psalmsZh.value = zh
     }
   }
@@ -346,15 +335,11 @@ function persistPreference(key: string, value: string) {
 
       <section v-else-if="userMessage" class="officium1962-status is-error" role="alert" aria-live="assertive">
         <p>{{ userMessage }}</p>
-        <p v-if="availableYears.length">可用年份：{{ availableYears.join('、') }}</p>
+        <p>可用日期范围：{{ minimumDate }} 至 {{ maximumDate }}</p>
         <details v-if="error" class="officium1962-debug no-print">
           <summary>开发调试信息</summary>
           <code>{{ errorDebugMessage(error) }}</code>
         </details>
-      </section>
-
-      <section v-else-if="!loaded && availableYears.length" class="officium1962-status" role="status">
-        浏览器本地今天不在已发布年份中。当前只提供 {{ availableYears.join('、') }} 年；请使用日期选择器打开相应礼文。
       </section>
 
       <section v-if="warningList.length" class="officium1962-warnings" aria-labelledby="officium-warning-title">
@@ -409,14 +394,14 @@ function persistPreference(key: string, value: string) {
           <div>
             <p>数据源为 Divinum Officium，采用 Rubrics 1960 与 Latin；结构化转换由本站完成。固定上游 commit：<code>515a213f79951c563be4f599ca591c63aa63bb6d</code>，上游许可证为 MIT。</p>
             <p>圣咏中文（逐篇校订后上线）以思高圣经学会《圣咏集》为底本，按本日课的分行重新切分并对照；思高译自希伯来文，凡拉丁通行本与之不同处，在思高基础上改写并以<strong>粗体</strong>标出，另在该篇下列出注释。未校订的圣咏只显示拉丁文。</p>
-            <p>当前发布年份为 2026。发布数据未使用 Spanish、Martyrologium1960 或 missa；页面运行不调用 Perl、Docker、Divinum Officium 外站或 vendor 仓库。</p>
+            <p>支持 1900–2199 年日历，由浏览器端按压平后的 1960 静态数据分片实时拼装。发布数据未使用 Spanish、Martyrologium1960 或 missa；页面运行不调用 Perl、Docker、Divinum Officium 外站或 vendor 仓库。</p>
             <p>本页与本站既有 <a href="/martyrology/">新礼圣人录</a>及其中的<a href="/martyrology/">第一时辰经</a>相互独立，不混用 resolver、圣人录或礼文数据。</p>
           </div>
         </details>
       </aside>
 
-      <footer v-if="rootManifest" class="officium1962-release-note">
-        数据格式 {{ rootManifest.schemaVersion }} · {{ rootManifest.generatorVersion }} · 上游 {{ rootManifest.upstreamCommit }}
+      <footer v-if="loaded" class="officium1962-release-note">
+        礼规 {{ loaded.engineVersion }} · 浏览器实时引擎（1900–2199） · 上游 {{ loaded.upstreamCommit }}
       </footer>
     </template>
   </main>

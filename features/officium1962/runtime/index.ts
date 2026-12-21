@@ -7,24 +7,45 @@ import { loadYearManifest } from './loadYearManifest'
 import { reconstructHour } from './reconstructHour'
 import { loadLiLeisi, type LiLeisiData } from '../liLeisi'
 import { loadPsalmsZh, loadPsalmsZhCore, psalmNumbersIn, psalmsZhFrom, type PsalmsZhCore, type PsalmsZhData, type PsalmsZhPsalm } from '../psalmsZh'
+import { getSharedOfficium1960Client } from '../engineClient'
+import { isSupportedOfficiumEngineDate } from '../engineConfig'
+import type { BrowserOfficeClient } from '../engine/browser/client'
+import type { HeadingZh } from '../engine/zh/headings'
 import { cachePromise } from './cache'
 import { fetchJson } from './http'
-import type { FetchLike, LoadedOfficeHour, RuntimeContext } from './types'
-import type { OfficeHourName } from '../schema'
+import { PINNED_UPSTREAM_COMMIT, type FetchLike, type LoadedOfficeHour, type RuntimeContext } from './types'
+import type { Office1962Day, OfficeHour, OfficeHourName } from '../schema'
 
 export * from './errors'
 export * from './types'
 
 export interface Officium1962LoaderOptions {
   basePath?: string
+  bundleBaseUrl?: string
   fetch?: FetchLike
   cache?: Officium1962Cache
 }
 
+export interface LiveLoadedOfficeHour {
+  day: Office1962Day
+  hour: OfficeHour
+  headingZh: HeadingZh
+  isFirstVespers: boolean
+  eveDay?: Office1962Day
+  eveHeadingZh?: HeadingZh
+  upstreamCommit: string
+  engineVersion: string
+}
+
 export class Officium1962Loader {
   readonly context: RuntimeContext
+  private readonly customFetch?: FetchLike
+  private readonly bundleBaseUrl?: string
+  private liveClient?: BrowserOfficeClient
 
   constructor(options: Officium1962LoaderOptions = {}) {
+    this.customFetch = options.fetch
+    this.bundleBaseUrl = options.bundleBaseUrl
     this.context = {
       basePath: options.basePath ?? import.meta.env.BASE_URL ?? '/',
       fetch: options.fetch ?? globalThis.fetch.bind(globalThis),
@@ -59,6 +80,41 @@ export class Officium1962Loader {
     return { rootManifest, yearManifest, calendarDay, day, hour }
   }
 
+  /** Live browser computation for any date in 1900-01-01..2199-12-31 from flattened 1960 bundles. */
+  async loadLiveHour(date: string, hourName: OfficeHourName): Promise<LiveLoadedOfficeHour> {
+    if (!isSupportedOfficiumEngineDate(date))
+      throw new UnavailableDateError(`Date ${date} is outside supported range`, { actual: date })
+    this.liveClient ??= getSharedOfficium1960Client({
+      baseUrl: this.bundleBaseUrl,
+      basePath: this.context.basePath,
+      fetch: this.customFetch,
+    })
+    const out = await this.liveClient.loadStructuredHour(date, hourName)
+    const day: Office1962Day = {
+      ...(out.day as unknown as Office1962Day),
+      commemorations: [],
+    }
+    const eveDay: Office1962Day | undefined = out.isFirstVespers && out.eve
+      ? {
+          ...day,
+          date: out.eve.date,
+          liturgicalTitle: out.eve.liturgicalTitle,
+          rank: out.eve.rank,
+          commemorations: [],
+        }
+      : undefined
+    return {
+      day,
+      hour: out.officeHour as unknown as OfficeHour,
+      headingZh: out.headingZh,
+      isFirstVespers: out.isFirstVespers,
+      eveDay,
+      eveHeadingZh: out.eve?.headingZh,
+      upstreamCommit: PINNED_UPSTREAM_COMMIT,
+      engineVersion: out.day.engineVersion,
+    }
+  }
+
   private psalmsZh?: Promise<PsalmsZhData>
 
   /** 圣咏中文对照数据；失败时抛出，调用方应忽略并只显示拉丁文。 */
@@ -83,7 +139,10 @@ export class Officium1962Loader {
   }
 
   /** 只含这些块用到的圣咏的中文对照数据（每篇按 core 中的 SHA-256 校验）；失败时抛出，调用方应只显示拉丁文。 */
-  async loadPsalmsZhFor(blocks: Array<{ text?: string[], verses?: string[] }>): Promise<PsalmsZhData> {
+  async loadPsalmsZhFor(
+    blocks: Array<{ text?: string[], verses?: string[] }>,
+    extraHeadings?: Record<string, { r: string, t: string, c?: string[] }>,
+  ): Promise<PsalmsZhData> {
     const core = await this.loadPsalmsZhCore()
     const numbers = psalmNumbersIn(blocks).filter(n => core.psalmFiles[n])
     const psalms = await Promise.all(numbers.map((n) => {
@@ -91,7 +150,10 @@ export class Officium1962Loader {
       return cachePromise(this.psalmZhFiles, `${n}:${checksum}`, () =>
         fetchJson<PsalmsZhPsalm>(this.context, `psalms-zh/${n.padStart(3, '0')}.json`, checksum))
     }))
-    return psalmsZhFrom(core, Object.fromEntries(numbers.map((n, i) => [n, psalms[i]])))
+    const data = psalmsZhFrom(core, Object.fromEntries(numbers.map((n, i) => [n, psalms[i]])))
+    return extraHeadings
+      ? { ...data, headings: { ...data.headings, ...extraHeadings } }
+      : data
   }
 
   private liLeisi?: Promise<LiLeisiData>
