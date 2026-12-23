@@ -12,7 +12,8 @@
   - `data/latin/{core,rows,saints,temporal}.json`：拉丁语料与配方，是权威源。最初由 `tools/legacy/` 从 lh 目录的 SQLite 底库抽出，`tools/legacy/` 不要重跑。
 - 同步到网站：`features/liturgiaHorarum/engine/`（同步产物，不要手改）、`public/data/liturgia-horarum-bundles/`（55 个文件，约 17.4 MB，未压缩）。
 - 网站侧接口：`features/liturgiaHorarum/data.ts` 的 `LiturgiaHorarumLoader`（manifest/day/eve/chinese）不变，内部调用 `BrowserLhClient`。测试数据来自 `features/liturgiaHorarum/engineTestData.ts`（按 2021–2036 逐日拼装）。
-- 上游 `Q:\文库\新礼拉丁日课进度\lh`：2014 年拉丁 PDF、旧 sourcekit 运行时与 SQLite 底库。该目录有未提交改动（26 个文件，核对中，待确认）。
+- 上游 `Q:\文库\新礼拉丁日课进度\lh`：2014 年拉丁 PDF、旧 sourcekit 运行时与 SQLite 底库。M4 审计工具与结果已本地提交（`94abd38`）；`vel_reach.py` 未运行，`pdf_units.py` 的 `SITE` 仍指向已移走的旧导出。
+- 新开会话继续补齐：提示词见 `docs/prompts/lh-completion.md`。
 - 旧流程已作废：旧导出 `public/data/liturgia-horarum/` 和只针对它的 `scripts/liturgia-horarum/*.mjs` 已于 12-23 移出仓库（提交 `79b8a2fb`），放在本地归档 `Q:\Web-biblioteca\_archive\liturgia-horarum-old-export-2026-12-23\`，用几天没问题后删除。仓库里 `scripts/liturgia-horarum/` 只剩 `wanyou/`、`codex/` 原始素材和两个小脚本。
 
 ## 待办
@@ -22,6 +23,12 @@
 3. **短对答咏里的选项拆分**：具体范围待确认。
 4. **回归基线将消失**：`tools/difftest/verify-hours.ts`、`verify-html.ts` 现在读本地归档 `Q:\Web-biblioteca\_archive\liturgia-horarum-old-export-2026-12-23\`。该归档按用户定几天后删除，删除后这两个对拍就跑不了，到时要决定改用什么基线（或从网站 git 历史取回）。
 5. 手机宽度下目视检查引擎版页面（12-23 切换时未做）。
+
+## 引擎放哪个仓库（12-23 分析，待用户定）
+
+- 不建议并入公开的 `officium-engine`：两边没有可共用的算法代码（1962 的日期等函数是照搬 Perl、连怪癖都保留的移植，不能与新礼礼历合并）；`officium-engine` 的数据来自开源的 Divinum Officium，可完整复现，新礼数据（LEV 拉丁、香港教区与万有真原中文、《每日颂祷》）不宜公开，混在一起会变成半个仓库跑不了测试。代码层面放在不同子目录不会冲突，但合并只省一套同步脚本。
+- 若要公开新礼引擎代码，另开仓库（只放 `src/`、`tools/`，数据目录用参数指定）；否则保持本地。
+- 网站运行不依赖这个决定：网站只读自己仓库里的分片（`public/data/liturgia-horarum-bundles/`）。注意网站仓库 `Clemensdsh/biblioteca-de-clemens` 是公开的，分片里就是全部拉丁与中文文本（以前的旧导出同样公开过）。
 
 ## 入口
 

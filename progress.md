@@ -31,7 +31,7 @@
 
 ## 待用户决定
 
-1. `siddur-daily` 是否合并进 main（以及网址/分馆、日落切换、以色列/海外）。
+1. `siddur-daily`：用户定以后再做，暂不合并（网址/分馆、日落切换、以色列/海外届时再定）。
 2. 新礼补充圣咏：(a) 为节日日间时辰补三组圣咏与拉丁对经；(b) 中文是否用《每日颂祷》OCR 作第三个版本。
 3. 新礼圣人专用与通用部分，是否也按“文本不对应”放上页面。
 4. 《每日颂祷》全书 OCR（本机 GPU 约 40 小时）做不做、何时做。
@@ -41,7 +41,7 @@
 8. 圣人录：1 月中文是否先重新生成进数据；脚注要不要译。
 9. Reinink 一书（整书分章）的分类、日期、标签、描述是拟定的，自 11-16 待确认；译文提到的《术语表.md》站上没有；译稿是机器翻译。
 10. 利类思译文的繁体异体字是否统一。
-11. 下面「待清理」里的分支删除。
+11. 新礼引擎是否公开、放哪个仓库（不并入 officium-engine 的理由见 `docs/status/lh-latin.md`）；网站仓库是公开的，里面的分片含全部拉丁与中文文本。
 
 ## 已知问题与遗留测试失败
 
@@ -50,7 +50,7 @@
 - 1962 测试：仍失败的只有 12-23 前就失败的 4 个文件（`homepageEntry`、`productionIsolation`、`productionPage` 查旧源码写法；`fullOccurrenceJsonl` 缺 gitignore 的大文件）。`schema.test`、`releaseIntegration.test` 测旧按年格式，已删；离线翻译工作区绑定旧发布，`translationCorpus` 2 项、`structuredTranslationWorkspace` 1 项标了 skip（是否迁到引擎待定）。li-leisi 脚本与测试改由 officium-engine 同步算块（`scripts/officium1962/li-leisi/do-data.mjs`，依赖同级 `Q:\Web-biblioteca\officium-engine`）。
 - `vue-tsc -p tsconfig.typecheck.json` 还有约 20 个错误在 `features/prima1962`、`components/missale`（12-15 记录，待确认）。
 - 引擎版时辰礼仪页没在手机宽度下目视检查过。
-- `Q:\文库\新礼拉丁日课进度\lh` 有 26 项未提交：M4 审计工具与结果（`commons_usage.py`、`commons_reach.py`、`vel_reach.py`、`pdf_units.py` 块反查，`check/` 下 365 天调用扫描与通用部分分类），工具已跑完、`vel_reach.py` 没跑；`pdf_units.py` 的 `SITE` 指向已移走的旧导出，下次要改指 lh-engine `data/`。待用户定是否提交。`zh/STATUS.md` 停在 11-05。
+- `Q:\文库\新礼拉丁日课进度\lh` 的 M4 审计工具与结果已本地提交（`94abd38`）；`vel_reach.py` 没跑，`pdf_units.py` 的 `SITE` 指向已移走的旧导出，下次要改指 lh-engine `data/`。`zh/STATUS.md` 停在 11-05。
 - lh-engine、officium-data 没有远端，只在本机。
 - 圣人录的存疑词清单与截图工具在 `Q:\Temp`，有丢失风险。
 - 开发服务器（端口 4859）改 `.vue` 后常不热更新，先重启再验证。
@@ -59,8 +59,7 @@
 
 - 新礼旧导出与旧脚本：已移出仓库（`79b8a2fb`），在本地归档 `Q:\Web-biblioteca\_archive\liturgia-horarum-old-export-2026-12-23\`。用户定用几天没问题后删除；删后 lh-engine `verify-hours`/`verify-html` 失去回归基线（可从网站 git 历史取回）。线上旧地址还有 Cloudflare 边缘缓存（s-maxage 7 天），带查询参数已 404。
 - 1962 旧按年数据 `public/data/officium1962/years/`、`shared/`、`experimental/`、`reports/`：已删除（`79b8a2fb`），线上已 404。旧的按年运行时代码（`features/officium1962/runtime/` 的 `loadHour`/`loadDay` 等）与按年构建脚本已无用，未删。旧的按年构建脚本与 `package.json` 里 `officium1962:build-year` 等命令是否删，待确认。
-- 分支 `feature/psalm-tones`（本地与 origin）：内容已全在 main（`git cherry` 显示两个提交等价），可删。
-- 分支 `origin/gh-pages`：废弃的部署分支（GitHub Pages 从未启用；CI 自 2026-11-23 `2452b3c2` 起不再推送），可删。`.github/workflows/gh-pages.yml` 还要不要，待确认。
+- 分支 `feature/psalm-tones`（本地与远端）、`origin/gh-pages` 已于 12-23 删除。`.github/workflows/gh-pages.yml`（现在只做构建检查）的文件名可改，待确认。
 - 未跟踪的草稿：`artifacts/`、`scripts/liturgia-horarum/codex/ocr-out/` 下的运行输出。
 - `public/images/cross-lotus-mini.svg` 已不用，未删。
 
@@ -81,6 +80,7 @@
 
 - `CLAUDE.md`：协作规则；`AGENTS.md` 指向它；`README.md`：项目简介。
 - `docs/status/*.md`：各领域现状、待办、入口。
+- `docs/prompts/lh-completion.md`：新开会话继续时辰礼仪补齐（拉丁 Vel、《每日颂祷》OCR、中文）的提示词。
 - 长期说明：`docs/MARTYROLOGY_HANDOFF.md`、`docs/PSALM_TONES_HANDOFF.md`、`docs/SCORE_LAYOUT_LESSONS.md`、`docs/BOOKS_COLLECTIONS.md`、`docs/SUPPLEMENTAL_PSALMS_OCR_SOURCE.md`、`docs/LH_BOOK_GAP_FILL_RESULT.md`（旧流程）、`docs/missale/{MISSALE,HORAE-MISSA-CONIUNCTIO}.md`、`docs/officium1962/{PRODUCTION_RUNBOOK,LI_LEISI,TRANSLATION_WORKFLOW,DATA_PROVENANCE,LICENSES}.md`。
 - 引擎自己的文档：lh-engine `README.md`；officium-engine `HANDOFF.md`、`docs/PORTING_NOTES.md`。
 - 历史：`docs/archive/progress-2026-12.md`、`progress-2026-11.md`（旧 progress 原文）；`docs/archive/` 下被取代的交接；`docs/officium1962/archive/`（1962 各阶段）。

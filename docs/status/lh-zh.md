@@ -13,7 +13,8 @@
 - 《每日颂祷》：通用部分（PDF 1202–1481 页）已 OCR 并配对，补了约 200 行；圣人简介 169 项已入库（其余约 30 条是 1969 年后增补的圣人，中文本没有，属预期）。
 - 上游 `Q:\文库\新礼拉丁日课进度\zh`（配对 `tools/pair.py` → `review_batch.py` → `export_site.py`）：工作区干净，`STATUS.md` 停在 2026-11-05，已过时。上游重新导出后怎样并入 lh-engine `data/zh/`，待确认（目前改中文直接改 `data/zh/*.json`）。
 - 旧流程（`build-data.mjs`、`zh-text-fixes.json`、`apply-zh-text-fixes.mjs`、`build-wanyou-gap.mjs` 等改旧导出的脚本）已作废，12-23 已移到本地归档 `Q:\Web-biblioteca\_archive\liturgia-horarum-old-export-2026-12-23\scripts\`。`docs/LH_BOOK_GAP_FILL_RESULT.md` 描述的就是旧流程。
-- 圣母周六纪念（`SPMVS*`）13 行中文已补（lh-engine `f1e5b32`，网站 `ca4537a1`，12-23 本地提交，未推送）。
+- 圣母周六纪念（`SPMVS*`）13 行中文已补并上线（lh-engine `f1e5b32`，网站 `ca4537a1`）。
+- 新开会话继续补齐：提示词见 `docs/prompts/lh-completion.md`。
 
 ## 待办
 
