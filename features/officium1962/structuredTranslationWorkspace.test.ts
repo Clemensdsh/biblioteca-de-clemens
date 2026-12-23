@@ -164,7 +164,9 @@ describe('Officium 1962 structured translation workspace', () => {
       expect(types.has(type), type).toBe(true)
   })
 
-  it('validates overrides and production isolation', () => {
+  // skipped 2026-12-23: validates against the per-year release (public/data/officium1962/years/), deleted now that the
+  // page runs on the engine; whether this offline workspace moves to engine output is for the owner to decide
+  it.skip('validates overrides and production isolation', () => {
     const report = validateStructuredTranslationWorkspace({ writeReport: false })
     expect(report.valid, report.errors.join('\n')).toBe(true)
     const serialized = JSON.stringify(buildWorkspaceModel({ includeContextViews: false }).summary)

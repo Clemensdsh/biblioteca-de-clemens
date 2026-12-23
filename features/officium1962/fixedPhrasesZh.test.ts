@@ -1,6 +1,7 @@
-import { readdirSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { loadHourBlocks } from '../../scripts/officium1962/li-leisi/do-data.mjs'
 import { ALL_FIXED_ZH, fixedZh, QUICUMQUE_ZH } from './fixedPhrasesZh.mjs'
 import { fixedLineKey } from './psalmKey.mjs'
 import { splitZhSegments } from './psalmsZh'
@@ -10,17 +11,29 @@ const zhData = JSON.parse(readFileSync(join(root, 'public/data/officium1962/psal
   fixed: Record<string, string>
   canticles: Record<string, { z: string }>
 }
-const sharedDir = join(root, 'public/data/officium1962/shared')
-
+// every line of every hour of 2026–2027 (the years once published), computed by the 1960 engine
+// (scripts/officium1962/li-leisi/do-data.mjs); blocks repeat, so lines are kept once per block text
+let cached: { line: string, title: string }[] | undefined
 function allLines() {
+  if (cached)
+    return cached
+  const seen = new Set<string>()
   const lines: { line: string, title: string }[] = []
-  for (const file of readdirSync(sharedDir).filter(name => name.startsWith('blocks-'))) {
-    const blocks = JSON.parse(readFileSync(join(sharedDir, file), 'utf8')).blocks as { title?: string, text?: string[] }[]
-    for (const block of blocks) {
-      for (const line of block.text ?? [])
-        lines.push({ line, title: block.title ?? '' })
+  const hours = ['matutinum', 'laudes', 'prima', 'tertia', 'sexta', 'nona', 'vesperae', 'completorium']
+  for (let d = new Date(Date.UTC(2026, 0, 1)); d < new Date(Date.UTC(2028, 0, 1)); d.setUTCDate(d.getUTCDate() + 1)) {
+    const date = d.toISOString().slice(0, 10)
+    for (const hour of hours) {
+      for (const block of loadHourBlocks(date, hour)) {
+        const k = `${block.title}\n${block.text.join('\n')}`
+        if (seen.has(k))
+          continue
+        seen.add(k)
+        for (const line of block.text)
+          lines.push({ line, title: block.title })
+      }
     }
   }
+  cached = lines
   return lines
 }
 
@@ -44,7 +57,7 @@ describe('固定小句与祝福词中文（共用）', () => {
     expect(lines.length).toBeGreaterThan(40)
     for (const { line } of lines)
       expect(hasZh(line), line).toBe(true)
-  })
+  }, 180_000) // computes every hour of 2026–2027 once
 
   it('数据里所有 Absolutio / Benedictio / Jube / Divínum auxílium / Laus tibi 行都有中文', () => {
     const wanted = /^(Absolutio\.|Benedictio\.)|^℣\. Jube, Dómine, benedícere\.|^℣\. Divínum auxílium|^Laus tibi, Dómine, Rex ætérnæ glóriæ\./
@@ -52,7 +65,7 @@ describe('固定小句与祝福词中文（共用）', () => {
     expect(lines.length).toBeGreaterThan(30)
     for (const { line } of lines)
       expect(hasZh(line), line).toBe(true)
-  })
+  }, 180_000) // computes every hour of 2026–2027 once
 
   it('旧式 Confíteor、Indulgéntiam 与四首圣母终祷对经的 ℣℟、集祷经有中文', () => {
     const lines = allLines().filter(item => /^(Confíteor Deo|Indulgéntiam, )/.test(item.line) || item.title === 'Antiphona finalis B.M.V.')
@@ -62,7 +75,7 @@ describe('固定小句与祝福词中文（共用）', () => {
         continue
       expect(hasZh(line), line).toBe(true)
     }
-  })
+  }, 180_000) // computes every hour of 2026–2027 once
 
   it('fixedZh 供第一时辰经组件按拉丁行取用', () => {
     expect(fixedZh('℣. Jube, Dómine, benedícere.')).toBe('上主，求你降福。')
