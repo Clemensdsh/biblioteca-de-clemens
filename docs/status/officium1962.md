@@ -17,12 +17,12 @@
 
 ## 待办
 
-1. **夜课圣经读经约 4100 行没有中文**：流水线（Codex 按思高改写）已搭好，n≥347 未启动，等用户决定做不做。
+1. **夜课圣经读经约 4100 行没有中文**：用户 12-23 定要做（1962 没有法定中文译本，只能站内自译；量大，按专门文档做，见 `docs/officium1962/TRANSLATION_WORKFLOW.md`）。流水线（以思高译本为底、按拉丁通行本改写）已搭好，n≥347 未启动；小读经 1–346 已做但未对照拉丁复核，抽查有错（如“打击打击你的人”），开做前先定复核办法。
 2. **集祷经**没有中文。
 3. **亚大纳削信经（Quicumque）**：`fixedPhrasesZh.mjs` 里已有中文（以 Denzinger 中文版为底），页面是否已显示待确认。
-4. **祝福词、Jube Dómine 等固定句**：11-29 在 `fixedPhrasesZh.mjs` 里做了站内新译。这与“只用官方译文、不自译”的规则是否冲突（规则原是对新礼与弥撒定的），待用户定。
+4. **祝福词、Jube Dómine 等固定句**：11-29 在 `fixedPhrasesZh.mjs` 里做的站内译文保留。用户 12-23 定：“不自译”只针对新礼（与弥撒），1962 没有法定中文，只能自译，不冲突。
 5. **圣咏中文语义没有人工复核**：Codex 标出的拉丁难点散在 `docs/archive/progress-2026-11.md` 的“圣咏 N–M 本轮校订”各节，尚未汇总成清单。
-6. **利类思**（详见 `LI_LEISI.md`「待做」）：右栏按文体分行；几天的页面实测（窄屏、打印、暗色）；繁体异体字是否统一，待用户定。
+6. **利类思**（详见 `LI_LEISI.md`「待做」）：右栏按文体分行；几天的页面实测（窄屏、打印、暗色）；繁体异体字一概照原书呈现，不改（用户 12-23 定）。
 7. **旧测试失败**：`homepageEntry`、`productionIsolation`、`productionPage`、`schema` 路由入口几项还在查首页改版前的源码写法；`translationCorpus` 2 项（离线语料写死 2026，未重抽）；`fullOccurrenceJsonl`（依赖的 109 MB 文件已删）。都不是功能回归，待修或删。12-23 删旧数据的提交改动了 `schema.test.ts`、`translationCorpus.test.ts` 等，哪些失败还在待确认（重跑 `npx vitest run features/officium1962`）。
 8. 旧按年数据 `public/data/officium1962/years/`（及 shared、experimental、reports）已于 12-23 删除（提交 `79b8a2fb`）。旧的按年构建脚本（`build-year.mjs`、`merge-years.mjs`、`validate-year.mjs` 等，`package.json` 里还有 `officium1962:build-year` 等命令）是否一并清理，待确认。
 
