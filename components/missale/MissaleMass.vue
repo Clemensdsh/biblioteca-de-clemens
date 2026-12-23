@@ -793,12 +793,17 @@ watch(() => props.cel, (v) => { if (props.embedded && v !== undefined && day.val
 
 .mr-control {
   display: inline-flex;
+  flex-wrap: wrap;
   gap: 0.4rem;
   align-items: center;
+  max-width: 100%;
 }
 
 .mr-control select {
   min-height: 2.5rem;
+  /* long celebration titles: let the select shrink on a phone */
+  min-width: 0;
+  max-width: 100%;
   padding-inline: 0.55rem;
   border: 1px solid var(--va-c-divider);
   border-radius: 4px;

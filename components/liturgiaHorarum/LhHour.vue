@@ -738,6 +738,8 @@ function noteBefore(block: string, n: number) {
 
 .lh-choice select {
   min-height: 2.1rem;
+  /* a flex item is at least as wide as its longest option unless allowed to shrink */
+  min-width: 0;
   max-width: 100%;
   border: 1px solid var(--va-c-divider);
   border-radius: 4px;

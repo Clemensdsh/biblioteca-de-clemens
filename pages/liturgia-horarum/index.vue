@@ -678,6 +678,8 @@ function selectCelebration(event: Event) {
 .lh-display-control select,
 .lh-celebration select {
   min-height: 2.5rem;
+  /* a select is as wide as its longest option (the celebration titles are long): let it shrink on a phone */
+  min-width: 0;
   max-width: 100%;
   padding-inline: 0.55rem;
   border: 1px solid var(--va-c-divider);
@@ -838,6 +840,7 @@ function selectCelebration(event: Event) {
 .lh-celebration {
   flex-wrap: wrap;
   justify-content: center;
+  max-width: 100%;
   margin: 0.4rem 0 0.6rem;
   color: var(--va-c-text-light);
   font-family: var(--va-font-sans, system-ui, sans-serif);
