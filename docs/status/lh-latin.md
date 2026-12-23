@@ -19,7 +19,7 @@
 ## 待办
 
 1. **Vel 审计**：lh 目录的 `vel_reach.py` 还没跑。跑之前要改成以 lh-engine 的语料（`data/latin/`）为对象，不再对旧导出。
-2. **补充圣咏（Psalmodia complementaris）**：待用户在 (a)(b) 中定。(a) 为节日日间时辰补三组补充圣咏及拉丁对经；(b) 中文是否把《每日颂祷》OCR 文本作第三个中文版本，还是沿用香港本/万有真原。资料：`docs/SUPPLEMENTAL_PSALMS_OCR_SOURCE.md`，旧分析在 `docs/archive/progress-2026-11.md`「下一步」第 2 条。
+2. ~~补充圣咏~~ 已了结（12-23 更正：此前写成“待定 (a)(b)”是误记）。11-14 已全量核对：节日的午前/午时/午后祷都已挂上补充圣咏（Ps 119–127），拉丁与中文对应；用户定中文沿用香港本/万有真原（写“他”），不另立《每日颂祷》版本。当时提到的 `装配状态` 内部提示行，引擎拼装时已去掉。资料：`docs/SUPPLEMENTAL_PSALMS_OCR_SOURCE.md`、`docs/archive/progress-2026-11.md`「下一步」第 2 条。
 3. **短对答咏里的选项拆分**：具体范围待确认。
 4. **回归基线将消失**：`tools/difftest/verify-hours.ts`、`verify-html.ts` 现在读本地归档 `Q:\Web-biblioteca\_archive\liturgia-horarum-old-export-2026-12-23\`。该归档按用户定几天后删除，删除后这两个对拍就跑不了，到时要决定改用什么基线（或从网站 git 历史取回）。
 5. 手机宽度下目视检查引擎版页面（12-23 切换时未做）。
