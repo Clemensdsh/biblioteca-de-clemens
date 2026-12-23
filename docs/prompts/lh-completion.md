@@ -18,6 +18,7 @@
 - lh 目录的 SQLite 底库（`vendor/sourcekit/liturgia_horarum.sqlite3`，只读）与 PDF 仍是对照来源；`pdf_units.py` 的 `SITE` 指向已移走的旧导出，用之前改成读 lh-engine `data/latin/rows.json`。
 
 **阶段（按顺序；每阶段结束更新对应 status 页并本地提交）**
+0. **底库里没露出的编号选项（先做，最系统）**：12-23 查明，lh 目录 SQLite 底库把印本「ex sequentibus ad libitum / Vel / alia」的各个选项存成同一锚点的编号块（`spmvsr_modlitba_0…_5` 这样），旧引擎导出只取 `_0`，lh-engine 的语料从旧导出反推，所以也只有 `_0`。圣母周六纪念是例子：底库有 3 首赞美诗、4 篇诵读二、3 组短读经与短答唱、6 条赞主曲对经、2 组祷词、6 式集祷经，页面只露出第一种。做法：列出所有被配方用到、底库里有 `_1` 以上兄弟块的锚点，把兄弟块追加进 `rows.json`，配方里该部分改成 choice（选项标签用印本标题或首句）；组件 `LhHour.vue` 已能渲染任意 choice，不用改。门槛：先出清单（锚点数、按部分分类、例子），我确认后再改数据。
 1. **拉丁 Vel 审计**：把 `vel_reach.py` 的比对对象从旧导出改成 lh-engine 语料，扫描范围从 2026 年改为用 lh-engine 礼历（可多年），跑出 385 条 Vel 的定性：页面已有 / 算法没露出（语料有、被调用、配方没给选项）/ 语料有但通用历不会调用 / 缺文本。只出清单和统计，不改数据。门槛：清单每类给数字和 5 个例子，我确认后进阶段 2。
 2. **拉丁补齐**：算法类改配方（加 choice 选项，标签用印本的 Vel/Pro…/alia 原文）；缺文本类从 PDF 文字层取文本（PDF 有干净文字层，不 OCR；修重音错位、℟℣ 乱码、断行连字符），追加到 `rows.json` 并接进配方。每条记入 lh 目录 `DECISIONS.md`。同时核实网站 `components/liturgiaHorarum/LhHour.vue` 能渲染任意 choice（现在只在忏悔式、圣母歌用过），需要改界面先给我看方案。然后把 `pdf_units.units()` 推广到圣人专有、平日、各季、礼规，重复 1→2。
 3. **《每日颂祷》全书 OCR**（只在我同意占用本机 GPU 后做）：方案已定稿，见 lh `HANDOFF-2026-12-18.md` 第 5 节与 `Q:\Web-biblioteca\_ocr_work\`（conda 环境 `paddleocr`，`driver.ps1` 内存保护 15 GB 不得提高，每进程 6 页重启，约 40–45 小时，机器要空闲）。先在三册各抽 30 页人工核对得出错字率再跑全书。产物只是 OCR 文本，不直接进数据。
