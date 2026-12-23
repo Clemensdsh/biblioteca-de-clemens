@@ -25,25 +25,21 @@ describe('rubricsZh', () => {
   })
 
   it('has a translation for every rubric that stands alone in a row of the data', () => {
-    const root = 'public/data/liturgia-horarum/zh/rows'
+    // every Latin row of the engine's shards (lh-engine: core.json and shards/*.json, rows by id)
+    const root = 'public/data/liturgia-horarum-bundles'
     const re = /<(span|p|div)\b[^>]*class="[^"]*\b(?:redsmall|rubric|rubric-always-display)\b[^"]*"[^>]*>[\s\S]*?<\/\1>/g
     const missing = new Set<string>()
-    for (const dir of ['titles', 'common']) {
-      for (const f of readdirSync(join(root, dir))) {
-        if (f === 'index.json')
+    const files = [join(root, 'core.json'), ...readdirSync(join(root, 'shards')).map(f => join(root, 'shards', f))]
+    for (const file of files) {
+      const data = JSON.parse(readFileSync(file, 'utf8')) as { rows: Record<string, [string, string | null]> }
+      for (const [la] of Object.values(data.rows)) {
+        const found = [...la.matchAll(re)]
+        if (!found.length || rubricKey(la.replace(re, '')))
           continue
-        const data = JSON.parse(readFileSync(join(root, dir, f), 'utf8')) as Record<string, [string, string | null][]>
-        for (const rows of Object.values(data)) {
-          for (const [la] of rows) {
-            const found = [...la.matchAll(re)]
-            if (!found.length || rubricKey(la.replace(re, '')))
-              continue
-            for (const m of found) {
-              const key = rubricKey(m[0])
-              if (!rubricText(key))
-                missing.add(key)
-            }
-          }
+        for (const m of found) {
+          const key = rubricKey(m[0])
+          if (!rubricText(key))
+            missing.add(key)
         }
       }
     }

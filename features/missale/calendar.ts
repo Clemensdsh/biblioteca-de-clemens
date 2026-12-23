@@ -3,8 +3,10 @@
 // The season, its week, and the Sunday/weekday cycles of the readings are computed here (Easter
 // by the Gregorian computus; Epiphany on 6 January, Ascension on Thursday, as in the general
 // calendar). The celebration of the day — its title and rank, and the optional memorials — is read
-// from the Liturgy of the Hours data (public/data/liturgia-horarum/, assembled by breviar.sk with
-// the general calendar), so that both pages name a day alike.
+// from the calendar of the Liturgy of the Hours engine (lh-engine, the general calendar), so that both pages name a day alike.
+
+import { isValidEngineDate } from '../liturgiaHorarum/engine/browser/client'
+import { resolveCalendarDay } from '../liturgiaHorarum/engine/calendar/calendar'
 
 export type Season = 'adventus' | 'nativitas' | 'quadragesima' | 'hebdomada-sancta' | 'triduum' | 'pascha' | 'per-annum'
 
@@ -192,41 +194,20 @@ export interface CalendarDay {
 }
 
 interface Manifest { from: string, to: string, version: string }
-interface YearEntry { d: number, c: Array<[string, string]> }
 
-const ROOT = '/data/liturgia-horarum/'
-
+/**
+ * The celebrations of the day, from the calendar of the Liturgy of the Hours engine
+ * (features/liturgiaHorarum/engine/, lh-engine), computed in the browser for 1900–2199 without a request.
+ */
 export class MissaleCalendar {
-  private cache = new Map<string, Promise<any>>()
-  constructor(private fetcher: typeof fetch = (...args) => fetch(...args)) {}
-
-  private json<T>(path: string): Promise<T> {
-    if (!this.cache.has(path)) {
-      const request = (path === 'manifest.json'
-        ? this.fetcher(ROOT + path, { cache: 'no-cache' })
-        : this.manifest().then(m => this.fetcher(`${ROOT}${path}?v=${m.version}`))
-      ).then((response) => {
-        if (!response.ok || !response.headers.get('content-type')?.includes('json'))
-          throw new Error(`${path}: HTTP ${response.status}`)
-        return response.json()
-      })
-      request.catch(() => this.cache.delete(path))
-      this.cache.set(path, request)
-    }
-    return this.cache.get(path)!
-  }
-
-  manifest() {
-    return this.json<Manifest>('manifest.json')
+  manifest(): Promise<Manifest> {
+    return Promise.resolve({ from: '1900-01-01', to: '2199-12-31', version: 'lh-engine' })
   }
 
   async day(date: string): Promise<CalendarDay> {
-    const year = await this.json<Record<string, YearEntry>>(`years/${date.slice(0, 4)}.json`)
-    const entry = year[date]
-    if (!entry)
-      throw new Error(`${date}: 不在礼历数据中`)
-    const celebrations = await Promise.all(entry.c.map(([, cel]) =>
-      this.json<{ title_la: string, rank: string }>(`cels/${cel}.json`).then(c => ({ title_la: c.title_la, rank: c.rank }))))
-    return { date, celebrations, defaultCelebration: entry.d }
+    if (!isValidEngineDate(date))
+      throw new Error(`: 不在礼历数据中`)
+    const day = resolveCalendarDay(date)
+    return { date, celebrations: day.celebrations.map(c => ({ title_la: c.title_la, rank: c.rank })), defaultCelebration: day.defaultCelebration }
   }
 }

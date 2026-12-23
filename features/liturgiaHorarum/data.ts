@@ -1,9 +1,9 @@
-// Loads the Liturgy of the Hours (new rite, Latin) from public/data/liturgia-horarum/,
-// written by scripts/liturgia-horarum/build-data.mjs (format lh-site/1).
+// The Liturgy of the Hours (new rite, Latin with two Chinese versions), assembled in the browser
+// by the pure-TS engine lh-engine (features/liturgiaHorarum/engine/, 1900–2199) from static shards.
 
-import { PSALM_KEY } from './align'
-import { collectBlocks, type Eve } from './eve'
-import { type ManualGroup, rowHash } from './manualAlign'
+import { BrowserLhClient } from './engine/browser/client'
+import type { Eve } from './eve'
+import type { ManualGroup } from './manualAlign'
 
 export const HOURS = [
   { code: 'mi', slug: 'invitatorium', la: 'Invitatorium', zh: '序经' },
@@ -22,12 +22,8 @@ export interface Manifest {
   format: string
   from: string
   to: string
-  years: number[]
-  commonChunks: number
   version: string
   zh?: string[]
-  /** set by scripts/postbuild-lh-data.mjs: zh/<version>/extra/ holds per-file extracts of the Chinese extras */
-  zhExtra?: boolean
 }
 
 export type ZhVersion = 'hkdlc' | 'wanyou'
@@ -67,16 +63,6 @@ export interface Day {
  */
 export type ZhRow = { la: string, key: string | null, zh: ZhText | null, manual?: ManualGroup[], alt?: ZhText }
 export type ZhBlocks = Record<string, ZhRow[]>
-type LatinRows = Record<string, Array<[string, string | null]>>
-type ChineseRows = Record<string, Array<ZhText | null>>
-
-interface YearEntry {
-  m: string
-  d: number
-  c: Array<[string, string]>
-}
-
-const ROOT = '/data/liturgia-horarum/'
 
 // Versions of an hour the engine (breviar.sk) offers that the Latin typical edition does not:
 //   "psalmodiam secundum tres hebdomadas Psalterii (currentem, præcedentem, succedentem)" for
@@ -96,196 +82,44 @@ export function blockIds(cel: Celebration): string[] {
     'block' in part ? [part.block] : part.options.map(option => option.block))))
 }
 
+// The engine's static shards (lh-engine, synced by its tools/bundle/sync-to-site.ts). The page
+// assembles every day 1900–2199 in the browser from them; see features/liturgiaHorarum/engine/.
+const ROOT = '/data/liturgia-horarum-bundles/'
+
 export class LiturgiaHorarumLoader {
-  private cache = new Map<string, Promise<any>>()
+  private client: BrowserLhClient
 
-  constructor(private fetcher: typeof fetch = (...args) => fetch(...args)) {}
-
-  private json<T>(path: string): Promise<T> {
-    if (!this.cache.has(path)) {
-      // The manifest is always revalidated; every other file is requested with
-      // its version, so files of an older build are never mixed in.
-      const request = (path === 'manifest.json'
-        ? this.fetcher(ROOT + path, { cache: 'no-cache' })
-        : this.manifest().then(manifest => this.fetcher(`${ROOT}${path}?v=${manifest.version}`))
-      ).then((response) => {
-        // A missing file comes back as the site's HTML page
-        if (!response.ok || !response.headers.get('content-type')?.includes('json'))
-          throw new Error(`${path}: HTTP ${response.status}`)
-        return response.json()
-      })
-      request.catch(() => this.cache.delete(path))
-      this.cache.set(path, request)
-    }
-    return this.cache.get(path)!
+  constructor(fetcher: typeof fetch = (...args) => fetch(...args), baseUrl = ROOT) {
+    this.client = new BrowserLhClient({ baseUrl, fetcher })
   }
 
-  manifest() {
-    return this.json<Manifest>('manifest.json')
+  async manifest(): Promise<Manifest> {
+    const m = await this.client.manifest()
+    return { format: m.format, from: m.from, to: m.to, version: m.version, zh: m.zhVersions }
   }
 
   /** The whole day: every celebration that may be kept, with all its text. */
   async day(date: string): Promise<Day> {
-    const year = await this.json<Record<string, YearEntry>>(`years/${date.slice(0, 4)}.json`)
-    const entry = year[date]
-    if (!entry)
-      throw new Error(`${date}: not in the data`)
-    const [celebrations, titles, index] = await Promise.all([
-      Promise.all(entry.c.map(([, cel]) => this.json<Celebration>(`cels/${cel}.json`).then(typicalOnly))),
-      Promise.all(entry.c.map(([title]) => this.json<{ blocks: Record<string, string> }>(`titles/${title}.json`))),
-      this.json<Record<string, number>>('common/index.json'),
-    ])
-    const blocks: Record<string, string> = Object.assign({}, ...titles.map(title => title.blocks))
-    const needed = celebrations.flatMap(blockIds).filter(id => !(id in blocks))
-    const chunks = [...new Set(needed.map((id) => {
-      if (!(id in index))
-        throw new Error(`${date}: text block ${id} missing`)
-      return index[id]
-    }))]
-    for (const chunk of await Promise.all(chunks.map(n => this.json<Record<string, string>>(`common/${String(n).padStart(3, '0')}.json`))))
-      Object.assign(blocks, chunk)
-    return { date, massYear: entry.m, defaultCelebration: entry.d, celebrations, blocks }
+    const day = await this.client.loadDay(date)
+    return { ...day, celebrations: day.celebrations.map(typicalOnly) }
   }
 
   /**
    * The celebration kept the day after `date` (its default), for the title over the Evening and
-   * Night Prayer that are the next day's First Vespers (see eve.ts). Null if it is not in the data.
+   * Night Prayer that are the next day's First Vespers (see eve.ts). Null outside the range.
    */
-  async eve(date: string): Promise<Eve | null> {
-    const next = addDays(date, 1)
-    try {
-      const year = await this.json<Record<string, YearEntry>>(`years/${next.slice(0, 4)}.json`)
-      const entry = year[next]
-      if (!entry)
-        return null
-      const cel = await this.json<Celebration>(`cels/${entry.c[entry.d][1]}.json`)
-      return { date: next, rank: cel.rank, title_la: cel.title_la, collects: collectBlocks(cel, ['mv', 'mrch']) }
-    }
-    catch {
-      return null
-    }
+  eve(date: string): Promise<Eve | null> {
+    return this.client.loadEve(date)
   }
 
   /**
-   * Chinese text for the same title and common files used by a day. Where the version's own text of a row
-   * does not correspond to the Latin and the other version has a translation, the row also carries it (alt);
-   * the other version's files are fetched only then.
+   * Chinese for every block of the day, row by row. The shards carry each row already compiled:
+   * corrections, manual psalm pairings, saints' notes, the scanned-book and 万有真原-page texts,
+   * and (alt) the other version's translation where this version's own text does not correspond.
    */
-  async chinese(date: string, version: ZhVersion): Promise<ZhBlocks> {
-    const blocks = await this.chineseOf(date, version)
-    const own = (zh: ZhText | null) => !!zh && (zh[0] === 'o' || zh[0] === 's') && !zh[2]
-    if (!Object.values(blocks).some(rows => rows.some(row => own(row.zh) && !(row.key && PSALM_KEY.test(row.key)))))
-      return blocks
-    const other: ZhVersion = version === 'wanyou' ? 'hkdlc' : 'wanyou'
-    const theirs = await this.chineseOf(date, other).catch(() => null)
-    if (!theirs)
-      return blocks
-    for (const [id, rows] of Object.entries(blocks)) {
-      rows.forEach((row, i) => {
-        const them = theirs[id]?.[i]?.zh
-        if (own(row.zh) && !(row.key && PSALM_KEY.test(row.key)) && them?.[0] === 't' && them[2] !== version)
-          row.alt = [them[0], them[1], them[2] ?? other]
-      })
-    }
-    return blocks
+  chinese(date: string, version: ZhVersion): Promise<ZhBlocks> {
+    return this.client.loadChinese(date, version)
   }
-
-  private async chineseOf(date: string, version: ZhVersion): Promise<ZhBlocks> {
-    const year = await this.json<Record<string, YearEntry>>(`years/${date.slice(0, 4)}.json`)
-    const entry = year[date]
-    if (!entry)
-      throw new Error(`${date}: not in the data`)
-    const useExtra = !!(await this.manifest()).zhExtra
-    const [celebrations, titles, rowTitles, index, titleExtras] = await Promise.all([
-      Promise.all(entry.c.map(([, cel]) => this.json<Celebration>(`cels/${cel}.json`).then(typicalOnly))),
-      Promise.all(entry.c.map(([title]) => this.json<{ blocks: ChineseRows }>(`zh/${version}/titles/${title}.json`))),
-      Promise.all(entry.c.map(([title]) => this.json<LatinRows>(`zh/rows/titles/${title}.json`))),
-      this.json<Record<string, number>>('common/index.json'),
-      useExtra ? this.extras(version, entry.c.map(([title]) => `titles/${title}`)) : undefined,
-    ])
-    const chinese: ChineseRows = Object.assign({}, ...titles.map(title => title.blocks))
-    const rows: LatinRows = Object.assign({}, ...rowTitles)
-    const chunks = [...new Set(celebrations.flatMap(blockIds).filter(id => id in index).map(id => index[id]))]
-    const names = chunks.map(n => String(n).padStart(3, '0'))
-    const [, chunkExtras] = await Promise.all([
-      Promise.all(names.map(async (name) => {
-        const [latinChunk, chineseChunk] = await Promise.all([
-          this.json<LatinRows>(`zh/rows/common/${name}.json`),
-          this.json<ChineseRows>(`zh/${version}/common/${name}.json`),
-        ])
-        Object.assign(rows, latinChunk)
-        Object.assign(chinese, chineseChunk)
-      })),
-      useExtra && titleExtras ? this.extras(version, names.map(name => `common/${name}`)) : undefined,
-    ])
-    // the extracts of the files loaded (see scripts/postbuild-lh-data.mjs), else the whole files
-    const { mismatch, fixes, manual, bios, ocr, gap: wanyouGap } = titleExtras && chunkExtras
-      ? mergeExtras([...titleExtras, ...chunkExtras])
-      : await this.wholeExtras(version)
-    const blocks: ZhBlocks = Object.fromEntries(Object.entries(rows).map(([id, lines]) => {
-      const values = chinese[id]
-      if (values && values.length !== lines.length)
-        throw new Error(`${id}: Chinese row count differs from Latin`)
-      return [id, lines.map(([la, key], i) => {
-        const fix = fixes[id]?.[i]
-        const zh: ZhText | null = fix && version in fix
-          ? fix[version] ?? null
-          : mismatch[id]?.includes(i) && values?.[i] ? ['m', ''] : values?.[i] || null
-        const row: ZhRow = { la, key, zh: zh ?? bioZh(la, bios, version) ?? ocrZh(la, ocr, version) ?? wanyouGapZh(la, wanyouGap, version) }
-        if (zh?.[0] === 't' && key && PSALM_KEY.test(key)) {
-          const pairing = manual[rowHash(version, la, zh[1])]
-          if (Array.isArray(pairing))
-            row.manual = pairing
-        }
-        return row
-      })]
-    }))
-    return blocks
-  }
-
-  /** Per-file extracts of the Chinese extras (built by scripts/postbuild-lh-data.mjs); undefined if any is missing. */
-  private extras(version: ZhVersion, files: string[]): Promise<ZhExtras[] | undefined> {
-    return Promise.all(files.map(file => this.json<ZhExtras>(`zh/${version}/extra/${file}.json`))).catch(() => undefined)
-  }
-
-  /** The Chinese extras whole: each file optional. */
-  private async wholeExtras(version: ZhVersion): Promise<ZhExtras> {
-    const [mismatch, fixes, manual, bios, ocr, gap] = await Promise.all([
-      // written by scripts/liturgia-horarum/check-zh-pairing.mjs
-      this.json<ZhExtras['mismatch']>('zh/mismatch.json').catch(() => ({})),
-      // written by scripts/liturgia-horarum/repair-zh-pairing.mjs: the Chinese of the text the Latin
-      // actually prints, for rows of alternative psalmodies (see that script)
-      this.json<ZhExtras['fixes']>('zh/fixes.json').catch(() => ({})),
-      // hand-made verse pairings for psalms the automatic aligner leaves whole
-      this.json<ZhExtras['manual']>(`zh/align-${version}.json`).catch(() => ({})),
-      // saints' notes transcribed from 《每日颂祷》 (scripts/liturgia-horarum/build-bios.mjs)
-      this.json<ZhExtras['bios']>('zh/bios.json').catch(() => ({})),
-      // texts the two sources lack, from the scanned 《每日颂祷》 (build-ocr-commons.mjs)
-      this.json<ZhExtras['ocr']>('zh/ocr-commons.json').catch(() => ({})),
-      // texts the two sources lack that the 万有真原 day pages have (build-wanyou-gap.mjs)
-      this.json<ZhExtras['gap']>('zh/wanyou-gap.json').catch(() => ({})),
-    ])
-    return { mismatch, fixes, manual, bios, ocr, gap }
-  }
-}
-
-/** The extra data chinese() consults for each row: by block id, or by keys computed from the row. */
-export interface ZhExtras {
-  mismatch: Record<string, number[]>
-  fixes: Record<string, Record<string, Partial<Record<ZhVersion, ZhText | null>>>>
-  manual: Record<string, ManualGroup[] | { skip: string }>
-  bios: Record<string, { hant: string, hans: string }>
-  ocr: Record<string, OcrText>
-  gap: Record<string, OcrText>
-}
-
-function mergeExtras(parts: ZhExtras[]): ZhExtras {
-  const merged: ZhExtras = { mismatch: {}, fixes: {}, manual: {}, bios: {}, ocr: {}, gap: {} }
-  for (const part of parts) {
-    for (const key of Object.keys(merged) as Array<keyof ZhExtras>)
-      Object.assign(merged[key], part[key])
-  }
-  return merged
 }
 
 // The biographical note on a saint (one or two <div class="small"> paragraphs, then an empty
@@ -306,36 +140,6 @@ export function withoutBio(html: string): string {
 /** The key of a Latin note in zh/bios.json: its letters, lower case, the first 80 (as build-bios.mjs). */
 export function bioKey(latin: string): string {
   return latin.replace(/<[^>]+>/g, '').normalize('NFD').replace(/[^A-Za-z]/g, '').toLowerCase().slice(0, 80)
-}
-
-/** Chinese for a note row: each Latin paragraph's transcription, 香港本 as printed, else simplified with its source. */
-function bioZh(la: string, bios: Record<string, { hant: string, hans: string }>, version: ZhVersion): ZhText | null {
-  const paras = [...la.matchAll(/<div class="small">([\s\S]*?)<\/div>/g)].map(m => bios[bioKey(m[1])])
-  if (!paras.length || paras.some(p => !p))
-    return null
-  const text = paras.map(p => version === 'hkdlc' ? p!.hant : p!.hans).join('\n')
-  return version === 'hkdlc' ? ['t', text] : ['t', text, 'hkdlc']
-}
-
-/** A text transcribed from the scanned book (zh/ocr-commons.json, by hash of its Latin row) */
-export interface OcrText { hant: string, hans: string, src: string, kind?: 'o' }
-
-/** Chinese from the scan for a row of Latin the sources have no text for: 香港本 as printed, else simplified with its source. */
-export function ocrZh(la: string, ocr: Record<string, OcrText>, version: ZhVersion): ZhText | null {
-  const found = ocr[rowHash('ocr', la, '')]
-  if (!found)
-    return null
-  // the scanned book is no online source of either version: both views get it, unmarked
-  return version === 'hkdlc' ? ['t', found.hant] : ['t', found.hans]
-}
-
-/** Chinese from a 万有真原 day page for a row the sources lack (zh/wanyou-gap.json, by hash of its Latin row): simplified as printed; the 香港本 view shows it in traditional characters, marked as taken from 万有真原. */
-export function wanyouGapZh(la: string, gap: Record<string, OcrText>, version: ZhVersion): ZhText | null {
-  const found = gap[rowHash('wy', la, '')]
-  if (!found)
-    return null
-  const kind = found.kind ?? 't'
-  return version === 'wanyou' ? [kind, found.hans] : [kind, found.hant, 'wanyou']
 }
 
 /** A Chinese-row whose Latin is (part of) the note: the note itself or the empty div after it. */

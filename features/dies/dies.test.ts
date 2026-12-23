@@ -4,6 +4,7 @@ import { diesRows, linksOf } from '../../config/dies'
 import { halls } from '../../config/halls'
 import { cyclesOf, liturgicalYear } from './cycle'
 import { addDays, dateZh, isDate, monthGrid, weekdayZh } from './date'
+import { resolveCalendarDay } from '../liturgiaHorarum/engine/calendar/calendar'
 import { describeCelebration } from './newRite'
 import { describeOldRite } from './oldRite'
 
@@ -20,12 +21,9 @@ describe('读经周期', () => {
     expect(cyclesOf('2026-11-29')).toEqual({ sunday: 'B', weekday: 'I' }) // 将临期第一主日起进入礼仪年 2027
   })
 
-  it('与时辰礼仪年表里的读经年逐日一致（2021–2036）', () => {
-    for (let year = 2021; year <= 2036; year++) {
-      const table = JSON.parse(readFileSync(`public/data/liturgia-horarum/years/${year}.json`, 'utf8')) as Record<string, { m: string }>
-      for (const [date, entry] of Object.entries(table))
-        expect(cyclesOf(date).sunday, date).toBe(entry.m)
-    }
+  it('与时辰礼仪引擎礼历的读经年逐日一致（1900–2199）', () => {
+    for (let date = '1900-01-01'; date <= '2199-12-31'; date = addDays(date, 1))
+      expect(cyclesOf(date).sunday, date).toBe(resolveCalendarDay(date).massYear)
   })
 })
 

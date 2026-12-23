@@ -538,7 +538,7 @@ function selectCelebration(event: Event) {
         <summary id="lh-help-title">来源与页面说明</summary>
         <div>
           <p>拉丁文本为 Liturgia Horarum editio typica altera，© Libreria Editrice Vaticana；按 2014 年四卷本校对。每日装配由 Breviar 引擎（breviar.sk）完成，采用普世教会礼历，不含地方礼历。</p>
-          <p>礼文在本站之外预先生成，页面只读取静态数据。<span v-if="manifest">当前提供 {{ manifest.from }} 至 {{ manifest.to }}。</span></p>
+          <p>礼文由本站的浏览器端引擎（lh-engine）按日期从静态分片实时拼装，不经服务器计算。<span v-if="manifest">当前提供 {{ manifest.from }} 至 {{ manifest.to }}。</span></p>
           <p>姿势提示依《时辰礼仪总论》263–265 条：开端、赞美诗、福音颂、祷文、天主经和结束祷词时站立；听读经时坐（福音除外）；念圣咏时按各地习惯坐或立。十字标记依 266 条：✠ 画十字，✙ 在口上画十字。</p>
           <p>圣人录（Martyrologium Romanum, editio typica altera 2004）：拉丁文取自该书；中文是自译，并非法定文本，诵念要念拉丁文。位置在晨祷与午前祷之间，原是已取消的第一时辰经（Prima）之处，可单独诵读，也可接在晨祷或午前、午时、午后祷的结束祷词之后（《诵读程序》第 1、5、6 条）；诵读日课、晨祷、圣人录可连成一串（在诵读日课页选“加晨祷和圣人录”，晨祷页选“加诵读和圣人录”，圣人录页选“加诵读和晨祷”）。宣报的是次日的赞辞；圣周星期四、五、六不诵读，复活主日先念复活纪念。书里没有圣人录与弥撒连接的规定，本页不提供。1–6 月的中文尚未译完，只显示拉丁文。</p>
           <p>页面上的选择框对应礼规允许的替代：当日庆典、整时辰的替代形式（另一首赞美诗、另一组圣咏等），以及夜祷的忏悔式和圣母歌。</p>

@@ -1,5 +1,5 @@
-import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { addCivilDays, resolveCalendarDay } from '../liturgiaHorarum/engine/calendar/calendar'
 import { adventStart, baptismOfTheLord, easterDate, seasonDay, seasonLabelZh } from './calendar'
 import { blessingsFor } from './benedictio'
 import { prefacesFor } from './praefatio'
@@ -7,22 +7,10 @@ import type { OrdoData } from './ordo'
 import benedictiones from './benedictiones.json'
 import praefationes from './praefationes.json'
 
-const LH = 'public/data/liturgia-horarum/'
-const read = (path: string) => JSON.parse(readFileSync(LH + path, 'utf8'))
-const manifest = read('manifest.json') as { years: number[] }
-const celCache = new Map<string, { title_la: string, rank: string }>()
-const cel = (id: string) => {
-  if (!celCache.has(id)) {
-    const c = read(`cels/${id}.json`)
-    celCache.set(id, { title_la: c.title_la, rank: c.rank })
-  }
-  return celCache.get(id)!
-}
+// every day 2021–2036 with its celebrations, from the calendar of the Liturgy of the Hours engine
 const days: Array<{ date: string, cels: Array<{ title_la: string, rank: string }> }> = []
-for (const year of manifest.years) {
-  for (const [date, entry] of Object.entries(read(`years/${year}.json`) as Record<string, { c: Array<[string, string]> }>))
-    days.push({ date, cels: entry.c.map(([, id]) => cel(id)) })
-}
+for (let date = '2021-01-01'; date <= '2036-12-31'; date = addCivilDays(date, 1))
+  days.push({ date, cels: resolveCalendarDay(date).celebrations.map(c => ({ title_la: c.title_la, rank: c.rank })) })
 
 describe('date → liturgical day', () => {
   it('computes Easter, Advent and the Baptism of the Lord', () => {

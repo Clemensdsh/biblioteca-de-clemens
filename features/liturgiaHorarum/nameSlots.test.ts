@@ -4,10 +4,10 @@ import { LiturgiaHorarumLoader } from './data'
 import { blankSaintNames, nameSaint } from './nameSlots'
 import { saintNameZh } from './titleZh'
 
-const ROOT = 'public/data/liturgia-horarum/'
+const ROOT = 'public/data/liturgia-horarum-bundles/'
 const localFetch = (async (url: string) => {
   try {
-    return new Response(readFileSync(String(url).replace('/data/liturgia-horarum/', ROOT).replace(/\?.*/, '')), { headers: { 'content-type': 'application/json' } })
+    return new Response(readFileSync(String(url).replace('/data/liturgia-horarum-bundles/', ROOT).replace(/\?.*/, '')), { headers: { 'content-type': 'application/json' } })
   }
   catch {
     return new Response(null, { status: 404 })

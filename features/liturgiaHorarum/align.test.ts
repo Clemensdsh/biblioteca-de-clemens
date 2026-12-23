@@ -4,9 +4,9 @@ import { alignPsalm, PSALM_KEY, splitZhPsalm } from './align'
 import { bioHourCodes, LiturgiaHorarumLoader } from './data'
 import { formatZh } from './zhFormat'
 
-const ROOT = 'public/data/liturgia-horarum/'
+const ROOT = 'public/data/liturgia-horarum-bundles/'
 const localFetch = (async (url: string) => {
-  const path = String(url).replace('/data/liturgia-horarum/', ROOT)
+  const path = String(url).replace('/data/liturgia-horarum-bundles/', ROOT)
   try {
     return new Response(readFileSync(path.replace(/\?.*/, '')), { headers: { 'content-type': 'application/json' } })
   }

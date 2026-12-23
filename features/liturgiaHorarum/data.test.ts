@@ -2,9 +2,9 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { addDays, blockIds, HOURS, isDate, LiturgiaHorarumLoader, type Manifest, postureMarks } from './data'
 
-const ROOT = 'public/data/liturgia-horarum/'
+const ROOT = 'public/data/liturgia-horarum-bundles/'
 const localFetch = (async (url: string) => {
-  const path = String(url).replace('/data/liturgia-horarum/', ROOT)
+  const path = String(url).replace('/data/liturgia-horarum-bundles/', ROOT)
   try {
     return new Response(readFileSync(path.replace(/\?.*/, '')), { headers: { 'content-type': 'application/json' } })
   }
@@ -51,11 +51,11 @@ describe('Liturgia Horarum data', () => {
     // 2026-11-21: the Presentation of the Blessed Virgin Mary; its Preces (SPMVSr_PROSBY_0) are in no online source
     const loader = new LiturgiaHorarumLoader(localFetch)
     const blocks = await loader.chinese('2026-11-21', 'hkdlc')
-    const row = blocks['2d9a6bd5802ed406'].find(r => r.key === 'SPMVSr_PROSBY_0')!
+    const row = Object.values(blocks).flat().find(r => r.key === 'SPMVSr_PROSBY_0')!
     expect(row.zh?.[0]).toBe('t')
     expect(row.zh?.[1]).toContain('義德的太陽')
     expect(row.zh?.[1].split('\n').length).toBe(10)
-    const simplified = (await loader.chinese('2026-11-21', 'wanyou'))['2d9a6bd5802ed406'].find(r => r.key === 'SPMVSr_PROSBY_0')!
+    const simplified = Object.values(await loader.chinese('2026-11-21', 'wanyou')).flat().find(r => r.key === 'SPMVSr_PROSBY_0')!
     expect(simplified.zh).toEqual(['t', expect.stringContaining('义德的太阳')])
   })
 
@@ -63,7 +63,7 @@ describe('Liturgia Horarum data', () => {
     const loader = new LiturgiaHorarumLoader(localFetch)
     for (const version of ['hkdlc', 'wanyou'] as const) {
       const blocks = await loader.chinese('2026-11-23', version)
-      const zhOf = (id: string, key: string) => blocks[id].find(r => r.key === key)?.zh
+      const zhOf = (_id: string, key: string) => Object.values(blocks).flat().find(r => r.key === key)?.zh
       // hymns: the martyr hymn of the book (聖○○ is named by the page), not a bishop's or Saint Josaphat's
       for (const [id, key] of [['8f7091f38f648033', 'SCMM_cHYMNUS'], ['87af426b2d6ce779', 'SCMM_rHYMNUS']]) {
         const zh = zhOf(id, key)
