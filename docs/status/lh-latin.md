@@ -5,7 +5,7 @@
 ## 现状
 
 - 页面 `/liturgia-horarum/` 在浏览器里用 lh-engine 实时拼装，范围 1900–2199，不再读按年预生成的数据。弥撒页嵌入的日课（`components/missale/MissaleMass.vue`）、`/dies/` 现行礼一行、弥撒礼历（`features/missale/calendar.ts`）也用同一引擎的礼历。
-- 引擎仓库 `Q:\Web-biblioteca\lh-engine`：纯 TS，零依赖。本地 git，没有远端（最新 `f1e5b32`）。
+- 引擎仓库 `Q:\Web-biblioteca\lh-engine`：纯 TS，零依赖。公开远端 <https://github.com/Clemensdsh/liturgia-horarum-engine>（12-23 建，含 `data/`，MIT，README 有中文简介）。对拍工具读旧导出与 SQLite 的位置可用环境变量 `LH_LEGACY_EXPORT`、`LH_SQLITE` 指定（`tools/lib/source.ts`）。
   - `src/calendar/`：通用罗马礼历（2021–2036 共 5,844 天与旧数据 0 差异）。
   - `src/engine/assembler.ts`：8 个时辰拼装（5,844 天×全部庆典×8 时辰逐行 0 差异；1900–2199 共 109,573 天 0 报错）。
   - `src/browser/client.ts`：`BrowserLhClient`，按需取分片；`src/zh/titleZh.ts`：300 年中文庆典名。
@@ -24,11 +24,11 @@
 4. **回归基线将消失**：`tools/difftest/verify-hours.ts`、`verify-html.ts` 现在读本地归档 `Q:\Web-biblioteca\_archive\liturgia-horarum-old-export-2026-12-23\`。该归档按用户定几天后删除，删除后这两个对拍就跑不了，到时要决定改用什么基线（或从网站 git 历史取回）。
 5. 手机宽度下目视检查引擎版页面（12-23 切换时未做）。
 
-## 引擎放哪个仓库（12-23 分析，待用户定）
+## 引擎仓库（12-23 用户定）
 
-- 不建议并入公开的 `officium-engine`：两边没有可共用的算法代码（1962 的日期等函数是照搬 Perl、连怪癖都保留的移植，不能与新礼礼历合并）；`officium-engine` 的数据来自开源的 Divinum Officium，可完整复现，新礼数据（LEV 拉丁、香港教区与万有真原中文、《每日颂祷》）不宜公开，混在一起会变成半个仓库跑不了测试。代码层面放在不同子目录不会冲突，但合并只省一套同步脚本。
-- 若要公开新礼引擎代码，另开仓库（只放 `src/`、`tools/`，数据目录用参数指定）；否则保持本地。
-- 网站运行不依赖这个决定：网站只读自己仓库里的分片（`public/data/liturgia-horarum-bundles/`）。注意网站仓库 `Clemensdsh/biblioteca-de-clemens` 是公开的，分片里就是全部拉丁与中文文本（以前的旧导出同样公开过）。
+- 另开公开仓库 `liturgia-horarum-engine`，不并入 `officium-engine`：两边没有可共用的算法代码（1962 的日期等函数是照搬 Perl、连怪癖都保留的移植，不能与新礼礼历合并），合并只省一套同步脚本。两个仓库的 README 互相链接，都有中文简介。
+- 上游 lh 目录的远端 `Ratio_computatralis_pro_Liturgia_Horarum_Latina`（私有）是旧引擎项目，网站不用，保持现状。
+- 网站运行只读自己仓库里的分片（`public/data/liturgia-horarum-bundles/`），与引擎仓库无关。
 
 ## 入口
 

@@ -11,7 +11,7 @@
 
 ## 架构一览
 
-- **lh-engine** `Q:\Web-biblioteca\lh-engine`：新礼时辰礼仪引擎（纯 TS，本地 git，无远端）。`data/latin` 与 `data/zh` 是权威源；`tools/bundle/sync-to-site.ts` 同步到 `features/liturgiaHorarum/engine/` 与 `public/data/liturgia-horarum-bundles/`。浏览器实时拼装 1900–2199。
+- **lh-engine** `Q:\Web-biblioteca\lh-engine`：新礼时辰礼仪引擎（纯 TS），公开仓库 `Clemensdsh/liturgia-horarum-engine`（12-23 建，含 `data/`）。`data/latin` 与 `data/zh` 是权威源；`tools/bundle/sync-to-site.ts` 同步到 `features/liturgiaHorarum/engine/` 与 `public/data/liturgia-horarum-bundles/`。浏览器实时拼装 1900–2199。
 - **officium-engine** `Q:\Web-biblioteca\officium-engine`：1962 日课引擎，公开仓库 `Clemensdsh/officium-engine`，同步进 `features/officium1962/`。
 - **officium-data** `Q:\Web-biblioteca\officium-data`：1960 数据分片（本地 git，无远端），同步到 `public/data/officium1962/bundles/1960/`。
 - 上游：`Q:\文库\新礼拉丁日课进度\lh`（2014 拉丁 PDF、SQLite 底库、旧 sourcekit）与 `\zh`（中文配对 `tools/pair.py`）。
@@ -41,7 +41,6 @@
 8. 圣人录：1 月中文是否先重新生成进数据；脚注要不要译。
 9. Reinink 一书（整书分章）的分类、日期、标签、描述是拟定的，自 11-16 待确认；译文提到的《术语表.md》站上没有；译稿是机器翻译。
 10. 利类思译文的繁体异体字是否统一。
-11. 新礼引擎是否公开、放哪个仓库（不并入 officium-engine 的理由见 `docs/status/lh-latin.md`）；网站仓库是公开的，里面的分片含全部拉丁与中文文本。
 
 ## 已知问题与遗留测试失败
 
@@ -51,7 +50,7 @@
 - `vue-tsc -p tsconfig.typecheck.json` 还有约 20 个错误在 `features/prima1962`、`components/missale`（12-15 记录，待确认）。
 - 引擎版时辰礼仪页没在手机宽度下目视检查过。
 - `Q:\文库\新礼拉丁日课进度\lh` 的 M4 审计工具与结果已本地提交（`94abd38`）；`vel_reach.py` 没跑，`pdf_units.py` 的 `SITE` 指向已移走的旧导出，下次要改指 lh-engine `data/`。`zh/STATUS.md` 停在 11-05。
-- lh-engine、officium-data 没有远端，只在本机。
+- officium-data 没有远端，只在本机。上游 lh 目录的远端 `Clemensdsh/Ratio_computatralis_pro_Liturgia_Horarum_Latina`（私有，旧引擎项目）网站不用，本地比它多 4 个提交未推送。
 - 圣人录的存疑词清单与截图工具在 `Q:\Temp`，有丢失风险。
 - 开发服务器（端口 4859）改 `.vue` 后常不热更新，先重启再验证。
 
