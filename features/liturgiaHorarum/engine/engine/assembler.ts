@@ -297,7 +297,7 @@ function evalRecipeParts(
   return parts.map((p) => {
     if ('c' in p) {
       return {
-        title: null,
+        title: p.t ?? null,
         choice: {
           name: p.c,
           defaultIdx: p.d,
@@ -523,6 +523,7 @@ class BlockRegistrar {
     return evalParts.map((ep) => {
       if (ep.choice) {
         return {
+          ...(ep.title ? { title: ep.title } : {}),
           choice: ep.choice.name,
           default: ep.choice.defaultIdx,
           options: ep.choice.options.map(opt => ({
@@ -867,13 +868,16 @@ export function assembleDayWithRows(data: LhCorpusData, date: string): Assembled
     }
 
     const pushClosingVersion = (out: HourVersion[], base: EvaluatedPart[], paschalDouble: boolean) => {
-      const orIdx = base.findIndex(p => !p.choice && p.title?.startsWith('ORATIO'))
-      if (orIdx < 0 || !base[orIdx].rows) return
-      const orRows = base[orIdx].rows!
+      // the ORATIO part, fixed or a titled choice (each option ends with the same closing rows)
+      const orIdx = base.findIndex(p => p.title?.startsWith('ORATIO') && (p.choice || p.rows))
+      if (orIdx < 0) return
       const tail = paschalDouble ? data.core.priestClosingPaschal : data.core.priestClosingOrdinary
-      const nextRows = [...orRows.slice(0, orRows.length - 2), ...tail]
+      const swap = (rows: readonly RowId[]) => [...rows.slice(0, rows.length - 2), ...tail]
+      const orPart = base[orIdx]
       const nextParts = base.slice()
-      nextParts[orIdx] = { title: base[orIdx].title, rows: nextRows }
+      nextParts[orIdx] = orPart.choice
+        ? { title: orPart.title, choice: { ...orPart.choice, options: orPart.choice.options.map(o => ({ label: o.label, rows: swap(o.rows) })) } }
+        : { title: orPart.title, rows: swap(orPart.rows!) }
       out.push({
         label: '结束式：司铎或执事主礼时',
         tag: 'alt:closing',
@@ -1105,8 +1109,8 @@ export function assembleEve(data: LhCorpusData, date: string): EveInfo {
     const h = cel.hours.find(x => x.code === code)
     for (const v of h?.versions ?? []) {
       for (const p of v.parts) {
-        if ('block' in p && p.title?.startsWith('ORATIO')) {
-          seen.add(p.block)
+        if (p.title?.startsWith('ORATIO')) {
+          for (const b of 'block' in p ? [p.block] : p.options.map(o => o.block)) seen.add(b)
         }
       }
     }

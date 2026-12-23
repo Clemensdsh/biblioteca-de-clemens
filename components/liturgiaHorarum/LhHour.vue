@@ -75,7 +75,8 @@ const alternatives = computed(() => props.hour.versions.flatMap((item, index) =>
 const showSelect = computed(() => hasSource.value ? alternatives.value.length > 0 : props.hour.versions.length > 1)
 const feriaPartValue = computed(() => feriaParts.value.some(p => p.index === version.value) ? version.value : -1)
 const alternativeValue = computed(() => alternatives.value.some(p => p.index === version.value) ? version.value : defaultIndex.value)
-const partName = (part: Part) => 'choice' in part ? part.choice : (part.title ?? '@lead')
+// a choice standing for a titled section answers to that title (only/omit filters of the combined offices)
+const partName = (part: Part) => 'choice' in part ? (part.title ?? part.choice) : (part.title ?? '@lead')
 const parts = computed(() => props.hour.versions[version.value].parts.filter((part) => {
   const name = partName(part)
   return (!props.only || props.only.includes(name)) && !(props.omit && props.omit.includes(name))

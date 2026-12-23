@@ -32,7 +32,8 @@ export type ZhText = [kind: 't' | 's' | 'o' | 'c' | 'm', text: string, borrowedF
 
 export type Part
   = | { title: string | null, block: string }
-    | { choice: string, default: number, options: Array<{ label: string, block: string }> }
+    // title: the section a choice stands for (ORATIO, LECTIO ALTERA …) when it replaces a titled part (the Compline choices have none)
+    | { choice: string, default: number, options: Array<{ label: string, block: string }>, title?: string | null }
 
 export interface Celebration {
   title_la: string
@@ -187,9 +188,9 @@ export const POSTURES = {
 } as const
 
 function postureOf(code: string, part: Part): keyof typeof POSTURES | undefined {
-  if (!('block' in part))
-    return undefined
   const title = part.title
+  if (!('block' in part) && !title)
+    return undefined
   if (title === null || code === 'mi' || /^(HYMNUS|CANTICUM EVANGELICUM|PRECES|ORATIO|EVANGELIUM)/.test(title))
     return 'stand'
   if (title === 'PSALMODIA')

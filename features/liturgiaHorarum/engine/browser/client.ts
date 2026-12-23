@@ -213,7 +213,7 @@ export class BrowserLhClient {
         const h = cel.hours.find(x => x.code === code)
         for (const v of h?.versions ?? []) {
           for (const p of v.parts) {
-            if ('block' in p && p.title?.startsWith('ORATIO')) seen.add(p.block)
+            if (p.title?.startsWith('ORATIO')) for (const b of 'block' in p ? [p.block] : p.options.map(o => o.block)) seen.add(b)
           }
         }
       }

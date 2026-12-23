@@ -24,7 +24,8 @@ export type RowId = number
 
 export type Part =
   | { title: string | null, block: string }
-  | { choice: string, default: number, options: Array<{ label: string, block: string }> }
+  /** title: the section a choice stands for (ORATIO, LECTIO ALTERA …), when it replaces a titled part; absent for the Compline choices */
+  | { choice: string, default: number, options: Array<{ label: string, block: string }>, title?: string | null }
 
 export interface HourVersion {
   label: string
@@ -181,7 +182,7 @@ export type BlockExpr =
 
 export type RecipePart =
   | { t: string | null, b: BlockExpr }
-  | { c: string, d: number, o: Array<{ l: string, b: RowId[] }> }
+  | { c: string, d: number, o: Array<{ l: string, b: RowId[] }>, t?: string | null }
 
 export interface ExtraVersionRecipe {
   label: string
