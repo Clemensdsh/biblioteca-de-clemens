@@ -1,15 +1,11 @@
-import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { versionTag } from '../../scripts/liturgia-horarum/version-tags.mjs'
+import { engineCelebrations } from './engineTestData'
 
-const DIR = 'public/data/liturgia-horarum/cels/'
-const cels = readdirSync(DIR).map(file => JSON.parse(readFileSync(DIR + file, 'utf8')) as {
-  title_la: string
-  rank: string
-  hours: Array<{ code: string, versions: Array<{ label: string, tag?: string }> }>
-})
+// every celebration the engine assembles for 2021–2036
+const cels = engineCelebrations()
 
-describe('version tags (cels/*.json, written by scripts/liturgia-horarum/version-tags.mjs)', () => {
+describe('version tags (set by the engine; labels classified as scripts/liturgia-horarum/version-tags.mjs does)', () => {
   it('tags every version, as its label says', () => {
     for (const cel of cels)
       for (const hour of cel.hours)

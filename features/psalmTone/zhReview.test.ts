@@ -12,8 +12,10 @@ import { ZH_TONES } from './zhTones'
 type Version = 'hkdlc' | 'wanyou'
 const COUNTS: Record<Version, { texts: number, verses: number, pointed: Record<string, number>, kinds: Partial<Record<ReviewKind, number>> }> = {
   // pointed: verses pointed per tone (tone IV has a few more parts too short); kinds: the structural kinds (every tone) and 'weak' (tone VIII)
-  hkdlc: { texts: 309, verses: 3241, pointed: { I: 3213, IV: 3207, VIII: 3213 }, kinds: { 'unsure-end': 2, 'no-mediant': 24, 'multi-mediant': 2, 'weak': 99 } },
-  wanyou: { texts: 311, verses: 3277, pointed: { I: 3241, IV: 3234, VIII: 3241 }, kinds: { 'unsure-end': 2, 'no-mediant': 33, 'multi-mediant': 1, 'weak': 102 } },
+  // 2026-12-23: counted over the days the engine assembles (2021–2036), which include the alternative psalmodies of
+  // zh/fixes.json the old test did not read (+20 / +24 texts; before: hkdlc 309 texts 3241 verses, wanyou 311 / 3277)
+  hkdlc: { texts: 329, verses: 3505, pointed: { I: 3473, IV: 3467, VIII: 3473 }, kinds: { 'unsure-end': 3, 'no-mediant': 27, 'multi-mediant': 2, 'weak': 109 } },
+  wanyou: { texts: 335, verses: 3567, pointed: { I: 3522, IV: 3515, VIII: 3522 }, kinds: { 'unsure-end': 3, 'no-mediant': 41, 'multi-mediant': 1, 'weak': 113 } },
 }
 
 function scan(version: Version) {

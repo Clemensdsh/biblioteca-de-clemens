@@ -38,5 +38,5 @@ describe('the Latin psalm cut into the groups of the verse-by-verse pairing', ()
       expect(pointedGroups(p.la, r.groups.map(g => g.la))?.join(''), `${version} ${p.key}`).toBe(all.join(''))
     }
     expect(paired).toBeGreaterThan(100)
-  })
+  }, 60000) // assembles 2021–2036 in the first call
 })

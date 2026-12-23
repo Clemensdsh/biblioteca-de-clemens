@@ -1,27 +1,21 @@
-// Test helpers: every distinct Latin psalm element in the site's data, and jgabc in its own realm (as in the browser worker).
-import fs from 'node:fs'
+// Test helpers: every distinct Latin psalm element the engine assembles, and jgabc in its own realm (as in the browser worker).
 import vm from 'node:vm'
+import { engineDays } from '../liturgiaHorarum/engineTestData'
 import { JGABC_SOURCE } from './jgabcSandbox'
 import { splitPsalms } from './psalmHtml'
 
-const ROOT = 'public/data/liturgia-horarum'
-
 export interface PsalmText { html: string, name: string }
 
-/** Every distinct psalm / canticle element found in the common and title blocks. */
+/** Every distinct psalm / canticle element in the blocks the engine assembles for 2021–2036. */
 export function allPsalms(): PsalmText[] {
   const seen = new Map<string, string>()
-  for (const dir of ['common', 'titles']) {
-    for (const file of fs.readdirSync(`${ROOT}/${dir}`)) {
-      const json = JSON.parse(fs.readFileSync(`${ROOT}/${dir}/${file}`, 'utf8'))
-      const blocks: Record<string, unknown> = json.blocks ?? json
-      for (const html of Object.values(blocks)) {
-        if (typeof html !== 'string' || !html.includes('<div class="psalm">'))
-          continue
-        for (const segment of splitPsalms(html)) {
-          if (segment.kind === 'psalm')
-            seen.set(segment.html, segment.name)
-        }
+  for (const { day } of engineDays()) {
+    for (const html of Object.values(day.blocks)) {
+      if (!html.includes('<div class="psalm">'))
+        continue
+      for (const segment of splitPsalms(html)) {
+        if (segment.kind === 'psalm')
+          seen.set(segment.html, segment.name)
       }
     }
   }

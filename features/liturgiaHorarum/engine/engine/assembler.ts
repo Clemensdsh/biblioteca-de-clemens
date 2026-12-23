@@ -474,6 +474,32 @@ function buildCommemorationHours(
   }
 }
 
+// Each row is self-contained html: a row cut out of a wrapper (a reading and its responsory, an
+// invitatory psalm's stanzas and the antiphon repeated between them) carries its own copy of the
+// wrapper. Joining rows back into a block, such a wrapper is opened again only where the book's block
+// had one: never twice for a reading; for a psalm, not before a repeated antiphon or a stanza that
+// continues the psalm (no psalm-name of its own). The rows themselves are unchanged (the Chinese
+// view renders rows).
+const CONTINUES = /<\/div>\s*$/
+const READING_OPEN = /^\s*<div class="reading">/
+const PSALM_OPEN = /^\s*<div class="psalm">/
+
+export function joinRowsHtml(htmls: readonly string[]): string {
+  let out = htmls[0] ?? ''
+  for (let i = 1; i < htmls.length; i++) {
+    const next = htmls[i]
+    const prevReading = /<div class="reading">/.test(htmls[i - 1]) && CONTINUES.test(out)
+    const prevPsalm = /<div class="psalm">/.test(htmls[i - 1]) && CONTINUES.test(out)
+    if (prevReading && READING_OPEN.test(next))
+      out = out.replace(CONTINUES, '') + next.replace(READING_OPEN, '')
+    else if (prevPsalm && PSALM_OPEN.test(next) && !next.includes('class="psalm-name"'))
+      out = out.replace(CONTINUES, '') + next.replace(PSALM_OPEN, '')
+    else
+      out += `\n${next}`
+  }
+  return out
+}
+
 class BlockRegistrar {
   blocks: Record<string, string> = {}
   blockRows: Record<string, RowId[]> = {}
@@ -488,7 +514,7 @@ class BlockRegistrar {
     if (!(id in this.blocks)) {
       const copy = rows.slice()
       this.blockRows[id] = copy
-      this.blocks[id] = copy.map(rid => getRow(this.data, rid)[0]).join('\n')
+      this.blocks[id] = joinRowsHtml(copy.map(rid => getRow(this.data, rid)[0]))
     }
     return id
   }
@@ -604,7 +630,7 @@ export function assembleDayWithRows(data: LhCorpusData, date: string): Assembled
       if (!(id in this.blocks)) {
         const copy = rows.slice()
         this.blockRows[id] = copy
-        this.blocks[id] = copy.map(rid => getRowAny(rid)[0]).join('\n')
+        this.blocks[id] = joinRowsHtml(copy.map(rid => getRowAny(rid)[0]))
       }
       return id
     }

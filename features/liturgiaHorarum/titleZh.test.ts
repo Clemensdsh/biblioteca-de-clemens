@@ -1,5 +1,5 @@
-import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { engineCelebrations } from './engineTestData'
 import { celebrationNameZh, psalterWeekZh, RANK_ZH, titleZh, zhNumber } from './titleZh'
 
 // the page's own split of a title into name and trailing rank / psalter week
@@ -25,8 +25,7 @@ describe('Chinese day titles', () => {
 
   it('covers every weekday and Sunday title in the data', () => {
     const missing = new Set<string>()
-    for (const f of readdirSync('public/data/liturgia-horarum/cels')) {
-      const cel = JSON.parse(readFileSync(`public/data/liturgia-horarum/cels/${f}`, 'utf8'))
+    for (const cel of engineCelebrations()) {
       if (!['weekday', 'sunday'].includes(cel.rank) && !/^DOMINICA (PASCHÆ|PENTECOSTES)/.test(cel.title_la))
         continue
       const m = RANK.exec(cel.title_la)
@@ -37,7 +36,7 @@ describe('Chinese day titles', () => {
         missing.add(`rank: ${m[2]}`)
     }
     expect([...missing]).toEqual([])
-  }, 60_000) // reads every celebration file
+  }, 60_000) // assembles 2021–2036
 
   it('names some days by date, as GCatholic does', () => {
     expect(titleZh('Feria quinta, Tempus Adventus, Hebdomada 3', '2026-12-17')).toBe('将临期十二月十七日')
@@ -51,8 +50,7 @@ describe('Chinese day titles', () => {
     expect(titleZh('S. Iosaphat, episcopi et martyris')).toBeNull()
     expect(celebrationNameZh('S. Iosaphat, episcopi et martyris')).toBe('圣若撒法（主教、殉道）')
     const missing = new Set<string>()
-    for (const f of readdirSync('public/data/liturgia-horarum/cels')) {
-      const cel = JSON.parse(readFileSync(`public/data/liturgia-horarum/cels/${f}`, 'utf8'))
+    for (const cel of engineCelebrations()) {
       if (['weekday', 'sunday'].includes(cel.rank))
         continue
       const main = RANK.exec(cel.title_la)?.[1] ?? cel.title_la
@@ -60,5 +58,5 @@ describe('Chinese day titles', () => {
         missing.add(cel.title_la)
     }
     expect([...missing]).toEqual([])
-  }, 60_000) // reads every celebration file
+  }, 60_000) // assembles 2021–2036
 })
