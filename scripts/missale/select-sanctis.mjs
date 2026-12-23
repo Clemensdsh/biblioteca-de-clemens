@@ -6,12 +6,12 @@
 // 选哪一篇由中文语料决定，见 progress.md 的架构定调）。
 // 校验：对每一天，万有真原的进堂咏/领主咏出处是否出现在该日某庆典的某个候选（圣人专有或其共同篇各选项）里。
 import { readFileSync } from 'node:fs'
+import { lhCel, lhYear } from './lh-calendar.mjs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { norm, sanctisIndex } from './match-sanctis.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
-const lhRoot = join(here, '..', '..', 'public', 'data', 'liturgia-horarum')
 const PARSED = JSON.parse(readFileSync(join(here, 'out', 'parsed', 'missal-la.json'), 'utf8'))
 export const commune = PARSED.commune
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i)
@@ -132,10 +132,10 @@ if (process.argv[1] && process.argv[1].endsWith('select-sanctis.mjs')) {
   for (let d = new Date(from + 'T00:00:00Z'); d <= new Date(to + 'T00:00:00Z'); d = new Date(d.getTime() + 86400000)) {
     const date = d.toISOString().slice(0, 10)
     const day = wy[date]
-    const yr = JSON.parse(readFileSync(join(lhRoot, 'years', date.slice(0, 4) + '.json'), 'utf8'))
+    const yr = lhYear(date.slice(0, 4))
     const ent = yr[date]
     if (!day || !ent) continue
-    const cels = ent.c.map(([, cid]) => JSON.parse(readFileSync(join(lhRoot, 'cels', cid + '.json'), 'utf8'))).filter(c => ['feast', 'memorial', 'optional_memorial', 'solemnity'].includes(c.rank))
+    const cels = ent.c.map(([, cid]) => lhCel(cid)).filter(c => ['feast', 'memorial', 'optional_memorial', 'solemnity'].includes(c.rank))
     if (!cels.length) continue
     st.days++
     const mass = day.masses[0]

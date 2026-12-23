@@ -1,4 +1,6 @@
-# 诵读日课 / 晨祷 / 弥撒 的合并：礼仪规定与实现方案（2026-12-08，设计稿，未实现）
+# 诵读日课 / 晨祷 / 弥撒 的合并：礼仪规定与实现方案（2026-12-08 设计稿）
+
+> 已实现（2026-12-08 起，`features/coniunctio/rules.ts`、`massHours.ts`）。未实现的只有总则 99 号“诵读日课开头先唱晨祷赞美诗”（条文有歧义）；诵读日课直接接弥撒（98 号）不提供。现状见 `docs/status/missale.md`。
 
 ## 1. 礼仪依据（《时辰礼仪总则》Institutio Generalis de Liturgia Horarum，IGLH）
 

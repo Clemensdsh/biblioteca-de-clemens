@@ -1,11 +1,11 @@
 // 礼历庆典（public/data/liturgia-horarum 的 title_la）↔ 弥撒经书 Sanctis/Commune 格式，按拉丁名称匹配。
 // 用法：node scripts/missale/match-sanctis.mjs [起年 止年] [--list]
 import { readFileSync } from 'node:fs'
+import { lhCel, lhYear } from './lh-calendar.mjs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const here = dirname(fileURLToPath(import.meta.url))
-const lhRoot = join(here, '..', '..', 'public', 'data', 'liturgia-horarum')
 const MONTH = { ianuarii: 1, februarii: 2, martii: 3, aprilis: 4, maii: 5, iunii: 6, iulii: 7, augusti: 8, septembris: 9, octobris: 10, novembris: 11, decembris: 12 }
 
 export const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
@@ -37,10 +37,10 @@ if (process.argv[1] && process.argv[1].endsWith('match-sanctis.mjs')) {
   const miss = new Map()
   const seen = new Set()
   for (let y = +y0; y <= +y1; y++) {
-    const yr = JSON.parse(readFileSync(join(lhRoot, 'years', y + '.json'), 'utf8'))
+    const yr = lhYear(y)
     for (const [date, e] of Object.entries(yr)) {
       for (const [, cid] of e.c) {
-        const c = JSON.parse(readFileSync(join(lhRoot, 'cels', cid + '.json'), 'utf8'))
+        const c = lhCel(cid)
         if (!['solemnity', 'feast', 'memorial', 'optional_memorial'].includes(c.rank)) continue
         const key = cid + date.slice(5)
         if (seen.has(key)) continue

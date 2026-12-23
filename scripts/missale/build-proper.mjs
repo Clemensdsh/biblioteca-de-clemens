@@ -8,6 +8,7 @@
 // 格式 id：tempore:<下标>、sanctis:<下标>、commune:<下标>、post2002:<MM-DD>（下标指 missal-la.json 对应部分的格式序号）。
 // 圣人纪念日常见“圣人专有集祷经 + 共同篇其余各节”：选项里 id = 共同篇、base = 圣人格式；某一节取 base 有的块，否则取 id 的。
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { lhCel, lhYear } from './lh-calendar.mjs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadTempore, pickAll } from './select-la.mjs'
@@ -20,7 +21,6 @@ import { seasonDay } from '../../features/missale/calendar.ts'
 const here = dirname(fileURLToPath(import.meta.url))
 const root = join(here, '..', '..')
 const parsed = n => JSON.parse(readFileSync(join(here, 'out', 'parsed', n), 'utf8'))
-const lhRoot = join(root, 'public', 'data', 'liturgia-horarum')
 const outRoot = join(root, 'public', 'data', 'missale', 'proper')
 const [y0 = 2021, y1 = 2036] = process.argv.slice(2).map(Number)
 
@@ -115,7 +115,7 @@ const used = new Set()
 const years = {}
 const sources = {}
 for (let y = y0; y <= y1; y++) {
-  const lh = JSON.parse(readFileSync(join(lhRoot, 'years', y + '.json'), 'utf8'))
+  const lh = lhYear(y)
   const cels = {}
   const out = {}
   for (const [date, e] of Object.entries(lh)) {
@@ -124,7 +124,7 @@ for (let y = y0; y <= y1; y++) {
     const day = { s: [s.season, s.week, s.weekday, s.cycle], t: [main, ...alts].filter(x => x != null).map(i => `tempore:${i}`), d: e.d, c: [] }
     for (const id of day.t) used.add(id)
     for (const [, cid] of e.c) {
-      const c = (cels[cid] ||= JSON.parse(readFileSync(join(lhRoot, 'cels', cid + '.json'), 'utf8')))
+      const c = (cels[cid] ||= lhCel(cid))
       if (c.rank === 'weekday' || c.rank === 'sunday') continue // 当日时期格式已在 t 里
       const r = massOptions(date, c, {})
       sources[r.source] = (sources[r.source] || 0) + 1

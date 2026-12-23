@@ -1,51 +1,27 @@
-# create-valaxy
+# 颠倒梦想 · Clemens 的书房
 
-Example: [valaxy.site](https://valaxy.site)
+个人网站 <https://clemensdsh.xyz/>，用 [Valaxy](https://valaxy.site)（Vue + Vite）构建。主要内容是礼仪文本的拉丁与中文对照：
 
-## Usage
+- 礼仪馆：时辰礼仪（新礼，`/liturgia-horarum/`）、弥撒礼仪（`/missale-romanum/`）、1962 罗马大日课（`/officium-1962/`）、哥特日课（`/breviarium-gothicum/`）、科普特日课（`/agpeya/`）。
+- 圣人馆：每日圣人录（`/martyrology/`）与圣人录译稿。
+- 汉文馆：周年瞻礼经、弥撒经典（1670）。
+- 今日礼仪聚合页（`/dies/`）、文章（`pages/posts/`）、整书分章合集。
 
-```bash
-# install
-npm i
-# or pnpm i
-
-# start
-npm run dev
-# or pnpm dev
-```
-
-See `http://localhost:4859/`, have fun!
-
-### Config
-
-Modify `valaxy.config.ts` to custom your blog.
-
-English & Chinese Docs is coming!
-
-> Wait a minute.
-
-### Docker
+## 开发
 
 ```bash
-docker build . -t your-valaxy-blog-name:latest
+pnpm i
+pnpm dev          # http://localhost:4859/
+pnpm run build    # SSG 构建 + 两个后处理脚本，输出 dist/
+npx vitest run    # 测试
 ```
 
-## Structure
+部署：Cloudflare Pages 从 GitHub `Clemensdsh/biblioteca-de-clemens` 的 `main` 分支构建发布（Node 版本见 `.node-version`）。
 
-In most cases, you only need to work in the `pages` folder.
+## 文档地图
 
-### Main folders
-
-- `pages`: your all pages
-  - `posts`: write your posts here, will be counted as posts
-- `styles`: override theme styles, `index.scss`/`vars.csss`/`index.css` will be loaded automatically
-- `components`: custom your vue components (will be loaded automatically)
-- `layouts`: custom layouts (use it by `layout: xxx` in md)
-- `locales`: custom i18n
-
-### Other
-
-- `.vscode`: recommend some useful plugins & settings, you can preview icon/i18n/class...
-- `.github`: GitHub Actions to auto build & deploy to GitHub Pages
-- `netlify.toml`: for [netlify](https://www.netlify.com/)
-- `vercel.json`: for [vercel](https://vercel.com/)
+- `CLAUDE.md`：协作规则（`AGENTS.md` 指向它）。
+- `progress.md`：当前状态，唯一入口。
+- `docs/status/`：各领域现状与待办（lh-latin、lh-zh、missale、officium1962、gothicum、martyrology、dies、siddur）。
+- `docs/`：长期有效的说明，如 `MARTYROLOGY_HANDOFF.md`、`PSALM_TONES_HANDOFF.md`、`BOOKS_COLLECTIONS.md`、`missale/MISSALE.md`、`officium1962/PRODUCTION_RUNBOOK.md`。
+- `docs/archive/`：历史记录（旧 progress 按月归档、被取代的交接文档）。

@@ -3,6 +3,7 @@
 // 输出 scripts/missale/out/parsed/zh-index.json（不入库）与统计。
 //   每个中文弥撒：status = ok（唯一或按优先级取首个）| multi（多个选项吻合，全部记下）| none（无吻合）| noref（中文无出处可比）
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { lhCel, lhYear } from './lh-calendar.mjs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadTempore, pickAll } from './select-la.mjs'
@@ -12,7 +13,6 @@ import { nums } from './refs.mjs'
 import { seasonDay } from '../../features/missale/calendar.ts'
 
 const here = dirname(fileURLToPath(import.meta.url))
-const lhRoot = join(here, '..', '..', 'public', 'data', 'liturgia-horarum')
 const parsed = n => JSON.parse(readFileSync(join(here, 'out', 'parsed', n), 'utf8'))
 const WY = parsed('wanyou.json')
 const TW = parsed('taiwan.json')
@@ -42,11 +42,11 @@ function matches(zh, form) {
 const lhCache = {}
 function celebrations(date) {
   const y = date.slice(0, 4)
-  if (lhCache[y] === undefined) { try { lhCache[y] = JSON.parse(readFileSync(join(lhRoot, 'years', y + '.json'), 'utf8')) } catch { lhCache[y] = null } }
+  if (lhCache[y] === undefined) { try { lhCache[y] = lhYear(y) } catch { lhCache[y] = null } }
   if (!lhCache[y]) return []
   const e = lhCache[y][date]
   if (!e) return []
-  return e.c.map(([, cid]) => { lhCache[cid] ||= JSON.parse(readFileSync(join(lhRoot, 'cels', cid + '.json'), 'utf8')); return lhCache[cid] })
+  return e.c.map(([, cid]) => { lhCache[cid] ||= lhCel(cid); return lhCache[cid] })
 }
 const RANK = { solemnity: 0, feast: 1, sunday: 1, memorial: 3, optional_memorial: 4, weekday: 5 }
 const REGION = [{ epiphany: 'sunday', ascension: 'sunday', corpus: 'sunday' }, {}]

@@ -1,3 +1,5 @@
+> 已归档（2026-12-23）：被 `docs/status/officium1962.md` 取代。文末“网站必须只显示拉丁”一句已过时。
+
 # Officium Romanum 1962 Progress
 
 Last updated: 2026-12-21

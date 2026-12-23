@@ -1,6 +1,6 @@
 # 殉道圣人录（Martyrologium Romanum）交接文档
 
-更新：2026-12-15。写给接手的新 agent。先读 `CLAUDE.md`，再读本文；`progress.md` 很大（16 万字符以上），只读末尾带“殉道圣人录”的几节，不要整本读。**不要擅自提交、合并、推送、部署**（用户的既定规则）。
+更新：2026-12-15。写给接手的新 agent。先读 `CLAUDE.md`，再读 `docs/status/martyrology.md`（2026-12-23 的现状与待办），再读本文。旧日志在 `docs/archive/progress-2026-12.md`（带“殉道圣人录”的几节）。**不要擅自提交、合并、推送、部署**（用户的既定规则）。
 
 ## 0. 当前状态与恢复步骤（2026-12-15 收工）
 
@@ -19,7 +19,7 @@
 
 **可选/待用户定：**
 - **脚注的中文译文**：70 条脚注页面只显示拉丁。要译的话，数据模型要给 `entry.notes[]` 加 `zh` 字段，`MartyrologyRite.vue` 的 `entryRows` 把中文脚注放进中文栏（现在 `zh` 行只有赞辞）。
-- 约 4000 条正文（两份 OCR 一致、也没被上面抓到的）**没有逐字对 PDF**；错误应该很少。工具：`scripts/martyrology/qa-latin.mjs`、`docs/GEMINI_VERIFY_PROMPT.md`（对 Gemini 的自包含提示词）、`merge-verified.mjs`。
+- 约 4000 条正文（两份 OCR 一致、也没被上面抓到的）**没有逐字对 PDF**；错误应该很少。工具：`scripts/martyrology/qa-latin.mjs`、`docs/archive/GEMINI_VERIFY_PROMPT.md`（对 Gemini 的自包含提示词）、`merge-verified.mjs`。
 - 页面上我拟的拉丁小标题（DIEI ENUNTIATIO、VERSICULUS 等）和月龄宣报的拉丁序数写法（décima tértia 等）书里没有例句，没有核对。
 - 旧页面 `/martyrology/`（直接解析译稿 markdown，只覆盖已译月份）没有脚注、月龄、地区选项；与新页面互不影响，倾向不动。
 - 2200 年以后的月龄表（书里说要另编）不支持。
@@ -175,5 +175,5 @@ node scripts/martyrology/build-frame.mjs --la "Q:\文库\罗马殉道圣人录�
 
 - 工作区有别人的并行改动（missale 数据、`MissaleMass.vue`、`LhHour.vue` 里的 `showOwn`、`proper.test.ts` 等）。不要用 `git stash`、`git checkout` 清理，只改自己负责的文件，改之前重新读文件。
 - `public/` 下的数据会随下次构建发布；构建、部署由用户决定。
-- 日志写在 `progress.md`（末尾 2026-12-14、2026-12-15 几节）。完成可验证的阶段就更新它，别忘了“未验证”和“未完成”。
+- 旧日志在 `docs/archive/progress-2026-12.md`（2026-12-14、2026-12-15 几节）。完成可验证的阶段后更新 `docs/status/martyrology.md`，`progress.md` 只加一条简短的“最近变更”。
 - 隐私：不要读取、传送用户的本机网络、系统区域设置等信息（项目外层 CLAUDE.md 的 cc-remote 规则）。

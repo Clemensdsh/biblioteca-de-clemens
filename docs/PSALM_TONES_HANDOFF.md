@@ -1,7 +1,9 @@
 # 圣咏调式（拉丁 + 中文）交接
 
-分支 `feature/psalm-tones`（从 main 开出，**不合并、不推送**，除非用户明说）。最后提交见 `git log`（2026-12-20 前后：`de45b7f4` 交接 → `51cb0a05`/`3f192342` 补行 → 待审列表一次）。
-进度细节另见 `progress.md` 末尾的 2026-12-16 / 12-17 几条；本文件是入口。给别的文本布置乐谱时看 `docs/SCORE_LAYOUT_LESSONS.md`（经验总结）。
+已全部在 `main` 上（2026-12-23 核对：`feature/psalm-tones` 分支的提交都已包含在 main 里，分支可删）。
+进度细节另见 `docs/archive/progress-2026-12.md` 末尾的 2026-12-16 / 12-17 几条；本文件是入口。给别的文本布置乐谱时看 `docs/SCORE_LAYOUT_LESSONS.md`（经验总结）。
+
+> 2026-12-23 更新：时辰礼仪改用 lh-engine 后，测试数据改从引擎取：`testData.ts`、`zhData.ts` 读 `features/liturgiaHorarum/engineTestData.ts`（按 2021–2036 逐日拼装），不再读 `public/data/liturgia-horarum/`。psalmTone 现在也覆盖 `fixes.json` 里的备选圣咏，中文多了 20/24 篇，下面表里的待审数字因此偏旧。下文“数据位置”一条描述的旧导出已作废，中文改动走 lh-engine `data/zh/`（见 `docs/status/lh-zh.md`）。
 
 ## 工作约定（用户的要求，必须遵守）
 
@@ -10,7 +12,7 @@
 - 报进度用具体数字（哪几个调、多少例通过），不说「快好了」。
 - 许可证不明的先停下问。拉丁规则复用 jgabc，不自己重写。中文调式数据与拉丁是两套，**不从 jgabc 补齐或替换**。
 - 不要自动批量标注中文中止点；放开方式见「待办」。
-- 每个可验证阶段后在 `progress.md` 末尾追加一条（不用通读它，它有 800+ 行、单行很长）。
+- 每个可验证阶段后在 `progress.md`「最近变更」加一条（≤5 行），细节写进本文件。
 
 ## 功能一句话
 
@@ -100,8 +102,8 @@
 ## 待办（按用户定的顺序）
 
 1. **待审**：源数据照旧，不改；列表留作文档（`docs/psalm-tones-review/*.tsv`）。以后用户要处理哪一节，用手动数据层 `overrides.json`（补 ※/†，或指定部分起于哪个字），不批量自动。
-2. **并排视图已实现**（2026-12-20，见 `docs/PSALM_TONES_PARALLEL_PLAN.md`）：一个调式选择、拉丁和中文都用同一调，配对成立时按组切开，不成立时左右整块各点各的，不强配。`LhHour.vue` 里 `par*` 函数，`features/psalmTone/latinTone.ts`。
-3. 整站 SSG build（`pnpm build`）合并前必须再跑一次；仍不合并、不推送。
+2. **并排视图已实现**（2026-12-20，见 `docs/archive/PSALM_TONES_PARALLEL_PLAN.md`）：一个调式选择、拉丁和中文都用同一调，配对成立时按组切开，不成立时左右整块各点各的，不强配。`LhHour.vue` 里 `par*` 函数，`features/psalmTone/latinTone.ts`。
+3. ~~合并前跑整站 build~~：已合并进 main，12-23 引擎切换时 `pnpm run build` 通过。
 
 ## 环境坑（这些都踩过）
 
@@ -112,10 +114,8 @@
 - 深色模式切换：localStorage `vueuse-color-scheme`；显示模式 `liturgiaHorarum.display`（`latin`/`chinese`/`parallel`）；中文版本 `liturgiaHorarum.chinese`（`hkdlc`，缺省是万有真原）。
 - 中文调式的 localStorage：`liturgiaHorarum.zhTone.v1:<圣咏键>`（调名）、`…:startEvery`、`…:check`；地址加 `?zhToneCheck=1` 也开检查模式。拉丁：`liturgiaHorarum.psalmTone.v1:<圣咏名>`。
 - 测试里 `versionTags.test.ts`（别的功能的文件）原本 4–5 秒、默认超时 5 秒，负载下会超时，已加 30 秒（单独一次提交 `b8d6c94b`）。`titleZh.test.ts` 也在 3–5 秒，没动。
-- 数据位置：站点数据在 `public/data/liturgia-horarum/`；中文行数据 `zh/<hkdlc|wanyou>/{common,titles}/NNN.json`，与拉丁行对应的行定义在 `zh/rows/{common,titles}/NNN.json`（按块 id、按下标对齐）。圣咏行的键匹配 `PSALM_KEY`（`features/liturgiaHorarum/align.ts`）。
+- 数据位置（**已过时**，2026-12-23 起见文首说明）：站点数据原在 `public/data/liturgia-horarum/`；中文行数据 `zh/<hkdlc|wanyou>/{common,titles}/NNN.json`，与拉丁行对应的行定义在 `zh/rows/{common,titles}/NNN.json`（按块 id、按下标对齐）。圣咏行的键匹配 `PSALM_KEY`（`features/liturgiaHorarum/align.ts`）。
 - **中文数据的上游**在仓库外：`Q:\文库\新礼拉丁日课进度\zh`（有自己的 git；`AGENTS.md`/`STATUS.md` 先读）。配对 `tools/pair.py` → `tools/review_batch.py 2022-01-01 2026-11-30 OUT.tsv pairs/`（约 4 分钟）→ `tools/export_site.py`（约 8 分钟）→ `site/zh-*.json`。文本 id 是（锚点+正文）的哈希，正文一变 id 就变，旧判定要靠 `review/aliases.tsv` 接上；导出时每个锚点取「判定 OK 里出现最多」的版本，所以改配对规则后个别锚点会换版本。网站数据只改了变化的行（把旧文本整串换新文本，核对旧文本全部命中后再写）。上游 python 要加 `-X utf8`，输出到文件再读。
-- 不要读 `progress.md` 全文（单行极长）；用 `Get-Content -TotalCount` 截断行宽，或只看末尾追加的条目。
-
-## 提交记录（均在 `feature/psalm-tones`）
+## 提交记录（原在 `feature/psalm-tones`，现都在 main）
 
 `787dea2b` 拉丁 8G 端到端 → `febdd565` 逐词点词、† 三段、手动层、npm hypher → `b8d6c94b` versionTags 超时 → `c503b1d7` 中文八调表 → `bcbed23e` 中文点词与圣咏 4 第八调试点 → `87f7286d` 分节修正、手动层 v2、中文编辑器、第三/第七调试点。

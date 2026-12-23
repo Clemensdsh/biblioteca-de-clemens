@@ -1,3 +1,5 @@
+> 已归档（2026-12-23）：被 `docs/status/missale.md` 取代，本文只作历史参考。
+
 # 新会话交接提示词（2026-12-08 夜写，覆盖旧版）
 
 继续弥撒礼仪（Q:\Web-biblioteca\biblioteca-de-clemens，git 分支 main，远端 origin＝github Clemensdsh/biblioteca-de-clemens）。

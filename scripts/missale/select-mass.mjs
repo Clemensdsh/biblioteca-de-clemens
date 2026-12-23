@@ -2,6 +2,7 @@
 // 用法：node --experimental-transform-types --no-warnings scripts/missale/select-mass.mjs [起 止]
 //   输出 2021–2036（或给定范围）每个“庆典×日期”能否找到格式，列出找不到的庆典名称。
 import { readFileSync } from 'node:fs'
+import { lhCel, lhYear } from './lh-calendar.mjs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadTempore, pickAll } from './select-la.mjs'
@@ -9,7 +10,6 @@ import { findSanctis, optionsOf, commune, communeFromText } from './select-sanct
 import { norm } from './match-sanctis.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
-const lhRoot = join(here, '..', '..', 'public', 'data', 'liturgia-horarum')
 const tempore = loadTempore()
 
 // 节日/庆日若在 Tempore 里：按标题认
@@ -73,10 +73,10 @@ if (process.argv[1] && process.argv[1].endsWith('select-mass.mjs')) {
   const miss = {}
   const seen = new Set()
   for (let y = +y0; y <= +y1; y++) {
-    const yr = JSON.parse(readFileSync(join(lhRoot, 'years', y + '.json'), 'utf8'))
+    const yr = lhYear(y)
     for (const [date, e] of Object.entries(yr)) {
       for (const [, cid] of e.c) {
-        const c = JSON.parse(readFileSync(join(lhRoot, 'cels', cid + '.json'), 'utf8'))
+        const c = lhCel(cid)
         if (!['solemnity', 'feast', 'memorial', 'optional_memorial'].includes(c.rank)) continue
         const key = cid + date.slice(5)
         if (seen.has(key)) continue

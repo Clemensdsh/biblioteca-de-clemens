@@ -27,7 +27,7 @@
 - `public/data/prima1962/lectio-brevis.json`
 - `public/data/prima1962/translation-status.json`
 - `resources/texts/prima1962-antiphons-bilingual.txt`
-- `docs/prima1962-psalm-alignment-report.md`
+- `docs/officium1962/reports/prima1962-psalm-alignment-report.md`
 
 ## Normalization
 

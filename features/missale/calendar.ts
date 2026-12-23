@@ -5,8 +5,8 @@
 // calendar). The celebration of the day — its title and rank, and the optional memorials — is read
 // from the calendar of the Liturgy of the Hours engine (lh-engine, the general calendar), so that both pages name a day alike.
 
-import { isValidEngineDate } from '../liturgiaHorarum/engine/browser/client'
-import { resolveCalendarDay } from '../liturgiaHorarum/engine/calendar/calendar'
+// (the engine is imported inside MissaleCalendar.day(): offline scripts run under plain Node import seasonDay from
+// this file, and Node cannot load the engine's extensionless imports)
 
 export type Season = 'adventus' | 'nativitas' | 'quadragesima' | 'hebdomada-sancta' | 'triduum' | 'pascha' | 'per-annum'
 
@@ -205,6 +205,10 @@ export class MissaleCalendar {
   }
 
   async day(date: string): Promise<CalendarDay> {
+    const [{ isValidEngineDate }, { resolveCalendarDay }] = await Promise.all([
+      import('../liturgiaHorarum/engine/browser/client'),
+      import('../liturgiaHorarum/engine/calendar/calendar'),
+    ])
     if (!isValidEngineDate(date))
       throw new Error(`: 不在礼历数据中`)
     const day = resolveCalendarDay(date)

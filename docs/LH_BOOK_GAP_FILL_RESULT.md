@@ -1,6 +1,8 @@
 # 《每日颂祷》补时辰礼仪中文缺口：结果说明
 
-写于 2026-11-22，接 `docs/LH_BOOK_GAP_FILL_PLAN.md`。本文记录补了什么、什么对不上不补，以及怎样重跑。工作到此收尾。
+> 2026-12-23 注：本文描述的流程（改 `public/data/liturgia-horarum/zh/` 与 `scripts/liturgia-horarum/*.mjs`）已被取代。现在中文的权威源是 lh-engine 的 `data/zh/<版本>.json`，做法见 `docs/status/lh-zh.md`。本文的结果数字仍可参考。
+
+写于 2026-11-22，接 `docs/archive/LH_BOOK_GAP_FILL_PLAN.md`。本文记录补了什么、什么对不上不补，以及怎样重跑。工作到此收尾。
 
 ## 做法一句话
 

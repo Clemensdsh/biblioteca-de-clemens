@@ -1,0 +1,36 @@
+# 时辰礼仪（新礼）· 中文
+
+更新：2026-12-23。拉丁与引擎见 `lh-latin.md`。
+
+## 现状
+
+- 两个中文版本：香港本（`hkdlc`，繁体，简体视图由 OpenCC 转出）和万有真原（`wanyou`，页面默认）。只用这两家及香港教区《每日颂祷》（1971 年译本扫描）的官方文本，不自译。
+- **权威源**：lh-engine `data/zh/hkdlc.json`、`data/zh/wanyou.json`。按拉丁行内容哈希（rowKey）寻址，每行带来源标记。原来散在网站里的附加数据（fixes、mismatch、align、bios、ocr-commons、wanyou-gap）都已编进中文分片，网站运行时不再单独读它们。
+- 页面规则（已实现）：
+  - 某行在所选版本里只有“文本不对应”的自有文本、另一版本有对应译文时，默认显示另一版本译文并注明出处，行下按钮可切回（`ZhRow.alt`）。
+  - 圣人专用与通用部分之外，同位置有文本但不对应的，放上页面并标“文本不对应”。
+  - 中文与拉丁对不上时宁可合组或标不匹配，不硬配；中文文字与标点原样保留。
+- 《每日颂祷》：通用部分（PDF 1202–1481 页）已 OCR 并配对，补了约 200 行；圣人简介 169 项已入库（其余约 30 条是 1969 年后增补的圣人，中文本没有，属预期）。
+- 上游 `Q:\文库\新礼拉丁日课进度\zh`（配对 `tools/pair.py` → `review_batch.py` → `export_site.py`）：工作区干净，`STATUS.md` 停在 2026-11-05，已过时。上游重新导出后怎样并入 lh-engine `data/zh/`，待确认（目前改中文直接改 `data/zh/*.json`）。
+- 旧流程（`build-data.mjs`、`zh-text-fixes.json`、`apply-zh-text-fixes.mjs`、`build-wanyou-gap.mjs` 等改旧导出的脚本）已作废，12-23 已移到本地归档 `Q:\Web-biblioteca\_archive\liturgia-horarum-old-export-2026-12-23\scripts\`。`docs/LH_BOOK_GAP_FILL_RESULT.md` 描述的就是旧流程。
+- 圣母周六纪念（`SPMVS*`）13 行中文已补（lh-engine `f1e5b32`，网站 `ca4537a1`，12-23 本地提交，未推送）。
+
+## 待办
+
+1. **万有真原仍缺的行**：`_OTCENAS-UVOD_0`（天主经引言，两本都没有）；圣人专用/通用约 200 行，多数是中文本日历里没有的任选纪念。圣人专用与通用部分是否也按“文本不对应”放上页面，待用户定。
+2. **《每日颂祷》全书 OCR**：预计本机 GPU 约 40 小时，用前须问用户。脚本在 `Q:\Web-biblioteca\_ocr_work`。
+3. **偏粗的圣咏逐句对齐**：序经圣咏 95（`INV_PS95` 两版各 1 组整块）、`ZALM22_CELY`（1 组覆盖 24 个拉丁单位）、香港本 `ZALM17`（最大组 18 单位）、`ZALM10_I`、`ZALM71_I`、`CHVAL_DAN3,26` 等；另约 25 篇有“只有中文、无拉丁对应”的组。数字来自 2026-11-14 统计，引擎切换后是否变化待确认。
+4. 香港本 `ZALM34_I`、`ZALM117` 的圣咏缺行修补没有套用（见 `docs/PSALM_TONES_HANDOFF.md`），待确认现状。
+5. 香港本序经圣咏 95 第 2–5 段缺首行（历史记录，36 处无法可靠对应），是否仍存在待核对。
+
+## 入口
+
+- 加或改一行中文（在 lh-engine 目录）：
+  1. `node tools/zh/find-row.ts <锚点或拉丁片段>` 查 rowKey；
+  2. 改 `data/zh/hkdlc.json` 或 `data/zh/wanyou.json`，写明来源；
+  3. `node tools/bundle/build-bundles.ts`；
+  4. `node tools/bundle/sync-to-site.ts ../biblioteca-de-clemens`；
+  5. 网站跑 `npx vitest run features/liturgiaHorarum features/psalmTone`。
+- 圣咏调式中文部分与待审列表：`docs/PSALM_TONES_HANDOFF.md`、`docs/psalm-tones-review/*.tsv`。
+- 补充圣咏 OCR 原文：`docs/SUPPLEMENTAL_PSALMS_OCR_SOURCE.md`。
+- 历史：`docs/archive/progress-2026-12.md`（12-14 万有真原补缺各条）、`docs/archive/progress-2026-11.md`（11-22 《每日颂祷》配对）、`docs/archive/LH_BOOK_GAP_FILL_PLAN.md`。

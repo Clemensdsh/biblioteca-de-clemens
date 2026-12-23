@@ -1,6 +1,6 @@
 # 给时辰礼仪的文本布置乐谱：经验总结（2026-12 圣咏调式项目）
 
-以后给罗马大日课组件、或给时辰礼仪里别的文本（对经、福音歌、赞美诗、短对答……）布置乐谱时看这份。细节和文件名见 `docs/PSALM_TONES_HANDOFF.md`（入口）、`docs/PSALM_TONES_PARALLEL_PLAN.md`（并排视图）、`docs/psalm-tones-review/`（没点词的节）。
+以后给罗马大日课组件、或给时辰礼仪里别的文本（对经、福音歌、赞美诗、短对答……）布置乐谱时看这份。细节和文件名见 `docs/PSALM_TONES_HANDOFF.md`（入口）、`docs/archive/PSALM_TONES_PARALLEL_PLAN.md`（并排视图）、`docs/psalm-tones-review/`（没点词的节）。
 
 ## 一、先定的几条原则（都是用户定的，也都被证明是对的）
 
