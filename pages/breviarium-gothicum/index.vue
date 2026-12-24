@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { useHead } from '@unhead/vue'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import BgCard from '../../components/breviariumGothicum/BgCard.vue'
+import BgCard from '../../components/breviariumGothicumV2/BgCard.vue'
 import {
   addDays,
-  BreviariumGothicumLoader,
+  BreviariumGothicumV2Loader,
   type Day,
   type Flag,
   isDate,
@@ -16,7 +16,7 @@ import {
   TABS,
   type TabSlug,
   tabsOf,
-} from '../../features/breviariumGothicum/data'
+} from '../../features/breviariumGothicumV2/data'
 
 const description = '莫扎拉布（西哥特）礼日课经 Breviarium Gothicum，据 Lorenzana 1775 年版按日期拼装的每日日课，拉丁文，每段附原书扫描页。试验版。'
 useHead({
@@ -45,34 +45,32 @@ const fontScale = ref(1)
 const showNotes = ref(false)
 const scan = ref<{ pages: ScanPage[], index: number }>()
 const note = ref<Note & { id: string }>()
-let loader: BreviariumGothicumLoader | undefined
+let loader: BreviariumGothicumV2Loader | undefined
 let sequence = 0
 
-const tabs = computed(() => day.value ? tabsOf(day.value) : new Map())
+const optionId = ref('')
+/** The option shown: the one asked for; on a day with a single option, that one; on an optional day with several, none until the reader chooses. */
+const option = computed(() => {
+  const options = day.value?.options || []
+  return options.find(item => item.id === optionId.value) || (options.length === 1 ? options[0] : undefined)
+})
+const tabs = computed(() => option.value ? tabsOf(option.value) : new Map())
 const tabList = computed(() => TABS.filter(item => tabs.value.has(item.slug)))
 const sections = computed(() => tabs.value.get(tab.value) || [])
 const tabIndex = computed(() => tabList.value.findIndex(item => item.slug === tab.value))
 const atFirst = computed(() => !manifest.value || date.value <= manifest.value.from)
 const atLast = computed(() => !manifest.value || date.value >= manifest.value.to)
-const title = computed(() => {
-  const meta = day.value?.meta || {}
-  const saint = (meta['Sanctorale（等级）'] || '').trim()
-  return saint && saint !== '—' ? saint : meta.Temporale || ''
-})
-const subtitle = computed(() => {
-  const meta = day.value?.meta || {}
-  const saint = (meta['Sanctorale（等级）'] || '').trim()
-  return [meta['节期'], saint && saint !== '—' ? meta.Temporale : ''].filter(Boolean).join(' · ')
-})
-const remarks = computed(() => (day.value?.uncertain.length || 0))
+const title = computed(() => option.value?.title || '')
+const subtitle = computed(() => [day.value?.meta['节期'], option.value ? option.value.roleText : '', option.value?.rank, option.value?.fromDate ? `${option.value.fromDate} 移来` : ''].filter(Boolean).join(' · '))
+const remarks = computed(() => (day.value?.status === 'optional' ? 1 : 0))
 
 onMounted(async () => {
   try {
-    fontScale.value = Math.min(1.35, Math.max(0.9, Number(localStorage.getItem('breviariumGothicum.font')) || 1))
-    showNotes.value = localStorage.getItem('breviariumGothicum.notes') === 'true'
+    fontScale.value = Math.min(1.35, Math.max(0.9, Number(localStorage.getItem('breviariumGothicumV2.font')) || 1))
+    showNotes.value = localStorage.getItem('breviariumGothicumV2.notes') === 'true'
   }
   catch {}
-  loader = new BreviariumGothicumLoader()
+  loader = new BreviariumGothicumV2Loader()
   window.addEventListener('popstate', fromUrl)
   window.addEventListener('keydown', onKey)
   try {
@@ -93,14 +91,14 @@ onBeforeUnmount(() => {
 
 watch(fontScale, (value) => {
   try {
-    localStorage.setItem('breviariumGothicum.font', String(value))
+    localStorage.setItem('breviariumGothicumV2.font', String(value))
   }
   catch {}
 })
 
 watch(showNotes, (value) => {
   try {
-    localStorage.setItem('breviariumGothicum.notes', String(value))
+    localStorage.setItem('breviariumGothicumV2.notes', String(value))
   }
   catch {}
 })
@@ -108,7 +106,16 @@ watch(showNotes, (value) => {
 function fromUrl() {
   const params = new URLSearchParams(window.location.search)
   const wanted = params.get('date')
+  optionId.value = params.get('opt') || ''
   load(wanted && isDate(wanted) ? wanted : localDate(), params.get('hour') as TabSlug | null)
+}
+
+function chooseOption(id: string) {
+  optionId.value = id
+  const have = tabs.value
+  tab.value = (have.has(tab.value) ? tab.value : [...have.keys()][0] || 'matutinum') as TabSlug
+  pushUrl()
+  window.scrollTo({ top: 0 })
 }
 
 /** The tab to open: the one asked for, else the first hour of the day proper. */
@@ -137,6 +144,8 @@ async function load(next: string, wantedTab: TabSlug | null = tab.value) {
       return
     day.value = result.day
     blocks.value = result.blocks
+    if (!result.day.options.some(item => item.id === optionId.value))
+      optionId.value = result.day.options.length === 1 ? result.day.options[0].id : ''
     tab.value = pickTab(wantedTab)
   }
   catch (error) {
@@ -153,6 +162,8 @@ async function load(next: string, wantedTab: TabSlug | null = tab.value) {
 
 function pushUrl() {
   const params = new URLSearchParams({ date: date.value, hour: tab.value })
+  if (optionId.value && (day.value?.options.length || 0) > 1)
+    params.set('opt', optionId.value)
   window.history.pushState({}, '', `${window.location.pathname}?${params}`)
 }
 
@@ -203,6 +214,7 @@ function officeHeading(index: number) {
   <main class="bg-page">
     <header class="bg-page-header">
       <p class="bg-eyebrow">Breviarium Gothicum · Lorenzana 1775 · Latine</p>
+      <p class="bg-eyebrow" style="text-transform:none;letter-spacing:0">旧版已存档：<a href="/breviarium-gothicum-v1/">/breviarium-gothicum-v1/</a></p>
       <h1>哥特日课 <span class="bg-trial">试验版</span></h1>
       <p class="bg-subtitle">西哥特（莫扎拉布）礼日课经，拉丁文；每段附原书扫描页</p>
     </header>
@@ -242,10 +254,6 @@ function officeHeading(index: number) {
         <button class="bg-icon-button" type="button" :disabled="tabIndex === tabList.length - 1" aria-label="下一时辰" title="下一时辰" @click="moveTab(1)">
           <span class="i-ri-arrow-right-line" aria-hidden="true" />
         </button>
-        <label class="bg-toggle">
-          <input v-model="showNotes" type="checkbox">
-          <span>显示整理说明</span>
-        </label>
         <label class="bg-font-control">
           <span>正文字号</span>
           <input v-model.number="fontScale" type="range" min="0.9" max="1.35" step="0.05">
@@ -263,58 +271,45 @@ function officeHeading(index: number) {
     <article v-if="day && !loading" class="bg-office" :style="{ '--bg-font-scale': fontScale }">
       <header class="bg-office-header">
         <p class="bg-date">{{ day.heading }}</p>
-        <h2 lang="la">{{ title }}</h2>
+        <h2 v-if="option" lang="la">{{ title }}</h2>
+        <h2 v-else>本日有 {{ day.options.length }} 个可选日课</h2>
         <p v-if="subtitle" class="bg-season">{{ subtitle }}</p>
-        <details class="bg-assembly no-print" :class="{ 'has-low': remarks }">
-          <summary>
-            本日拼装说明<span v-if="remarks" class="bg-badge">{{ remarks }} 项低置信</span>
-          </summary>
+        <p class="bg-status-line" :class="`is-${day.status}`">
+          <b>{{ day.status === 'optional' ? '可选项' : day.status === 'determined' ? '印本明文' : '唯一日课' }}</b>
+          {{ day.statusText }}
+          <button v-for="flag in day.flags" :key="flag.note + flag.label" type="button" class="bg-flag" @click="openNote(flag)">{{ flag.label }}？</button>
+        </p>
+        <nav v-if="day.options.length > 1" class="bg-options no-print" aria-label="选择日课">
+          <button
+            v-for="item in day.options"
+            :key="item.id"
+            type="button"
+            :class="{ 'is-current': option?.id === item.id }"
+            @click="chooseOption(item.id)"
+          >
+            <small>{{ item.roleText }}{{ item.fromDate ? `（${item.fromDate} 移来）` : '' }}</small>
+            <span lang="la">{{ item.title }}</span>
+            <small v-if="item.rank">{{ item.rank }}</small>
+          </button>
+        </nav>
+        <details v-if="day.basis.length > 1" class="bg-assembly no-print">
+          <summary>本日拼装说明</summary>
           <div>
-            <p v-for="(line, i) in day.basis" :key="`b${i}`">{{ line }}</p>
-            <p v-if="day.pointer">{{ day.pointer }}</p>
-            <p v-if="day.pointerNote" class="bg-faint">{{ day.pointerNote }}</p>
-            <div v-for="(item, i) in day.uncertain" :key="`u${i}`" class="bg-uncertain">
-              <p>{{ item.summary }}</p>
-              <p v-if="item.evidence" class="bg-faint">依据：{{ item.evidence }}</p>
-            </div>
-            <p v-if="day.flags.length" class="bg-flags">
-              <span>相关规则：</span>
-              <button v-for="flag in day.flags" :key="flag.note + flag.label" type="button" class="bg-flag" @click="openNote(flag)">{{ flag.label }}</button>
-            </p>
+            <p v-for="(line, i) in day.basis.slice(1)" :key="`b${i}`">{{ line }}</p>
           </div>
         </details>
       </header>
+      <p v-if="!option" class="bg-status">请在上面选择要看的日课。书里没有写这一天取哪一台，所以这里不替你选。</p>
+      <p v-else-if="option.note" class="bg-status">{{ option.note }}</p>
 
-      <template v-for="(section, s) in sections" :key="`${day.date}-${tab}-${s}`">
+      <template v-for="(section, s) in sections" :key="`${day.date}-${option?.id}-${tab}-${s}`">
         <p v-if="officeHeading(s)" class="bg-office-title" lang="la">{{ officeHeading(s) }}</p>
         <section class="bg-section" :class="`is-${section.kind}`">
-          <h3 class="bg-hour-title" lang="la">
-            <template v-if="section.kind === 'evening-vespers' || section.kind === 'concurrence-tail'">{{ section.title }}</template>
-            <template v-else-if="section.kind === 'unselected'">未选用的晚祷 · {{ section.label }}</template>
-            <template v-else-if="section.kind === 'pointer'">日课本处原文 · {{ section.label }}</template>
-            <template v-else>{{ section.label || section.title }}</template>
-          </h3>
+          <h3 class="bg-hour-title" lang="la">{{ section.label || section.title }}</h3>
           <template v-for="(item, i) in section.items" :key="i">
             <BgCard v-if="item.t === 'slot'" :card="item" :blocks="blocks" :show-notes="showNotes" @scan="(pages, index) => (scan = { pages, index })" @note="openNote" />
             <p v-else-if="item.t === 'rubric'" class="bg-rubric" lang="la">{{ item.text }}</p>
-            <p v-else-if="item.t === 'note' && item.date" class="bg-section-note">
-              {{ item.text }} <a href="#" @click.prevent="goDate(item.date!, item.tab || 'vesperae')">打开 {{ item.date }}</a>
-            </p>
-            <p v-else-if="item.t === 'note' && item.tab" class="bg-section-note">
-              {{ item.text }} <a href="#" @click.prevent="selectTab(item.tab!)">转到{{ TABS.find(t => t.slug === item.tab)?.zh }}</a>
-            </p>
-            <p v-else-if="item.t === 'note' && (showNotes || !item.flags)" class="bg-section-note">
-              {{ item.text }}
-              <button v-for="flag in item.flags || []" :key="flag.note" type="button" class="bg-flag" @click="openNote(flag)">说明</button>
-            </p>
-            <details v-else-if="item.t === 'alt'" class="bg-section-note bg-alt">
-              <summary>{{ item.summary }}</summary>
-              <BgCard v-for="(card, c) in item.items" :key="c" :card="card" :blocks="blocks" :show-notes="showNotes" @scan="(pages, index) => (scan = { pages, index })" @note="openNote" />
-            </details>
-            <details v-else-if="item.t === 'explain' && showNotes" class="bg-section-note">
-              <summary>{{ item.summary }}</summary>
-              <p v-for="(line, l) in item.lines" :key="l">{{ line }}</p>
-            </details>
+            <p v-else-if="item.t === 'note'" class="bg-section-note">{{ item.text }}</p>
           </template>
         </section>
       </template>
@@ -324,9 +319,9 @@ function officeHeading(index: number) {
       <details>
         <summary id="bg-help-title">来源与页面说明（试验版）</summary>
         <div>
-          <p><b>这是试验版。</b>拉丁文由 Francisco Antonio de Lorenzana 1775 年于马德里刊行的 <i lang="la">Breviarium Gothicum secundum regulam beatissimi Isidori</i> 的扫描本（Internet Archive）OCR 转写，切分为约九千个礼仪单元，再按书中的日历与 Regula 为每一天拼装。拼装在本站之外完成，页面只读取静态数据。<span v-if="manifest">当前提供 {{ manifest.from }} 至 {{ manifest.to }}。</span></p>
-          <p>它可能在三处出错：<b>字词</b>（OCR 误读；抽样词准确率约 99.96%，每页仍可能有个别误字）；<b>切分</b>（一段文字偶尔并入相邻一段）；<b>拼装</b>（书中许多地方没有写明某日取哪一台日课、晚祷归哪一天、两个节日相遇如何处理，这些是本项目依书内规则所作的判断，在“本日拼装说明”中列出）。拿不准时，以原书扫描页为准：每段右上角的 folio 编号可打开该页。</p>
-          <p>“显示整理说明”会在各段下方列出整理时的判断与依据。书中印作红字的应答记号（R.、P.、V.）以红色显示。</p>
+          <p><b>这是试验版（第二版数据）。</b>拉丁文由 Francisco Antonio de Lorenzana 1775 年于马德里刊行的 <i lang="la">Breviarium Gothicum secundum regulam beatissimi Isidori</i> 的扫描本（Internet Archive）整页 OCR 转写，切成约一万一千个礼仪单元，再按书中序言 REGULA 与历表为每一天拼装。拼装在本站之外完成，页面只读取静态数据。<span v-if="manifest">当前提供 {{ manifest.from }} 至 {{ manifest.to }}。</span></p>
+          <p><b>哪些是书里写的，哪些不是。</b>只有 REGULA 明文规定了的相遇才直接给出结果（并引出原文）；书里没有写的——平日遇节日、不可移日遇节日、同日多位圣人等——页面把全部候选并排列出，<b>不设默认、不给“置信度”</b>，请自己选择。日历表对某些日子没有专门的日课、沿用另一台的，页面会标“沿用日课”。时辰按书里印的顺序显示，没有做“前一晚晚祷属于次日”的挪动。</p>
+          <p><b>文字可能出错：</b>OCR 误读在抽样中，无疑点的行约 2% 有错，疑点行约 10%；段首红色大首字母最容易读错或丢失（个别由词表推断补回）。有存疑行的段落带“OCR 存疑”标记。拿不准时以原书扫描页为准：每段右上角的 folio 可打开该页。书中印成红字的应答记号（℞.、℣.）以红色显示；OCR 读不出是 ℞ 还是 ℣ 的记作 [℣/℞]。</p>
         </div>
       </details>
     </aside>
@@ -800,7 +795,57 @@ html.dark .bg-page {
     font-size: 11pt;
   }
 }
-</style>
+
+.bg-status-line {
+  margin: 0.6rem 0;
+  padding: 0.55rem 0.8rem;
+  border-left: 3px solid var(--bg-amber);
+  background: color-mix(in srgb, var(--bg-amber) 8%, transparent);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.bg-status-line.is-determined {
+  border-left-color: var(--bg-red);
+  background: color-mix(in srgb, var(--bg-red) 6%, transparent);
+}
+
+.bg-status-line.is-single {
+  border-left-color: var(--va-c-text-light);
+  background: transparent;
+}
+
+.bg-status-line b {
+  margin-right: 0.4rem;
+  color: var(--bg-heading);
+}
+
+.bg-options {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.8rem 0;
+}
+
+.bg-options button {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--va-c-divider, #ccc);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.bg-options button small {
+  color: var(--va-c-text-light);
+}
+
+.bg-options button.is-current {
+  border-color: var(--bg-red);
+  background: color-mix(in srgb, var(--bg-red) 8%, transparent);
+}</style>
 
 <route lang="yaml">
 meta:

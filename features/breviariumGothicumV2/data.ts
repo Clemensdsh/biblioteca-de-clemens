@@ -1,0 +1,197 @@
+// Breviarium Gothicum (Lorenzana 1775), second export (bg-site/2), written by 西班牙日课-v2/src/l8_export.py
+// into public/data/breviarium-gothicum-v2/. A day has one or several options (celebrations): where the book
+// states which office is kept (or only one exists) there is one; where it does not, every candidate is listed
+// and the reader chooses. There are no confidence labels. Scans are the ones of the first export.
+
+export interface Manifest {
+  format: string
+  from: string
+  to: string
+  years: number[]
+  blockChunk: number
+  blockChunks: number[]
+  version: string
+}
+
+export interface ScanPage {
+  /** image number: pages/pNNN.webp (= PDF page + 1) */
+  n: number
+  /** printed folio label, e.g. "B · fol. CLXIII" */
+  f: string
+}
+
+export interface Flag {
+  label: string
+  /** id of a section in notes.json */
+  note: string
+  title?: string
+}
+
+export interface Ref {
+  summary: string
+  targets?: Card[]
+  pages?: ScanPage[]
+  /** the targets are the whole page the book points to: folded */
+  collapsed?: boolean
+}
+
+export interface Card {
+  label: string
+  marks?: Flag[]
+  /** key of the text in blocks/ */
+  b?: string
+  inline?: string
+  trail?: string
+  missing?: string
+  pages?: ScanPage[]
+  notes?: string[]
+  frame?: boolean
+  refs?: Ref[]
+  explain?: Array<{ kind: string, summary: string, text: string }>
+}
+
+export type Item
+  = | ({ t: 'slot' } & Card)
+    | { t: 'rubric', text: string }
+    | { t: 'note', text: string }
+
+export interface Section {
+  kind: 'hour' | 'minor'
+  title: string
+  label?: string | null
+  office?: string | null
+  /** a Liber Horarum hour kept once in lh.json: the items are filled in by the loader */
+  lh?: string
+  items: Item[]
+}
+
+export interface Option {
+  id: string
+  role: string
+  roleText: string
+  title: string
+  rank?: string | null
+  fromDate?: string | null
+  office?: string | null
+  cells: Array<{ slug: TabSlug, sections: Section[] }>
+  note?: string | null
+}
+
+export interface Day {
+  date: string
+  heading: string
+  meta: Record<string, string>
+  basis: string[]
+  uncertain: Array<{ tag: string, summary: string, evidence: string }>
+  flags: Flag[]
+  status: 'single' | 'determined' | 'optional'
+  statusText: string
+  determinedBy: { rule: string, page: string, text: string } | null
+  options: Option[]
+}
+
+export interface Note {
+  title: string
+  text: string
+}
+
+/**
+ * The hours of a day as the book prints them: Sundays and feasts begin with first Vespers on the evening before
+ * ('vesperae-prior') and may have second Vespers; on ferias the Vespers printed after the day's Lauds is that day's evening Vespers.
+ */
+export const TABS = [
+  { slug: 'vesperae-prior', la: 'Ad Vesperum', zh: '第一晚祷（前一晚）' },
+  { slug: 'matutinum', la: 'Ad Matutinum', zh: '晨祷' },
+  { slug: 'laudes', la: 'In Laudibus', zh: '赞美经' },
+  { slug: 'aurora', la: 'Aurora', zh: '晨光时辰' },
+  { slug: 'prima', la: 'Ad Primam', zh: '第一时' },
+  { slug: 'tertia', la: 'Ad Tertiam', zh: '第三时' },
+  { slug: 'sexta', la: 'Ad Sextam', zh: '第六时' },
+  { slug: 'nona', la: 'Ad Nonam', zh: '第九时' },
+  { slug: 'vesperae', la: 'Ad Vesperum', zh: '晚祷（当晚）' },
+  { slug: 'completorium', la: 'Completorium', zh: '终祷' },
+  { slug: 'ordo', la: 'Sine hora', zh: '无时辰标签' },
+] as const
+
+export type TabSlug = typeof TABS[number]['slug']
+
+export function tabsOf(option: Option): Map<TabSlug, Section[]> {
+  const cells = new Map(option.cells.map(cell => [cell.slug, cell.sections]))
+  return new Map(TABS.filter(tab => cells.has(tab.slug)).map(tab => [tab.slug, cells.get(tab.slug)!]))
+}
+
+export function cardsOf(section: Section): Card[] {
+  return section.items.flatMap(item => item.t === 'slot' ? [item] : [])
+}
+
+function blockKeys(cards: Card[]): string[] {
+  return cards.flatMap(card => [
+    ...(card.b ? [card.b] : []),
+    ...blockKeys((card.refs || []).flatMap(ref => ref.targets || [])),
+  ])
+}
+
+const ROOT = '/data/breviarium-gothicum-v2/'
+const SCANS = '/data/breviarium-gothicum/pages/'
+
+export function scanUrl(page: ScanPage): string {
+  return `${SCANS}p${String(page.n).padStart(3, '0')}.webp`
+}
+
+export class BreviariumGothicumV2Loader {
+  private cache = new Map<string, Promise<any>>()
+
+  constructor(private fetcher: typeof fetch = (...args) => fetch(...args)) {}
+
+  private json<T>(path: string): Promise<T> {
+    if (!this.cache.has(path)) {
+      const request = (path === 'manifest.json'
+        ? this.fetcher(ROOT + path, { cache: 'no-cache' })
+        : this.manifest().then(manifest => this.fetcher(`${ROOT}${path}?v=${manifest.version}`))
+      ).then((response) => {
+        if (!response.ok || !response.headers.get('content-type')?.includes('json'))
+          throw new Error(`${path}: HTTP ${response.status}`)
+        return response.json()
+      })
+      request.catch(() => this.cache.delete(path))
+      this.cache.set(path, request)
+    }
+    return this.cache.get(path)!
+  }
+
+  manifest() {
+    return this.json<Manifest>('manifest.json')
+  }
+
+  notes() {
+    return this.json<Record<string, Note>>('notes.json')
+  }
+
+  /** The day with the text of every block any of its options uses. */
+  async day(date: string): Promise<{ day: Day, blocks: Record<string, string> }> {
+    const [manifest, year] = await Promise.all([this.manifest(), this.json<Record<string, Day>>(`years/${date.slice(0, 4)}.json`).catch(() => ({} as Record<string, Day>))])
+    const day = year[date]
+    if (!day)
+      throw new Error(`${date}: not in the data`)
+    const sections = day.options.flatMap(option => option.cells.flatMap(cell => cell.sections))
+    if (sections.some(section => section.lh)) {
+      const lh = await this.json<Record<string, Item[]>>('lh.json')
+      for (const section of sections) {
+        if (section.lh)
+          section.items = lh[section.lh] || []
+      }
+    }
+    const cards = sections.flatMap(cardsOf)
+    const keys = blockKeys(cards)
+    const chunks = [...new Set(keys.map(key => Math.floor(Number.parseInt(key, 10) / manifest.blockChunk)))]
+    const blocks: Record<string, string> = Object.assign({}, ...await Promise.all(
+      chunks.map(n => this.json<Record<string, string>>(`blocks/${String(n).padStart(2, '0')}.json`)),
+    ))
+    const missing = keys.find(key => !(key in blocks))
+    if (missing)
+      throw new Error(`${date}: text block ${missing} missing`)
+    return { day, blocks }
+  }
+}
+
+export { addDays, isDate, localDate } from '../liturgiaHorarum/data'

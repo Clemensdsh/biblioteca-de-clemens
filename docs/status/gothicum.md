@@ -25,3 +25,17 @@
 
 - 脚本在 `Q:\Web-biblioteca\lh-work\`：`bg_final2.py`（终版流水线）、`bg_final2_to_md.py`（合成文本）、`bg_compare.py`、`bg_pipe_textdiff.py`（与底本比对）。用本机 GPU 前先问用户。
 - 历史与各轮试验（十八至二十六）：`docs/archive/progress-2026-12.md` 中 2026-12-08（十八）一条。
+
+## 第二版（v2）数据与页面（2026-12-24，未提交）
+
+- 来源：`Q:\文库\西班牙日课-v2`（OCR final7 → L2–L4 → 引用/诗篇解析 → Regula 移植 → 装配 → 导出 `src/l8_export.py`，格式 `bg-site/2`）。数据 `public/data/breviarium-gothicum-v2/`（2026–2027），页面 `pages/breviarium-gothicum-v2/`（noindex），代码 `features/breviariumGothicumV2/`、`components/breviariumGothicumV2/`。扫描页沿用旧目录 `public/data/breviarium-gothicum/pages/`（同一本书）。旧页面和旧数据没动。
+- 和旧版的区别：一天可有多个“候选日课”（`options`）。只有 REGULA 明文规定的相遇才直接给结果并引原文；书里没写的（平日遇节日、不可移日遇节日、同日多位圣人等）全部列出由读者选，不设默认、不给置信度。引用 `fol. N` 和 `Psalmus N.` 展开到目标处（歧义的列候选、只到页的给扫描页）。
+- 测试：`features/breviariumGothicumV2/*.test.ts`（读真实导出文件，含页面和卡片组件的编译检查）。重新导出：在 v2 项目里 `src/run_all.ps1` 后 `python -I src/l8_export.py 2026 2027`，再把 `out/site/bg-site-2` 拷到 `public/data/breviarium-gothicum-v2/`。
+- 未做：Completorium 按星期（附录 A）；时辰按书里印的顺序显示，没有“前一晚晚祷归次日”的挪动；v2 项目整体状态见其 `PROGRESS.md` 与 `docs/decisions.md`（D-001…D-014）。
+
+## 2026-12-25 新旧版切换（未提交）
+
+- `/breviarium-gothicum/`（`pages/breviarium-gothicum/index.vue`）现在是第二版：代码 `features/breviariumGothicumV2/`、`components/breviariumGothicumV2/`，数据 `public/data/breviarium-gothicum-v2/`（目录名未改）。页头有一行指向旧版存档。
+- 旧版存档在 `/breviarium-gothicum-v1/`（`pages/breviarium-gothicum-v1/index.vue`，noindex，页头写明已存档、不再更新）；旧代码 `features/breviariumGothicum/`、旧数据 `public/data/breviarium-gothicum/`（含两版共用的扫描页 `pages/pNNN.webp`）都留着。
+- 第二版的现状、裁决、后续工作：`Q:\文库\西班牙日课-v2\docs\HANDOFF.md` 第 00 节、`docs/后续工作.md`（D-001…D-031）。上面“第二版（v2）数据与页面”一节里的“未做”已过时（终祷按星期、晚祷归属都已做）。
+- 验证：`pnpm exec vitest run features/breviariumGothicumV2 features/breviariumGothicum` 通过；`features/officium1962/homepageEntry.test.ts` 有 2 个失败，查的是 `valaxy.config.ts` 首页导航名称，与本次无关（本次没动该文件）。本机截图看过两个地址。没跑 `pnpm build`。
