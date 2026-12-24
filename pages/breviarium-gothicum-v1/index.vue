@@ -20,13 +20,13 @@ import {
 
 const description = '莫扎拉布（西哥特）礼日课经 Breviarium Gothicum，据 Lorenzana 1775 年版按日期拼装的每日日课，拉丁文，每段附原书扫描页。试验版。'
 useHead({
-  title: '哥特日课（旧版存档）',
+  title: '哥特日课（纸本 ver1，存档）',
   htmlAttrs: { lang: 'zh-CN' },
   link: [{ rel: 'canonical', href: 'https://clemensdsh.xyz/breviarium-gothicum-v1/' }],
   meta: [
     { name: 'description', content: description },
     { name: 'robots', content: 'noindex,nofollow' },
-    { property: 'og:title', content: '哥特日课（旧版存档）' },
+    { property: 'og:title', content: '哥特日课（纸本 ver1，存档）' },
     { property: 'og:description', content: description },
     { property: 'og:type', content: 'website' },
     { property: 'og:url', content: 'https://clemensdsh.xyz/breviarium-gothicum-v1/' },
@@ -203,7 +203,7 @@ function officeHeading(index: number) {
   <main class="bg-page">
     <header class="bg-page-header">
       <p class="bg-eyebrow">Breviarium Gothicum · Lorenzana 1775 · Latine</p>
-      <p class="bg-eyebrow" style="text-transform:none;letter-spacing:0">旧版（第一版数据），已存档，不再更新。<a href="/breviarium-gothicum/">新版在这里</a>。</p>
+      <p class="bg-eyebrow" style="text-transform:none;letter-spacing:0">纸本 ver1（第一版数据），已存档，不再更新。<a href="/breviarium-gothicum/">当前版本</a> · <a href="/breviarium-gothicum-v2/">纸本 ver2</a></p>
       <h1>哥特日课 <span class="bg-trial">试验版</span></h1>
       <p class="bg-subtitle">西哥特（莫扎拉布）礼日课经，拉丁文；每段附原书扫描页</p>
     </header>

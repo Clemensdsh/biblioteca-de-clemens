@@ -214,7 +214,7 @@ function officeHeading(index: number) {
   <main class="bg-page">
     <header class="bg-page-header">
       <p class="bg-eyebrow">Breviarium Gothicum · Lorenzana 1775 · Latine</p>
-      <p class="bg-eyebrow" style="text-transform:none;letter-spacing:0">旧版已存档：<a href="/breviarium-gothicum-v1/">/breviarium-gothicum-v1/</a></p>
+      <p class="bg-eyebrow" style="text-transform:none;letter-spacing:0">存档：<a href="/breviarium-gothicum-v2/">纸本 ver2</a> · <a href="/breviarium-gothicum-v1/">纸本 ver1</a></p>
       <h1>哥特日课 <span class="bg-trial">试验版</span></h1>
       <p class="bg-subtitle">西哥特（莫扎拉布）礼日课经，拉丁文；每段附原书扫描页</p>
     </header>

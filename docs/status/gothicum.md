@@ -45,3 +45,8 @@
 - v2 项目 D-032：瞻礼单按 1775 年版书里的规则（将临六周、第六主日在圣诞前 p60；全年周六书里没印自己日课的用圣母日课 p158；Kalendarium p43 的若翰洗者诞辰前主日用 p746 那一台；p82/p92/p93 书里有、旧日历漏了的日课）。每天标出 Temporale 的依据：书里印了 / 书里规定 / 书里没有这一天（沿用，写明沿用依据）。页面上“书里没有这一天”取代原“沿用日课”标记。v2 项目 `src/test_book_calendar.py` 1900–2199 通过。
 - 新增 `summary/<year>.json`（1900–2199，每年约 65 KB）给 `/dies/` 用。
 - 现行莫扎拉布礼历（Misal Hispano-Mozárabe 的 Normas）作为备选：待做。
+
+## 2026-12-25 纸本 ver2 存档；改从 PL 文本重做
+
+- 用户发现 Migne《Patrologia Latina》第 86 卷有这本日课（Lorenzana 1775 版）的完整清晰转录，决定从 PL 文本重做。
+- 存档：`/breviarium-gothicum-v2/`（纸本 ver2，`pages/breviarium-gothicum-v2/index.vue`，noindex，数据 `public/data/breviarium-gothicum-v2/` 以后不再改）；`/breviarium-gothicum-v1/` 标注改为纸本 ver1。PL 版做好之前 `/breviarium-gothicum/` 仍显示纸本 ver2 的内容，`/dies/` 西班牙礼一行也仍读 ver2 的摘要。
