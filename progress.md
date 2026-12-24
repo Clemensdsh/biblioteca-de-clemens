@@ -23,9 +23,9 @@
 - 新礼中文：万有真原缺口、《每日颂祷》全书 OCR、圣咏对齐 → `docs/status/lh-zh.md`
 - 弥撒礼仪：离线脚本要改用引擎礼历、post-2002 庆日、专用颂谢词 → `docs/status/missale.md`
 - 1962 日课：中文缺口（夜课读经、集祷经）、利类思分行 → `docs/status/officium1962.md`
-- 哥特日课：第二版已顶到 `/breviarium-gothicum/`，旧版存档在 `/breviarium-gothicum-v1/`（noindex）；未提交 → `docs/status/gothicum.md`
+- 哥特日课：第二版在 `/breviarium-gothicum/`（旧版存档 `/breviarium-gothicum-v1/`）；按书的瞻礼单已做，`/dies/` 西班牙礼一行有逐日信息（1900–2199）；现行礼历备选待做 → `docs/status/gothicum.md`
 - 殉道圣人录：暂停，等译稿翻完 → `docs/status/martyrology.md`
-- 今日礼仪 `/dies/`：小项 → `docs/status/dies.md`
+- 今日礼仪 `/dies/`：三个礼都有逐日信息；小项 → `docs/status/dies.md`
 - 每日犹太祈祷/读经：在未合并分支 `origin/siddur-daily` → `docs/status/siddur.md`
 - 周年瞻礼经：已上到 PDF 第 317 页，之后是否继续待确认（记录见 `docs/archive/progress-2026-11.md`、`-12.md`）。
 

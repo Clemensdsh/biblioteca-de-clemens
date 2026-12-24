@@ -39,3 +39,9 @@
 - 旧版存档在 `/breviarium-gothicum-v1/`（`pages/breviarium-gothicum-v1/index.vue`，noindex，页头写明已存档、不再更新）；旧代码 `features/breviariumGothicum/`、旧数据 `public/data/breviarium-gothicum/`（含两版共用的扫描页 `pages/pNNN.webp`）都留着。
 - 第二版的现状、裁决、后续工作：`Q:\文库\西班牙日课-v2\docs\HANDOFF.md` 第 00 节、`docs/后续工作.md`（D-001…D-031）。上面“第二版（v2）数据与页面”一节里的“未做”已过时（终祷按星期、晚祷归属都已做）。
 - 验证：`pnpm exec vitest run features/breviariumGothicumV2 features/breviariumGothicum` 通过；`features/officium1962/homepageEntry.test.ts` 有 2 个失败，查的是 `valaxy.config.ts` 首页导航名称，与本次无关（本次没动该文件）。本机截图看过两个地址。没跑 `pnpm build`。
+
+## 2026-12-25 按书的瞻礼单、/dies/ 接入
+
+- v2 项目 D-032：瞻礼单按 1775 年版书里的规则（将临六周、第六主日在圣诞前 p60；全年周六书里没印自己日课的用圣母日课 p158；Kalendarium p43 的若翰洗者诞辰前主日用 p746 那一台；p82/p92/p93 书里有、旧日历漏了的日课）。每天标出 Temporale 的依据：书里印了 / 书里规定 / 书里没有这一天（沿用，写明沿用依据）。页面上“书里没有这一天”取代原“沿用日课”标记。v2 项目 `src/test_book_calendar.py` 1900–2199 通过。
+- 新增 `summary/<year>.json`（1900–2199，每年约 65 KB）给 `/dies/` 用。
+- 现行莫扎拉布礼历（Misal Hispano-Mozárabe 的 Normas）作为备选：待做。

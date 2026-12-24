@@ -7,6 +7,7 @@ import { cyclesOf } from '../features/dies/cycle'
 import { addDays, dateZh, isDate, localDate, monthGrid, weekdayZh } from '../features/dies/date'
 import { type DayCelebration, loadNewRiteDay, loadNewRiteMonth } from '../features/dies/newRite'
 import { loadOldRiteDay, type OldRiteDay } from '../features/dies/oldRite'
+import { type HispanicDay, loadFullYears, loadHispanicDay, SEASON_ZH, STATUS_ZH } from '../features/dies/hispanic'
 import { loadJson } from '../utils/loadJson'
 
 type FirstEntries = Record<string, { zh?: string, la?: string }>
@@ -16,6 +17,10 @@ const newRite = ref<DayCelebration[]>([])
 const newRiteError = ref('')
 const oldRite = ref<OldRiteDay>()
 const oldRiteError = ref('')
+const hispanic = ref<HispanicDay>()
+const hispanicError = ref('')
+const hispanicYears = ref<number[]>([])
+const hispanicHasFull = computed(() => hispanicYears.value.includes(Number(date.value.slice(0, 4))))
 const firstEntries = ref<FirstEntries>({})
 let sequence = 0
 
@@ -31,7 +36,9 @@ async function load() {
   newRiteError.value = ''
   oldRite.value = undefined
   oldRiteError.value = ''
-  const [current, old] = await Promise.allSettled([loadNewRiteDay(date.value), loadOldRiteDay(date.value)])
+  hispanic.value = undefined
+  hispanicError.value = ''
+  const [current, old, his] = await Promise.allSettled([loadNewRiteDay(date.value), loadOldRiteDay(date.value), loadHispanicDay(date.value)])
   if (mine !== sequence)
     return
   if (current.status === 'fulfilled')
@@ -42,6 +49,10 @@ async function load() {
     oldRite.value = old.value
   else
     oldRiteError.value = '站内暂无该日的 1962 年礼数据。'
+  if (his.status === 'fulfilled')
+    hispanic.value = his.value
+  else
+    hispanicError.value = '站内暂无该日的哥特日课数据。'
 }
 
 function setDate(value: string, push = true) {
@@ -111,6 +122,7 @@ const cellClass = (item?: DayCelebration) => ({
 watch(date, load)
 watch(monthKey, loadMonth)
 onMounted(async () => {
+  loadFullYears().then((y) => { hispanicYears.value = y }).catch(() => {})
   const before = date.value
   fromUrl()
   if (date.value === before)
@@ -246,9 +258,31 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
         </p>
       </div>
 
-      <div v-else class="dies-day">
-        <p class="dies-muted">
-          暂无逐日信息。
+      <div v-else-if="row.key === 'hispanic'" class="dies-day">
+        <template v-if="hispanic">
+          <ul class="dies-celebrations">
+            <li v-for="(item, k) in hispanic.options" :key="k" :class="{ 'dies-minor': hispanic.status === 'determined' && k > 0 }">
+              <i class="dies-name dies-latin" lang="la">{{ item.title }}</i>
+              <span class="dies-rank">{{ item.role }}{{ item.rank ? ` · ${item.rank}` : '' }}</span>
+            </li>
+          </ul>
+          <p class="dies-cycle">
+            {{ SEASON_ZH[hispanic.season] || hispanic.season }}<template v-if="STATUS_ZH[hispanic.status]">
+              · {{ STATUS_ZH[hispanic.status] }}{{ hispanic.rule ? `（REGULA ${hispanic.rule}）` : '' }}
+            </template><template v-if="hispanic.basis === 'book-silent'">
+              · 书里没有这一天的 Temporale 日课，沿用
+            </template>
+          </p>
+          <p class="dies-cycle">
+            <a v-if="hispanicHasFull" :href="`/breviarium-gothicum/?date=${date}`">打开这一天的哥特日课</a>
+            <span v-else>全文页目前只有 {{ hispanicYears.join('、') }} 年</span>
+          </p>
+        </template>
+        <p v-else-if="hispanicError" class="dies-muted">
+          {{ hispanicError }}
+        </p>
+        <p v-else class="dies-muted">
+          加载中…
         </p>
       </div>
 

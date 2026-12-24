@@ -9,13 +9,12 @@
 - **现行礼**：`features/dies/newRite.ts` 用 lh-engine 礼历 `resolveCalendarDay` 在浏览器里算，1900–2199，不发请求（2026-12-23 起；原来读 `public/data/liturgia-horarum/`，只有 2021–2036）。中文名与等级沿用 `features/liturgiaHorarum/titleZh.ts`。
 - **1962**：`features/dies/oldRite.ts` 调 officium-engine 的 `loadDaySummary`，1900–2199，中拉礼仪日名、等级、晨祷纪念；不拉圣咏与殉道录分片。
 - **每日圣人**：现行礼一行取中文译稿该日第一条；1962 一行只显示拉丁，用的是 2004 版圣人录，不是 1962 年实际用的旧版。数据 `public/data/dies/martyrology-first.json`。
-- **哥特日课**：只有按钮。
+- **哥特日课**（2026-12-25）：`features/dies/hispanic.ts` 读 `public/data/breviarium-gothicum-v2/summary/<year>.json`（1900–2199，由 v2 项目 `src/l8_summary.py` 按书的瞻礼单 + REGULA 优先级生成，只有标题）：当天候选日课（拉丁标题、角色、等级）、“书里明文 / 可选”、Temporale 依据；有全文的年份（manifest.years，目前 2026–2027）给“打开这一天的哥特日课”链接。测试 `features/dies/hispanic.test.ts`。
 - 不做（用户定）：礼仪色、圣像。
 
 ## 待办
 
 1. 圣人录译稿补译后重跑 `node scripts/dies/build-martyrology-first.mjs`（需要 Node 22.18+，直接 import `.ts`）。译稿现有 1 月与 7–12 月，`martyrology-first.json` 是否已含 1 月待确认。
-2. 哥特日课逐日信息（依赖 `gothicum.md` 的数据重建）。
 3. 1962 月历：引擎已覆盖全部年份，要不要做待用户定。
 
 ## 入口
