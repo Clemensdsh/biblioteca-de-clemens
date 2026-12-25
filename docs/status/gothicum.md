@@ -50,3 +50,12 @@
 
 - 用户发现 Migne《Patrologia Latina》第 86 卷有这本日课（Lorenzana 1775 版）的完整清晰转录，决定从 PL 文本重做。
 - 存档：`/breviarium-gothicum-v2/`（纸本 ver2，`pages/breviarium-gothicum-v2/index.vue`，noindex，数据 `public/data/breviarium-gothicum-v2/` 以后不再改）；`/breviarium-gothicum-v1/` 标注改为纸本 ver1。PL 版做好之前 `/breviarium-gothicum/` 仍显示纸本 ver2 的内容，`/dies/` 西班牙礼一行也仍读 ver2 的摘要。
+
+## 2026-12-25 正式页换成 PL 版（本地，未推送）
+
+- 数据 `public/data/breviarium-gothicum-pl/`（v2 项目 `pl/out/site/bg-site-2`：2026–2027 全文 + `summary/` 1900–2199，格式仍是 `bg-site/2`）。正文取自 Migne PL 86 转录（不补重音、不补零星漏文），每段对应到原书扫描页（扫描页仍用 `public/data/breviarium-gothicum/pages/`）。
+- 代码：`features/breviariumGothicumV2/data.ts` 导出 `ROOT_V2` / `ROOT_PL`，`BreviariumGothicumV2Loader(fetcher, root)` 第二个参数选目录（默认 `ROOT_V2`，存档页 `/breviarium-gothicum-v2/` 不变）；正式页 `pages/breviarium-gothicum/index.vue` 传 `ROOT_PL`，页头加一行来源说明。`/dies/`：`features/dies/hispanic.ts` 改读 `breviarium-gothicum-pl/summary/`。
+- 页面新内容：每个大时辰末尾有“按 REGULA 礼规框架核对”的说明（书里没印 / 可选 / 本台没印、按 REGULA / 说明句指向别处）；推定的标签与时辰用方括号（`[Antiphona]`、`[Ad Tertiam]`）并有标记；圣咏号多在标签里（`Psalmus III.`）。
+- 测试：新增 `features/breviariumGothicumV2/pl-data.test.ts`（读真实 PL 导出）；`features/dies/hispanic.test.ts` 改读 PL 目录。`vitest run features/breviariumGothicumV2 features/dies` 36 项通过。
+- 重新导出：在 v2 项目 `pl\src` 运行 `run_all.ps1`（或 `run_from_l3.ps1`），再把 `pl/out/site/bg-site-2` 拷到 `public/data/breviarium-gothicum-pl/`。
+- 2026-12-25 补：时辰中文名改与 /officium-1962/ 一致（夜课经、赞美经、晨经、辰时经、午时经、申初经、申正经、晚经；Aurora 暂留“晨光时辰”），`features/breviariumGothicumV2/data.ts` 的 `TABS`（存档页共用）。PL 版每个自然日只有一次申正经，放在一天末尾：次日有第一申正经时当晚念它（REGULA p50），否则念本日书里印的；导出端处理（v2 项目 D-040），页面上不再有“前一晚”一格。重新导出时注意：`l8_export.py` 会清空输出目录，之后要再跑 `l8_summary.py 1900 2199`（`run_all.ps1` 里有），否则 `/dies/` 的 `summary/` 会缺。

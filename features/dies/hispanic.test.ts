@@ -4,8 +4,8 @@ import { describe, expect, it } from 'vitest'
 import { loadFullYears, loadHispanicDay } from './hispanic'
 
 // 读真实导出（public/data/breviarium-gothicum-v2/summary/<year>.json，由 西班牙日课-v2/src/l8_summary.py 生成）
-const dataDir = join(__dirname, '../../public/data/breviarium-gothicum-v2')
-const load = async <T>(url: string): Promise<T> => JSON.parse(readFileSync(join(dataDir, url.replace('/data/breviarium-gothicum-v2/', '')), 'utf8')) as T
+const dataDir = join(__dirname, '../../public/data/breviarium-gothicum-pl')
+const load = async <T>(url: string): Promise<T> => JSON.parse(readFileSync(join(dataDir, url.replace('/data/breviarium-gothicum-pl/', '')), 'utf8')) as T
 
 describe('今日礼仪 · 西班牙礼（哥特日课摘要）', () => {
   it('若翰洗者诞辰前的主日用书里那一台（Kalendarium p43、日课 p746），常年主日遇它按 REGULA p51 定下', async () => {

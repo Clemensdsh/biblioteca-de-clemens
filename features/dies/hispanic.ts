@@ -1,5 +1,5 @@
 // 今日礼仪页“西班牙礼（哥特日课）”一行的数据：哥特日课第二版项目（Q:\文库\西班牙日课-v2）导出的每日摘要
-// public/data/breviarium-gothicum-v2/summary/<year>.json（1900–2199）：按 1775 年版书里的瞻礼单与 REGULA 优先级，
+// public/data/breviarium-gothicum-pl/summary/<year>.json（1900–2199）：按 1775 年版书里的瞻礼单与 REGULA 优先级，
 // 当天的候选日课（标题、角色、等级）、裁决状态、Temporale 的依据类型。只取标题，不取正文。
 // 全文页（/breviarium-gothicum/）目前只有 manifest.years 里的年份。
 import { loadJson } from '../../utils/loadJson'
@@ -20,7 +20,7 @@ export interface HispanicDay {
   basis: 'book-office' | 'book-rule' | 'book-silent' | null
 }
 type Summary = Record<string, HispanicDay>
-const ROOT = '/data/breviarium-gothicum-v2/'
+const ROOT = '/data/breviarium-gothicum-pl/'
 const years = new Map<string, Promise<Summary>>()
 let fullYears: Promise<number[]> | undefined
 

@@ -100,16 +100,16 @@ export interface Note {
  * ('vesperae-prior') and may have second Vespers; on ferias the Vespers printed after the day's Lauds is that day's evening Vespers.
  */
 export const TABS = [
-  { slug: 'vesperae-prior', la: 'Ad Vesperum', zh: '第一晚祷（前一晚）' },
-  { slug: 'matutinum', la: 'Ad Matutinum', zh: '晨祷' },
+  { slug: 'vesperae-prior', la: 'Ad Vesperum', zh: '申正经（前一晚）' }, // 只有纸本 ver2 存档的数据还有这一格；PL 版每个自然日只有当晚一次申正经
+  { slug: 'matutinum', la: 'Ad Matutinum', zh: '夜课经' },
   { slug: 'laudes', la: 'In Laudibus', zh: '赞美经' },
   { slug: 'aurora', la: 'Aurora', zh: '晨光时辰' },
-  { slug: 'prima', la: 'Ad Primam', zh: '第一时' },
-  { slug: 'tertia', la: 'Ad Tertiam', zh: '第三时' },
-  { slug: 'sexta', la: 'Ad Sextam', zh: '第六时' },
-  { slug: 'nona', la: 'Ad Nonam', zh: '第九时' },
-  { slug: 'vesperae', la: 'Ad Vesperum', zh: '晚祷（当晚）' },
-  { slug: 'completorium', la: 'Completorium', zh: '终祷' },
+  { slug: 'prima', la: 'Ad Primam', zh: '晨经' },
+  { slug: 'tertia', la: 'Ad Tertiam', zh: '辰时经' },
+  { slug: 'sexta', la: 'Ad Sextam', zh: '午时经' },
+  { slug: 'nona', la: 'Ad Nonam', zh: '申初经' },
+  { slug: 'vesperae', la: 'Ad Vesperum', zh: '申正经' },
+  { slug: 'completorium', la: 'Completorium', zh: '晚经' },
   { slug: 'ordo', la: 'Sine hora', zh: '无时辰标签' },
 ] as const
 
@@ -131,7 +131,9 @@ function blockKeys(cards: Card[]): string[] {
   ])
 }
 
-const ROOT = '/data/breviarium-gothicum-v2/'
+// 纸本 ver2（OCR 底本，存档页 /breviarium-gothicum-v2/）与 PL 版（Migne PL 86 转录，正式页 /breviarium-gothicum/）同一导出格式 bg-site/2，只是目录不同。
+export const ROOT_V2 = '/data/breviarium-gothicum-v2/'
+export const ROOT_PL = '/data/breviarium-gothicum-pl/'
 const SCANS = '/data/breviarium-gothicum/pages/'
 
 export function scanUrl(page: ScanPage): string {
@@ -141,13 +143,13 @@ export function scanUrl(page: ScanPage): string {
 export class BreviariumGothicumV2Loader {
   private cache = new Map<string, Promise<any>>()
 
-  constructor(private fetcher: typeof fetch = (...args) => fetch(...args)) {}
+  constructor(private fetcher: typeof fetch = (...args) => fetch(...args), private root: string = ROOT_V2) {}
 
   private json<T>(path: string): Promise<T> {
     if (!this.cache.has(path)) {
       const request = (path === 'manifest.json'
-        ? this.fetcher(ROOT + path, { cache: 'no-cache' })
-        : this.manifest().then(manifest => this.fetcher(`${ROOT}${path}?v=${manifest.version}`))
+        ? this.fetcher(this.root + path, { cache: 'no-cache' })
+        : this.manifest().then(manifest => this.fetcher(`${this.root}${path}?v=${manifest.version}`))
       ).then((response) => {
         if (!response.ok || !response.headers.get('content-type')?.includes('json'))
           throw new Error(`${path}: HTTP ${response.status}`)

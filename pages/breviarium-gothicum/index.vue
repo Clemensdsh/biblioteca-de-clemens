@@ -11,6 +11,7 @@ import {
   localDate,
   type Manifest,
   type Note,
+  ROOT_PL,
   type ScanPage,
   scanUrl,
   TABS,
@@ -70,7 +71,7 @@ onMounted(async () => {
     showNotes.value = localStorage.getItem('breviariumGothicumV2.notes') === 'true'
   }
   catch {}
-  loader = new BreviariumGothicumV2Loader()
+  loader = new BreviariumGothicumV2Loader(undefined, ROOT_PL)
   window.addEventListener('popstate', fromUrl)
   window.addEventListener('keydown', onKey)
   try {
@@ -214,7 +215,7 @@ function officeHeading(index: number) {
   <main class="bg-page">
     <header class="bg-page-header">
       <p class="bg-eyebrow">Breviarium Gothicum · Lorenzana 1775 · Latine</p>
-      <p class="bg-eyebrow" style="text-transform:none;letter-spacing:0">存档：<a href="/breviarium-gothicum-v2/">纸本 ver2</a> · <a href="/breviarium-gothicum-v1/">纸本 ver1</a></p>
+      <p class="bg-eyebrow" style="text-transform:none;letter-spacing:0">正文取自 Migne《Patrologia Latina》第 86 卷（本书的重印）的转录；每段对应到 1775 年原书扫描页。存档：<a href="/breviarium-gothicum-v2/">纸本 ver2</a> · <a href="/breviarium-gothicum-v1/">纸本 ver1</a></p>
       <h1>哥特日课 <span class="bg-trial">试验版</span></h1>
       <p class="bg-subtitle">西哥特（莫扎拉布）礼日课经，拉丁文；每段附原书扫描页</p>
     </header>
@@ -320,7 +321,7 @@ function officeHeading(index: number) {
         <summary id="bg-help-title">来源与页面说明（试验版）</summary>
         <div>
           <p><b>这是试验版（第二版数据）。</b>拉丁文由 Francisco Antonio de Lorenzana 1775 年于马德里刊行的 <i lang="la">Breviarium Gothicum secundum regulam beatissimi Isidori</i> 的扫描本（Internet Archive）整页 OCR 转写，切成约一万一千个礼仪单元，再按书中序言 REGULA 与历表为每一天拼装。拼装在本站之外完成，页面只读取静态数据。<span v-if="manifest">当前提供 {{ manifest.from }} 至 {{ manifest.to }}。</span></p>
-          <p><b>哪些是书里写的，哪些不是。</b>只有 REGULA 明文规定了的相遇才直接给出结果（并引出原文）；书里没有写的——平日遇节日、不可移日遇节日、同日多位圣人等——页面把全部候选并排列出，<b>不设默认、不给“置信度”</b>，请自己选择。日历表对某些日子没有专门的日课、沿用另一台的，页面会标“沿用日课”。时辰按书里印的顺序显示，没有做“前一晚晚祷属于次日”的挪动。</p>
+          <p><b>哪些是书里写的，哪些不是。</b>只有 REGULA 明文规定了的相遇才直接给出结果（并引出原文）；书里没有写的——平日遇节日、不可移日遇节日、同日多位圣人等——页面把全部候选并排列出，<b>不设默认、不给“置信度”</b>，请自己选择。日历表对某些日子没有专门的日课、沿用另一台的，页面会标“沿用日课”。时辰的中文名与罗马大日课页面一致。每个自然日只显示一次申正经，放在一天的末尾：次日有第一申正经（主日、节日）时当晚念它——REGULA（p50）“semper Horæ incípiunt in Vésperis, ante diem”；否则念本日书里印的那一段。</p>
           <p><b>文字可能出错：</b>OCR 误读在抽样中，无疑点的行约 2% 有错，疑点行约 10%；段首红色大首字母最容易读错或丢失（个别由词表推断补回）。有存疑行的段落带“OCR 存疑”标记。拿不准时以原书扫描页为准：每段右上角的 folio 可打开该页。书中印成红字的应答记号（℞.、℣.）以红色显示；OCR 读不出是 ℞ 还是 ℣ 的记作 [℣/℞]。</p>
         </div>
       </details>
