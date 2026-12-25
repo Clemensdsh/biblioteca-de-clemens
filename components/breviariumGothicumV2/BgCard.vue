@@ -33,7 +33,7 @@ function render(text: string): string {
         .replace(/[&<>"]/g, c => ESCAPE[c])
         .replace(/(^|\s)(R\.|P\.|V\.|℣\.?|℞\.?|℟\.?|\[℣\/℞\]\.?|\[#\]\.?|Aña\.)(?=\s|$)/g, '$1<span class="bg-mark">$2</span>')
         .replace(/ \/ ?/g, ' <span class="bg-mark">*</span> ')
-        .replace(/⟦([^⟧]*)⟧/g, '<span class="bg-fill" title="书里缩写了结尾公式，这里按同类单元的完整写法补全；原文没有印">$1</span>')
+        .replace(/⟦([^⟧]*)⟧/g, '<span class="bg-fill" title="书里省略了（只印开头或写 etc.），这里按书里写全的形式补出；原文没有印">$1</span>')
         .replace(/\n/g, '<br>')
       return isTitle(paragraph) ? `<p class="bg-title">${html}</p>` : `<p>${html}</p>`
     }).join('')
@@ -86,7 +86,8 @@ const pages = computed(() => props.card.pages || [])
 </template>
 
 <style scoped>
-.bg-fill {
+/* v-html 插入的正文要用 :deep 才能套上样式（原来写成 .bg-fill，补出的部分一直没有显示成另一种颜色） */
+.bg-text :deep(.bg-fill) {
   color: var(--bg-amber);
   font-style: italic;
   cursor: help;
