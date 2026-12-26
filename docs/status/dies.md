@@ -1,15 +1,16 @@
-# 今日礼仪聚合页（/dies/）
+# 瞻礼单聚合页（/dies/，原名今日礼仪）
 
-更新：2026-12-23。取代 `docs/archive/DIES_HANDOFF.md`（文件地图与踩坑仍可参考，数据部分已过时）。
+更新：2026-12-26。2026-12-26 用户定改名“瞻礼单”（页面标题、首页入口、`valaxy.config.ts` 导航）。取代 `docs/archive/DIES_HANDOFF.md`（文件地图与踩坑仍可参考，数据部分已过时）。
 
 ## 现状
 
 - 已上线。首页「今日礼仪」独占第一行（`YunSiteLinkItem` 样式，图标 `public/images/cross-lotus.svg`），进入 `/dies/`。这是聚合入口，不重做各阅读页内容。名字是用户定的，不叫“礼仪日”。
-- 页面：日期栏（`?date=YYYY-MM-DD`，缺省为浏览器本地今天）；可折叠月历（只显示现行礼）；每个礼一行：罗马礼、罗马礼 1962、西班牙礼（哥特日课），各带当日礼仪日、阅读页按钮、「每日圣人」。
+- 页面：日期栏（`?date=YYYY-MM-DD`，缺省为浏览器本地今天）；可折叠月历（只显示现行礼）；每个礼一行：罗马礼、罗马礼 1962、西哥特礼（哥特日课），各带当日礼仪日、阅读页按钮、「每日圣人」。
+- 罗马礼读经年（`features/dies/cycle.ts` 的 `SUNDAY_ZH`、`WEEKDAY_ZH`）：“主日读经甲/乙/丙年 · 平日读经单数年/双数年”，照香港教区礼仪日历的写法；1969 年《新订弥撒圣经选读程序》：单数年为第一年。弥撒页 `features/missale/calendar.ts` 仍写“平日第二年”，没有改。
 - **现行礼**：`features/dies/newRite.ts` 用 lh-engine 礼历 `resolveCalendarDay` 在浏览器里算，1900–2199，不发请求（2026-12-23 起；原来读 `public/data/liturgia-horarum/`，只有 2021–2036）。中文名与等级沿用 `features/liturgiaHorarum/titleZh.ts`。
 - **1962**：`features/dies/oldRite.ts` 调 officium-engine 的 `loadDaySummary`，1900–2199，中拉礼仪日名、等级、晨祷纪念；不拉圣咏与殉道录分片。
 - **每日圣人**：现行礼一行取中文译稿该日第一条；1962 一行只显示拉丁，用的是 2004 版圣人录，不是 1962 年实际用的旧版。数据 `public/data/dies/martyrology-first.json`。
-- **哥特日课**（2026-12-25）：`features/dies/hispanic.ts` 读 `public/data/breviarium-gothicum-v2/summary/<year>.json`（1900–2199，由 v2 项目 `src/l8_summary.py` 按书的瞻礼单 + REGULA 优先级生成，只有标题）：当天候选日课（拉丁标题、角色、等级）、“书里明文 / 可选”、Temporale 依据；有全文的年份（manifest.years，目前 2026–2027）给“打开这一天的哥特日课”链接。测试 `features/dies/hispanic.test.ts`。
+- **西哥特礼 · 哥特日课**（2026-12-26 更新）：`features/dies/hispanic.ts` 读 `public/data/breviarium-gothicum-pl/summary/<year>.json`（1900–2199，由项目 `pl/src/l8_summary.py` 生成，只有标题）与 `titles-zh.json`（日课标题中译与等级中文，项目 `pl/src/office_titles_zh_build.py`，D-056）：照 1962 行显示中文名 + 等级标签、角色小字、拉丁标题在下；“书里明文 / 可选”、Temporale 依据；有全文的年份（manifest.years，目前 2026–2027）给“打开这一天的哥特日课”链接。测试 `features/dies/hispanic.test.ts`。
 - 不做（用户定）：礼仪色、圣像。
 
 ## 待办
