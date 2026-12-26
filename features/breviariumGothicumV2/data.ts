@@ -103,7 +103,7 @@ export const TABS = [
   { slug: 'vesperae-prior', la: 'Ad Vesperum', zh: '申正经（前一晚）' }, // 只有纸本 ver2 存档的数据还有这一格；PL 版每个自然日只有当晚一次申正经
   { slug: 'matutinum', la: 'Ad Matutinum', zh: '夜课经' },
   { slug: 'laudes', la: 'In Laudibus', zh: '赞美经' },
-  { slug: 'aurora', la: 'Aurora', zh: '晨光时辰' },
+  { slug: 'aurora', la: 'Aurora', zh: '黎明经' },
   { slug: 'prima', la: 'Ad Primam', zh: '晨经' },
   { slug: 'tertia', la: 'Ad Tertiam', zh: '辰时经' },
   { slug: 'sexta', la: 'Ad Sextam', zh: '午时经' },

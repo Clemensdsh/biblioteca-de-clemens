@@ -1,0 +1,86 @@
+// 瞻礼单页的月历：罗马礼、罗马礼 1962、西哥特礼三种可选，每种都按罗马礼月历的格式画格子：
+// 拉丁名、中文名、等级；最高一级用深底色（high），次一级用浅底色（feast）。
+// 这里只把各礼的当日数据转成同一种格子，取数据仍用 newRite.ts / oldRite.ts / hispanic.ts。
+import type { DayCelebration } from './newRite'
+import type { OldRiteDay } from './oldRite'
+import { type HispanicDay, titleZhOf, type TitlesZh } from './hispanic'
+
+export type MonthRite = 'current' | 'rite1962' | 'hispanic'
+
+export const MONTH_RITES: { key: MonthRite, label: string }[] = [
+  { key: 'current', label: '罗马礼' },
+  { key: 'rite1962', label: '罗马礼 1962' },
+  { key: 'hispanic', label: '西哥特礼' },
+]
+
+export interface MonthCell {
+  la: string
+  zh: string
+  /** 中文等级；没有等级时为空 */
+  rank: string
+  /** 底色：high 最高一级，feast 次一级 */
+  level: 'high' | 'feast' | ''
+  /** 鼠标悬停时显示的全部条目 */
+  title: string
+}
+
+/** 现行礼：默认礼仪日；它是平日而另有纪念时，显示纪念更有信息量。节日深底、庆日浅底。 */
+export function cellFromNewRite(items: DayCelebration[] | undefined): MonthCell | undefined {
+  if (!items?.length)
+    return undefined
+  const main0 = items.find(item => item.isDefault) ?? items[0]
+  const main = main0.rank ? main0 : (items.find(item => item.rank) ?? main0)
+  return {
+    la: main.latinName,
+    zh: main.name,
+    rank: main.rank,
+    level: main.rank === '节日' ? 'high' : main.rank === '庆日' ? 'feast' : '',
+    title: items.map(item => `${item.name}${item.rank ? `（${item.rank}）` : ''}`).join('\n'),
+  }
+}
+
+/** 1962：一等深底、二等浅底。 */
+export function cellFromOldRite(day: OldRiteDay | undefined): MonthCell | undefined {
+  if (!day)
+    return undefined
+  return {
+    la: day.title,
+    zh: day.titleZh ?? '',
+    rank: day.classLabel,
+    level: day.classLabel === '一等' ? 'high' : day.classLabel === '二等' ? 'feast' : '',
+    title: [day.titleZh || day.title, ...(day.commemorationsZh ?? []).map(item => `纪念：${item}`)].join('\n'),
+  }
+}
+
+const HISPANIC_LEVEL: Record<string, MonthCell['level']> = { 'Sex capparum': 'high', 'Quatuor capparum': 'feast' }
+const HISPANIC_ORDER: Record<string, number> = { 'Sex capparum': 3, 'Quatuor capparum': 2, 'Novem lectionum': 1 }
+
+/**
+ * 西哥特礼：书里明文定下的（或只有一台的）取第一台；可选的日子取等级最高的一台，同级时取圣人节日（不取 Temporale，
+ * 例如 12/30 借用的圣诞日课与圣雅各伯同为六圆堂衣级，格子写圣雅各伯），等级后注“可选”，悬停列出全部候选。
+ * 六圆堂衣级深底、四圆堂衣级浅底。
+ */
+export function cellFromHispanic(day: HispanicDay | undefined, zh: TitlesZh | undefined): MonthCell | undefined {
+  if (!day?.options.length)
+    return undefined
+  const optional = day.status === 'optional' && day.options.length > 1
+  const score = (item: HispanicDay['options'][number]) => (HISPANIC_ORDER[item.rank ?? ''] ?? 0) * 2 + (item.role === 'Temporale' ? 0 : 1)
+  const main = optional ? day.options.reduce((best, item) => score(item) > score(best) ? item : best) : day.options[0]
+  const rankZh = main.rank ? (zh?.ranks[main.rank] ?? main.rank) : ''
+  return {
+    la: main.title,
+    zh: titleZhOf(zh, main.title) ?? '',
+    rank: optional ? [rankZh, '可选'].filter(Boolean).join(' · ') : rankZh,
+    level: (main.rank && HISPANIC_LEVEL[main.rank]) || '',
+    title: [...(optional ? ['可选：书里没写取哪一台'] : []), ...day.options.map((item) => {
+      const name = titleZhOf(zh, item.title) ?? item.title
+      return `${name}${item.rank ? `（${zh?.ranks[item.rank] ?? item.rank}）` : ''}`
+    })].join('\n'),
+  }
+}
+
+/** 某月的全部日期 “YYYY-MM-DD”。 */
+export function datesOfMonth(year: number, month: number): string[] {
+  const last = new Date(year, month, 0).getDate()
+  return Array.from({ length: last }, (_, i) => `${year}-${String(month).padStart(2, '0')}-${String(i + 1).padStart(2, '0')}`)
+}

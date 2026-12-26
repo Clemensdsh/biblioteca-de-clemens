@@ -63,4 +63,5 @@ export function titleZhOf(map: TitlesZh | undefined, title: string | undefined |
 }
 
 export const STATUS_ZH: Record<HispanicDay['status'], string> = { single: '', determined: '书里明文', optional: '可选：书里没写取哪一台' }
-export const SEASON_ZH: Record<string, string> = { adventus: '将临期', nativitas_et_apparitio: '降诞与显现期', post_epiphaniam: '主显节后', quadragesima: '四旬期', hebdomada_sancta: '圣周', pascha: '复活期', pentecostes: '五旬节', post_pentecosten: '五旬节后', cotidianum: '常年', kalendae_jejunium: 'Kalendae 斋期' }
+/** 节期名照 GCatholic 旧礼中文日历（项目 D-057）；cotidianum（书里平常日子的日课）GCatholic 没有对应，暂作“常年时期”。 */
+export const SEASON_ZH: Record<string, string> = { adventus: '将临时期', nativitas_et_apparitio: '圣诞主显时期', post_epiphaniam: '主显后时期', quadragesima: '封斋时期', hebdomada_sancta: '圣周', pascha: '复活时期', pentecostes: '圣神降临', post_pentecosten: '圣神降临后时期', cotidianum: '常年时期', kalendae_jejunium: '朔日斋期' }

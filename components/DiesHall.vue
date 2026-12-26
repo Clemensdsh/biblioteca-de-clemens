@@ -7,7 +7,8 @@ import { cyclesOf, SUNDAY_ZH, WEEKDAY_ZH } from '../features/dies/cycle'
 import { addDays, dateZh, isDate, localDate, monthGrid, weekdayZh } from '../features/dies/date'
 import { type DayCelebration, loadNewRiteDay, loadNewRiteMonth } from '../features/dies/newRite'
 import { loadOldRiteDay, type OldRiteDay } from '../features/dies/oldRite'
-import { type HispanicDay, loadFullYears, loadHispanicDay, loadTitlesZh, SEASON_ZH, STATUS_ZH, titleZhOf, type TitlesZh } from '../features/dies/hispanic'
+import { type HispanicDay, loadHispanicDay, loadTitlesZh, SEASON_ZH, STATUS_ZH, titleZhOf, type TitlesZh } from '../features/dies/hispanic'
+import { cellFromHispanic, cellFromNewRite, cellFromOldRite, datesOfMonth, type MonthCell, MONTH_RITES, type MonthRite } from '../features/dies/month'
 import { loadJson } from '../utils/loadJson'
 
 type FirstEntries = Record<string, { zh?: string, la?: string }>
@@ -19,11 +20,9 @@ const oldRite = ref<OldRiteDay>()
 const oldRiteError = ref('')
 const hispanic = ref<HispanicDay>()
 const hispanicError = ref('')
-const hispanicYears = ref<number[]>([])
 const titlesZh = ref<TitlesZh>()
 const hispanicZh = (title: string) => titleZhOf(titlesZh.value, title)
 const rankZh = (rank: string) => titlesZh.value?.ranks[rank] ?? rank
-const hispanicHasFull = computed(() => hispanicYears.value.includes(Number(date.value.slice(0, 4))))
 const firstEntries = ref<FirstEntries>({})
 let sequence = 0
 
@@ -74,30 +73,68 @@ function fromUrl() {
   date.value = isDate(wanted) ? wanted : localDate()
 }
 
-// 月历：显示所选日期所在的月份，每格是当天现行礼的默认礼仪日。换月才重新取数据，同月内点选不重取。
+// 月历：显示所选日期所在的月份；礼仪三选一（罗马礼、1962、西哥特礼），每种都画成同一格式（features/dies/month.ts）。
+// 换月或换礼才重新取数据，同月内点选不重取。选过的礼仪记在 localStorage（dies.monthRite）。
 const WEEK_HEAD = ['日', '一', '二', '三', '四', '五', '六']
 const monthKey = computed(() => date.value.slice(0, 7))
 const grid = computed(() => monthGrid(Number(date.value.slice(0, 4)), Number(date.value.slice(5, 7))))
 const monthTitle = computed(() => `${date.value.slice(0, 4)}年${Number(date.value.slice(5, 7))}月`)
-const monthData = ref<Record<string, DayCelebration[]>>({})
+const monthRite = ref<MonthRite>('current')
+const monthData = ref<Record<string, MonthCell>>({})
 const monthError = ref('')
 const today = localDate()
 let monthSequence = 0
+const MONTH_RITE_ZH: Record<MonthRite, string> = { current: '现行礼', rite1962: '1962 年礼', hispanic: '哥特日课' }
+
+/** 一个月每天的格子；1962 与西哥特礼按天取（各自有缓存），某天取不到就空着，整月都取不到才算失败。 */
+async function monthCells(rite: MonthRite, year: number, month: number): Promise<Record<string, MonthCell>> {
+  const out: Record<string, MonthCell> = {}
+  if (rite === 'current') {
+    for (const [day, items] of Object.entries(await loadNewRiteMonth(year, month))) {
+      const cell = cellFromNewRite(items)
+      if (cell)
+        out[day] = cell
+    }
+    return out
+  }
+  const dates = datesOfMonth(year, month)
+  const zh = rite === 'hispanic' ? await loadTitlesZh().catch(() => undefined) : undefined
+  const results = await Promise.allSettled(dates.map(day => rite === 'rite1962' ? loadOldRiteDay(day) : loadHispanicDay(day)))
+  results.forEach((result, i) => {
+    if (result.status !== 'fulfilled')
+      return
+    const cell = rite === 'rite1962' ? cellFromOldRite(result.value as OldRiteDay) : cellFromHispanic(result.value as HispanicDay, zh)
+    if (cell)
+      out[dates[i]] = cell
+  })
+  if (!Object.keys(out).length)
+    throw new Error('no data')
+  return out
+}
 
 async function loadMonth() {
   const mine = ++monthSequence
+  const rite = monthRite.value
   monthError.value = ''
   try {
-    const data = await loadNewRiteMonth(Number(date.value.slice(0, 4)), Number(date.value.slice(5, 7)))
+    const data = await monthCells(rite, Number(date.value.slice(0, 4)), Number(date.value.slice(5, 7)))
     if (mine === monthSequence)
       monthData.value = data
   }
   catch {
     if (mine === monthSequence) {
       monthData.value = {}
-      monthError.value = '站内暂无该月的现行礼数据。'
+      monthError.value = `站内暂无该月的${MONTH_RITE_ZH[rite]}数据。`
     }
   }
+}
+
+function setMonthRite(rite: MonthRite) {
+  monthRite.value = rite
+  try {
+    localStorage.setItem('dies.monthRite', rite)
+  }
+  catch {}
 }
 
 function shiftMonth(amount: number) {
@@ -109,29 +146,28 @@ function shiftMonth(amount: number) {
   setDate(localDate(new Date(target.getFullYear(), target.getMonth(), day, 12)))
 }
 
-/** 格子里的主名称：默认礼仪日；它是平日而另有纪念时，显示纪念更有信息量 */
-function cellMain(items: DayCelebration[] | undefined): DayCelebration | undefined {
-  if (!items?.length)
-    return undefined
-  const main = items.find(item => item.isDefault) ?? items[0]
-  return main.rank ? main : (items.find(item => item.rank) ?? main)
-}
-const cellClass = (item?: DayCelebration) => ({
-  'dies-cell-high': item?.rank === '节日',
-  'dies-cell-feast': item?.rank === '庆日',
+const cellClass = (cell?: MonthCell) => ({
+  'dies-cell-high': cell?.level === 'high',
+  'dies-cell-feast': cell?.level === 'feast',
 })
 
 // 日期变了（选择、前后一天、浏览器后退）就重新取数据；挂载时日期没变则手动取一次
 watch(date, load)
 watch(monthKey, loadMonth)
+watch(monthRite, loadMonth)
 onMounted(async () => {
-  loadFullYears().then((y) => { hispanicYears.value = y }).catch(() => {})
   loadTitlesZh().then((t) => { titlesZh.value = t }).catch(() => {})
   const before = date.value
   fromUrl()
   if (date.value === before)
     load()
-  loadMonth() // 月份若也变了，watch 会再触发一次，结果以最后一次为准
+  try {
+    const saved = localStorage.getItem('dies.monthRite') as MonthRite | null
+    if (saved && MONTH_RITES.some(item => item.key === saved))
+      monthRite.value = saved
+  }
+  catch {}
+  loadMonth() // 月份或礼仪若也变了，watch 会再触发一次，结果以最后一次为准
   window.addEventListener('popstate', fromUrl)
   try {
     firstEntries.value = await loadJson<FirstEntries>('/data/dies/martyrology-first.json')
@@ -169,7 +205,19 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
     </section>
 
     <details class="dies-month" open>
-      <summary>月历（罗马礼）</summary>
+      <summary>月历</summary>
+      <div class="dies-month-rites" role="group" aria-label="月历用哪一种礼仪">
+        <button
+          v-for="item in MONTH_RITES"
+          :key="item.key"
+          type="button"
+          :class="{ 'is-current': monthRite === item.key }"
+          :aria-pressed="monthRite === item.key"
+          @click="setMonthRite(item.key)"
+        >
+          {{ item.label }}
+        </button>
+      </div>
       <div class="dies-month-nav">
         <button type="button" aria-label="上个月" @click="shiftMonth(-1)">
           ‹
@@ -197,15 +245,15 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
                 v-if="cell"
                 type="button"
                 class="dies-cell"
-                :class="[cellClass(cellMain(monthData[cell])), { 'dies-cell-selected': cell === date, 'dies-cell-today': cell === today, 'dies-sun': column === 0 }]"
-                :title="(monthData[cell] ?? []).map(item => `${item.name}${item.rank ? `（${item.rank}）` : ''}`).join('\n')"
+                :class="[cellClass(monthData[cell]), { 'dies-cell-selected': cell === date, 'dies-cell-today': cell === today, 'dies-sun': column === 0 }]"
+                :title="monthData[cell]?.title"
                 @click="setDate(cell)"
               >
                 <span class="dies-cell-day">{{ Number(cell.slice(8)) }}</span>
-                <template v-if="cellMain(monthData[cell])">
-                  <i class="dies-cell-la" lang="la">{{ cellMain(monthData[cell])!.latinName }}</i>
-                  <span class="dies-cell-zh">{{ cellMain(monthData[cell])!.name }}</span>
-                  <span v-if="cellMain(monthData[cell])!.rank" class="dies-cell-rank">{{ cellMain(monthData[cell])!.rank }}</span>
+                <template v-if="monthData[cell]">
+                  <i class="dies-cell-la" lang="la">{{ monthData[cell].la }}</i>
+                  <span v-if="monthData[cell].zh" class="dies-cell-zh">{{ monthData[cell].zh }}</span>
+                  <span v-if="monthData[cell].rank" class="dies-cell-rank">{{ monthData[cell].rank }}</span>
                 </template>
               </button>
             </td>
@@ -280,10 +328,6 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
             </template><template v-if="hispanic.basis === 'book-silent'">
               · 书里没有这一天的 Temporale 日课，沿用
             </template>
-          </p>
-          <p class="dies-cycle">
-            <a v-if="hispanicHasFull" :href="`/breviarium-gothicum/?date=${date}`">打开这一天的哥特日课</a>
-            <span v-else>全文页目前只有 {{ hispanicYears.join('、') }} 年</span>
           </p>
         </template>
         <p v-else-if="hispanicError" class="dies-muted">
@@ -390,6 +434,32 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
     cursor: pointer;
     font-size: 0.9rem;
     color: var(--va-c-text-light);
+  }
+}
+
+.dies-month-rites {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0.6rem 0 0.2rem;
+
+  button {
+    padding: 0.2rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--va-c-divider);
+    color: var(--va-c-text-light);
+    background: transparent;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all var(--va-transition-duration, 0.2s);
+
+    &:hover,
+    &.is-current {
+      color: white;
+      background: var(--va-c-primary);
+      border-color: var(--va-c-primary);
+    }
   }
 }
 
