@@ -3,7 +3,7 @@
 // 这里只把各礼的当日数据转成同一种格子，取数据仍用 newRite.ts / oldRite.ts / hispanic.ts。
 import type { DayCelebration } from './newRite'
 import type { OldRiteDay } from './oldRite'
-import { type HispanicDay, titleZhOf, type TitlesZh } from './hispanic'
+import { dayNameZh, type HispanicDay, titleZhOf, type TitlesZh } from './hispanic'
 
 export type MonthRite = 'current' | 'rite1962' | 'hispanic'
 
@@ -56,11 +56,11 @@ const HISPANIC_LEVEL: Record<string, MonthCell['level']> = { 'Sex capparum': 'hi
 const HISPANIC_ORDER: Record<string, number> = { 'Sex capparum': 3, 'Quatuor capparum': 2, 'Novem lectionum': 1 }
 
 /**
- * 西哥特礼：书里明文定下的（或只有一台的）取第一台；可选的日子取等级最高的一台，同级时取圣人节日（不取 Temporale，
- * 例如 12/30 借用的圣诞日课与圣雅各伯同为六圆堂衣级，格子写圣雅各伯），等级后注“可选”，悬停列出全部候选。
+ * 西哥特礼：格子写礼仪日名（dayNameZh：沿用别台日课的日子写“节期 + 瞻礼几”，D-059）。书里明文定下的（或只有一台的）取第一台；
+ * 可选的日子照自由纪念的做法：取等级最高的一台，同级时取圣人节日，等级后注“可选”，悬停列出全部候选（沿用的注明日课沿用哪一台）。
  * 六圆堂衣级深底、四圆堂衣级浅底。
  */
-export function cellFromHispanic(day: HispanicDay | undefined, zh: TitlesZh | undefined): MonthCell | undefined {
+export function cellFromHispanic(date: string, day: HispanicDay | undefined, zh: TitlesZh | undefined): MonthCell | undefined {
   if (!day?.options.length)
     return undefined
   const optional = day.status === 'optional' && day.options.length > 1
@@ -69,11 +69,13 @@ export function cellFromHispanic(day: HispanicDay | undefined, zh: TitlesZh | un
   const rankZh = main.rank ? (zh?.ranks[main.rank] ?? main.rank) : ''
   return {
     la: main.title,
-    zh: titleZhOf(zh, main.title) ?? '',
+    zh: dayNameZh(date, day, main, zh) ?? '',
     rank: optional ? [rankZh, '可选'].filter(Boolean).join(' · ') : rankZh,
     level: (main.rank && HISPANIC_LEVEL[main.rank]) || '',
     title: [...(optional ? ['可选：书里没写取哪一台'] : []), ...day.options.map((item) => {
-      const name = titleZhOf(zh, item.title) ?? item.title
+      const name = dayNameZh(date, day, item, zh) ?? item.title
+      if (item.borrowed)
+        return `${name}（书里没有这一天的日课，日课沿用：${titleZhOf(zh, item.title) ?? item.title}）`
       return `${name}${item.rank ? `（${zh?.ranks[item.rank] ?? item.rank}）` : ''}`
     })].join('\n'),
   }

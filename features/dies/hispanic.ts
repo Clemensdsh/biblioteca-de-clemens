@@ -8,6 +8,8 @@ export interface HispanicOption {
   role: string
   title: string
   rank: string | null
+  /** 书里没有这一天的日课、沿用这一台（项目 D-059）：rank 为空，页面写“沿用” */
+  borrowed?: boolean
 }
 export interface HispanicDay {
   /** single 只有一台；determined 书里明文（REGULA）定了；optional 书里没写，列候选 */
@@ -65,3 +67,30 @@ export function titleZhOf(map: TitlesZh | undefined, title: string | undefined |
 export const STATUS_ZH: Record<HispanicDay['status'], string> = { single: '', determined: '书里明文', optional: '可选：书里没写取哪一台' }
 /** 节期名照 GCatholic 旧礼中文日历（项目 D-057）；cotidianum（书里平常日子的日课）GCatholic 没有对应，暂作“常年时期”。 */
 export const SEASON_ZH: Record<string, string> = { adventus: '将临时期', nativitas_et_apparitio: '圣诞主显时期', post_epiphaniam: '主显后时期', quadragesima: '封斋时期', hebdomada_sancta: '圣周', pascha: '复活时期', pentecostes: '圣神降临', post_pentecosten: '圣神降临后时期', cotidianum: '常年时期', kalendae_jejunium: '朔日斋期' }
+
+const WEEKDAY_DAY_ZH = ['主日', '瞻礼二', '瞻礼三', '瞻礼四', '瞻礼五', '瞻礼六', '瞻礼七']
+
+/**
+ * 瞻礼单与月历上的礼仪日名（项目 D-059）：首要反映这一天在西哥特礼里是什么日子，日课借不借用别台是日课的事。
+ * - Temporale 沿用别台（书里没有这一天的日课）：节期 + 瞻礼几 / 主日，例“圣诞主显时期瞻礼五”；
+ * - 书里只印“瞻礼几”“第几周瞻礼几”“第二日”这类标题的 Temporale：前面补节期名；
+ * - 朔日斋期各天：“某月朔日斋期第几日”；1/13：主显八日庆期（日课照主显节念）；
+ * - 其余（节日、圣人、有专名的主日）：日课标题的中译。
+ */
+export function dayNameZh(date: string, day: HispanicDay, option: HispanicOption, zh: TitlesZh | undefined): string | undefined {
+  const season = SEASON_ZH[day.season] ?? ''
+  const [, month, dom] = date.split('-').map(Number)
+  const office = titleZhOf(zh, option.title) ?? ''
+  // 三次朔日斋期（节前三天，项目 D-053）：书里斋期各天的日课标题是“因主耶稣基督之名”“第二日”之类，礼仪日名作“某月朔日斋期第几日”
+  const fastStart: Record<number, number> = { 1: 3, 9: 11, 11: 8 }
+  if (option.role === 'Temporale' && day.season === 'kalendae_jejunium' && fastStart[month] && dom >= fastStart[month] && dom < fastStart[month] + 3 && /斋期|第二日|第三日|之名/u.test(office))
+    return `${({ 1: '一', 9: '九', 11: '十一' } as Record<number, string>)[month]}月朔日斋期第${'一二三'[dom - fastStart[month]]}日${month === 1 && dom === 5 ? '，即主显望日' : ''}`
+  // 1/13 主显八日庆期：书里 p142 写明照主显节当天念，所以日课标题是主显节的；礼仪日是八日庆期（项目 D-053 B10）
+  if (month === 1 && dom === 13 && option.role === 'Temporale' && option.title.startsWith('IN FESTO APPARITIONIS'))
+    return '主显八日庆期'
+  if (option.role === 'Temporale' && option.borrowed)
+    return `${season}${WEEKDAY_DAY_ZH[new Date(`${date}T12:00:00`).getDay()]}`
+  if (office && option.role === 'Temporale' && /^(?:瞻礼|第|接着)/u.test(office))
+    return `${season}${office}`
+  return office || undefined
+}

@@ -7,7 +7,7 @@ import { cyclesOf, SUNDAY_ZH, WEEKDAY_ZH } from '../features/dies/cycle'
 import { addDays, dateZh, isDate, localDate, monthGrid, weekdayZh } from '../features/dies/date'
 import { type DayCelebration, loadNewRiteDay, loadNewRiteMonth } from '../features/dies/newRite'
 import { loadOldRiteDay, type OldRiteDay } from '../features/dies/oldRite'
-import { type HispanicDay, loadHispanicDay, loadTitlesZh, SEASON_ZH, STATUS_ZH, titleZhOf, type TitlesZh } from '../features/dies/hispanic'
+import { dayNameZh, type HispanicDay, type HispanicOption, loadHispanicDay, loadTitlesZh, SEASON_ZH, STATUS_ZH, titleZhOf, type TitlesZh } from '../features/dies/hispanic'
 import { cellFromHispanic, cellFromNewRite, cellFromOldRite, datesOfMonth, type MonthCell, MONTH_RITES, type MonthRite } from '../features/dies/month'
 import { loadJson } from '../utils/loadJson'
 
@@ -21,7 +21,8 @@ const oldRiteError = ref('')
 const hispanic = ref<HispanicDay>()
 const hispanicError = ref('')
 const titlesZh = ref<TitlesZh>()
-const hispanicZh = (title: string) => titleZhOf(titlesZh.value, title)
+const hispanicZh = (option: HispanicOption) => hispanic.value ? dayNameZh(date.value, hispanic.value, option, titlesZh.value) : undefined
+const officeZh = (title: string) => titleZhOf(titlesZh.value, title)
 const rankZh = (rank: string) => titlesZh.value?.ranks[rank] ?? rank
 const firstEntries = ref<FirstEntries>({})
 let sequence = 0
@@ -103,7 +104,7 @@ async function monthCells(rite: MonthRite, year: number, month: number): Promise
   results.forEach((result, i) => {
     if (result.status !== 'fulfilled')
       return
-    const cell = rite === 'rite1962' ? cellFromOldRite(result.value as OldRiteDay) : cellFromHispanic(result.value as HispanicDay, zh)
+    const cell = rite === 'rite1962' ? cellFromOldRite(result.value as OldRiteDay) : cellFromHispanic(dates[i], result.value as HispanicDay, zh)
     if (cell)
       out[dates[i]] = cell
   })
@@ -315,11 +316,13 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
           <ul class="dies-celebrations">
             <!-- 与 1962 行一致：中文名 + 等级，拉丁标题在下（没有中译时只显示拉丁） -->
             <li v-for="(item, k) in hispanic.options" :key="k" :class="{ 'dies-minor': hispanic.status === 'determined' && k > 0 }">
-              <span v-if="hispanicZh(item.title)" class="dies-name">{{ hispanicZh(item.title) }}</span>
+              <span v-if="hispanicZh(item)" class="dies-name">{{ hispanicZh(item) }}</span>
               <i v-else class="dies-name dies-latin" lang="la">{{ item.title }}</i>
               <span v-if="item.rank" class="dies-rank">{{ rankZh(item.rank) }}</span>
               <span class="dies-psalter">{{ item.role }}</span>
-              <i v-if="hispanicZh(item.title)" class="dies-hispanic-latin dies-latin" lang="la">{{ item.title }}</i>
+              <!-- 礼仪日名下面是日课标题；书里没有这一天的日课、沿用别台时注明（D-059） -->
+              <span v-if="item.borrowed" class="dies-hispanic-borrowed">书里没有这一天的日课，日课沿用：{{ officeZh(item.title) || item.title }}</span>
+              <i v-if="hispanicZh(item)" class="dies-hispanic-latin dies-latin" lang="la">{{ item.title }}</i>
             </li>
           </ul>
           <p class="dies-cycle">
@@ -701,6 +704,14 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
 .dies-old-latin {
   margin: 0.25rem 0 0;
   font-size: 1.1rem;
+  color: var(--va-c-text-light);
+}
+
+.dies-hispanic-borrowed {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 1rem;
+  font-weight: 400;
   color: var(--va-c-text-light);
 }
 

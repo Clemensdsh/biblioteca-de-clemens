@@ -72,6 +72,8 @@ export interface Option {
   title: string
   rank?: string | null
   fromDate?: string | null
+  /** 书里没有这一天的日课、沿用这一台（项目 D-059）：不挂原台的等级，页面写“沿用” */
+  borrowed?: boolean | null
   office?: string | null
   cells: Array<{ slug: TabSlug, sections: Section[] }>
   note?: string | null

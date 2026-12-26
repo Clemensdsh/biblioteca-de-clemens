@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { loadHispanicDay, loadTitlesZh } from './hispanic'
+import { dayNameZh, loadHispanicDay, loadTitlesZh } from './hispanic'
 import { cellFromHispanic, cellFromNewRite, cellFromOldRite, datesOfMonth, MONTH_RITES } from './month'
 import { describeCelebration } from './newRite'
 
@@ -29,14 +29,32 @@ describe('瞻礼单月历：三种礼仪同一格式', () => {
 
   it('西哥特礼：中文名 + 等级中文；六圆堂衣级深底；可选的日子标“可选”并在悬停里列出全部候选', async () => {
     const zh = await loadTitlesZh(load)
-    const christmas = cellFromHispanic(await loadHispanicDay('2026-12-25', load), zh)!
+    const christmas = cellFromHispanic('2026-12-25', await loadHispanicDay('2026-12-25', load), zh)!
     expect(christmas).toMatchObject({ zh: '耶稣圣诞', rank: '六圆堂衣级', level: 'high' })
     const optional = await loadHispanicDay('2026-01-19', load)
-    const cell = cellFromHispanic(optional, zh)!
+    const cell = cellFromHispanic('2026-01-19', optional, zh)!
     expect(cell.rank).toContain('可选')
     expect(cell.title.split('\n')).toHaveLength(optional.options.length + 1)
     // 同为六圆堂衣级时取圣人节日，不取借用的 Temporale
-    expect(cellFromHispanic(await loadHispanicDay('2026-12-30', load), zh)!.zh).toContain('雅各伯')
+    expect(cellFromHispanic('2026-12-30', await loadHispanicDay('2026-12-30', load), zh)!.zh).toContain('雅各伯')
+    // 12/31 借用的圣诞日课不挂六圆堂衣级（D-059），格子写当天的圣高隆巴，悬停里注明沿用
+    const dec31 = cellFromHispanic('2026-12-31', await loadHispanicDay('2026-12-31', load), zh)!
+    expect(dec31.zh).toContain('高隆巴')
+    expect(dec31.title).toContain('圣诞主显时期瞻礼五（书里没有这一天的日课，日课沿用：耶稣圣诞）')
+  })
+
+  it('礼仪日名：沿用别台的日子写“节期 + 瞻礼几”；书里只印“瞻礼几”的平日补节期名（D-059）', async () => {
+    const zh = await loadTitlesZh(load)
+    const dec31 = await loadHispanicDay('2026-12-31', load)
+    expect(dayNameZh('2026-12-31', dec31, dec31.options[0], zh)).toBe('圣诞主显时期瞻礼五')
+    const jan9 = await loadHispanicDay('2026-01-09', load)
+    expect(cellFromHispanic('2026-01-09', jan9, zh)!.zh).toMatch(/^.+时期瞻礼六$/)
+    const name = async (d: string) => { const x = await loadHispanicDay(d, load); return dayNameZh(d, x, x.options[0], zh) }
+    expect(await name('2026-01-03')).toBe('一月朔日斋期第一日')
+    expect(await name('2026-01-05')).toBe('一月朔日斋期第三日，即主显望日')
+    expect(await name('2026-09-11')).toBe('九月朔日斋期第一日')
+    expect(await name('2026-11-08')).toBe('十一月朔日斋期第一日')
+    expect(await name('2026-01-13')).toBe('主显八日庆期')
   })
 
   it('某月的全部日期（闰年二月 29 天）', () => {

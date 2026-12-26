@@ -67,7 +67,7 @@ const subtitle = computed(() => [day.value?.meta['节期'], option.value ? optio
 const titlesZh = ref<TitlesZh>()
 /** 拉丁标题下的中文名与等级（照罗马大日课页面：拉丁大标题下一行“中文名　等级”） */
 const titleZh = computed(() => titleZhOf(titlesZh.value, option.value?.title) || '')
-const rankZh = computed(() => (option.value?.rank && titlesZh.value?.ranks[option.value.rank]) || '')
+const rankZh = computed(() => option.value?.borrowed ? '沿用（书里没有这一天的日课）' : (option.value?.rank && titlesZh.value?.ranks[option.value.rank]) || '')
 const remarks = computed(() => (day.value?.status === 'optional' ? 1 : 0))
 
 onMounted(async () => {
