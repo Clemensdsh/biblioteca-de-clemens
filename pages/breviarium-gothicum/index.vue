@@ -308,7 +308,7 @@ function officeHeading(index: number) {
           </div>
         </details>
       </header>
-      <p v-if="!option" class="bg-status">请在上面选择要看的日课。书里没有写这一天取哪一台，所以这里不替你选。</p>
+      <p v-if="!option" class="bg-status">请在上方选择日课。书里没有规定这一天取哪一台，故列出全部候选，由读者自行选择。</p>
       <p v-else-if="option.note" class="bg-status">{{ option.note }}</p>
 
       <template v-for="(section, s) in sections" :key="`${day.date}-${option?.id}-${tab}-${s}`">
