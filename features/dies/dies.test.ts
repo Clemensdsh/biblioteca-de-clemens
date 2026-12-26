@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { diesRows, linksOf } from '../../config/dies'
 import { halls } from '../../config/halls'
-import { cyclesOf, liturgicalYear } from './cycle'
+import { cyclesOf, liturgicalYear, SUNDAY_ZH, WEEKDAY_ZH } from './cycle'
 import { addDays, dateZh, isDate, monthGrid, weekdayZh } from './date'
 import { resolveCalendarDay } from '../liturgiaHorarum/engine/calendar/calendar'
 import { describeCelebration } from './newRite'
@@ -19,6 +19,11 @@ describe('读经周期', () => {
   it('主日年 A/B/C、平日年 I/II', () => {
     expect(cyclesOf('2026-06-01')).toEqual({ sunday: 'A', weekday: 'II' }) // 礼仪年 2026：2026 % 3 = 1 → A，偶数 → II
     expect(cyclesOf('2026-11-29')).toEqual({ sunday: 'B', weekday: 'I' }) // 将临期第一主日起进入礼仪年 2027
+  })
+
+  it('中文叫法：主日甲乙丙年，平日单数年、双数年', () => {
+    const c = cyclesOf('2026-12-26')
+    expect(`主日读经${SUNDAY_ZH[c.sunday]}年 · 平日读经${WEEKDAY_ZH[c.weekday]}`).toBe('主日读经乙年 · 平日读经单数年')
   })
 
   it('与时辰礼仪引擎礼历的读经年逐日一致（1900–2199）', () => {
@@ -90,7 +95,7 @@ describe('日期工具', () => {
   })
 })
 
-describe('今日礼仪页的版面配置', () => {
+describe('瞻礼单页的版面配置', () => {
   it('每个按钮都能在 halls.ts 里找到，名称、网址、图标沿用，颜色统一成「每日圣人录」的颜色', () => {
     const all = halls.flatMap(hall => hall.links ?? [])
     const unified = all.find(item => item.url === '/martyrology/')!.color

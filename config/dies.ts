@@ -1,4 +1,4 @@
-// 今日礼仪（/dies/）聚合页的版面：一行一个礼。按钮不另写一份，按网址从 config/halls.ts 的现有按钮里取，
+// 瞻礼单（/dies/）聚合页的版面：一行一个礼。按钮不另写一份，按网址从 config/halls.ts 的现有按钮里取，
 // 名称、图标、颜色原样沿用；以后要改按钮，只改 halls.ts。
 // 新增一个礼，只在 diesRows 里加一行。
 
@@ -36,7 +36,7 @@ export const diesRows: DiesRow[] = [
   },
   {
     key: 'hispanic',
-    title: '西班牙礼',
+    title: '西哥特礼',
     subtitle: '哥特日课',
     links: ['/breviarium-gothicum/'],
     martyrology: false,

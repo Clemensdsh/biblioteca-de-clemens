@@ -2,6 +2,7 @@
 import { useHead } from '@unhead/vue'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import BgCard from '../../components/breviariumGothicumV2/BgCard.vue'
+import { loadTitlesZh, titleZhOf, type TitlesZh } from '../../features/dies/hispanic'
 import {
   addDays,
   BreviariumGothicumV2Loader,
@@ -63,6 +64,10 @@ const atFirst = computed(() => !manifest.value || date.value <= manifest.value.f
 const atLast = computed(() => !manifest.value || date.value >= manifest.value.to)
 const title = computed(() => option.value?.title || '')
 const subtitle = computed(() => [day.value?.meta['节期'], option.value ? option.value.roleText : '', option.value?.rank, option.value?.fromDate ? `${option.value.fromDate} 移来` : ''].filter(Boolean).join(' · '))
+const titlesZh = ref<TitlesZh>()
+/** 拉丁标题下的中文名与等级（照罗马大日课页面：拉丁大标题下一行“中文名　等级”） */
+const titleZh = computed(() => titleZhOf(titlesZh.value, option.value?.title) || '')
+const rankZh = computed(() => (option.value?.rank && titlesZh.value?.ranks[option.value.rank]) || '')
 const remarks = computed(() => (day.value?.status === 'optional' ? 1 : 0))
 
 onMounted(async () => {
@@ -77,6 +82,7 @@ onMounted(async () => {
   try {
     manifest.value = await loader.manifest()
     loader.notes().then(value => (notes.value = value)).catch(() => {})
+    loadTitlesZh().then(value => (titlesZh.value = value)).catch(() => {})
   }
   catch (error) {
     message.value = `数据清单加载失败：${(error as Error).message}`
@@ -273,6 +279,7 @@ function officeHeading(index: number) {
       <header class="bg-office-header">
         <p class="bg-date">{{ day.heading }}</p>
         <h2 v-if="option" lang="la">{{ title }}</h2>
+        <p v-if="option && titleZh" class="bg-title-zh" lang="zh-CN">{{ titleZh }}<template v-if="rankZh">　{{ rankZh }}</template></p>
         <h2 v-else>本日有 {{ day.options.length }} 个可选日课</h2>
         <p v-if="subtitle" class="bg-season">{{ subtitle }}</p>
         <p class="bg-status-line" :class="`is-${day.status}`">
@@ -290,6 +297,7 @@ function officeHeading(index: number) {
           >
             <small>{{ item.roleText }}{{ item.fromDate ? `（${item.fromDate} 移来）` : '' }}</small>
             <span lang="la">{{ item.title }}</span>
+            <small v-if="titleZhOf(titlesZh, item.title)" lang="zh-CN">{{ titleZhOf(titlesZh, item.title) }}</small>
             <small v-if="item.rank">{{ item.rank }}</small>
           </button>
         </nav>
@@ -305,6 +313,7 @@ function officeHeading(index: number) {
 
       <template v-for="(section, s) in sections" :key="`${day.date}-${option?.id}-${tab}-${s}`">
         <p v-if="officeHeading(s)" class="bg-office-title" lang="la">{{ officeHeading(s) }}</p>
+        <p v-if="officeHeading(s) && titleZhOf(titlesZh, officeHeading(s))" class="bg-office-title-zh" lang="zh-CN">{{ titleZhOf(titlesZh, officeHeading(s)) }}</p>
         <section class="bg-section" :class="`is-${section.kind}`">
           <h3 class="bg-hour-title" lang="la">{{ section.label || section.title }}</h3>
           <template v-for="(item, i) in section.items" :key="i">
@@ -539,6 +548,14 @@ function officeHeading(index: number) {
   letter-spacing: 0;
 }
 
+/* 拉丁大标题下的中文名与等级，照罗马大日课页面 .officium1962-heading-zh */
+.bg-title-zh {
+  margin: 0.15rem 0 0.4rem;
+  color: var(--va-c-text);
+  font-family: var(--va-font-sans, system-ui, sans-serif);
+  font-size: 1.1rem;
+}
+
 .bg-date,
 .bg-season {
   margin: 0.2rem 0;
@@ -616,6 +633,14 @@ function officeHeading(index: number) {
   color: var(--bg-heading);
   font-size: 0.95rem;
   font-variant: small-caps;
+  text-align: center;
+}
+
+.bg-office-title-zh {
+  margin: 0 0 0.2rem;
+  color: var(--bg-heading);
+  font-family: var(--va-font-sans, system-ui, sans-serif);
+  font-size: 0.9rem;
   text-align: center;
 }
 

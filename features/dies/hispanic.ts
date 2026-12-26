@@ -1,4 +1,4 @@
-// 今日礼仪页“西班牙礼（哥特日课）”一行的数据：哥特日课第二版项目（Q:\文库\西班牙日课-v2）导出的每日摘要
+// 瞻礼单页“西哥特礼（哥特日课）”一行的数据：哥特日课第二版项目（Q:\文库\西班牙日课-v2）导出的每日摘要
 // public/data/breviarium-gothicum-pl/summary/<year>.json（1900–2199）：按 1775 年版书里的瞻礼单与 REGULA 优先级，
 // 当天的候选日课（标题、角色、等级）、裁决状态、Temporale 的依据类型。只取标题，不取正文。
 // 全文页（/breviarium-gothicum/）目前只有 manifest.years 里的年份。
@@ -42,6 +42,24 @@ export async function loadFullYears(load: <T>(url: string) => Promise<T> = loadJ
   if (!fullYears || load !== loadJson)
     fullYears = load<{ years: number[] }>(`${ROOT}manifest.json`).then(m => m.years)
   return fullYears
+}
+
+/** 日课标题中译（项目 office_titles_zh_build.py 导出的 titles-zh.json）：titles 以去掉末尾标点的拉丁标题为键；ranks 是等级的中文。 */
+export interface TitlesZh {
+  titles: Record<string, string>
+  ranks: Record<string, string>
+}
+let titlesZh: Promise<TitlesZh> | undefined
+
+export async function loadTitlesZh(load: <T>(url: string) => Promise<T> = loadJson): Promise<TitlesZh> {
+  if (!titlesZh || load !== loadJson)
+    titlesZh = load<TitlesZh>(`${ROOT}titles-zh.json`)
+  return titlesZh
+}
+
+/** 拉丁标题的中译；详细数据里的标题末尾带句号、逗号、冒号，查表前去掉。没有中译时返回 undefined。 */
+export function titleZhOf(map: TitlesZh | undefined, title: string | undefined | null): string | undefined {
+  return title ? map?.titles[title.replace(/[\s.,:;]+$/u, '')] : undefined
 }
 
 export const STATUS_ZH: Record<HispanicDay['status'], string> = { single: '', determined: '书里明文', optional: '可选：书里没写取哪一台' }

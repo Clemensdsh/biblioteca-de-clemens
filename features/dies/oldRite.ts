@@ -1,4 +1,4 @@
-// 今日礼仪页“1962 年礼”一行的数据：由浏览器端 1960 日课引擎（officium-engine）按分片实时计算（1900–2199），
+// 瞻礼单页“1962 年礼”一行的数据：由浏览器端 1960 日课引擎（officium-engine）按分片实时计算（1900–2199），
 // 同时返回拉丁标题、中文礼仪日名称、等级（一至四等）与当日纪念（中文术语对齐 gCatholic 1962 特殊形式日历）。
 import { getSharedOfficium1960Client } from '../officium1962/engineClient'
 import { isSupportedOfficiumEngineDate } from '../officium1962/engineConfig'

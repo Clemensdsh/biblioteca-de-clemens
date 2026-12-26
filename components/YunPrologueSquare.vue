@@ -81,17 +81,17 @@ const showContent = ref(false)
           flex="~ wrap"
         >
           <slot />
-          <!-- 「今日礼仪」独占第一行，下面一行是各馆；按钮样式同 YunSiteLinkItem，图标用聚合页的十字莲花 logo -->
+          <!-- 「瞻礼单」独占第一行，下面一行是各馆；按钮样式同 YunSiteLinkItem，图标用聚合页的十字莲花 logo -->
           <AppLink
             class="link-item dies-entry inline-flex-center gap-2 transition rounded-lg text-xl p-2 md:(text-lg p-2) lg:(text-xl p-3) text-$va-c-text"
             bg="white/5 dark:black/5"
             inline-flex
             to="/dies/"
-            title="今日礼仪"
+            title="瞻礼单"
             hover="bg-white/80 dark:bg-black/80"
           >
             <img class="dies-icon" src="/images/cross-lotus.svg" alt="" width="72" height="72">
-            <span>今日礼仪</span>
+            <span>瞻礼单</span>
           </AppLink>
           <span class="hall-break" />
           <YunSiteLinkItem

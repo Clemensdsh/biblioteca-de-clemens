@@ -1,13 +1,13 @@
 <script setup lang="ts">
-// 今日礼仪（/dies/）聚合页：一行一个礼，每行是当日礼仪日、现有阅读页的按钮、当日圣人录第一条。
+// 瞻礼单（/dies/）聚合页：一行一个礼，每行是当日礼仪日、现有阅读页的按钮、当日圣人录第一条。
 // 阅读页的内容不在这里重做，按钮沿用 config/halls.ts 里已有的。
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { diesRows, linksOf } from '../config/dies'
-import { cyclesOf } from '../features/dies/cycle'
+import { cyclesOf, SUNDAY_ZH, WEEKDAY_ZH } from '../features/dies/cycle'
 import { addDays, dateZh, isDate, localDate, monthGrid, weekdayZh } from '../features/dies/date'
 import { type DayCelebration, loadNewRiteDay, loadNewRiteMonth } from '../features/dies/newRite'
 import { loadOldRiteDay, type OldRiteDay } from '../features/dies/oldRite'
-import { type HispanicDay, loadFullYears, loadHispanicDay, SEASON_ZH, STATUS_ZH } from '../features/dies/hispanic'
+import { type HispanicDay, loadFullYears, loadHispanicDay, loadTitlesZh, SEASON_ZH, STATUS_ZH, titleZhOf, type TitlesZh } from '../features/dies/hispanic'
 import { loadJson } from '../utils/loadJson'
 
 type FirstEntries = Record<string, { zh?: string, la?: string }>
@@ -20,6 +20,9 @@ const oldRiteError = ref('')
 const hispanic = ref<HispanicDay>()
 const hispanicError = ref('')
 const hispanicYears = ref<number[]>([])
+const titlesZh = ref<TitlesZh>()
+const hispanicZh = (title: string) => titleZhOf(titlesZh.value, title)
+const rankZh = (rank: string) => titlesZh.value?.ranks[rank] ?? rank
 const hispanicHasFull = computed(() => hispanicYears.value.includes(Number(date.value.slice(0, 4))))
 const firstEntries = ref<FirstEntries>({})
 let sequence = 0
@@ -123,6 +126,7 @@ watch(date, load)
 watch(monthKey, loadMonth)
 onMounted(async () => {
   loadFullYears().then((y) => { hispanicYears.value = y }).catch(() => {})
+  loadTitlesZh().then((t) => { titlesZh.value = t }).catch(() => {})
   const before = date.value
   fromUrl()
   if (date.value === before)
@@ -231,7 +235,7 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
           加载中…
         </p>
         <p class="dies-cycle">
-          主日读经 {{ cycles.sunday }} 年 · 平日读经 {{ cycles.weekday }} 年
+          主日读经{{ SUNDAY_ZH[cycles.sunday] }}年 · 平日读经{{ WEEKDAY_ZH[cycles.weekday] }}
         </p>
       </div>
 
@@ -261,9 +265,13 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
       <div v-else-if="row.key === 'hispanic'" class="dies-day">
         <template v-if="hispanic">
           <ul class="dies-celebrations">
+            <!-- 与 1962 行一致：中文名 + 等级，拉丁标题在下（没有中译时只显示拉丁） -->
             <li v-for="(item, k) in hispanic.options" :key="k" :class="{ 'dies-minor': hispanic.status === 'determined' && k > 0 }">
-              <i class="dies-name dies-latin" lang="la">{{ item.title }}</i>
-              <span class="dies-rank">{{ item.role }}{{ item.rank ? ` · ${item.rank}` : '' }}</span>
+              <span v-if="hispanicZh(item.title)" class="dies-name">{{ hispanicZh(item.title) }}</span>
+              <i v-else class="dies-name dies-latin" lang="la">{{ item.title }}</i>
+              <span v-if="item.rank" class="dies-rank">{{ rankZh(item.rank) }}</span>
+              <span class="dies-psalter">{{ item.role }}</span>
+              <i v-if="hispanicZh(item.title)" class="dies-hispanic-latin dies-latin" lang="la">{{ item.title }}</i>
             </li>
           </ul>
           <p class="dies-cycle">
@@ -623,6 +631,14 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
 .dies-old-latin {
   margin: 0.25rem 0 0;
   font-size: 1.1rem;
+  color: var(--va-c-text-light);
+}
+
+.dies-hispanic-latin {
+  display: block;
+  margin: 0.1rem 0 0.3rem;
+  font-size: 1.1rem;
+  font-weight: 400;
   color: var(--va-c-text-light);
 }
 

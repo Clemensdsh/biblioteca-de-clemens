@@ -1,9 +1,13 @@
-// 今日礼仪页的读经周期：主日 A/B/C 年、平日 I/II 年。纯函数，不联网。
+// 瞻礼单页的读经周期：主日 A/B/C 年（中文甲、乙、丙年）、平日 I/II 年（中文单数年、双数年，照香港教区礼仪日历“主日读经采用甲年・平日读经采用双数年”；
+// 1969 年《新订弥撒圣经选读程序》：单数年为第一年、双数年为第二年）。纯函数，不联网。
 // 礼仪年从将临期第一主日起算：该日或之后属于下一个日历年的礼仪年。
 // 主日年：礼仪年数除以 3，余 1 为 A、余 2 为 B、整除为 C；平日年：奇数为 I、偶数为 II。
 
 export type SundayCycle = 'A' | 'B' | 'C'
 export type WeekdayCycle = 'I' | 'II'
+
+export const SUNDAY_ZH: Record<SundayCycle, string> = { A: '甲', B: '乙', C: '丙' }
+export const WEEKDAY_ZH: Record<WeekdayCycle, string> = { I: '单数年', II: '双数年' }
 
 function ymd(year: number, month: number, day: number) {
   return new Date(year, month - 1, day, 12)

@@ -1,4 +1,4 @@
-// 今日礼仪页“现行礼”一行的数据：由时辰礼仪引擎（features/liturgiaHorarum/engine/，lh-engine）的礼历在浏览器里
+// 瞻礼单页“现行礼”一行的数据：由时辰礼仪引擎（features/liturgiaHorarum/engine/，lh-engine）的礼历在浏览器里
 // 算出当日的礼仪日、纪念和等级（1900–2199），只取标题，不取经文、不发请求。
 // 中文名称与等级沿用时辰礼仪页的规则（features/liturgiaHorarum/titleZh.ts）。
 
