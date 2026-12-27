@@ -27,6 +27,7 @@
 - 殉道圣人录：暂停，等译稿翻完 → `docs/status/martyrology.md`
 - 瞻礼单 `/dies/`（原名今日礼仪）：五个礼都有逐日信息（12-27 加加色丁礼；同日加东叙利亚传统 · 儒略历，依 Maclean 1894，含礼仪读经）→ `docs/status/dies.md`
 - 每日犹太祈祷/读经：在未合并分支 `origin/siddur-daily` → `docs/status/siddur.md`
+- 圣教日课 `/officium-sinicum/`（12-28 已推送）：两排可拖动模块，早/中/晚公念式，不存状态；早晚课等据《要经汇集》，瞻礼经据站内《周年瞻礼经》、按 1962 礼历配篇（含移期）。同日修周年瞻礼经录文 5 篇圣母德叙祷文、误加小字等。四样经未录入 → `docs/status/officium-sinicum.md`
 - 周年瞻礼经：已上到 PDF 第 317 页，之后是否继续待确认（记录见 `docs/archive/progress-2026-11.md`、`-12.md`）。
 
 ## 待用户决定

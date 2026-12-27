@@ -63,6 +63,7 @@ export const halls: Hall[] = [
     color: '#E8913A',
     intro: '汉语天主教古经与文言译本：《周年瞻礼经》、公经日诵、教会文献与译名研究。',
     links: [
+      { name: '圣教日课', url: '/officium-sinicum/', icon: 'i-ri-book-open-line', color: '#E8913A' },
       { name: '周年瞻礼经', url: '/annual-feasts/', icon: 'i-ri-file-text-line', color: '#E8913A' },
       { name: '弥撒经典', url: '/missale-1670/', icon: 'i-ri-book-open-line', color: '#E8913A' },
       { name: '圣教日课（康熙年间）', url: '/shengjiao-rike-kangxi/', icon: 'i-ri-book-open-line', color: '#E8913A' },

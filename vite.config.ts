@@ -37,6 +37,8 @@ function isClientOnlyRoute(route: string) {
     '/missale-1670/',
     '/shengjiao-rike-kangxi',
     '/shengjiao-rike-kangxi/',
+    '/officium-sinicum',
+    '/officium-sinicum/',
     '/posts/saturday-memorial-of-our-lady-office',
     '/posts/saturday-memorial-of-our-lady-office/',
     '/posts/office-of-the-dead-1962',
