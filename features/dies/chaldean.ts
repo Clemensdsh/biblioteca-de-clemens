@@ -214,7 +214,7 @@ export const CHALDEAN_EASTER: Record<number, ChaldeanItem> = {
   56: item('天主圣三', 'Holy Trinity', '庆节'),
   60: item('基督圣体圣血', 'Corpus Christi', '庆节'),
   68: item('耶稣圣心', 'Sacred Heart of Jesus', '纪念'),
-  98: item('努萨尔德尔主日（十二宗徒纪念）', 'Sunday of Nusardel (Commemoration of the Twelve Apostles)'),
+  98: item('十二宗徒主日（努萨尔德尔）', 'Sunday of Nusardel (Commemoration of the Twelve Apostles)'),
 }
 
 /** 主显期的星期五，依次纪念；最后一个星期五（大斋前）是追思已亡。各堂主保（第六个）是地方的，不收。 */
