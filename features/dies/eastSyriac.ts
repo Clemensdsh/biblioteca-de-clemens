@@ -6,6 +6,8 @@
 //   厄里亚期第四主日必须是十字圣架（9/13）后的第一个主日，其余主日随之调动；十字圣架若在厄里亚期第一主日前一周内，
 //   第一主日不动，下一主日用第四主日的经文（p.278 注）；复活节晚时梅瑟期主日部分或全部省去（p.280 注）；
 //   圣诞落在主日、星期一、星期二时只有一个圣诞期主日（p.281 附注）。
+// p.282–283 “没有专用读经的日子”表（Kashkul 抄本）里 Maclean 时仍在守的也收，作“地方纪念”，排最后、不标等级；
+// 标星号已废的不收。
 // 书里没有明说、这里自定的：主显期只有 4 个或 3 个主日时的合并次序；圣诞落在星期五、六时星期五纪念放不下的省去。
 
 import { CHALDEAN_SEASONS, type ChaldeanSeason, SLIBA } from './chaldean'
@@ -18,6 +20,8 @@ export interface EsItem {
   en: string
   rank: EsRank
   kashkul?: boolean
+  /** 地方纪念（p.282–283 表）：排在最后，月历格子不拿它当主标题 */
+  local?: boolean
   note?: string
 }
 
@@ -209,6 +213,12 @@ function yearTable(y: number): YearTable {
   // 固定日期
   for (const [m, d, id] of [[12, 25, 'nativity'], [1, 6, 'epiphany'], [4, 24, 'george'], [5, 15, 'mary-may'], [7, 3, 'tuma'], [8, 1, 'mary-fast'], [8, 6, 'transfig'], [8, 15, 'mary-aug'], [9, 13, 'cross']] as [number, number, string][])
     addDay(J(y, m, d), id)
+  // p.282–283 的地方纪念（Kashkul）：固定日期，另有“三月第一个星期三”“十月第一个星期一”
+  for (const [m, d, id] of [[4, 15, 'local-shimun'], [7, 15, 'local-quriaqus'], [9, 8, 'local-mary-nativity'], [9, 19, 'local-shalita'], [10, 25, 'local-pithiun'], [11, 1, 'local-cyprian'], [11, 15, 'local-audishu'], [12, 22, 'local-quriaqus-dec']] as [number, number, string][])
+    addDay(J(y, m, d), id)
+  const firstWeekday = (m: number, wd: number) => J(y, m, 1) + (wd - weekday(J(y, m, 1)) + 7) % 7
+  addDay(firstWeekday(3, 3), 'local-giwargis-mar')
+  addDay(firstWeekday(10, 1), 'local-giwargis-oct')
 
   const table = { sundays, days }
   cache.set(y, table)
@@ -353,7 +363,7 @@ export function eastSyriacDay(date: string): EsDay {
     if (!p)
       return
     if (p.zh)
-      items.push({ id, zh: p.zh, syr: p.syr, en: p.en, rank: p.rank, ...(p.kashkul ? { kashkul: true } : {}), ...(p.note ? { note: p.note } : {}) })
+      items.push({ id, zh: p.zh, syr: p.syr, en: p.en, rank: p.rank, ...(p.kashkul ? { kashkul: true } : {}), ...(p.local ? { local: true } : {}), ...(p.note ? { note: p.note } : {}) })
     const lessons = lessonsOf(p)
     if (lessons)
       readings.push({ zh: p.zh || fallback, lessons })
@@ -363,7 +373,8 @@ export function eastSyriacDay(date: string): EsDay {
   }
   for (const id of table.days.get(n) ?? []) take(id, dayName.zh)
   const ORDER: Record<EsRank, number> = { 主节: 0, '': 1, 纪念: 2 }
-  items.sort((a, b) => ORDER[a.rank] - ORDER[b.rank])
+  const order = (x: EsItem) => x.local ? 3 : ORDER[x.rank]
+  items.sort((a, b) => order(a) - order(b))
   return {
     season,
     week: weeks[0],

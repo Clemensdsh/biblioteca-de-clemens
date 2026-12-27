@@ -95,16 +95,17 @@ export function cellFromHispanic(date: string, day: HispanicDay | undefined, zh:
 const trilingual = (zh: string, syr: string, en: string) => [zh, syr, en].filter(Boolean).join('\n')
 
 export function cellFromChaldean(day: Pick<ChaldeanDay, 'items' | 'isSunday' | 'dayZh' | 'daySyr' | 'dayEn'>): MonthCell | undefined {
-  const main = day.items[0]
+  // 东叙利亚传统的地方纪念（local）不当格子的主标题，只在悬停里列出
+  const main = day.items.find(x => !(x as { local?: boolean }).local)
   if (!main && !day.isSunday)
-    return { la: '', zh: '', rank: '', level: '', title: trilingual(day.dayZh, day.daySyr, day.dayEn) }
+    return { la: '', zh: '', rank: '', level: '', title: [trilingual(day.dayZh, day.daySyr, day.dayEn), ...day.items.map(x => trilingual(`${x.zh}（地方纪念）`, x.syr, x.en))].join('\n\n') }
   return {
     la: main ? main.en : day.dayEn,
     lang: 'en',
     zh: main ? main.zh : day.dayZh,
     rank: main?.rank ?? '',
     level: main?.rank === '主节' ? 'high' : main?.rank === '庆节' ? 'feast' : '',
-    title: [trilingual(day.dayZh, day.daySyr, day.dayEn), ...day.items.map(x => trilingual(`${x.zh}${x.rank ? `（${x.rank}）` : ''}`, x.syr, x.en))].join('\n\n'),
+    title: [trilingual(day.dayZh, day.daySyr, day.dayEn), ...day.items.map(x => trilingual(`${x.zh}${x.rank ? `（${x.rank}）` : ''}${(x as { local?: boolean }).local ? '（地方纪念）' : ''}`, x.syr, x.en))].join('\n\n'),
   }
 }
 

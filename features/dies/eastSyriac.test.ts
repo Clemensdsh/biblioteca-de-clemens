@@ -78,6 +78,28 @@ describe('瞻礼单 · 东叙利亚礼（传统，儒略历）', () => {
     }
   })
 
+  it('Kashkul 固定日期表的地方纪念：固定日期与“第几个星期几”，排在最后，没有读经', () => {
+    // 儒略历 9/8 = 公历 2026-09-21
+    const day = eastSyriacDay('2026-09-21')
+    expect(day.items.at(-1)).toMatchObject({ id: 'local-mary-nativity', local: true, kashkul: true, rank: '' })
+    expect(day.readings.some(r => r.zh.includes('圣母诞辰'))).toBe(false)
+    // 三月第一个星期三、十月第一个星期一（儒略历）
+    for (const [id, from, wd] of [['local-giwargis-mar', '2026-03-14', 3], ['local-giwargis-oct', '2026-10-14', 1]] as [string, string, number][]) {
+      const hits: string[] = []
+      for (let i = 0; i < 7; i++) {
+        const t = new Date(`${from}T12:00:00Z`)
+        t.setUTCDate(t.getUTCDate() + i)
+        const g = t.toISOString().slice(0, 10)
+        if (ids(g).includes(id))
+          hits.push(g)
+      }
+      expect(hits.length, id).toBe(1)
+      expect(new Date(`${hits[0]}T12:00:00Z`).getUTCDay()).toBe(wd)
+    }
+    // 标星号已废的（如儒略历 9/1 拉班·霍尔米兹）不收
+    expect(eastSyriacDay('2026-09-14').items.map(i => i.id)).toEqual([])
+  })
+
   it('读经换成中文书名', () => {
     expect(lessonZh('Isa 7:10-16; 9:1-4, 6-8; Mic 4:1-5:6')).toBe('依 7:10–16；9:1–4, 6–8；米 4:1–5:6')
     expect(lessonZh('Gen 24:50-end; 25:12-29')).toBe('创 24:50至章末；25:12–29')

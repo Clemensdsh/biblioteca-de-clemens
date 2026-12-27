@@ -37,9 +37,13 @@ const chaldeanMain = computed(() => chaldean.value.items.length
   : [{ zh: chaldean.value.dayZh, syr: chaldean.value.daySyr, en: chaldean.value.dayEn, rank: '' as const }])
 // 东叙利亚传统（儒略历）：同样在浏览器里推算
 const eastSyriac = computed(() => eastSyriacDay(date.value))
-const eastSyriacMain = computed(() => eastSyriac.value.items.length
-  ? eastSyriac.value.items
-  : [{ id: 'day', zh: eastSyriac.value.dayZh, syr: eastSyriac.value.daySyr, en: eastSyriac.value.dayEn, rank: '' as const }])
+// 当天只有地方纪念时，标题仍是季期第几周，地方纪念列在下面
+const eastSyriacMain = computed(() => {
+  const day = { id: 'day', zh: eastSyriac.value.dayZh, syr: eastSyriac.value.daySyr, en: eastSyriac.value.dayEn, rank: '' as const }
+  const items = eastSyriac.value.items
+  return items.some(item => !item.local) ? items : [day, ...items]
+})
+const eastSyriacHasMain = computed(() => eastSyriac.value.items.some(item => !item.local))
 const chaldeanRankTitle = (rank: string) => {
   const info = CHALDEAN_RANKS[rank as keyof typeof CHALDEAN_RANKS]
   return info ? `${info.syr} · ${info.en}` : undefined
@@ -388,17 +392,18 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
 
       <div v-else-if="row.key === 'eastSyriac'" class="dies-day">
         <ul class="dies-celebrations">
-          <li v-for="(item, k) in eastSyriacMain" :key="item.id" :class="{ 'dies-minor': k > 0 }">
+          <li v-for="(item, k) in eastSyriacMain" :key="item.id" :class="{ 'dies-minor': k > 0, 'dies-local': 'local' in item && item.local }">
             <span class="dies-name">{{ item.zh }}</span>
             <span v-if="item.rank" class="dies-rank" :title="chaldeanRankTitle(item.rank)">{{ item.rank }}</span>
-            <span v-if="'kashkul' in item && item.kashkul" class="dies-psalter">据 Kashkul 抄本</span>
+            <span v-if="'local' in item && item.local" class="dies-psalter">地方纪念 · 据 Kashkul 抄本</span>
+            <span v-else-if="'kashkul' in item && item.kashkul" class="dies-psalter">据 Kashkul 抄本</span>
             <i v-if="item.syr" class="dies-second dies-syr" lang="syr" dir="rtl">{{ item.syr }}</i>
             <i class="dies-second" lang="en">{{ item.en }}</i>
             <span v-if="'note' in item && item.note" class="dies-hispanic-borrowed">{{ item.note }}</span>
           </li>
         </ul>
         <div class="dies-cycle">
-          <template v-if="eastSyriac.items.length">
+          <template v-if="eastSyriacHasMain">
             {{ eastSyriac.dayZh }}
             <i class="dies-second dies-syr" lang="syr" dir="rtl">{{ eastSyriac.daySyr }}</i>
             <i class="dies-second" lang="en">{{ eastSyriac.dayEn }}</i>
@@ -419,7 +424,7 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
           </div>
         </details>
         <p class="dies-note">
-          依 Maclean《East Syrian Daily Offices》（1894）所载历法与读经（取自 Khudhra 与 1889 年乌尔米亚读经集），按儒略历推算；不是某个教会今天的历。中文名称为站内自译，非法定译名；叙利亚语只列传统名称。主节、纪念按东叙利亚传统分级（Māranāyā、Dukhrānā）。书中标为已废的日子不列；注“据 Kashkul 抄本”的出自 1443 年的抄本，不在日课经里。
+          依 Maclean《East Syrian Daily Offices》（1894）所载历法与读经（取自 Khudhra 与 1889 年乌尔米亚读经集），按儒略历推算；不是某个教会今天的历。中文名称为站内自译，非法定译名；叙利亚语只列传统名称。主节、纪念按东叙利亚传统分级（Māranāyā、Dukhrānā）。书中标为已废的日子不列；注“据 Kashkul 抄本”的出自 1443 年的抄本，不在日课经里。“地方纪念”出自该抄本的固定日期表，书中说“若有地方守”，没有专用读经；如举行礼仪，圣母的日子借用一月圣母纪念的读经，其他日子一般借用宣信者星期五或圣阿巴一世宗主教日的读经。
         </p>
       </div>
 
@@ -832,6 +837,12 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
 .dies-cycle .dies-syr {
   font-size: 1.3rem;
   line-height: 1.7;
+}
+
+// 地方纪念：比其他条目再小一号、颜色淡一些
+.dies-celebrations .dies-local {
+  font-size: 1.05rem;
+  color: var(--va-c-text-light);
 }
 
 .dies-readings {

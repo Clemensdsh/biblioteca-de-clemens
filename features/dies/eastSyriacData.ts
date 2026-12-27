@@ -16,6 +16,8 @@ export interface EsProper {
   lessons?: [string, string, string, string, string] | string
   /** 出自 Kashkul 抄本，不在 Khudhra 里 */
   kashkul?: boolean
+  /** p.282–283 “没有专用读经的日子”表里的地方纪念（书中说“若有地方守”）：显示在最后，不标等级，月历不上底色 */
+  local?: boolean
   /** 简短说明（中文） */
   note?: string
 }
@@ -151,4 +153,15 @@ export const ES_PROPERS: Record<string, EsProper> = {
   'mary-may': { zh: '圣母纪念', syr: 'ܕܘܟܪܢܐ ܕܡܪܬܝ ܡܪܝܡ', en: 'Mart Mariam, May 15', rank: '纪念', lessons: 'fri-mary' },
   'mary-fast': { zh: '圣母斋开始', syr: '', en: 'Fast of Mart Mariam begins, August 1', rank: '' },
   'mary-aug': { zh: '圣母纪念', syr: 'ܕܘܟܪܢܐ ܕܡܪܬܝ ܡܪܝܡ', en: 'Mart Mariam, August 15', rank: '纪念', lessons: 'fri-mary' },
+  // —— p.282–283 Kashkul 固定日期表里 Maclean 时仍在守的（标星号已废的不收）；没有专用读经 ——
+  'local-giwargis-mar': { zh: '圣乔治', syr: 'ܕܘܟܪܢܐ ܕܡܪܝ ܓܝܘܪܓܝܣ', en: 'Mar Giwargis (March, first Wednesday)', rank: '', kashkul: true, local: true },
+  'local-shimun': { zh: '圣西默盎·巴尔·萨巴厄（殉道）', syr: '', en: 'Mar Shimun Bar Saba’i, martyr (April 15)', rank: '', kashkul: true, local: true, note: '另见夏季期第六主日后的星期五' },
+  'local-quriaqus': { zh: '圣基利科及其母朱利达', syr: '', en: 'Mar Quriaqus (Cyriac) and Yuliti (Julitta) his mother (July 15)', rank: '', kashkul: true, local: true },
+  'local-mary-nativity': { zh: '圣母诞辰（及其父母若亚敬、亚纳）', syr: '', en: 'Nativity of Mart Mariam, and Yunakhir and Khana her parents (September 8)', rank: '', kashkul: true, local: true },
+  'local-shalita': { zh: '圣沙利塔（圣奥金的门徒）', syr: '', en: 'Mar Shalita, disciple of Mar Augin (September 19)', rank: '', kashkul: true, local: true },
+  'local-giwargis-oct': { zh: '圣乔治', syr: 'ܕܘܟܪܢܐ ܕܡܪܝ ܓܝܘܪܓܝܣ', en: 'Mar Giwargis (October, first Monday)', rank: '', kashkul: true, local: true },
+  'local-pithiun': { zh: '拉班·皮提翁（殉道，反对祆教祭司）', syr: '', en: 'Raban Pithiun, martyr, opponent of the Magi (October 25)', rank: '', kashkul: true, local: true },
+  'local-cyprian': { zh: '圣基普利安（殉道）', syr: '', en: 'Mar Qupriánus (Cyprian), martyr (November 1)', rank: '', kashkul: true, local: true, note: 'Maclean 说大概是迦太基主教' },
+  'local-audishu': { zh: '圣奥迪舒', syr: '', en: 'Mar Audishu (November 15)', rank: '', kashkul: true, local: true, note: '书中注“传统”' },
+  'local-quriaqus-dec': { zh: '圣基利科（在波斯殉道）；圣师亚巴郎', syr: '', en: 'Mar Quriaqus (Cyriac), ‘killed by Halinus in Persia’; Mar Auraham (Abraham), Doctor (December 22)', rank: '', kashkul: true, local: true },
 }
