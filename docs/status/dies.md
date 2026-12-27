@@ -32,7 +32,8 @@
 
 1. 圣人录译稿补译后重跑 `node scripts/dies/build-martyrology-first.mjs`（需要 Node 22.18+，直接 import `.ts`）。译稿现有 1 月与 7–12 月，`martyrology-first.json` 是否已含 1 月待确认。
 3. 1962 月历：引擎已覆盖全部年份，要不要做待用户定。
-4. 加色丁礼、东叙利亚传统：叙利亚语待核对；是否自带叙利亚文字体；东叙利亚传统的自译名称待用户审。
+4. 加色丁礼、东叙利亚传统：叙利亚语待核对；三处两行写法不一致待用户定（宣信者星期五 / 殉道者与宣信者星期五；十二宗徒主日（努萨尔德尔）/ 努萨尔德尔主日（十二宗徒纪念）；圣斯德望是否加“执事主保”）。12-27 用户已改：圣母斋起始、贞女祈求（原“童贞女祈求”，用户问有无更文雅的，暂用此）、“狼群中的”圣哈南尼亚、尤利达、居普良；乔治不改阔里吉思。
+5. 叙利亚文字体（12-27 加）：网站自带 Noto Sans Syriac Eastern 子集 `public/fonts/syriac/`（SIL OFL，许可证同目录；源字体 `resources/fonts/`），`scripts/dies/build-syriac-font.py`（需 fontTools）生成子集与 `features/dies/syriacFontChars.json`；测试 `features/dies/syriacFont.test.ts` 在源码加了新叙利亚字母时失败，提示重跑脚本。
 
 ## 入口
 

@@ -823,7 +823,8 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
   font-style: normal;
   text-align: left;
   unicode-bidi: isolate;
-  font-family: 'Noto Sans Syriac Eastern', 'Noto Sans Syriac', 'Segoe UI Historic', 'Estrangelo Edessa', serif;
+  // 先用网站自带的东叙利亚体子集（见文件末尾的 @font-face），没加载到时再用系统字体
+  font-family: 'Dies Syriac Eastern', 'Noto Sans Syriac Eastern', 'Noto Sans Syriac', 'Segoe UI Historic', 'Estrangelo Edessa', serif;
   // 叙利亚文字形比汉字、拉丁字母小得多，放大到看起来差不多高
   font-size: 1.45rem;
   line-height: 1.5;
@@ -938,6 +939,16 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
 </style>
 
 <style lang="scss">
+// 网站自带的叙利亚文字体：Noto Sans Syriac Eastern（SIL OFL 1.1，许可证 public/fonts/syriac/OFL.txt），
+// 只含这页用到的叙利亚字母（scripts/dies/build-syriac-font.py 生成，约 6.6 KB）。unicode-range 限定叙利亚文码段，
+// 页面上出现叙利亚文时才下载。
+@font-face {
+  font-family: 'Dies Syriac Eastern';
+  src: url('/fonts/syriac/noto-sans-syriac-eastern-dies.woff') format('woff');
+  font-display: swap;
+  unicode-range: U+0700-074F;
+}
+
 // 这页的卡片不要毛玻璃：站点全局给 .yun-card 加了 backdrop-filter 和半透明底，这里改成纯色
 html .yun-card:has(.dies),
 html.dark .yun-card:has(.dies) {
