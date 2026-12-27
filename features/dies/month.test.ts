@@ -2,15 +2,16 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { dayNameZh, loadHispanicDay, loadTitlesZh } from './hispanic'
-import { cellFromHispanic, cellFromNewRite, cellFromOldRite, datesOfMonth, MONTH_RITES } from './month'
+import { chaldeanDay } from './chaldean'
+import { cellFromChaldean, cellFromHispanic, cellFromNewRite, cellFromOldRite, datesOfMonth, MONTH_RITES } from './month'
 import { describeCelebration } from './newRite'
 
 const dataDir = join(__dirname, '../../public/data/breviarium-gothicum-pl')
 const load = async <T>(url: string): Promise<T> => JSON.parse(readFileSync(join(dataDir, url.replace('/data/breviarium-gothicum-pl/', '')), 'utf8')) as T
 
-describe('瞻礼单月历：三种礼仪同一格式', () => {
-  it('三种礼仪可选', () => {
-    expect(MONTH_RITES.map(item => item.label)).toEqual(['罗马礼', '罗马礼 1962', '西哥特礼'])
+describe('瞻礼单月历：四种礼仪同一格式', () => {
+  it('四种礼仪可选', () => {
+    expect(MONTH_RITES.map(item => item.label)).toEqual(['罗马礼', '罗马礼 1962', '西哥特礼', '加色丁礼'])
   })
 
   it('罗马礼：默认礼仪日是平日而另有纪念时显示纪念；节日深底', () => {
@@ -55,6 +56,19 @@ describe('瞻礼单月历：三种礼仪同一格式', () => {
     expect(await name('2026-09-11')).toBe('九月朔日斋期第一日')
     expect(await name('2026-11-08')).toBe('十一月朔日斋期第一日')
     expect(await name('2026-01-13')).toBe('主显八日庆期')
+  })
+
+  it('加色丁礼：主节深底、庆节浅底、纪念无底色，外文是英文；主日写主日名；平日没有节日时格子空着，悬停三语', () => {
+    const lord = cellFromChaldean(chaldeanDay('2026-12-25'))!
+    expect([lord.zh, lord.rank, lord.level, lord.lang]).toEqual(['耶稣圣诞', '主节', 'high', 'en'])
+    expect(lord.title).toContain('ܥܐܕܐ ܕܝܠܕܐ')
+    const feast = cellFromChaldean(chaldeanDay('2026-12-06'))!
+    expect([feast.zh, feast.rank, feast.level]).toEqual(['圣母领报', '庆节', 'feast'])
+    expect(cellFromChaldean(chaldeanDay('2026-01-09'))!.level).toBe('')
+    expect(cellFromChaldean(chaldeanDay('2026-11-08'))!.zh).toBe('祝圣教会期第二主日')
+    const plain = cellFromChaldean(chaldeanDay('2026-11-10'))!
+    expect([plain.zh, plain.la]).toEqual(['', ''])
+    expect(plain.title.split('\n')).toEqual(['祝圣教会期第二周 星期二', 'ܬܠܬܒܫܒܐ · ܩܘܕܫ ܥܕܬܐ', 'Tuesday, Second Week of Dedication of the Church (Qudash Edta)'])
   })
 
   it('某月的全部日期（闰年二月 29 天）', () => {

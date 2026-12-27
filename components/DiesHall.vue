@@ -3,12 +3,13 @@
 // 阅读页的内容不在这里重做，按钮沿用 config/halls.ts 里已有的。
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { diesRows, linksOf } from '../config/dies'
+import { CHALDEAN_RANKS, chaldeanDay } from '../features/dies/chaldean'
 import { cyclesOf, SUNDAY_ZH, WEEKDAY_ZH } from '../features/dies/cycle'
 import { addDays, dateZh, isDate, localDate, monthGrid, weekdayZh } from '../features/dies/date'
 import { type DayCelebration, loadNewRiteDay, loadNewRiteMonth } from '../features/dies/newRite'
 import { loadOldRiteDay, type OldRiteDay } from '../features/dies/oldRite'
 import { dayNameZh, type HispanicDay, type HispanicOption, loadHispanicDay, loadTitlesZh, SEASON_ZH, STATUS_ZH, titleZhOf, type TitlesZh } from '../features/dies/hispanic'
-import { cellFromHispanic, cellFromNewRite, cellFromOldRite, datesOfMonth, type MonthCell, MONTH_RITES, type MonthRite } from '../features/dies/month'
+import { cellFromChaldean, cellFromHispanic, cellFromNewRite, cellFromOldRite, datesOfMonth, type MonthCell, MONTH_RITES, type MonthRite } from '../features/dies/month'
 import { loadJson } from '../utils/loadJson'
 
 type FirstEntries = Record<string, { zh?: string, la?: string }>
@@ -28,6 +29,15 @@ const firstEntries = ref<FirstEntries>({})
 let sequence = 0
 
 const cycles = computed(() => cyclesOf(date.value))
+// 加色丁礼：浏览器里按规则推算，不取数据；当日没有节日纪念时，标题就是季期第几周
+const chaldean = computed(() => chaldeanDay(date.value))
+const chaldeanMain = computed(() => chaldean.value.items.length
+  ? chaldean.value.items
+  : [{ zh: chaldean.value.dayZh, syr: chaldean.value.daySyr, en: chaldean.value.dayEn, rank: '' as const }])
+const chaldeanRankTitle = (rank: string) => {
+  const info = CHALDEAN_RANKS[rank as keyof typeof CHALDEAN_RANKS]
+  return info ? `${info.syr} · ${info.en}` : undefined
+}
 const monthDay = computed(() => date.value.slice(5))
 const firstEntry = computed(() => firstEntries.value[monthDay.value])
 // 默认采用的礼仪日排最前，其余纪念接在后面
@@ -85,7 +95,7 @@ const monthData = ref<Record<string, MonthCell>>({})
 const monthError = ref('')
 const today = localDate()
 let monthSequence = 0
-const MONTH_RITE_ZH: Record<MonthRite, string> = { current: '现行礼', rite1962: '1962 年礼', hispanic: '哥特日课' }
+const MONTH_RITE_ZH: Record<MonthRite, string> = { current: '现行礼', rite1962: '1962 年礼', hispanic: '哥特日课', chaldean: '加色丁礼' }
 
 /** 一个月每天的格子；1962 与西哥特礼按天取（各自有缓存），某天取不到就空着，整月都取不到才算失败。 */
 async function monthCells(rite: MonthRite, year: number, month: number): Promise<Record<string, MonthCell>> {
@@ -99,6 +109,14 @@ async function monthCells(rite: MonthRite, year: number, month: number): Promise
     return out
   }
   const dates = datesOfMonth(year, month)
+  if (rite === 'chaldean') {
+    for (const day of dates) {
+      const cell = cellFromChaldean(chaldeanDay(day))
+      if (cell)
+        out[day] = cell
+    }
+    return out
+  }
   const zh = rite === 'hispanic' ? await loadTitlesZh().catch(() => undefined) : undefined
   const results = await Promise.allSettled(dates.map(day => rite === 'rite1962' ? loadOldRiteDay(day) : loadHispanicDay(day)))
   results.forEach((result, i) => {
@@ -252,7 +270,7 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
               >
                 <span class="dies-cell-day">{{ Number(cell.slice(8)) }}</span>
                 <template v-if="monthData[cell]">
-                  <i class="dies-cell-la" lang="la">{{ monthData[cell].la }}</i>
+                  <i v-if="monthData[cell].la" class="dies-cell-la" :lang="monthData[cell].lang || 'la'">{{ monthData[cell].la }}</i>
                   <span v-if="monthData[cell].zh" class="dies-cell-zh">{{ monthData[cell].zh }}</span>
                   <span v-if="monthData[cell].rank" class="dies-cell-rank">{{ monthData[cell].rank }}</span>
                 </template>
@@ -341,7 +359,28 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
         </p>
       </div>
 
-      <div class="dies-links">
+      <div v-else-if="row.key === 'chaldean'" class="dies-day">
+        <ul class="dies-celebrations">
+          <!-- 三语对照：中文名 + 等级，下面叙利亚语（没有传统名称的不写）、英文（取自宗主教公署年历英文版）。
+               用 <i lang> 而不是 <span lang>：站点样式会把带 lang 的 span 隐藏 -->
+          <li v-for="(item, k) in chaldeanMain" :key="item.zh" :class="{ 'dies-minor': k > 0 }">
+            <span class="dies-name">{{ item.zh }}</span>
+            <span v-if="item.rank" class="dies-rank" :title="chaldeanRankTitle(item.rank)">{{ item.rank }}</span>
+            <i v-if="item.syr" class="dies-second dies-syr" lang="syr" dir="rtl">{{ item.syr }}</i>
+            <i class="dies-second" lang="en">{{ item.en }}</i>
+          </li>
+        </ul>
+        <div v-if="chaldean.items.length" class="dies-cycle">
+          {{ chaldean.dayZh }}
+          <i class="dies-second dies-syr" lang="syr" dir="rtl">{{ chaldean.daySyr }}</i>
+          <i class="dies-second" lang="en">{{ chaldean.dayEn }}</i>
+        </div>
+        <p class="dies-note">
+          中文名称为站内自译，非法定译名；叙利亚语只列传统名称，没有的不写。主节、庆节、纪念是加色丁礼自己的分级（叙利亚语 Māranāyā、ʿĒdā、Dukhrānā），不对应罗马礼的节日、庆日。季期与节日按加色丁宗主教公署年历的规则推算；圣人纪念由宗主教公署逐年分派，暂不列出。
+        </p>
+      </div>
+
+      <div v-if="linksOf(row).length" class="dies-links">
         <YunSiteLinkItem v-for="link in linksOf(row)" :key="link.url" :page="link" />
       </div>
 
@@ -720,6 +759,41 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
   margin: 0.1rem 0 0.3rem;
   font-size: 1.1rem;
   font-weight: 400;
+  color: var(--va-c-text-light);
+}
+
+.dies-second {
+  display: block;
+  margin: 0.1rem 0 0.3rem;
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: var(--va-c-text-light);
+}
+
+// 叙利亚语：从右往左排，但整行仍靠左对齐，和上下的中文、英文对齐；字体用系统里有的叙利亚文字体
+.dies-syr {
+  font-style: normal;
+  text-align: left;
+  unicode-bidi: isolate;
+  font-family: 'Noto Sans Syriac Eastern', 'Noto Sans Syriac', 'Segoe UI Historic', 'Estrangelo Edessa', serif;
+  // 叙利亚文字形比汉字、拉丁字母小得多，放大到看起来差不多高
+  font-size: 1.45rem;
+  line-height: 1.5;
+}
+
+.dies-cycle .dies-second {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.dies-cycle .dies-syr {
+  font-size: 1.3rem;
+  line-height: 1.7;
+}
+
+.dies-note {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
   color: var(--va-c-text-light);
 }
 

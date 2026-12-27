@@ -1,20 +1,25 @@
-// 瞻礼单页的月历：罗马礼、罗马礼 1962、西哥特礼三种可选，每种都按罗马礼月历的格式画格子：
+// 瞻礼单页的月历：罗马礼、罗马礼 1962、西哥特礼、加色丁礼四种可选，每种都按罗马礼月历的格式画格子：
 // 拉丁名、中文名、等级；最高一级用深底色（high），次一级用浅底色（feast）。
 // 这里只把各礼的当日数据转成同一种格子，取数据仍用 newRite.ts / oldRite.ts / hispanic.ts。
+import type { ChaldeanDay } from './chaldean'
 import type { DayCelebration } from './newRite'
 import type { OldRiteDay } from './oldRite'
 import { dayNameZh, type HispanicDay, titleZhOf, type TitlesZh } from './hispanic'
 
-export type MonthRite = 'current' | 'rite1962' | 'hispanic'
+export type MonthRite = 'current' | 'rite1962' | 'hispanic' | 'chaldean'
 
 export const MONTH_RITES: { key: MonthRite, label: string }[] = [
   { key: 'current', label: '罗马礼' },
   { key: 'rite1962', label: '罗马礼 1962' },
   { key: 'hispanic', label: '西哥特礼' },
+  { key: 'chaldean', label: '加色丁礼' },
 ]
 
 export interface MonthCell {
+  /** 格子上方的外文名（拉丁；加色丁礼是英文，见 lang） */
   la: string
+  /** 外文名的语言，缺省为拉丁 */
+  lang?: string
   zh: string
   /** 中文等级；没有等级时为空 */
   rank: string
@@ -78,6 +83,26 @@ export function cellFromHispanic(date: string, day: HispanicDay | undefined, zh:
         return `${name}（书里没有这一天的日课，日课沿用：${titleZhOf(zh, item.title) ?? item.title}）`
       return `${name}${item.rank ? `（${zh?.ranks[item.rank] ?? item.rank}）` : ''}`
     })].join('\n'),
+  }
+}
+
+/**
+ * 加色丁礼：有节日、纪念或圣周等日子时写第一条（节日排前）；没有时主日写主日名，平日空着（悬停看季期第几周）。
+ * 主节深底、庆节浅底、纪念无底色。格子里只放中文与英文（放不下三种文字），悬停显示中文、叙利亚语、英文。
+ */
+const trilingual = (zh: string, syr: string, en: string) => [zh, syr, en].filter(Boolean).join('\n')
+
+export function cellFromChaldean(day: ChaldeanDay): MonthCell | undefined {
+  const main = day.items[0]
+  if (!main && !day.isSunday)
+    return { la: '', zh: '', rank: '', level: '', title: trilingual(day.dayZh, day.daySyr, day.dayEn) }
+  return {
+    la: main ? main.en : day.dayEn,
+    lang: 'en',
+    zh: main ? main.zh : day.dayZh,
+    rank: main?.rank ?? '',
+    level: main?.rank === '主节' ? 'high' : main?.rank === '庆节' ? 'feast' : '',
+    title: [trilingual(day.dayZh, day.daySyr, day.dayEn), ...day.items.map(x => trilingual(`${x.zh}${x.rank ? `（${x.rank}）` : ''}`, x.syr, x.en))].join('\n\n'),
   }
 }
 

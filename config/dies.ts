@@ -5,7 +5,7 @@
 import { halls, type HallLink } from './halls'
 
 export interface DiesRow {
-  key: 'current' | 'rite1962' | 'hispanic'
+  key: 'current' | 'rite1962' | 'hispanic' | 'chaldean'
   /** 行标题 */
   title: string
   /** 行标题旁的小字，可为空 */
@@ -39,6 +39,14 @@ export const diesRows: DiesRow[] = [
     title: '西哥特礼',
     subtitle: '哥特日课',
     links: ['/breviarium-gothicum/'],
+    martyrology: false,
+  },
+  {
+    // 站内还没有加色丁礼的阅读页，没有按钮；当日礼仪日由 features/dies/chaldean.ts 推算
+    key: 'chaldean',
+    title: '加色丁礼',
+    subtitle: '',
+    links: [],
     martyrology: false,
   },
 ]

@@ -11,12 +11,21 @@
 - **1962**：`features/dies/oldRite.ts` 调 officium-engine 的 `loadDaySummary`，1900–2199，中拉礼仪日名、等级、晨祷纪念；不拉圣咏与殉道录分片。
 - **每日圣人**：现行礼一行取中文译稿该日第一条；1962 一行只显示拉丁，用的是 2004 版圣人录，不是 1962 年实际用的旧版。数据 `public/data/dies/martyrology-first.json`。
 - **西哥特礼 · 哥特日课**（2026-12-26 更新）：`features/dies/hispanic.ts` 读 `public/data/breviarium-gothicum-pl/summary/<year>.json`（1900–2199，由项目 `pl/src/l8_summary.py` 生成，只有标题）与 `titles-zh.json`（日课标题中译与等级中文，项目 `pl/src/office_titles_zh_build.py`，D-056）：照 1962 行显示中文名 + 等级标签、角色小字、拉丁标题在下；节期名照 GCatholic 旧礼中文日历（圣诞主显时期、主显后时期、封斋时期、圣神降临后时期等，项目 D-057）；“书里明文 / 可选”、Temporale 依据；“打开这一天的哥特日课”链接已删（下面有哥特日课按钮）；有全文的年份（manifest.years，目前 2026–2027）给“打开这一天的哥特日课”链接。测试 `features/dies/hispanic.test.ts`。
+- **加色丁礼**（2026-12-27 加）：`features/dies/chaldean.ts` 在浏览器里按规则推算，不取数据；月历第四个选项。用户定先做加色丁，传统东叙利亚历以后再考虑；名称（12-27 用户审后）：罗马礼现行通用历有同一节日的用罗马礼一行的名称（GCatholic），但台湾特有的译法不用、仍用原自译，只有 1962 有的用 1962 一行的名称（如 5/31 圣母天地元后），其余站内自译；平日写“星期几”；季期“十架期”“大斋期”；页面注明非法定译名。英文取自年历英文版。没有阅读页按钮（站内无加色丁阅读页）。
+  - 依据：2026 宗主教公署年历（澳洲教区英阿版 PDF，stgeorgechaldeanparish.com.au）；2021 年历（Na’oum《Guide to the Liturgical Memorials in the Chaldean Church Calendar》所附，nagmalmasriq.org）；季期规则见底特律教区 chaldeanchurch.org/liturgical-year-of-the-chaldean-church/。
+  - 规则：预报期 = 11/27–12/3 间的主日，4 周；祝圣教会期 = 其前 4 周；圣诞期主日 = 12/25–1/5 间的主日；主显期第一主日 = 1/6 当天或之后的主日（与马拉巴尔礼不同）；大斋期第一主日 = 复活节前 49 天；复活期、宗徒期、夏季期各 7 周；厄里亚期 7 周（被祝圣教会期截住），十架期从 9/14 当天或之后的主日起与之并行计数；其后到祝圣教会期是梅瑟期（可能没有）。2026 年每个主日名已逐个核对；复活节很晚、9/14 是主日的年份没有年历可核。
+  - 收录：固定日期与移动日子都只收 2021、2026 两年一致的；主显期星期五按 2026 次序（若翰、伯多禄保禄、四圣史、斯德望、圣师；大斋前最后一个星期五追思已亡），2021 年斯德望与追思已亡的位置不同。
+  - 现代圣人纪念（2019 年主教会议新增）不收（用户定）：宗主教公署逐年分派，2021→2026 大多换了日期，无规则可推（拉班·霍尔米兹 2021 在复活节后第 15 天，2023、2026 在 9/1，似在改为固定日期）。
+  - 等级（用户定）：主节 / 庆节 / 纪念，意译 Māranāyā（属于我们主的）/ ʿĒdā（节庆）/ Dukhrānā（记念）；主节只收东叙利亚传统十个（圣诞、主显、圣枝、逾越节星期四、受难星期五、复活、升天、圣神降临、显圣容、十字圣架）。主节深底、庆节浅底。依据：加色丁弥撒经书（底特律教区英文本）按“主的节日 / 主日与节日 / 平日、纪念与殡葬”分配经文；马拉巴尔礼年历分三档；没有与拉丁礼一一对照的官方资料。
+  - 三语：当日区中文、叙利亚语、英文三行；月历格子中英，悬停三语。叙利亚语只写传统名称（后来引入的拉丁节日不造词），全部凭记忆写出、待懂叙利亚语的人核对。字体靠系统（Windows：Segoe UI Historic，Estrangela 体），以后可自带 Noto Sans Syriac Eastern。
+  - 测试 `features/dies/chaldean.test.ts`（32 项）。
 - 不做（用户定）：礼仪色、圣像。
 
 ## 待办
 
 1. 圣人录译稿补译后重跑 `node scripts/dies/build-martyrology-first.mjs`（需要 Node 22.18+，直接 import `.ts`）。译稿现有 1 月与 7–12 月，`martyrology-first.json` 是否已含 1 月待确认。
 3. 1962 月历：引擎已覆盖全部年份，要不要做待用户定。
+4. 加色丁礼：叙利亚语待核对；是否自带叙利亚文字体；以后加传统东叙利亚瞻礼单（用户 12-27 问可行性）。
 
 ## 入口
 
@@ -26,6 +35,7 @@
 | `components/DiesHall.vue` | 全部界面与状态 |
 | `config/dies.ts` | `diesRows`（每个礼一行）；`linksOf(row)` 从 `config/halls.ts` 取按钮（网址必须在 halls.ts 里有） |
 | `features/dies/{cycle,date,newRite,oldRite}.ts` | 读经年、日期与月历格子、现行礼、1962 |
+| `features/dies/chaldean.ts` | 加色丁礼（按规则推算，含全部自译名称） |
 | `features/dies/dies.test.ts` | 测试 18 项 |
 | `vite.config.ts` | `isClientOnlyRoute` 含 `/dies`（不做 SSG 预渲染） |
 

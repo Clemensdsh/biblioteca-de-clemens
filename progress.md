@@ -25,7 +25,7 @@
 - 1962 日课：中文缺口（夜课读经、集祷经）、利类思分行 → `docs/status/officium1962.md`
 - 哥特日课：正式页 `/breviarium-gothicum/` 是 PL 86 版（数据 `public/data/breviarium-gothicum-pl/`，由 `Q:\文库\西班牙日课-v2` 导出）；纸本 ver2、ver1 存档 → `docs/status/gothicum.md`
 - 殉道圣人录：暂停，等译稿翻完 → `docs/status/martyrology.md`
-- 瞻礼单 `/dies/`（原名今日礼仪）：三个礼都有逐日信息；小项 → `docs/status/dies.md`
+- 瞻礼单 `/dies/`（原名今日礼仪）：四个礼都有逐日信息（12-27 加加色丁礼）→ `docs/status/dies.md`
 - 每日犹太祈祷/读经：在未合并分支 `origin/siddur-daily` → `docs/status/siddur.md`
 - 周年瞻礼经：已上到 PDF 第 317 页，之后是否继续待确认（记录见 `docs/archive/progress-2026-11.md`、`-12.md`）。
 
@@ -88,6 +88,7 @@
 
 ## 最近变更
 
+- **2026-12-27 瞻礼单加色丁礼**（已推送）：第四行与月历第四个选项，`features/dies/chaldean.ts` 按规则推算（2026 主日逐个核对，节日取 2021、2026 年历一致的）；等级主节 / 庆节 / 纪念；中文-叙利亚语-英文三语；现代圣人不收。叙利亚语待核对。dies 测试 64 项通过。→ `docs/status/dies.md`
 - **2026-12-26 瞻礼单**（`d25218a9`，已推送）：“今日礼仪”改名“瞻礼单”（页面、首页入口、导航）；罗马礼读经年改中文“主日读经甲/乙/丙年 · 平日读经单数年/双数年”；“西班牙礼”改“西哥特礼”，照 1962 行显示中文名 + 等级、拉丁在下；哥特日课页拉丁大标题下加“中文名　等级”。中译来自项目导出的 `titles-zh.json`。相关测试 38 项通过；全量 vitest 仍是原有的 officium1962 5 项失败。→ `docs/status/dies.md`
 - **2026-12-23 文档重组**：旧 progress 原文按月移入 `docs/archive/`；新建 `docs/status/`；弥撒、1962、`/dies/` 的旧交接归档。
 - **2026-12-23 圣母周六纪念 13 行中文**：lh-engine `f1e5b32`，网站 `ca4537a1`。拉丁行本来齐全，是中文没配上：取自站内圣母周六页面（《每日颂祷》），香港本视图用 opencc 转繁。
