@@ -1,4 +1,4 @@
-// 瞻礼单页的月历：罗马礼、罗马礼 1962、西哥特礼、加色丁礼四种可选，每种都按罗马礼月历的格式画格子：
+// 瞻礼单页的月历：罗马礼、罗马礼 1962、西哥特礼、加色丁礼 / 东叙利亚礼四种可选，每种都按罗马礼月历的格式画格子：
 // 拉丁名、中文名、等级；最高一级用深底色（high），次一级用浅底色（feast）。
 // 这里只把各礼的当日数据转成同一种格子，取数据仍用 newRite.ts / oldRite.ts / hispanic.ts。
 import type { ChaldeanDay } from './chaldean'
@@ -6,14 +6,14 @@ import type { DayCelebration } from './newRite'
 import type { OldRiteDay } from './oldRite'
 import { dayNameZh, type HispanicDay, titleZhOf, type TitlesZh } from './hispanic'
 
-export type MonthRite = 'current' | 'rite1962' | 'hispanic' | 'chaldean' | 'eastSyriac'
+export type MonthRite = 'current' | 'rite1962' | 'hispanic' | 'syriac'
 
 export const MONTH_RITES: { key: MonthRite, label: string }[] = [
   { key: 'current', label: '罗马礼' },
   { key: 'rite1962', label: '罗马礼 1962' },
   { key: 'hispanic', label: '西哥特礼' },
-  { key: 'chaldean', label: '加色丁礼' },
-  { key: 'eastSyriac', label: '东叙利亚传统' },
+  // 加色丁礼与东叙利亚礼共用一个按钮，选中后再二选一（按钮上显示所选的那一个，见 DiesHall.vue）
+  { key: 'syriac', label: '加色丁礼' },
 ]
 
 export interface MonthCell {

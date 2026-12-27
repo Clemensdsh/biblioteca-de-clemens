@@ -44,6 +44,18 @@ const eastSyriacMain = computed(() => {
   return items.some(item => !item.local) ? items : [day, ...items]
 })
 const eastSyriacHasMain = computed(() => eastSyriac.value.items.some(item => !item.local))
+// 加色丁礼与东叙利亚礼合成一个框、月历里也是一个按钮，在里面二选一；默认加色丁礼，选过的记在 localStorage（dies.syriacRite）
+type SyriacRite = 'chaldean' | 'eastSyriac'
+const SYRIAC_RITES: { key: SyriacRite, label: string }[] = [{ key: 'chaldean', label: '加色丁礼' }, { key: 'eastSyriac', label: '东叙利亚礼' }]
+const syriacRite = ref<SyriacRite>('chaldean')
+const syriacLabel = computed(() => SYRIAC_RITES.find(item => item.key === syriacRite.value)!.label)
+function setSyriacRite(rite: SyriacRite) {
+  syriacRite.value = rite
+  try {
+    localStorage.setItem('dies.syriacRite', rite)
+  }
+  catch {}
+}
 const chaldeanRankTitle = (rank: string) => {
   const info = CHALDEAN_RANKS[rank as keyof typeof CHALDEAN_RANKS]
   return info ? `${info.syr} · ${info.en}` : undefined
@@ -105,7 +117,7 @@ const monthData = ref<Record<string, MonthCell>>({})
 const monthError = ref('')
 const today = localDate()
 let monthSequence = 0
-const MONTH_RITE_ZH: Record<MonthRite, string> = { current: '现行礼', rite1962: '1962 年礼', hispanic: '哥特日课', chaldean: '加色丁礼', eastSyriac: '东叙利亚传统' }
+const MONTH_RITE_ZH: Record<MonthRite, string> = { current: '现行礼', rite1962: '1962 年礼', hispanic: '哥特日课', syriac: '加色丁礼或东叙利亚礼' }
 
 /** 一个月每天的格子；1962 与西哥特礼按天取（各自有缓存），某天取不到就空着，整月都取不到才算失败。 */
 async function monthCells(rite: MonthRite, year: number, month: number): Promise<Record<string, MonthCell>> {
@@ -119,9 +131,9 @@ async function monthCells(rite: MonthRite, year: number, month: number): Promise
     return out
   }
   const dates = datesOfMonth(year, month)
-  if (rite === 'chaldean' || rite === 'eastSyriac') {
+  if (rite === 'syriac') {
     for (const day of dates) {
-      const cell = cellFromChaldean(rite === 'chaldean' ? chaldeanDay(day) : eastSyriacDay(day))
+      const cell = cellFromChaldean(syriacRite.value === 'chaldean' ? chaldeanDay(day) : eastSyriacDay(day))
       if (cell)
         out[day] = cell
     }
@@ -184,6 +196,10 @@ const cellClass = (cell?: MonthCell) => ({
 watch(date, load)
 watch(monthKey, loadMonth)
 watch(monthRite, loadMonth)
+watch(syriacRite, () => {
+  if (monthRite.value === 'syriac')
+    loadMonth()
+})
 onMounted(async () => {
   loadTitlesZh().then((t) => { titlesZh.value = t }).catch(() => {})
   const before = date.value
@@ -191,9 +207,18 @@ onMounted(async () => {
   if (date.value === before)
     load()
   try {
-    const saved = localStorage.getItem('dies.monthRite') as MonthRite | null
-    if (saved && MONTH_RITES.some(item => item.key === saved))
-      monthRite.value = saved
+    const savedSyriac = localStorage.getItem('dies.syriacRite')
+    if (savedSyriac === 'chaldean' || savedSyriac === 'eastSyriac')
+      syriacRite.value = savedSyriac
+    const saved = localStorage.getItem('dies.monthRite')
+    // 旧版月历里加色丁礼、东叙利亚礼是两个按钮
+    if (saved === 'chaldean' || saved === 'eastSyriac') {
+      monthRite.value = 'syriac'
+      syriacRite.value = saved
+    }
+    else if (saved && MONTH_RITES.some(item => item.key === saved)) {
+      monthRite.value = saved as MonthRite
+    }
   }
   catch {}
   loadMonth() // 月份或礼仪若也变了，watch 会再触发一次，结果以最后一次为准
@@ -244,6 +269,19 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
           :aria-pressed="monthRite === item.key"
           @click="setMonthRite(item.key)"
         >
+          {{ item.key === 'syriac' ? syriacLabel : item.label }}
+        </button>
+      </div>
+      <!-- 加色丁礼、东叙利亚礼共用一个按钮，选中后在这里二选一（与下面的框同步） -->
+      <div v-if="monthRite === 'syriac'" class="dies-month-rites dies-sub-rites" role="group" aria-label="加色丁礼或东叙利亚礼">
+        <button
+          v-for="item in SYRIAC_RITES"
+          :key="item.key"
+          type="button"
+          :class="{ 'is-current': syriacRite === item.key }"
+          :aria-pressed="syriacRite === item.key"
+          @click="setSyriacRite(item.key)"
+        >
           {{ item.label }}
         </button>
       </div>
@@ -293,8 +331,22 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
 
     <section v-for="row in diesRows" :key="row.key" class="dies-row" :class="`dies-row-${row.key}`">
       <div class="dies-row-head">
-        <span class="dies-row-title">{{ row.title }}</span>
-        <span v-if="row.subtitle" class="dies-row-sub">{{ row.subtitle }}</span>
+        <span class="dies-row-title">{{ row.key === 'syriac' ? syriacLabel : row.title }}</span>
+        <span v-if="row.key === 'syriac' && syriacRite === 'eastSyriac'" class="dies-row-sub">儒略历</span>
+        <span v-else-if="row.subtitle" class="dies-row-sub">{{ row.subtitle }}</span>
+        <!-- 加色丁礼、东叙利亚礼合在一个框里，在这里二选一（与月历同步） -->
+        <span v-if="row.key === 'syriac'" class="dies-row-switch" role="group" aria-label="加色丁礼或东叙利亚礼">
+          <button
+            v-for="item in SYRIAC_RITES"
+            :key="item.key"
+            type="button"
+            :class="{ 'is-current': syriacRite === item.key }"
+            :aria-pressed="syriacRite === item.key"
+            @click="setSyriacRite(item.key)"
+          >
+            {{ item.label }}
+          </button>
+        </span>
       </div>
 
       <div v-if="row.key === 'current'" class="dies-day">
@@ -369,7 +421,7 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
         </p>
       </div>
 
-      <div v-else-if="row.key === 'chaldean'" class="dies-day">
+      <div v-else-if="row.key === 'syriac' && syriacRite === 'chaldean'" class="dies-day">
         <ul class="dies-celebrations">
           <!-- 三语对照：中文名 + 等级，下面叙利亚语（没有传统名称的不写）、英文（取自宗主教公署年历英文版）。
                用 <i lang> 而不是 <span lang>：站点样式会把带 lang 的 span 隐藏 -->
@@ -385,12 +437,15 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
           <i class="dies-second dies-syr" lang="syr" dir="rtl">{{ chaldean.daySyr }}</i>
           <i class="dies-second" lang="en">{{ chaldean.dayEn }}</i>
         </div>
-        <p class="dies-note">
-          中文名称为站内自译，非法定译名；叙利亚语只列传统名称，没有的不写。主节、庆节、纪念是加色丁礼自己的分级（叙利亚语 Māranāyā、ʿĒdā、Dukhrānā），不对应罗马礼的节日、庆日。季期与节日按加色丁宗主教公署年历的规则推算；圣人纪念由宗主教公署逐年分派，暂不列出。
-        </p>
+        <details class="dies-note">
+          <summary>说明</summary>
+          <p>
+            中文名称为站内自译，非法定译名；叙利亚语只列传统名称，没有的不写。主节、庆节、纪念是加色丁礼自己的分级（叙利亚语 Māranāyā、ʿĒdā、Dukhrānā），不对应罗马礼的节日、庆日。季期与节日按加色丁宗主教公署年历的规则推算；圣人纪念由宗主教公署逐年分派，暂不列出。
+          </p>
+        </details>
       </div>
 
-      <div v-else-if="row.key === 'eastSyriac'" class="dies-day">
+      <div v-else-if="row.key === 'syriac'" class="dies-day">
         <ul class="dies-celebrations">
           <li v-for="(item, k) in eastSyriacMain" :key="item.id" :class="{ 'dies-minor': k > 0, 'dies-local': 'local' in item && item.local }">
             <span class="dies-name">{{ item.zh }}</span>
@@ -410,8 +465,10 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
           </template>
           儒略历 {{ eastSyriac.julian }}
         </div>
-        <details v-if="eastSyriac.readings.length" class="dies-readings">
-          <summary>礼仪读经</summary>
+        <div v-if="eastSyriac.readings.length" class="dies-readings">
+          <div class="dies-readings-head">
+            礼仪读经
+          </div>
           <div v-for="(reading, k) in eastSyriac.readings" :key="k" class="dies-reading">
             <div v-if="eastSyriac.readings.length > 1" class="dies-reading-head">
               {{ reading.zh }}
@@ -422,10 +479,13 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
               </p>
             </template>
           </div>
+        </div>
+        <details class="dies-note">
+          <summary>说明</summary>
+          <p>
+            依 Maclean《East Syrian Daily Offices》（1894）所载历法与读经（取自 Khudhra 与 1889 年乌尔米亚读经集），按儒略历推算；不是某个教会今天的历。中文名称为站内自译，非法定译名；叙利亚语只列传统名称。主节、纪念按东叙利亚传统分级（Māranāyā、Dukhrānā）。书中标为已废的日子不列；注“据 Kashkul 抄本”的出自 1443 年的抄本，不在日课经里。“地方纪念”出自该抄本的固定日期表，书中说“若有地方守”，没有专用读经；如举行礼仪，圣母的日子借用一月圣母纪念的读经，其他日子一般借用宣信者星期五或圣阿巴一世宗主教日的读经。
+          </p>
         </details>
-        <p class="dies-note">
-          依 Maclean《East Syrian Daily Offices》（1894）所载历法与读经（取自 Khudhra 与 1889 年乌尔米亚读经集），按儒略历推算；不是某个教会今天的历。中文名称为站内自译，非法定译名；叙利亚语只列传统名称。主节、纪念按东叙利亚传统分级（Māranāyā、Dukhrānā）。书中标为已废的日子不列；注“据 Kashkul 抄本”的出自 1443 年的抄本，不在日课经里。“地方纪念”出自该抄本的固定日期表，书中说“若有地方守”，没有专用读经；如举行礼仪，圣母的日子借用一月圣母纪念的读经，其他日子一般借用宣信者星期五或圣阿巴一世宗主教日的读经。
-        </p>
       </div>
 
       <div v-if="linksOf(row).length" class="dies-links">
@@ -850,14 +910,47 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
   margin-top: 0.6rem;
   font-size: 1rem;
 
-  summary {
-    cursor: pointer;
-    color: var(--va-c-text-light);
-  }
-
   p {
     margin: 0.15rem 0;
   }
+}
+
+.dies-readings-head {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--va-c-text-light);
+}
+
+// 加色丁礼 / 东叙利亚礼的切换按钮，放在框标题行右侧
+.dies-row-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-left: auto;
+
+  button {
+    padding: 0.1rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid var(--va-c-divider);
+    color: var(--va-c-text-light);
+    background: transparent;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all var(--va-transition-duration, 0.2s);
+
+    &:hover,
+    &.is-current {
+      color: white;
+      background: var(--va-c-primary);
+      border-color: var(--va-c-primary);
+    }
+  }
+}
+
+// 月历里加色丁礼 / 东叙利亚礼的二级选择
+.dies-sub-rites button {
+  font-size: 0.82rem;
+  padding: 0.1rem 0.7rem;
 }
 
 .dies-reading {
@@ -874,10 +967,19 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
   color: var(--va-c-text-light);
 }
 
+// 说明：可点开，默认收起
 .dies-note {
   margin: 0.5rem 0 0;
   font-size: 0.9rem;
   color: var(--va-c-text-light);
+
+  summary {
+    cursor: pointer;
+  }
+
+  p {
+    margin: 0.3rem 0 0;
+  }
 }
 
 .dies-rank,

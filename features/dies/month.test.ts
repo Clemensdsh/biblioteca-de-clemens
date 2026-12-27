@@ -9,9 +9,9 @@ import { describeCelebration } from './newRite'
 const dataDir = join(__dirname, '../../public/data/breviarium-gothicum-pl')
 const load = async <T>(url: string): Promise<T> => JSON.parse(readFileSync(join(dataDir, url.replace('/data/breviarium-gothicum-pl/', '')), 'utf8')) as T
 
-describe('瞻礼单月历：五种礼仪同一格式', () => {
-  it('五种礼仪可选', () => {
-    expect(MONTH_RITES.map(item => item.label)).toEqual(['罗马礼', '罗马礼 1962', '西哥特礼', '加色丁礼', '东叙利亚传统'])
+describe('瞻礼单月历：各礼同一格式', () => {
+  it('四种礼仪可选（加色丁礼与东叙利亚礼共用一个按钮）', () => {
+    expect(MONTH_RITES.map(item => item.label)).toEqual(['罗马礼', '罗马礼 1962', '西哥特礼', '加色丁礼'])
   })
 
   it('罗马礼：默认礼仪日是平日而另有纪念时显示纪念；节日深底', () => {

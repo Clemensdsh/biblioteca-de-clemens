@@ -5,7 +5,7 @@
 import { halls, type HallLink } from './halls'
 
 export interface DiesRow {
-  key: 'current' | 'rite1962' | 'hispanic' | 'chaldean' | 'eastSyriac'
+  key: 'current' | 'rite1962' | 'hispanic' | 'syriac'
   /** 行标题 */
   title: string
   /** 行标题旁的小字，可为空 */
@@ -37,23 +37,17 @@ export const diesRows: DiesRow[] = [
   {
     key: 'hispanic',
     title: '西哥特礼',
-    subtitle: '哥特日课',
+    subtitle: '',
     links: ['/breviarium-gothicum/'],
     martyrology: false,
   },
   {
-    // 站内还没有加色丁礼的阅读页，没有按钮；当日礼仪日由 features/dies/chaldean.ts 推算
-    key: 'chaldean',
+    // 加色丁礼与东叙利亚礼合成一个框，框内二选一（DiesHall.vue 的 syriacRite，默认加色丁礼）：
+    // 加色丁礼由 features/dies/chaldean.ts 推算；东叙利亚礼（儒略历，依 Maclean 1894）由 features/dies/eastSyriac.ts 推算。
+    // 站内还没有这两种礼的阅读页，没有按钮。标题随所选的礼显示。
+    key: 'syriac',
     title: '加色丁礼',
     subtitle: '',
-    links: [],
-    martyrology: false,
-  },
-  {
-    // 东叙利亚传统礼仪年（儒略历，依 Maclean 1894）；当日礼仪日由 features/dies/eastSyriac.ts 推算
-    key: 'eastSyriac',
-    title: '东叙利亚礼',
-    subtitle: '传统 · 儒略历',
     links: [],
     martyrology: false,
   },
