@@ -5,7 +5,7 @@
 import { halls, type HallLink } from './halls'
 
 export interface DiesRow {
-  key: 'current' | 'rite1962' | 'hispanic' | 'chaldean'
+  key: 'current' | 'rite1962' | 'hispanic' | 'chaldean' | 'eastSyriac'
   /** 行标题 */
   title: string
   /** 行标题旁的小字，可为空 */
@@ -46,6 +46,14 @@ export const diesRows: DiesRow[] = [
     key: 'chaldean',
     title: '加色丁礼',
     subtitle: '',
+    links: [],
+    martyrology: false,
+  },
+  {
+    // 东叙利亚传统礼仪年（儒略历，依 Maclean 1894）；当日礼仪日由 features/dies/eastSyriac.ts 推算
+    key: 'eastSyriac',
+    title: '东叙利亚礼',
+    subtitle: '传统 · 儒略历',
     links: [],
     martyrology: false,
   },

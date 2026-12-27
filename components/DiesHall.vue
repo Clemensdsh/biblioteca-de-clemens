@@ -4,6 +4,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { diesRows, linksOf } from '../config/dies'
 import { CHALDEAN_RANKS, chaldeanDay } from '../features/dies/chaldean'
+import { ES_READING_LABELS, eastSyriacDay } from '../features/dies/eastSyriac'
 import { cyclesOf, SUNDAY_ZH, WEEKDAY_ZH } from '../features/dies/cycle'
 import { addDays, dateZh, isDate, localDate, monthGrid, weekdayZh } from '../features/dies/date'
 import { type DayCelebration, loadNewRiteDay, loadNewRiteMonth } from '../features/dies/newRite'
@@ -34,6 +35,11 @@ const chaldean = computed(() => chaldeanDay(date.value))
 const chaldeanMain = computed(() => chaldean.value.items.length
   ? chaldean.value.items
   : [{ zh: chaldean.value.dayZh, syr: chaldean.value.daySyr, en: chaldean.value.dayEn, rank: '' as const }])
+// 东叙利亚传统（儒略历）：同样在浏览器里推算
+const eastSyriac = computed(() => eastSyriacDay(date.value))
+const eastSyriacMain = computed(() => eastSyriac.value.items.length
+  ? eastSyriac.value.items
+  : [{ id: 'day', zh: eastSyriac.value.dayZh, syr: eastSyriac.value.daySyr, en: eastSyriac.value.dayEn, rank: '' as const }])
 const chaldeanRankTitle = (rank: string) => {
   const info = CHALDEAN_RANKS[rank as keyof typeof CHALDEAN_RANKS]
   return info ? `${info.syr} · ${info.en}` : undefined
@@ -95,7 +101,7 @@ const monthData = ref<Record<string, MonthCell>>({})
 const monthError = ref('')
 const today = localDate()
 let monthSequence = 0
-const MONTH_RITE_ZH: Record<MonthRite, string> = { current: '现行礼', rite1962: '1962 年礼', hispanic: '哥特日课', chaldean: '加色丁礼' }
+const MONTH_RITE_ZH: Record<MonthRite, string> = { current: '现行礼', rite1962: '1962 年礼', hispanic: '哥特日课', chaldean: '加色丁礼', eastSyriac: '东叙利亚传统' }
 
 /** 一个月每天的格子；1962 与西哥特礼按天取（各自有缓存），某天取不到就空着，整月都取不到才算失败。 */
 async function monthCells(rite: MonthRite, year: number, month: number): Promise<Record<string, MonthCell>> {
@@ -109,9 +115,9 @@ async function monthCells(rite: MonthRite, year: number, month: number): Promise
     return out
   }
   const dates = datesOfMonth(year, month)
-  if (rite === 'chaldean') {
+  if (rite === 'chaldean' || rite === 'eastSyriac') {
     for (const day of dates) {
-      const cell = cellFromChaldean(chaldeanDay(day))
+      const cell = cellFromChaldean(rite === 'chaldean' ? chaldeanDay(day) : eastSyriacDay(day))
       if (cell)
         out[day] = cell
     }
@@ -377,6 +383,43 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
         </div>
         <p class="dies-note">
           中文名称为站内自译，非法定译名；叙利亚语只列传统名称，没有的不写。主节、庆节、纪念是加色丁礼自己的分级（叙利亚语 Māranāyā、ʿĒdā、Dukhrānā），不对应罗马礼的节日、庆日。季期与节日按加色丁宗主教公署年历的规则推算；圣人纪念由宗主教公署逐年分派，暂不列出。
+        </p>
+      </div>
+
+      <div v-else-if="row.key === 'eastSyriac'" class="dies-day">
+        <ul class="dies-celebrations">
+          <li v-for="(item, k) in eastSyriacMain" :key="item.id" :class="{ 'dies-minor': k > 0 }">
+            <span class="dies-name">{{ item.zh }}</span>
+            <span v-if="item.rank" class="dies-rank" :title="chaldeanRankTitle(item.rank)">{{ item.rank }}</span>
+            <span v-if="'kashkul' in item && item.kashkul" class="dies-psalter">据 Kashkul 抄本</span>
+            <i v-if="item.syr" class="dies-second dies-syr" lang="syr" dir="rtl">{{ item.syr }}</i>
+            <i class="dies-second" lang="en">{{ item.en }}</i>
+            <span v-if="'note' in item && item.note" class="dies-hispanic-borrowed">{{ item.note }}</span>
+          </li>
+        </ul>
+        <div class="dies-cycle">
+          <template v-if="eastSyriac.items.length">
+            {{ eastSyriac.dayZh }}
+            <i class="dies-second dies-syr" lang="syr" dir="rtl">{{ eastSyriac.daySyr }}</i>
+            <i class="dies-second" lang="en">{{ eastSyriac.dayEn }}</i>
+          </template>
+          儒略历 {{ eastSyriac.julian }}
+        </div>
+        <details v-if="eastSyriac.readings.length" class="dies-readings">
+          <summary>礼仪读经</summary>
+          <div v-for="(reading, k) in eastSyriac.readings" :key="k" class="dies-reading">
+            <div v-if="eastSyriac.readings.length > 1" class="dies-reading-head">
+              {{ reading.zh }}
+            </div>
+            <template v-for="(text, j) in reading.lessons" :key="j">
+              <p v-if="text">
+                <span class="dies-reading-label">{{ ES_READING_LABELS[j] }}</span>{{ text }}
+              </p>
+            </template>
+          </div>
+        </details>
+        <p class="dies-note">
+          依 Maclean《East Syrian Daily Offices》（1894）所载历法与读经（取自 Khudhra 与 1889 年乌尔米亚读经集），按儒略历推算；不是某个教会今天的历。中文名称为站内自译，非法定译名；叙利亚语只列传统名称。主节、纪念按东叙利亚传统分级（Māranāyā、Dukhrānā）。书中标为已废的日子不列；注“据 Kashkul 抄本”的出自 1443 年的抄本，不在日课经里。
         </p>
       </div>
 
@@ -789,6 +832,34 @@ onBeforeUnmount(() => window.removeEventListener('popstate', fromUrl))
 .dies-cycle .dies-syr {
   font-size: 1.3rem;
   line-height: 1.7;
+}
+
+.dies-readings {
+  margin-top: 0.6rem;
+  font-size: 1rem;
+
+  summary {
+    cursor: pointer;
+    color: var(--va-c-text-light);
+  }
+
+  p {
+    margin: 0.15rem 0;
+  }
+}
+
+.dies-reading {
+  margin-top: 0.35rem;
+}
+
+.dies-reading-head {
+  font-weight: 700;
+}
+
+.dies-reading-label {
+  display: inline-block;
+  min-width: 5.5em;
+  color: var(--va-c-text-light);
 }
 
 .dies-note {

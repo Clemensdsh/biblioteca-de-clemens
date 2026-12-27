@@ -6,13 +6,14 @@ import type { DayCelebration } from './newRite'
 import type { OldRiteDay } from './oldRite'
 import { dayNameZh, type HispanicDay, titleZhOf, type TitlesZh } from './hispanic'
 
-export type MonthRite = 'current' | 'rite1962' | 'hispanic' | 'chaldean'
+export type MonthRite = 'current' | 'rite1962' | 'hispanic' | 'chaldean' | 'eastSyriac'
 
 export const MONTH_RITES: { key: MonthRite, label: string }[] = [
   { key: 'current', label: '罗马礼' },
   { key: 'rite1962', label: '罗马礼 1962' },
   { key: 'hispanic', label: '西哥特礼' },
   { key: 'chaldean', label: '加色丁礼' },
+  { key: 'eastSyriac', label: '东叙利亚传统' },
 ]
 
 export interface MonthCell {
@@ -89,10 +90,11 @@ export function cellFromHispanic(date: string, day: HispanicDay | undefined, zh:
 /**
  * 加色丁礼：有节日、纪念或圣周等日子时写第一条（节日排前）；没有时主日写主日名，平日空着（悬停看季期第几周）。
  * 主节深底、庆节浅底、纪念无底色。格子里只放中文与英文（放不下三种文字），悬停显示中文、叙利亚语、英文。
+ * 东叙利亚传统（eastSyriac.ts）的当日数据形状相同，也用这个。
  */
 const trilingual = (zh: string, syr: string, en: string) => [zh, syr, en].filter(Boolean).join('\n')
 
-export function cellFromChaldean(day: ChaldeanDay): MonthCell | undefined {
+export function cellFromChaldean(day: Pick<ChaldeanDay, 'items' | 'isSunday' | 'dayZh' | 'daySyr' | 'dayEn'>): MonthCell | undefined {
   const main = day.items[0]
   if (!main && !day.isSunday)
     return { la: '', zh: '', rank: '', level: '', title: trilingual(day.dayZh, day.daySyr, day.dayEn) }
