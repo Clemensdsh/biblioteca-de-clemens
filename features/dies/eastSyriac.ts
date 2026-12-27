@@ -389,4 +389,4 @@ export function eastSyriacDay(date: string): EsDay {
   }
 }
 
-export const ES_READING_LABELS = ['律法', '先知', '宗徒大事录', '宗徒书信', '福音']
+export const ES_READING_LABELS = ['法律书', '先知书', '宗徒大事录', '宗徒书信', '福音']
