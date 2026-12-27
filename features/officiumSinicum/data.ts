@@ -36,6 +36,10 @@ export interface Yaojing {
   /** 欢喜、光明、痛苦、荣福；荣福组的末尾是各端之后的附诵（自“奉事圣母经”起） */
   rosary: Group[]
   via: Item[]
+  /** 《要经汇集》另一印本玫瑰经前的两段说明（“谨按”与“如何诵念玫瑰经？”） */
+  rosaryNotes: string[]
+  /** 玫瑰经起经与结尾所用经文（取本书早课、晚课，标 sup） */
+  rosaryPrayers: Record<'圣号经' | '信经' | '天主经' | '圣母经' | '又圣母经' | '圣母德叙祷文' | '圣三光荣颂', Item[]>
 }
 
 export interface AnnualIndex {
@@ -148,6 +152,58 @@ export function blockOf(items: Item[], title?: string): Item[] {
   }
   const range = blockRange(items, title)
   return range ? items.slice(range[0], range[1]) : []
+}
+
+const rubric = (text: string, sup = true): Item => ({ k: 'rubric', runs: [['r', text]], ...(sup ? { sup: 1 } : {}) })
+const heading = (text: string, k: 'h1' | 'h2' = 'h2'): Item => ({ k, runs: [['h', text]] })
+const plain = (it: Item) => it.runs.map(r => r[1]).join('').trim()
+
+/**
+ * 玫瑰经全篇，按《要经汇集》另一印本“如何诵念玫瑰经？”的念法与《15圣教日课》各端末注：
+ * 起经（圣号经、信经、天主经、圣母经三遍、圣三光荣颂）→ 每端：奥迹、献、求，再念天主经一遍、圣母经十遍、圣三光荣颂一遍，
+ * 圣三光荣颂后加念短诵 → 结束：又圣母经或圣母德叙祷文、圣号经 → 附诵（书中玫瑰经后所印诸篇）。
+ */
+export function buildRosary(y: Yaojing, set: Group, ending: 'salve' | 'litany', saturday: boolean): Item[] {
+  const p = y.rosaryPrayers
+  const { after } = splitRosary(y.rosary)
+  // 书中“念玫瑰经时、圣三光荣颂后加念”一篇：移到每端之末
+  const addIndex = after.findIndex(it => it.k === 'h2' && plain(it).startsWith('念玫瑰经时'))
+  const addText = addIndex >= 0 ? after[addIndex + 1] : undefined
+  let rest = addIndex >= 0 ? [...after.slice(0, addIndex), ...after.slice(addIndex + 2)] : after
+  if (!saturday)
+    rest = dropBlock(rest, '呼吁法蒂玛圣母诵')
+
+  const out: Item[] = []
+  out.push(...y.rosaryNotes.map(n => rubric(n, false)))
+  out.push(heading('起经', 'h1'), rubric('划十字圣号'))
+  out.push(heading('圣号经'), ...p['圣号经'], heading('信经'), ...p['信经'], heading('天主经'), ...p['天主经'])
+  out.push(heading('圣母经'), rubric('三遍'), ...p['圣母经'], heading('圣三光荣颂'), ...p['圣三光荣颂'])
+
+  out.push(heading(set.title.replace(/[【】]/g, ''), 'h1'))
+  const decade = (): Item[] => [
+    rubric('天主经一遍、圣母经十遍、圣三光荣颂一遍'),
+    ...(addText ? [rubric('圣三光荣颂后加念'), { ...addText, sup: 1 }] : []),
+  ]
+  // 书中第一端题下的“诵天主经一遍……后十四端仿此”改为每端之末的一行
+  const items = set.items.filter(it => !(it.k === 'rubric' && plain(it).startsWith('诵天主经一遍')))
+  let seen = false
+  for (const it of items) {
+    if (it.k === 'h2') {
+      if (seen)
+        out.push(...decade())
+      seen = true
+    }
+    out.push(it)
+  }
+  if (seen)
+    out.push(...decade())
+
+  out.push(heading('结束', 'h1'))
+  out.push(...(ending === 'salve' ? [heading('又圣母经'), ...p['又圣母经']] : [heading('圣母德叙祷文'), ...p['圣母德叙祷文']]))
+  out.push(rubric('划十字圣号结束'), heading('圣号经'), ...p['圣号经'])
+  if (rest.length)
+    out.push(heading('附诵', 'h1'), ...rest)
+  return out
 }
 
 /** 玫瑰经：把荣福五端组末尾的附诵（自“奉事圣母经”起）分出来 */

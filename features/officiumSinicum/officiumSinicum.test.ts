@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { loadOldRiteDay } from '../dies/oldRite'
 import { annualFor, easter, firstAdventSunday, isHolyDayOfObligation, mysteriesFor, type RiteDay, seasonOf, weeklyIndexFor } from './calendar'
-import { type AnnualIndex, type AnnualSection, applyAnnualRules, blockOf, dropOutOfSeason, insertBefore, splitRosary, type Yaojing } from './data'
+import { type AnnualIndex, type AnnualSection, applyAnnualRules, blockOf, buildRosary, dropOutOfSeason, insertBefore, splitRosary, type Yaojing } from './data'
 import { move, presetLayout, watchOf } from './modules'
 
 const ROOT = 'public/data/officium-sinicum'
@@ -33,12 +33,14 @@ describe('calendar', () => {
     expect(weeklyIndexFor('2026-03-06')).toBe(6) // Friday in Lent: 苦难
     expect(weeklyIndexFor('2026-06-19')).toBe(5) // Friday: 圣心
     expect(weeklyIndexFor('2026-12-26')).toBe(7)
+    // 《要经汇集》：二、七欢喜，五光明，三、六痛苦，四、主日荣福
     expect(mysteriesFor('2026-12-28')).toBe('欢喜')
     expect(mysteriesFor('2026-12-29')).toBe('痛苦')
-    expect(mysteriesFor('2026-03-08')).toBe('痛苦') // Lent Sunday
-    expect(mysteriesFor('2026-06-07')).toBe('荣福')
-    expect(mysteriesFor('2026-12-06')).toBe('欢喜') // Advent Sunday
-    expect(mysteriesFor('2027-01-17')).toBe('欢喜') // Sunday before Lent
+    expect(mysteriesFor('2026-12-30')).toBe('荣福')
+    expect(mysteriesFor('2026-12-31')).toBe('光明')
+    expect(mysteriesFor('2027-01-01')).toBe('痛苦')
+    expect(mysteriesFor('2027-01-02')).toBe('欢喜')
+    expect(mysteriesFor('2027-01-03')).toBe('荣福')
   })
 
   it('finds the 周年瞻礼经 sections of a day', () => {
@@ -204,6 +206,29 @@ describe('data', () => {
     expect(sets.map(g => g.title)).toEqual(['【欢喜五端】', '【光明五端】', '【痛苦五端】', '【荣福五端】'])
     expect(sets.every(g => g.items.filter(it => it.k === 'h2').length === 5)).toBe(true)
     expect(titleOf(after[0].runs as [string, string][])).toBe('奉事圣母经')
+  })
+
+  it('expands 三钟经 “万福一遍后同” with three Hail Marys', () => {
+    const hail = (items: typeof yaojing.angelus) => items.filter(it => it.sup && titleOf(it.runs as [string, string][]).startsWith('万福玛利亚')).length
+    expect(hail(yaojing.angelus)).toBe(3)
+    expect(hail(yaojing.morning)).toBe(3)
+  })
+
+  it('builds the full rosary', () => {
+    const { sets } = splitRosary(yaojing.rosary)
+    const items = buildRosary(yaojing, sets[0], 'salve', false)
+    const text = items.map(it => titleOf(it.runs as [string, string][]))
+    const h1 = items.filter(it => it.k === 'h1').map(it => titleOf(it.runs as [string, string][]))
+    expect(h1).toEqual(['起经', '欢喜五端', '结束', '附诵'])
+    expect(text.filter(t => t === '天主经一遍、圣母经十遍、圣三光荣颂一遍')).toHaveLength(5)
+    expect(text.filter(t => t.startsWith('吁！吾耶稣'))).toHaveLength(5)
+    expect(text.some(t => t.startsWith('念玫瑰经时'))).toBe(false)
+    expect(text.some(t => t.startsWith('呼吁法蒂玛'))).toBe(false)
+    expect(text).toContain('奉事圣母经')
+    // the decade comes after 求 of each mystery
+    const firstDecade = text.indexOf('天主经一遍、圣母经十遍、圣三光荣颂一遍')
+    expect(text[firstDecade - 1].startsWith('求')).toBe(true)
+    expect(buildRosary(yaojing, sets[0], 'litany', true).some(it => titleOf(it.runs as [string, string][]).startsWith('呼吁法蒂玛'))).toBe(true)
   })
 
   it('keeps one of 三钟经 / 圣母喜乐经 in the morning prayer', () => {

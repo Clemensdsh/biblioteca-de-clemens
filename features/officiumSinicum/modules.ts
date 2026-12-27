@@ -1,4 +1,4 @@
-// /officium-sinicum/ 的模块与公念式预设。页面不保存任何状态（不用 localStorage，不写网址）：
+// /officium-sinicum/ 的模块与公念式预设。页面除字号外不保存任何状态（排法不进 localStorage，不写网址）：
 // 每次进入都按当时的钟点取“早 / 中 / 晚”公念式。
 import { annualFor, isHolyDayOfObligation, mysteriesFor, type MysterySet, MYSTERY_SETS, type RiteDay, seasonOf, weekday, weeklyIndexFor } from './calendar'
 

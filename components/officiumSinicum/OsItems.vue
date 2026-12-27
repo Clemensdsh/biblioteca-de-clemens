@@ -14,8 +14,9 @@ function runsOf(item: Item): Run[] {
   return props.hans && item.hans ? item.hans : item.runs
 }
 
+/** 补入经文的说明只在本段第一处补入前显示一次 */
 function isSupStart(index: number): boolean {
-  return Boolean(props.items[index].sup) && !props.items[index - 1]?.sup
+  return index === props.items.findIndex(it => it.sup)
 }
 </script>
 

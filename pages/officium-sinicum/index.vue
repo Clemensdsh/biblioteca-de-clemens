@@ -1,12 +1,12 @@
 <script setup lang="ts">
 // 圣教日课（/officium-sinicum/）：两排可拖动的模块，上排决定下面经文的顺序，下排放不念的模块。
-// 不保存任何状态：不用 localStorage，不写网址；每次进入都按本机钟点取“早 / 中 / 晚”公念式。
+// 只保存字号（localStorage）；模块排法等一概不保存、不写网址，每次进入都按本机钟点取“早 / 中 / 晚”公念式。
 import { useHead } from '@unhead/vue'
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import OsItems from '../../components/officiumSinicum/OsItems.vue'
 import { loadOldRiteDay, type OldRiteDay } from '../../features/dies/oldRite'
 import { addDays, annualFor, type AnnualMatch, type RiteDay, seasonOf, WEEKDAY_ZH, weekday } from '../../features/officiumSinicum/calendar'
-import { type AnnualIndex, type AnnualSection, applyAnnualRules, blockOf, dropBlock, dropOutOfSeason, insertBefore, type Item, OfficiumSinicumLoader, splitRosary, type Yaojing } from '../../features/officiumSinicum/data'
+import { type AnnualIndex, type AnnualSection, applyAnnualRules, blockOf, buildRosary, dropOutOfSeason, insertBefore, type Item, OfficiumSinicumLoader, splitRosary, type Yaojing } from '../../features/officiumSinicum/data'
 import { availableModules, cycle, cycles, defaultState, type Layout, MODULE_NAME, type ModuleId, type ModuleState, move, presetLayout, type Watch, WATCH_ZH, watchOf, WEEKLY_SHORT } from '../../features/officiumSinicum/modules'
 
 const description = '圣教日课：早课、晚课、三钟经、玫瑰经、七日祷文、周年瞻礼经与苦路，按 1962 年礼历与时辰编排，可自行拖动排序。'
@@ -42,8 +42,14 @@ const states = reactive<Partial<Record<ModuleId, ModuleState>>>({})
 /** 用户拖动或点过：不再是公念式原样 */
 const adjusted = ref(false)
 const oldRite = ref<OldRiteDay>()
-/** 正文字号（不保存，离开页面即恢复） */
+/** 玫瑰经结尾：又圣母经或圣母德叙祷文（书中两可） */
+const rosaryEnding = ref<'salve' | 'litany'>('salve')
+/** 正文字号：本页唯一保存的设置 */
+const FONT_KEY = 'officiumSinicum.font'
 const fontScale = ref(1)
+watch(fontScale, (value) => {
+  try { localStorage.setItem(FONT_KEY, String(value)) } catch {}
+})
 /** 《周年瞻礼经》：简体 / 繁体原文 */
 const annualHans = ref(true)
 /** 周年瞻礼模块里手动选的篇（不在当日篇目里时） */
@@ -64,6 +70,12 @@ function applyPreset(w: Watch) {
 }
 
 onMounted(async () => {
+  try {
+    const saved = Number(localStorage.getItem(FONT_KEY))
+    if (saved)
+      fontScale.value = Math.min(1.6, Math.max(0.85, saved))
+  }
+  catch {}
   applyPreset(watchOf(new Date().getHours()))
   try {
     ;[yaojing.value, annualIndex.value] = await Promise.all([loader.yaojing(), loader.annualIndex()])
@@ -344,21 +356,35 @@ const blocks = computed<Block[]>(() => {
     switch (id) {
       case 'office': {
         const morning = s?.office === 'morning'
+        const title = morning ? '早课' : '晚课'
+        // 书中“早课”“晚课”大标题与模块标题重复，不再显示
+        const items = (morning ? dropOutOfSeason(y.morning, season.value.paschal) : y.evening)
+          .filter(it => !(it.k === 'h1' && it.runs.map(r => r[1]).join('').trim() === title))
         return {
           id,
-          title: morning ? '早课' : '晚课',
-          items: morning ? dropOutOfSeason(y.morning, season.value.paschal) : y.evening,
-          note: morning ? (season.value.paschal ? '复活时节：书中三钟经处改念圣母喜乐经。' : '书中三钟经后印有圣母喜乐经，复活时节念，此处不显示。') : undefined,
-          supNote: '晚课此处原书只印“天主十诫”标题，经文据本书早课补',
+          title,
+          subtitle: morning ? undefined : '每晚将睡时拜天主',
+          items,
+          note: morning
+            ? `早课里含三钟经（日出）。${season.value.paschal ? '复活时节：书中三钟经处改念圣母喜乐经。' : '书中三钟经后印有圣母喜乐经，复活时节念，此处不显示。'}`
+            : '《要经汇集》晚课无小引；标题下的“每晚将睡时拜天主”取自《15圣教日课》晚课题下注。',
+          supNote: morning ? '三钟经“万福一遍后同”：每组启应后的圣母经据本书补入' : '晚课此处原书只印“天主十诫”标题，经文据本书早课补',
         }
       }
       case 'angelus':
-        return { id, title: season.value.paschal ? '圣母喜乐经' : '三钟经', subtitle: `${ANGELUS_TIME[watchNow.value]}`, items: (season.value.paschal ? y.reginaCaeli : y.angelus).slice(1), note: season.value.paschal ? '复活时节当念（书中注）。' : '日出、正午、日没三时诵（书中注）；每次三段启应连念。' }
+        return { id, title: season.value.paschal ? '圣母喜乐经' : '三钟经', subtitle: `${ANGELUS_TIME[watchNow.value]}`, items: (season.value.paschal ? y.reginaCaeli : y.angelus).slice(1), note: season.value.paschal ? '复活时节当念（书中注）。' : '日出、正午、日没三时诵（书中注）；每次三组启应连念。', supNote: '书中注“万福一遍后同”：每组启应后念圣母经一遍，经文据本书补入' }
       case 'rosary': {
         const set = rosary.value?.sets.find(g => g.title.includes(s?.mysteries ?? '')) ?? rosary.value?.sets[0]
-        // 呼吁法蒂玛圣母诵：书中注“每瞻礼七……虔诵此经”，只在瞻礼七显示
-        const after = weekday(date.value) === 6 ? rosary.value?.after ?? [] : dropBlock(rosary.value?.after ?? [], '呼吁法蒂玛圣母诵')
-        return { id, title: '玫瑰经', subtitle: set?.title.replace(/[【】]/g, ''), items: [...(set?.items ?? []), ...after], note: `《要经汇集》的玫瑰经只印各端献、求经与端后附诵，未印起经（信经、天主经、三遍圣母经等），此处照录。点上方按钮换端。${weekday(date.value) === 6 ? '' : '端后“呼吁法蒂玛圣母诵”书中注每瞻礼七诵，今日不显示。'}` }
+        // 呼吁法蒂玛圣母诵：书中注“每瞻礼七……虔诵此经”，只在瞻礼七显示（buildRosary 里处理）
+        const saturday = weekday(date.value) === 6
+        return {
+          id,
+          title: '玫瑰经',
+          subtitle: set?.title.replace(/[【】]/g, ''),
+          items: set ? buildRosary(y, set, rosaryEnding.value, saturday) : [],
+          note: `开头两段说明录自《要经汇集》另一印本（第 151–152 页），横排本无。点上方按钮换端。${saturday ? '' : '附诵中的“呼吁法蒂玛圣母诵”书中注每瞻礼七诵，今日不显示。'}`,
+          supNote: '起经、各端末的经文与结束，按上面的念法说明及《15圣教日课》各端末注补入，经文取本书早课、晚课',
+        }
       }
       case 'weekly': {
         const group = y.weekly[s?.weekly ?? 0]
@@ -446,7 +472,7 @@ const blocks = computed<Block[]>(() => {
           <span v-if="!shown.reserve.length" class="os-empty">拖到这里就不念</span>
         </div>
       </div>
-      <p class="os-hint">拖动模块排序，拖到下排就不念；点一下可切换内容（早课与晚课、玫瑰经各端、七日祷文各日、当日的几篇瞻礼经）。键盘：左右键移动，上下键换排。离开页面后不保留。</p>
+      <p class="os-hint">拖动模块排序，拖到下排就不念；点一下可切换内容（早课与晚课、玫瑰经各端、七日祷文各日、当日的几篇瞻礼经）。键盘：左右键移动，上下键换排。排法离开页面后不保留。</p>
     </section>
 
     <div v-if="drag?.moved" class="os-ghost" :style="{ left: `${drag.x}px`, top: `${drag.y}px` }" aria-hidden="true">
@@ -487,6 +513,15 @@ const blocks = computed<Block[]>(() => {
             <span>简体（取消为原书繁体）</span>
           </label>
         </div>
+        <div v-if="block.id === 'rosary'" class="os-row os-annual-tools no-print">
+          <label class="os-display-control">
+            <span>结尾</span>
+            <select v-model="rosaryEnding">
+              <option value="salve">又圣母经</option>
+              <option value="litany">圣母德叙祷文</option>
+            </select>
+          </label>
+        </div>
         <p v-if="block.note" class="os-block-note">{{ block.note }}</p>
         <p v-if="block.id === 'annual' && annualLoading" class="os-status" role="status">正在加载……</p>
         <OsItems :items="block.items" :hans="block.id === 'annual' && annualHans" :sup-note="block.supNote" />
@@ -500,9 +535,9 @@ const blocks = computed<Block[]>(() => {
           <p>早课、晚课、三钟经、圣母喜乐经、七日祷文（书中“主日经瞻礼祷文”）、玫瑰经、苦路（“圣路善工”）、圣灰经与圣枝经：取自《要经汇集》横排简体本的文字层，照录原文，只改了一处转换错误（“圣雅各布布伯”改作“圣雅各伯”）。原书只印标题、经文见书中别处的（晚课的天主十诫、七日祷文里的圣三光荣颂），据本书别处补入，并在段前注明。</p>
           <p>周年瞻礼：取自站内《週年瞻禮經》（上海土山湾，1948）录文，可看简体或原书繁体。各篇配在哪天，按 1962 年礼历（与瞻礼单同一引擎）的当日瞻礼，移期、主日压过瞻礼都随礼历；本日只作纪念的列为次选。1962 年普世礼历里没有的（中国地方瞻礼、若瑟主保等已取消的）按书中目录的日期；“诸宠中保中华圣母”书中未注日期，配五月三十一日（1941 年所定）。“诸圣宗徒”篇末各宗徒祝文按当日只留一篇。每主日另有“主日经”。</p>
           <p>公念式：早——早课（早课本身含三钟经），念期内接圣灰经或圣枝经，当日有瞻礼经时接周年瞻礼；中——正午三钟经、七日祷文、玫瑰经，四旬期瞻礼六与罢工瞻礼加苦路（《圣路善工》小引：“凡遇罢工瞻礼之日、并严斋内瞻礼六日……均当念苦路经”；罢工瞻礼按 1924 年中国主教会议所定：圣诞、三王来朝、大圣若瑟、耶稣升天、圣母升天、诸圣、圣母无原罪始胎）；晚——日没三钟经、晚课。早晚课内部照书，不增减（书中：“凡在圣堂内、公诵早晚课、应诵上列各经、不准擅加他经”）。模块之间的先后书中没有规定，以上只是默认排法，可自行拖动。</p>
-          <p>玫瑰经按传统十五端的星期分配：瞻礼二、五念欢喜，瞻礼三、六念痛苦，瞻礼四、七念荣福；主日将临期至四旬期前念欢喜，四旬期念痛苦，复活至将临前念荣福。《要经汇集》另收 2002 年增加的光明五端，可点按钮换上。</p>
+          <p>玫瑰经的星期分配照《要经汇集》（另一印本“谨按”）：瞻礼二、七念欢喜，瞻礼五念光明，瞻礼三、六念痛苦，瞻礼四与主日念荣福；可点按钮换端。念法照该本“如何诵念玫瑰经？”：起经（划十字、信经、天主经、圣母经三遍、圣三光荣颂），每端献、求之后念天主经一遍、圣母经十遍、圣三光荣颂一遍，圣三光荣颂后加念短诵（横排本“念玫瑰经时、圣三光荣颂后加念”一篇），最后又圣母经或圣母德叙祷文，划十字结束。书中玫瑰经后所印诸篇列在“附诵”。</p>
           <p>七日祷文的瞻礼六：四旬期内念“思念耶稣苦难”，其余时候念“虔敬耶稣圣心”（书中如此分篇）。复活时节（复活主日至圣神降临后瞻礼七）三钟经改念圣母喜乐经。</p>
-          <p>本页不保存任何设置（字号也不保存），每次进入都按本机钟点（4–10 时早，11–14 时中，其余为晚）恢复公念式。</p>
+          <p>本页只记住字号，其他设置一概不保存，每次进入都按本机钟点（4–10 时早，11–14 时中，其余为晚）恢复公念式。</p>
         </div>
       </details>
     </aside>

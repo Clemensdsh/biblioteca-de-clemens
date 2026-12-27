@@ -83,25 +83,13 @@ export function seasonOf(date: string): Season {
   }
 }
 
-// ---- 玫瑰经：传统十五端的星期分配（1962 年前后通行）；主日随时节 ----
+// ---- 玫瑰经：按《要经汇集》（另一印本第 151 页“谨按”）的分配 ----
+// “首一分（欢喜）宜诵于瞻礼二日、七日。次一分（光明）宜诵于瞻礼五日。后一分（痛苦）宜诵于瞻礼三日、六日。末一分（荣福）宜诵于瞻礼四日、主日。”
 export type MysterySet = '欢喜' | '光明' | '痛苦' | '荣福'
 export const MYSTERY_SETS: MysterySet[] = ['欢喜', '光明', '痛苦', '荣福']
 
 export function mysteriesFor(date: string): MysterySet {
-  const wd = weekday(date)
-  if (wd === 1 || wd === 4)
-    return '欢喜'
-  if (wd === 2 || wd === 5)
-    return '痛苦'
-  if (wd === 3 || wd === 6)
-    return '荣福'
-  // 主日：将临期至四旬期前念欢喜，四旬期念痛苦，复活至将临前念荣福
-  const s = seasonOf(date)
-  if (s.lent)
-    return '痛苦'
-  if (s.advent || date.slice(5) >= '12-25' || s.fromEaster < -46)
-    return '欢喜'
-  return '荣福'
+  return (['荣福', '欢喜', '痛苦', '荣福', '光明', '痛苦', '欢喜'] as MysterySet[])[weekday(date)]
 }
 
 // ---- 七日祷文（《要经汇集》“主日经瞻礼祷文”）：书中 8 篇的序号 ----
