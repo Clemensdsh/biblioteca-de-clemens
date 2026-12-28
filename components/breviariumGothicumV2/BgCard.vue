@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { Card, Flag, ScanPage } from '../../features/breviariumGothicumV2/data'
+import type { Card, Flag, ScanPage, ZhEntry } from '../../features/breviariumGothicumV2/data'
 
 defineOptions({ name: 'BgCard' })
 
@@ -9,6 +9,9 @@ const props = defineProps<{
   blocks: Record<string, string>
   showNotes: boolean
   nested?: boolean
+  /** 中文对照（D-074）：键同 blocks */
+  zh?: Record<string, ZhEntry>
+  showZh?: boolean
 }>()
 
 const emit = defineEmits<{ scan: [pages: ScanPage[], index: number], note: [flag: Flag] }>()
@@ -39,6 +42,27 @@ function render(text: string): string {
     }).join('')
 }
 
+// 一句拉丁（双栏的左栏）：红色记号、⟦⟧ 补出部分，不分段
+function renderLine(text: string): string {
+  return text.trim()
+    .replace(/[&<>"]/g, c => ESCAPE[c])
+    .replace(/(^|\s)(R\.|P\.|V\.|℣\.?|℞\.?|℟\.?|Aña\.)(?=\s|$)/g, '$1<span class="bg-mark">$2</span>')
+    .replace(/ \/ ?/g, ' <span class="bg-mark">*</span> ')
+    .replace(/⟦([^⟧]*)⟧/g, '<span class="bg-fill" title="书里省略了（只印开头或写 etc.），这里按书里写全的形式补出；原文没有印">$1</span>')
+}
+
+// 一句中文（右栏）：开头的 ℣ ℞ P. 红色；⟦⟧ 补出的部分（与拉丁同色）；**…** 依本书拉丁改动思高之处（加粗，照罗马大日课）
+function renderZh(text: string): string {
+  return text.trim()
+    .replace(/[&<>"]/g, c => ESCAPE[c])
+    .replace(/^(℣\.?|℞\.?|P\.)/, '<span class="bg-mark">$1</span>')
+    .replace(/\*\*([^*]+)\*\*/g, '<b class="bg-zh-changed" title="思高本此处不同，依本书拉丁改">$1</b>')
+    .replace(/⟦([^⟧]*)⟧/g, '<span class="bg-fill" title="书里省略、按书里写全的形式补出的部分">$1</span>')
+}
+
+const zhEntry = computed(() => (props.showZh && props.card.b && props.zh?.[props.card.b]) || undefined)
+const rows = computed(() => zhEntry.value ? zhEntry.value.s.map(([la, zh]) => ({ la: renderLine(la), zh: renderZh(zh) })) : [])
+
 const text = computed(() => {
   const raw = props.card.b ? props.blocks[props.card.b] : props.card.inline
   return raw ? render(raw) : ''
@@ -52,6 +76,7 @@ const pages = computed(() => props.card.pages || [])
     <header class="bg-card-head">
       <span class="bg-label-line">
         <span class="bg-label" lang="la">{{ card.label }}</span>
+        <span v-if="zhEntry?.l" class="bg-label-zh" lang="zh-CN">{{ zhEntry.l }}</span>
         <button v-for="mark in card.marks || []" :key="mark.note + mark.label" type="button" class="bg-mark-tag" lang="zh-CN" :title="mark.title || '查看说明'" @click="emit('note', mark)">{{ mark.label }}</button>
       </span>
       <span v-if="pages.length" class="bg-folios no-print" lang="zh-CN">
@@ -60,14 +85,20 @@ const pages = computed(() => props.card.pages || [])
         </button>
       </span>
     </header>
-    <div v-if="text" class="bg-text" lang="la" v-html="text" />
+    <div v-if="rows.length" class="bg-text bg-pairs">
+      <div v-for="(row, r) in rows" :key="r" class="bg-pair">
+        <p lang="la" v-html="row.la" />
+        <p class="bg-zh" lang="zh-CN" v-html="row.zh" />
+      </div>
+    </div>
+    <div v-else-if="text" class="bg-text" lang="la" v-html="text" />
     <p v-else-if="card.missing" class="bg-missing" lang="zh-CN">{{ card.missing }}</p>
     <p v-if="card.trail" class="bg-trail" lang="la">{{ card.trail }}</p>
 
     <template v-for="(ref, r) in card.refs || []" :key="r">
       <details v-if="ref.targets?.length" class="bg-ref" :open="!ref.collapsed">
         <summary lang="zh-CN">{{ ref.summary }}</summary>
-        <BgCard v-for="(target, t) in ref.targets" :key="t" :card="target" :blocks="blocks" :show-notes="showNotes" nested @scan="(p, i) => emit('scan', p, i)" @note="flag => emit('note', flag)" />
+        <BgCard v-for="(target, t) in ref.targets" :key="t" :card="target" :blocks="blocks" :show-notes="showNotes" :zh="zh" :show-zh="showZh" nested @scan="(p, i) => emit('scan', p, i)" @note="flag => emit('note', flag)" />
       </details>
       <p v-else class="bg-see" lang="zh-CN">
         <span>{{ ref.summary.replace(/\s*·\s*扫描页.*$/, '') }}</span>
@@ -75,8 +106,9 @@ const pages = computed(() => props.card.pages || [])
       </p>
     </template>
 
-    <div v-if="showNotes && (card.notes?.length || card.explain?.length)" class="bg-card-notes" lang="zh-CN">
+    <div v-if="showNotes && (card.notes?.length || card.explain?.length || zhEntry?.n?.length)" class="bg-card-notes" lang="zh-CN">
       <p v-for="(note, n) in card.notes || []" :key="`n${n}`">{{ note }}</p>
+      <p v-for="(note, n) in zhEntry?.n || []" :key="`z${n}`"><b>译注</b> {{ note }}</p>
       <details v-for="(box, e) in card.explain || []" :key="`e${e}`">
         <summary>{{ box.summary }}</summary>
         <p>{{ box.text }}</p>
@@ -95,6 +127,49 @@ const pages = computed(() => props.card.pages || [])
 
 .bg-card {
   margin: 1.1rem 0;
+}
+
+/* 中文对照（D-074）：照罗马大日课 .officium1962-pair，拉丁在左、中文在右；窄屏上下叠放 */
+.bg-label-zh {
+  color: var(--bg-red);
+  font-family: var(--va-font-sans, system-ui, sans-serif);
+  font-size: 0.82em;
+  font-weight: 600;
+}
+
+.bg-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 1.5rem;
+  align-items: start;
+  margin-bottom: 0.35rem;
+}
+
+.bg-pairs :deep(.bg-pair p) {
+  margin: 0.15rem 0;
+}
+
+.bg-zh {
+  font-family: var(--va-font-sans, system-ui, 'Noto Sans SC', sans-serif);
+  font-size: 0.95em;
+  line-height: 1.75;
+}
+
+.bg-zh :deep(.bg-zh-changed) {
+  font-weight: 700;
+}
+
+@media (max-width: 42rem) {
+  .bg-pair {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+    margin-bottom: 0.7rem;
+  }
+
+  .bg-zh {
+    padding-left: 1rem;
+    color: var(--va-c-text-light);
+  }
 }
 
 .bg-card.is-nested {

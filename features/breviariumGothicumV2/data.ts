@@ -10,7 +10,19 @@ export interface Manifest {
   years: number[]
   blockChunk: number
   blockChunks: number[]
+  /** 有中文对照的分块（zh/NN.json，键与 blocks 相同）；纸本 ver2 存档没有 */
+  zhChunks?: number[]
   version: string
+}
+
+/** 一段的中文对照（项目 D-072 / D-074）：逐句“拉丁 / 中文”，⟦⟧ = 补出的省略，** = 依本书拉丁改动思高之处 */
+export interface ZhEntry {
+  /** 小标题中译 */
+  l?: string
+  /** [[拉丁句, 中文句], …] */
+  s: Array<[string, string]>
+  /** 译注 */
+  n?: string[]
 }
 
 export interface ScanPage {
@@ -171,8 +183,8 @@ export class BreviariumGothicumV2Loader {
     return this.json<Record<string, Note>>('notes.json')
   }
 
-  /** The day with the text of every block any of its options uses. */
-  async day(date: string): Promise<{ day: Day, blocks: Record<string, string> }> {
+  /** The day with the text of every block any of its options uses, and the Chinese of those blocks that have it. */
+  async day(date: string): Promise<{ day: Day, blocks: Record<string, string>, zh: Record<string, ZhEntry> }> {
     const [manifest, year] = await Promise.all([this.manifest(), this.json<Record<string, Day>>(`years/${date.slice(0, 4)}.json`).catch(() => ({} as Record<string, Day>))])
     const day = year[date]
     if (!day)
@@ -194,7 +206,11 @@ export class BreviariumGothicumV2Loader {
     const missing = keys.find(key => !(key in blocks))
     if (missing)
       throw new Error(`${date}: text block ${missing} missing`)
-    return { day, blocks }
+    const zhChunks = chunks.filter(n => manifest.zhChunks?.includes(n))
+    const zh: Record<string, ZhEntry> = Object.assign({}, ...await Promise.all(
+      zhChunks.map(n => this.json<Record<string, ZhEntry>>(`zh/${String(n).padStart(2, '0')}.json`).catch(() => ({}))),
+    ))
+    return { day, blocks, zh }
   }
 }
 
