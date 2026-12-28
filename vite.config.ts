@@ -39,6 +39,8 @@ function isClientOnlyRoute(route: string) {
     '/shengjiao-rike-kangxi/',
     '/officium-sinicum',
     '/officium-sinicum/',
+    '/missale-1962',
+    '/missale-1962/',
     '/posts/saturday-memorial-of-our-lady-office',
     '/posts/saturday-memorial-of-our-lady-office/',
     '/posts/office-of-the-dead-1962',

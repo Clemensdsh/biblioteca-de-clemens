@@ -30,7 +30,7 @@ export const diesRows: DiesRow[] = [
     key: 'rite1962',
     title: '罗马礼',
     subtitle: '1962',
-    links: ['/officium-1962/', '/officium-sinicum/', '/missale-1670/'],
+    links: ['/officium-1962/', '/missale-1962/', '/officium-sinicum/', '/missale-1670/'],
     martyrology: true,
     martyrologyLatinOnly: true,
   },

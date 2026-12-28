@@ -1,0 +1,396 @@
+{
+  "schemaVersion": 1,
+  "description": "Divinum Officium 1962 拉丁彌撒常規（Q:\\GithubSRC\\divinum-officium\\web\\www\\missa\\Latin\\Ordo\\）與 1948《週年瞻禮經·彌撒規程》中文節點顯式對照表（模式一）。",
+  "doRoot": "web/www/missa/Latin/Ordo",
+  "sections": [
+    {
+      "id": "before",
+      "titleZh": "彌撒前預備",
+      "titleLa": "Præparatio ad Missam",
+      "anchors": [
+        {
+          "id": "pre-intentions",
+          "labelZh": "善願五端",
+          "labelLa": "Oratio ante Missam",
+          "zhStepId": "pre-intentions",
+          "do": { "file": "Ante.txt", "mode": "optional-summary" }
+        },
+        {
+          "id": "pre-vesting",
+          "labelZh": "神父着衣時",
+          "labelLa": "Orationes dicendæ cum Sacerdos induitur",
+          "zhStepId": "pre-vesting",
+          "do": { "file": "Ordo.txt", "note": "祭衣房着衣，DO Ordo.txt 自台下經起，左欄可附說明或略" }
+        },
+        {
+          "id": "pre-asperges",
+          "labelZh": "灑聖水禮",
+          "labelLa": "Asperges me / Vidi aquam",
+          "zhStepId": "pre-asperges",
+          "when": { "asperges": true },
+          "do": { "file": "Prayers.txt", "section": "Asperges" }
+        }
+      ]
+    },
+    {
+      "id": "jiangji",
+      "titleZh": "將祭",
+      "titleLa": "Missa Catechumenorum et Offertorium",
+      "anchors": [
+        {
+          "id": "j01",
+          "labelZh": "將祭一 · 台下經起首",
+          "labelLa": "Incipit & Psalmus 42",
+          "zhStepId": "j01",
+          "do": { "file": "Ordo.txt", "startLine": 3, "endLine": 27 }
+        },
+        {
+          "id": "j02",
+          "labelZh": "將祭二 · 畫十字",
+          "labelLa": "Adjutorium nostrum",
+          "zhStepId": "j02",
+          "do": { "file": "Ordo.txt", "startLine": 28, "endLine": 30 }
+        },
+        {
+          "id": "j03",
+          "labelZh": "將祭三 · 悔罪",
+          "labelLa": "Confiteor & Absolutio",
+          "zhStepId": "j03",
+          "do": { "file": "Ordo.txt", "startLine": 31, "endLine": 59 }
+        },
+        {
+          "id": "inc-01",
+          "labelZh": "進堂奉香",
+          "labelLa": "Incensatio Altaris",
+          "zhStepId": "inc-01",
+          "when": { "incense": true },
+          "do": { "file": "Ordo.txt", "startLine": 60, "endLine": 68 }
+        },
+        {
+          "id": "j04",
+          "labelZh": "將祭四 · 進堂詠",
+          "labelLa": "Introitus",
+          "zhStepId": "j04",
+          "properSlot": "Introitus",
+          "do": { "file": "Ordo.txt", "startLine": 69, "endLine": 73 }
+        },
+        {
+          "id": "j05",
+          "labelZh": "將祭五 · 垂憐曲",
+          "labelLa": "Kyrie eleison",
+          "zhStepId": "j05",
+          "do": { "file": "Ordo.txt", "startLine": 74, "endLine": 85 }
+        },
+        {
+          "id": "j06",
+          "labelZh": "將祭六 · 光榮頌",
+          "labelLa": "Gloria in excelsis Deo",
+          "zhStepId": "j06",
+          "when": { "gloria": true, "requiem": false },
+          "do": { "file": "Ordo.txt", "startLine": 86, "endLine": 90 }
+        },
+        {
+          "id": "j07",
+          "labelZh": "將祭七 · 致候詞",
+          "labelLa": "Dominus vobiscum",
+          "zhStepId": "j07",
+          "do": { "file": "Ordo.txt", "startLine": 91, "endLine": 93 }
+        },
+        {
+          "id": "j08",
+          "labelZh": "將祭八 · 集禱經",
+          "labelLa": "Oratio (Collecta)",
+          "zhStepId": "j08",
+          "properSlot": "Oratio",
+          "do": { "file": "Ordo.txt", "startLine": 94, "endLine": 96 }
+        },
+        {
+          "id": "j09",
+          "labelZh": "將祭九 · 書信與升階詠",
+          "labelLa": "Lectio & Graduale",
+          "zhStepId": "j09",
+          "properSlot": "Lectio,Graduale",
+          "do": { "file": "Ordo.txt", "startLine": 97, "endLine": 102 }
+        },
+        {
+          "id": "inc-02",
+          "labelZh": "福音前添香",
+          "labelLa": "Incensatio ante Evangelium",
+          "zhStepId": "inc-02",
+          "when": { "incense": true },
+          "do": { "file": "Ordo.txt", "startLine": 103, "endLine": 110 }
+        },
+        {
+          "id": "j10",
+          "labelZh": "將祭十 · 移經宣讀福音",
+          "labelLa": "Evangelium",
+          "zhStepId": "j10",
+          "properSlot": "Evangelium",
+          "do": { "file": "Ordo.txt", "startLine": 111, "endLine": 138 }
+        },
+        {
+          "id": "j11",
+          "labelZh": "將祭十一 · 信經",
+          "labelLa": "Credo",
+          "zhStepId": "j11",
+          "when": { "credo": true, "requiem": false },
+          "do": { "file": "Ordo.txt", "startLine": 139, "endLine": 143 }
+        },
+        {
+          "id": "j12",
+          "labelZh": "將祭十二 · 奉獻前致候",
+          "labelLa": "Dominus vobiscum & Offertorium",
+          "zhStepId": "j12",
+          "properSlot": "Offertorium",
+          "do": { "file": "Ordo.txt", "startLine": 144, "endLine": 151 }
+        },
+        {
+          "id": "j13a",
+          "labelZh": "將祭十三 · 奉麵餅斟酒",
+          "labelLa": "Suscipe, sancte Pater & Deus, qui humanæ",
+          "zhStepId": "j13a",
+          "do": { "file": "Ordo.txt", "startLine": 152, "endLine": 160 }
+        },
+        {
+          "id": "j13b",
+          "labelZh": "將祭十三（續）· 捧聖爵",
+          "labelLa": "Offerimus tibi & Veni, sanctificator",
+          "zhStepId": "j13b",
+          "do": { "file": "Ordo.txt", "startLine": 161, "endLine": 167 }
+        },
+        {
+          "id": "inc-03",
+          "labelZh": "奉獻禮奉香",
+          "labelLa": "Incensatio Oblatorum et Altaris",
+          "zhStepId": "inc-03",
+          "when": { "incense": true },
+          "do": { "file": "Ordo.txt", "startLine": 168, "endLine": 180 }
+        },
+        {
+          "id": "j14a",
+          "labelZh": "將祭十四 · 洗手禮",
+          "labelLa": "Lavabo & Suscipe, sancta Trinitas",
+          "zhStepId": "j14a",
+          "do": { "file": "Ordo.txt", "startLine": 181, "endLine": 189 }
+        },
+        {
+          "id": "j14b",
+          "labelZh": "將祭十四（續）· 轉身向眾",
+          "labelLa": "Orate, fratres",
+          "zhStepId": "j14b",
+          "do": { "file": "Ordo.txt", "startLine": 190, "endLine": 197 }
+        },
+        {
+          "id": "j15",
+          "labelZh": "將祭十五 · 密禱經",
+          "labelLa": "Secreta",
+          "zhStepId": "j15",
+          "properSlot": "Secreta",
+          "do": { "file": "Ordo.txt", "startLine": 198, "endLine": 200 }
+        },
+        {
+          "id": "j16",
+          "labelZh": "將祭十六 · 頌謝詞與聖聖聖",
+          "labelLa": "Præfatio & Sanctus",
+          "zhStepId": "j16",
+          "properSlot": "Prefatio",
+          "do": { "file": "Ordo.txt", "startLine": 201, "endLine": 213 }
+        },
+        {
+          "id": "j17a",
+          "labelZh": "將祭十七 · 羅馬正典起首",
+          "labelLa": "Canon: Te igitur",
+          "zhStepId": "j17a",
+          "do": { "file": "Ordo.txt", "startLine": 214, "endLine": 217 }
+        },
+        {
+          "id": "j17b",
+          "labelZh": "將祭十七（續）· 生者紀念與諸聖紀念",
+          "labelLa": "Memento, Domine; Communicantes; Hanc igitur",
+          "zhStepId": "j17b",
+          "do": { "file": "Ordo.txt", "startLine": 218, "endLine": 228 }
+        },
+        {
+          "id": "j18",
+          "labelZh": "將祭十八 · 聖爵上畫十字",
+          "labelLa": "Quam oblationem",
+          "zhStepId": "j18",
+          "do": { "file": "Ordo.txt", "startLine": 229, "endLine": 232 }
+        }
+      ]
+    },
+    {
+      "id": "zhengji",
+      "titleZh": "正祭",
+      "titleLa": "Consecratio, Canon et Communio",
+      "anchors": [
+        {
+          "id": "z01a",
+          "labelZh": "正祭一 · 祝聖與舉揚聖體",
+          "labelLa": "Consecratio et Elevatio Hostiæ",
+          "zhStepId": "z01a",
+          "do": { "file": "Ordo.txt", "startLine": 233, "endLine": 238 }
+        },
+        {
+          "id": "z01b",
+          "labelZh": "正祭一（續）· 祝聖與舉揚聖爵",
+          "labelLa": "Consecratio et Elevatio Calicis",
+          "zhStepId": "z01b",
+          "do": { "file": "Ordo.txt", "startLine": 239, "endLine": 250 }
+        },
+        {
+          "id": "z02",
+          "labelZh": "正祭二 · 聖體上畫十字五次",
+          "labelLa": "Unde et memores; Supra quæ; Supplices te",
+          "zhStepId": "z02",
+          "do": { "file": "Ordo.txt", "startLine": 251, "endLine": 260 }
+        },
+        {
+          "id": "z03",
+          "labelZh": "正祭三 · 亡者紀念",
+          "labelLa": "Memento etiam",
+          "zhStepId": "z03",
+          "do": { "file": "Ordo.txt", "startLine": 261, "endLine": 263 }
+        },
+        {
+          "id": "z04",
+          "labelZh": "正祭四 · 司鐸拊心",
+          "labelLa": "Nobis quoque peccatoribus",
+          "zhStepId": "z04",
+          "do": { "file": "Ordo.txt", "startLine": 264, "endLine": 267 }
+        },
+        {
+          "id": "z05",
+          "labelZh": "正祭五 · 正典結語小舉揚",
+          "labelLa": "Per ipsum, et cum ipso",
+          "zhStepId": "z05",
+          "do": { "file": "Ordo.txt", "startLine": 268, "endLine": 273 }
+        },
+        {
+          "id": "z06",
+          "labelZh": "正祭六 · 天主經",
+          "labelLa": "Pater noster",
+          "zhStepId": "z06",
+          "do": { "file": "Ordo.txt", "startLine": 274, "endLine": 280 }
+        },
+        {
+          "id": "z07",
+          "labelZh": "正祭七 · 擘餅為三",
+          "labelLa": "Libera nos & Fractio Hostiæ",
+          "zhStepId": "z07",
+          "do": { "file": "Ordo.txt", "startLine": 281, "endLine": 292 }
+        },
+        {
+          "id": "z08",
+          "labelZh": "正祭八 · 小分麵形入聖爵",
+          "labelLa": "Commixtio (Hæc commixtio)",
+          "zhStepId": "z08",
+          "do": { "file": "Ordo.txt", "startLine": 293, "endLine": 295 }
+        },
+        {
+          "id": "z09",
+          "labelZh": "正祭九 · 羔羊頌與司鐸領聖體",
+          "labelLa": "Agnus Dei & Communio Sacerdotis",
+          "zhStepId": "z09",
+          "do": { "file": "Ordo.txt", "startLine": 296, "endLine": 345 }
+        },
+        {
+          "id": "z10",
+          "labelZh": "正祭十 · 教友領聖體前悔罪",
+          "labelLa": "Communio Fidelium: Confiteor",
+          "zhStepId": "z10",
+          "rubricDiff1962": "1960/1962 禮規省去教友領聖體前另念一遍 Confiteor（1948 原書保留，此處照錄原書）。",
+          "do": { "file": "Communio.txt", "part": "confiteor" }
+        },
+        {
+          "id": "z11",
+          "labelZh": "正祭十一 · 捧聖體向眾",
+          "labelLa": "Ecce Agnus Dei & Domine, non sum dignus",
+          "zhStepId": "z11",
+          "do": { "file": "Communio.txt", "part": "ecce-agnus" }
+        },
+        {
+          "id": "z12",
+          "labelZh": "正祭十二 · 恭領聖體及領後謝恩",
+          "labelLa": "Distributio Communionis (Corpus Domini)",
+          "zhStepId": "z12",
+          "do": { "file": "Communio.txt", "part": "corpus-domini" }
+        }
+      ]
+    },
+    {
+      "id": "cheji",
+      "titleZh": "徹祭",
+      "titleLa": "Ablutio, Postcommunio et Conclusio",
+      "anchors": [
+        {
+          "id": "c01",
+          "labelZh": "徹祭一 · 滌爵與領主詠",
+          "labelLa": "Ablutiones, Communio & Dominus vobiscum",
+          "zhStepId": "c01",
+          "properSlot": "Communio",
+          "do": { "file": "Ordo.txt", "startLine": 346, "endLine": 358 }
+        },
+        {
+          "id": "c02",
+          "labelZh": "徹祭二 · 領聖體後經",
+          "labelLa": "Postcommunio",
+          "zhStepId": "c02",
+          "properSlot": "Postcommunio",
+          "do": { "file": "Ordo.txt", "startLine": 359, "endLine": 361 }
+        },
+        {
+          "id": "c03",
+          "labelZh": "徹祭三 · 遣散禮",
+          "labelLa": "Dominus vobiscum & Ite, Missa est / Requiescant",
+          "zhStepId": "c03",
+          "do": { "file": "Ordo.txt", "startLine": 362, "endLine": 374 }
+        },
+        {
+          "id": "c04",
+          "labelZh": "徹祭四 · 降福禮",
+          "labelLa": "Benedictio",
+          "zhStepId": "c04",
+          "when": { "requiem": false },
+          "do": { "file": "Ordo.txt", "startLine": 375, "endLine": 384 }
+        },
+        {
+          "id": "c05",
+          "labelZh": "徹祭五 · 末福音",
+          "labelLa": "Ultimum Evangelium (Jo 1, 1-14)",
+          "zhStepId": "c05",
+          "do": { "file": "Ordo.txt", "startLine": 385, "endLine": 392 }
+        }
+      ]
+    },
+    {
+      "id": "post",
+      "titleZh": "彌撒後誦與謝聖體經",
+      "titleLa": "Orationes post Missam & Gratiarum Actio",
+      "anchors": [
+        {
+          "id": "post-leonine",
+          "labelZh": "彌撒後誦（良十三世／庇護十世）",
+          "labelLa": "Orationes Leonis XIII",
+          "zhStepId": "post-leonine",
+          "when": { "lowMass": true },
+          "do": { "file": "Ordo.txt", "startLine": 393, "endLine": 415 }
+        },
+        {
+          "id": "post-caritas",
+          "labelZh": "求神愛誦",
+          "labelLa": "Gratiarum Actio post Missam",
+          "zhStepId": "post-caritas",
+          "do": { "file": "Post.txt", "mode": "optional-summary" }
+        },
+        {
+          "id": "thanksgiving",
+          "labelZh": "謝聖體經（附全赦經）",
+          "labelLa": "Gratiarum Actio post Communionem (En ego)",
+          "zhStepId": "thanksgiving",
+          "do": { "file": "Post.txt", "mode": "optional-summary" }
+        }
+      ]
+    }
+  ]
+}
