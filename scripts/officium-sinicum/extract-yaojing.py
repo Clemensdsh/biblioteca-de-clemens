@@ -219,7 +219,7 @@ def body_after(items, title):
 
 
 # A heading line that only lists prayers to say (the book prints their text elsewhere): the prayers in it.
-# 领圣灰经 = 圣灰经 (《15圣教日课》“领圣灰诵”即此文，其后注“念天主经圣母经信经各一遍”).
+# 领圣灰经 = 圣灰经 (《圣教日课》“领圣灰诵”即此文，其后注“念天主经圣母经信经各一遍”).
 LISTS = {
     '天主经圣母经圣三光荣颂': ['天主经', '圣母经', '圣三光荣颂'],
     '领圣灰经天主经圣母经信经': ['圣灰经', '天主经', '圣母经', '信经'],

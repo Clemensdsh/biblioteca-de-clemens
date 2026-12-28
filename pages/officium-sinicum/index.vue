@@ -367,12 +367,12 @@ const blocks = computed<Block[]>(() => {
           items,
           note: morning
             ? `早课里含三钟经（日出）。${season.value.paschal ? '复活时节：书中三钟经处改念圣母喜乐经。' : '书中三钟经后印有圣母喜乐经，复活时节念，此处不显示。'}`
-            : '《要经汇集》晚课无小引；标题下的“每晚将睡时拜天主”取自《15圣教日课》晚课题下注。',
-          supNote: morning ? '三钟经“万福一遍后同”：每组启应后的圣母经据本书补入' : '晚课此处原书只印“天主十诫”标题，经文据本书早课补',
+            : '副题取自《圣教日课》晚课题下注。',
+          supNote: morning ? '圣母经据本书补入' : '原书只印标题，经文据本书早课补入',
         }
       }
       case 'angelus':
-        return { id, title: season.value.paschal ? '圣母喜乐经' : '三钟经', subtitle: `${ANGELUS_TIME[watchNow.value]}`, items: (season.value.paschal ? y.reginaCaeli : y.angelus).slice(1), note: season.value.paschal ? '复活时节当念（书中注）。' : '日出、正午、日没三时诵（书中注）；每次三组启应连念。', supNote: '书中注“万福一遍后同”：每组启应后念圣母经一遍，经文据本书补入' }
+        return { id, title: season.value.paschal ? '圣母喜乐经' : '三钟经', subtitle: `${ANGELUS_TIME[watchNow.value]}`, items: (season.value.paschal ? y.reginaCaeli : y.angelus).slice(1), note: season.value.paschal ? '复活时节当念（书中注）。' : '日出、正午、日没三时诵（书中注）；每次三组启应连念。', supNote: '圣母经据本书补入' }
       case 'rosary': {
         const set = rosary.value?.sets.find(g => g.title.includes(s?.mysteries ?? '')) ?? rosary.value?.sets[0]
         // 呼吁法蒂玛圣母诵：书中注“每瞻礼七……虔诵此经”，只在瞻礼七显示（buildRosary 里处理）
@@ -383,12 +383,12 @@ const blocks = computed<Block[]>(() => {
           subtitle: set?.title.replace(/[【】]/g, ''),
           items: set ? buildRosary(y, set, rosaryEnding.value, saturday) : [],
           note: `开头两段说明录自《要经汇集》另一印本（第 151–152 页），横排本无。点上方按钮换端。${saturday ? '' : '附诵中的“呼吁法蒂玛圣母诵”书中注每瞻礼七诵，今日不显示。'}`,
-          supNote: '起经、各端末的经文与结束，按上面的念法说明及《15圣教日课》各端末注补入，经文取本书早课、晚课',
+          supNote: '据上方念法说明与《圣教日课》各端末注补入',
         }
       }
       case 'weekly': {
         const group = y.weekly[s?.weekly ?? 0]
-        return { id, title: MODULE_NAME.weekly, subtitle: group?.title.replace(/[【】]/g, ' ').trim(), items: group?.items ?? [], supNote: '原书此处只印经名，经文据本书早课与常用经文补入' }
+        return { id, title: MODULE_NAME.weekly, subtitle: group?.title.replace(/[【】]/g, ' ').trim(), items: group?.items ?? [], supNote: '原书只印经名，经文据本书补入' }
       }
       case 'annual':
         return { id, title: MODULE_NAME.annual, subtitle: annualText.value ? (annualHans.value ? annualText.value.titleHans : annualText.value.title) : undefined, items: annualItems.value, note: annualCurrent.value?.match?.note }
@@ -447,7 +447,7 @@ const blocks = computed<Block[]>(() => {
             type="button"
             :data-chip="id"
             :class="['os-chip', { 'is-dragging': drag?.moved && drag.id === id, 'can-cycle': cycles(id, annualChoices.length) }]"
-            :title="cycles(id, annualChoices.length) ? '点击切换内容；拖动排序' : '拖动排序'"
+            :title="cycles(id, annualChoices.length) ? '点击切换内容；拖动或方向键排序' : '拖动或方向键排序'"
             @pointerdown="onPointerDown($event, id)"
             @keydown="onKey($event, id)"
           >
@@ -463,7 +463,7 @@ const blocks = computed<Block[]>(() => {
             type="button"
             :data-chip="id"
             :class="['os-chip', { 'is-dragging': drag?.moved && drag.id === id, 'can-cycle': cycles(id, annualChoices.length) }]"
-            :title="cycles(id, annualChoices.length) ? '点击切换内容；拖动排序' : '拖动排序'"
+            :title="cycles(id, annualChoices.length) ? '点击切换内容；拖动或方向键排序' : '拖动或方向键排序'"
             @pointerdown="onPointerDown($event, id)"
             @keydown="onKey($event, id)"
           >
@@ -472,7 +472,7 @@ const blocks = computed<Block[]>(() => {
           <span v-if="!shown.reserve.length" class="os-empty">拖到这里就不念</span>
         </div>
       </div>
-      <p class="os-hint">拖动模块排序，拖到下排就不念；点一下可切换内容（早课与晚课、玫瑰经各端、七日祷文各日、当日的几篇瞻礼经）。键盘：左右键移动，上下键换排。排法离开页面后不保留。</p>
+      <p class="os-hint">拖动排序，下排不念；点按可切换内容。</p>
     </section>
 
     <div v-if="drag?.moved" class="os-ghost" :style="{ left: `${drag.x}px`, top: `${drag.y}px` }" aria-hidden="true">
