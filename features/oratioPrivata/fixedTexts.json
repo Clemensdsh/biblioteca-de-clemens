@@ -632,7 +632,7 @@
    },
    "R": {
     "la": "Et deprecábilis esto super servos tuos.",
-    "zh": "求你快来怜恤你的仆役！",
+    "zh": "求你快来怜恤你的仆役。",
     "status": "sigao"
    },
    "needsUserConfirmation": false
@@ -754,7 +754,7 @@
    },
    "R": {
     "la": "Et abundántia in túrribus tuis.",
-    "zh": "愿在你的堡垒中有安全！",
+    "zh": "愿在你的堡垒中有安全。",
     "status": "sigao"
    },
    "needsUserConfirmation": false
@@ -859,7 +859,7 @@
    },
    "R": {
     "la": "Et osténde fáciem tuam, et salvi érimus.",
-    "zh": "显示你的慈颜，好拯救我们！",
+    "zh": "显示你的慈颜，好拯救我们。",
     "status": "sigao"
    },
    "needsUserConfirmation": false

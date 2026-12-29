@@ -15,7 +15,7 @@ export const PRECES = [
     '我曾哀求你：上主，求你怜悯我；', '求你治愈我，因为我得罪了你。'],
   ['咏90:13', 'sigao', 'sigao',
     'Convértere, Dómine, úsquequo?', 'Et deprecábilis esto super servos tuos.',
-    '上主，求你归来，尚待何时？', '求你快来怜恤你的仆役！'],
+    '上主，求你归来，尚待何时？', '求你快来怜恤你的仆役。'],
   ['咏33:22', 'sigao', 'sigao',
     'Fiat misericórdia tua, Dómine, super nos.', 'Quemádmodum sperávimus in te.',
     '上主，求你向我们广施慈爱，', '有如我们对你所存的期待。'],
@@ -39,7 +39,7 @@ export const PRECES = [
     '求你怀念你的会伴，', '就是你自古所占有的。'],
   ['咏122:7', 'sigao', 'sigao',
     'Fiat pax in virtúte tua.', 'Et abundántia in túrribus tuis.',
-    '愿在你的城垣内有平安，', '愿在你的堡垒中有安全！'],
+    '愿在你的城垣内有平安，', '愿在你的堡垒中有安全。'],
   [null, 'self', 'self',
     'Orémus pro benefactóribus nostris.', 'Retribúere dignáre, Dómine, ómnibus, nobis bona faciéntibus propter nomen tuum, vitam ætérnam. Amen.',
     '请为我们的恩人祈祷。', '上主，求你为了你的圣名，赏赐一切施恩于我们的人获得永生。阿们。'],
@@ -60,11 +60,11 @@ export const PRECES = [
     '上主，求你从圣所救护他们，', '由熙雍扶助他们。'],
   ['咏80:20', 'sigao', 'sigao',
     'Dómine, Deus virtútum, convérte nos.', 'Et osténde fáciem tuam, et salvi érimus.',
-    '上主万军的天主，求你复兴我们，', '显示你的慈颜，好拯救我们！'],
+    '上主万军的天主，求你复兴我们，', '显示你的慈颜，好拯救我们。'],
   ['咏44:27', 'sigao-mod', 'sigao-mod',
     'Exsúrge, Christe, ádjuva nos.', 'Et líbera nos propter nomen tuum.',
     '基督，求你站起来，援助我们，', '为了你的名，拯救我们。'],
   ['咏102:2', 'sigao', 'sigao',
     'Dómine, exáudi oratiónem meam.', 'Et clamor meus ad te véniat.',
-    '上主，求你允我的祈求，', '愿我的呼声上达于你。'], // 句末用句号（用户 12-29 定；思高原作感叹号）
+    '上主，求你允我的祈求，', '愿我的呼声上达于你。'], // 句末用句号（用户 12-29 定：Preces 中文不用感叹号；思高原作感叹号的 2、10、17、19 条都改句号）
 ]
