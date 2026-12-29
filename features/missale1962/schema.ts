@@ -62,8 +62,8 @@ export interface ZhBlock {
   prayerId?: string
   label?: string
   labelS?: string
-  repeat?: string
-  repeatS?: string
+  /** ref：展开时重复的遍数 */
+  times?: number
   note?: string
   noteS?: string
   /** versicle：启 / 应 */
@@ -104,6 +104,7 @@ export interface AnchorBlock {
   la: LatinEntry[]
   /** 拉丁折叠为“选读” */
   laOptional?: boolean
+  laSummary?: string
   laNote?: string
   laNoteS?: string
   zh: AnchorZh

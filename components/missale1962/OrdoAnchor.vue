@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // 礼仪节点块（Anchor Block）：顶部跨栏锚点条（编号与中拉段名 + 1948 司铎动作提示 + 身体礼节徽章），
-// 下面左栏 DO 1962 拉丁、右栏 1948 中文。1948 中文是动作伴随式，不做逐句等高对齐。
+// 下面左栏 1962 拉丁、右栏 1948 中文。1948 中文是动作伴随式，不做逐句等高对齐。
 import { computed } from 'vue'
 import type { AnchorBlock, CommonPrayer } from '../../features/missale1962/schema'
 import { type MassFlags, postureBadges, type ViewMode, visibleLatin, zhPick } from '../../features/missale1962/state'
@@ -57,9 +57,9 @@ const emptyNote = computed(() => {
     </header>
 
     <div :class="['ml-grid', `view-${view}`]">
-      <section v-if="view !== 'zh'" class="ml-col ml-col-la" aria-label="拉丁（Divinum Officium 1962）">
-        <details v-if="anchor.laOptional && latin.length" class="ml-optional">
-          <summary>{{ zhPick(anchor, 'laNote', hans) ?? '拉丁（选读）' }}</summary>
+      <section v-if="view !== 'zh'" class="ml-col ml-col-la" aria-label="拉丁">
+        <details v-if="anchor.laOptional && latin.length" class="ml-optional" open>
+          <summary>{{ anchor.laSummary ?? '拉丁' }}</summary>
           <LatinEntries :entries="latin" :show-rubrics="showRubrics" />
         </details>
         <template v-else-if="latin.length">

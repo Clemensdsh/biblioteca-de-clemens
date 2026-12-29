@@ -1,14 +1,14 @@
 <script setup lang="ts">
 // 1962 弥撒（/missale-1962/）：模式一——弥撒常规（Ordo Missae）双栏对照。
-// 左栏 Divinum Officium 1962 拉丁，右栏 1948《週年瞻禮經·彌撒規程》（上海土山灣）。专有经文位与右栏切换为后续阶段预留。
+// 左栏 1962 拉丁，右栏 1948《週年瞻禮經·彌撒規程》（上海土山灣）。专有经文位与右栏切换为后续阶段预留。
 import { useHead } from '@unhead/vue'
-import { onMounted } from 'vue'
+import { onMounted, ref, watch } from 'vue'
 import OrdoAnchor from '../../components/missale1962/OrdoAnchor.vue'
 import type { MassForm } from '../../features/missale1962/schema'
 import { useMissale1962 } from '../../composables/useMissale1962'
 import { FORM_LABEL, type ViewMode, VIEW_LABEL } from '../../features/missale1962/state'
 
-const description = '1962 弥撒规程（弥撒常规）拉中双栏对照：左栏 Divinum Officium 1962 拉丁，右栏 1948 年上海土山湾《周年瞻礼经》彌撒規程，可切换低礼、大礼（奉香）与炼狱弥撒。'
+const description = '弥撒规程：1962 年弥撒常规拉丁与 1948 年上海土山湾《周年瞻礼经》彌撒規程双栏对照，可切换低礼、大礼（奉香）与炼狱弥撒。'
 useHead({
   title: '弥撒规程',
   htmlAttrs: { lang: 'zh-CN' },
@@ -23,12 +23,25 @@ useHead({
   ],
 })
 
-const { state, data, error, oldRite, flags, anchors, sections, anchorById, load, loadDay, isPrayerExpanded, togglePrayer, setAllPrayers } = useMissale1962()
+const { state, data, error, oldRite, flags, sections, anchorById, load, loadDay, isPrayerExpanded, togglePrayer, setAllPrayers } = useMissale1962()
 
 const forms = Object.keys(FORM_LABEL) as MassForm[]
 const views = Object.keys(VIEW_LABEL) as ViewMode[]
 
+/** 正文字号：本页唯一保存的设置 */
+const FONT_KEY = 'missale1962.font'
+const fontScale = ref(1)
+watch(fontScale, (value) => {
+  try { localStorage.setItem(FONT_KEY, String(value)) } catch {}
+})
+
 onMounted(() => {
+  try {
+    const saved = Number(localStorage.getItem(FONT_KEY))
+    if (saved >= 0.85 && saved <= 1.8)
+      fontScale.value = saved
+  }
+  catch {}
   // 常规先加载；当日 1962 抬头另行请求，失败静默降级
   void load()
   void loadDay()
@@ -36,14 +49,14 @@ onMounted(() => {
 </script>
 
 <template>
-  <main class="ml-page">
+  <main class="ml-page" :style="{ '--ml-scale': fontScale }">
     <header class="ml-page-header">
       <p class="ml-eyebrow">
         Missale Romanum 1962 · Ordo Missae
       </p>
       <h1>弥撒规程</h1>
       <p class="ml-subtitle">
-        弥撒常规 · 拉丁（Divinum Officium 1962）与 1948 年《周年瞻礼经》彌撒規程对照
+        弥撒常规 · 拉丁与 1948 年《周年瞻礼经》彌撒規程对照
       </p>
       <p v-if="oldRite" class="ml-today" data-testid="ml-today">
         今日（1962 年礼）：{{ oldRite.titleZh || oldRite.title }}<template v-if="oldRite.classLabel">
@@ -71,11 +84,12 @@ onMounted(() => {
         </button>
       </div>
       <div class="ml-row">
+        <label class="ml-toggle ml-font"><span>字号</span><input v-model.number="fontScale" type="range" min="0.85" max="1.8" step="0.05" aria-label="正文字号"></label>
         <label class="ml-toggle"><input v-model="state.hans" type="checkbox"> 简体</label>
         <label class="ml-toggle"><input v-model="state.showRubrics" type="checkbox"> 显示礼规</label>
         <label class="ml-toggle"><input v-model="state.gloria" type="checkbox"> 光荣颂</label>
         <label class="ml-toggle"><input v-model="state.credo" type="checkbox"> 信经</label>
-        <label class="ml-toggle"><input v-model="state.asperges" type="checkbox"> 洒圣水礼</label>
+        <label class="ml-toggle"><input v-model="state.asperges" type="checkbox"> 洒圣水经</label>
         <label v-if="state.asperges" class="ml-toggle"><input v-model="state.paschal" type="checkbox"> 复活期（Vidi aquam）</label>
         <button type="button" @click="setAllPrayers(true)">
           展开全部公经
@@ -117,7 +131,7 @@ onMounted(() => {
         />
       </section>
       <p class="ml-source">
-        拉丁：Divinum Officium 1962 弥撒常规（{{ anchors.length }} 个礼仪节点当前可见）。中文：1948 年上海土山湾印书馆《周年瞻礼经·彌撒規程》（惠主教重准），文字、标点与礼规小字照原书；原书只印经名的公经，展开时注明所取出处。非法定礼仪文本。
+        拉丁：1962 年弥撒常规。中文：1948 年上海土山湾印书馆《周年瞻礼经·彌撒規程》（惠主教重准），文字、标点与礼规小字照原书；原书只印经名的公经，据同书与传统经本补全。非法定礼仪文本。
       </p>
     </template>
   </main>
@@ -387,13 +401,13 @@ html.dark .ml-page {
 .ml-page :deep(.ml-la-line) {
   margin: 0.35rem 0;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: 0.98rem;
+  font-size: calc(0.98rem * var(--ml-scale, 1));
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
 
 .ml-page :deep(.ml-la-rubric) {
-  font-size: 0.8rem;
+  font-size: calc(0.8rem * var(--ml-scale, 1));
   font-style: italic;
 }
 
@@ -440,9 +454,12 @@ html.dark .ml-page {
 }
 
 .ml-page :deep(.ml-prayer),
-.ml-page :deep(.ml-ref),
-.ml-page :deep(.ml-versicle) {
+.ml-page :deep(.ml-ref) {
   margin-bottom: 0.7rem;
+}
+
+.ml-page :deep(.ml-versicle) {
+  margin-bottom: 0.35rem;
 }
 
 .ml-page :deep(.ml-prayer-title) {
@@ -454,6 +471,7 @@ html.dark .ml-page {
 
 .ml-page :deep(.ml-prayer-text) {
   margin: 0.15rem 0;
+  font-size: calc(1rem * var(--ml-scale, 1));
   line-height: 1.85;
   white-space: pre-line;
   overflow-wrap: anywhere;
@@ -461,7 +479,17 @@ html.dark .ml-page {
 
 .ml-page :deep(.ml-zh-rubric) {
   margin: 0.2rem 0;
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--ml-scale, 1));
+}
+
+.ml-page :deep(.ml-zh-inline-rubric) {
+  color: var(--ml-red);
+  font-size: 0.8em;
+  font-style: italic;
+}
+
+.ml-page :deep(.ml-zh-em) {
+  font-style: italic;
 }
 
 .ml-page :deep(.ml-repeat) {

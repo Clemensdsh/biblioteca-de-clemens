@@ -320,17 +320,38 @@ function latinFor(anchor) {
   if (d.file === 'Prayers.txt' && d.section === 'Asperges')
     return { la: asperges() }
   if (anchor.id === 'pre-vesting')
-    return { la: parseLines(files['Ante.txt'], { file: 'Ante.txt', hashRubric: true }), laNote: '以下为司铎穿祭衣时所念拉丁经文（Ante.txt）；右栏是 1948 年教友在此时的善愿，二者并不对应。' }
+    return { la: parseLines(files['Ante.txt'], { file: 'Ante.txt', hashRubric: true }), laNote: '以下为司铎穿祭衣时所念经文；右栏是教友在此时的善愿，二者并不对应。' }
   if (anchor.id === 'thanksgiving')
-    return { la: parseLines(files['Post.txt'], { file: 'Post.txt', hashRubric: true }), laOptional: true, laNote: '司铎弥撒后谢恩诵（DO Post.txt，选读）；右栏是 1948 年教友的《謝聖體經》，二者并不对应。' }
+    return { la: parseLines(files['Post.txt'], { file: 'Post.txt', hashRubric: true }), laOptional: true, laSummary: '司铎弥撒后谢恩诵' }
   if (d.mode === 'optional-summary')
-    return { la: [], laNote: '此节为 1948 年教友私祷，DO 弥撒常规无对应拉丁。' }
+    return { la: [], laNote: '无对应拉丁。' }
   return { la: [] }
 }
 
 // ───────────────────────── 中文与简体 ─────────────────────────
 
-const HANS_KEYS = new Set(['title', 'text', 'label', 'rubric', 'note', 'v', 'r', 'repeat', 'altTitle', 'source', 'titleZh', 'labelZh', 'rubricDiff1962'])
+const NUM = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5 }
+/** repeat（三遍、二遍、三遍、三拊心）→ 明文展开：prayer 重复成多行，ref 记 times；拊心写成行内礼规。 */
+function expandRepeats(zh) {
+  for (const block of zh.blocks) {
+    if (!block.repeat)
+      continue
+    const count = NUM[/([一二三四五])遍/.exec(block.repeat)?.[1]] ?? 1
+    const strike = block.repeat.includes('拊心')
+    if (block.type === 'ref') {
+      if (count > 1)
+        block.times = count
+    }
+    else if (block.text) {
+      const line = strike ? `${block.text}（拊心）` : block.text
+      block.text = Array.from({ length: count }, () => line).join('\n')
+    }
+    delete block.repeat
+  }
+  return zh
+}
+
+const HANS_KEYS = new Set(['title', 'text', 'label', 'rubric', 'note', 'v', 'r', 'repeat', 'laSummary', 'altTitle', 'source', 'titleZh', 'labelZh', 'rubricDiff1962'])
 function addHans(node) {
   if (Array.isArray(node)) {
     node.forEach(addHans)
@@ -365,7 +386,7 @@ for (const sec of anchorMap.sections) {
     if (!step)
       throw new Error(`中文节点缺失：${a.zhStepId}`)
     usedSteps.add(a.zhStepId)
-    const { section: _s, ...zh } = step
+    const { section: _s, ...zh } = expandRepeats(structuredClone(step))
     const latin = latinFor(a)
     anchors.push({
       id: a.id,
@@ -377,7 +398,7 @@ for (const sec of anchorMap.sections) {
       ...(a.rubricDiff1962 ? { rubricDiff1962: a.rubricDiff1962 } : {}),
       ...(a.do?.file === 'Ordo.txt' && a.do.startLine ? { doRef: `Ordo.txt:${a.do.startLine}-${a.do.endLine}` } : a.do?.file ? { doRef: a.do.file } : {}),
       la: latin.la,
-      ...(latin.laOptional ? { laOptional: true } : {}),
+      ...(latin.laOptional ? { laOptional: true, laSummary: latin.laSummary } : {}),
       ...(latin.laNote ? { laNote: latin.laNote } : {}),
       zh,
     })

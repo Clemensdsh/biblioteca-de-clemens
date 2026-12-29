@@ -1,7 +1,8 @@
 <script setup lang="ts">
-// 一个节点的 1948 中文栏：prayer 直接印；ref（只印经名的公经）点击展开并注明出处；versicle 启应；note 小字礼规。
-import { zhPick } from '../../features/missale1962/state'
+// 一个节点的 1948 中文栏：prayer 直接印；ref（只印经名的公经）默认展开，可点标题收起；versicle 启应；note 小字礼规。
 import type { AnchorZh, CommonPrayer } from '../../features/missale1962/schema'
+import { zhPick } from '../../features/missale1962/state'
+import ZhText from './ZhText.vue'
 
 defineProps<{
   anchorId: string
@@ -13,6 +14,10 @@ defineProps<{
 }>()
 
 defineEmits<{ toggle: [anchorId: string, index: number] }>()
+
+function repeated(text: string | undefined, times = 1): string {
+  return text ? Array.from({ length: times }, () => text).join('\n') : ''
+}
 </script>
 
 <template>
@@ -21,11 +26,9 @@ defineEmits<{ toggle: [anchorId: string, index: number] }>()
       <div v-if="block.type === 'prayer'" class="ml-prayer">
         <p v-if="block.title" class="ml-prayer-title">
           {{ zhPick(block, 'title', hans) }}
-          <small v-if="block.repeat" class="ml-repeat">（{{ zhPick(block, 'repeat', hans) }}）</small>
         </p>
-        <p class="ml-prayer-text">
-          {{ zhPick(block, 'text', hans) }}
-          <small v-if="!block.title && block.repeat" class="ml-repeat">（{{ zhPick(block, 'repeat', hans) }}）</small>
+        <p v-if="block.text" class="ml-prayer-text">
+          <ZhText :text="zhPick(block, 'text', hans) ?? ''" />
         </p>
         <p v-if="block.note && showRubrics" class="ml-zh-rubric">
           {{ zhPick(block, 'note', hans) }}
@@ -41,15 +44,11 @@ defineEmits<{ toggle: [anchorId: string, index: number] }>()
         >
           <span class="ml-ref-caret" aria-hidden="true">{{ isExpanded(anchorId, index) ? '▾' : '▸' }}</span>
           {{ zhPick(block, 'label', hans) ?? zhPick(commonPrayers[block.prayerId] ?? {}, 'title', hans) }}
-          <small v-if="block.repeat" class="ml-repeat">（{{ zhPick(block, 'repeat', hans) }}）</small>
         </button>
         <small v-if="block.note && showRubrics" class="ml-zh-rubric ml-ref-note">{{ zhPick(block, 'note', hans) }}</small>
         <div v-if="isExpanded(anchorId, index) && commonPrayers[block.prayerId]" class="ml-ref-body">
           <p class="ml-prayer-text">
-            {{ zhPick(commonPrayers[block.prayerId], 'text', hans) }}
-          </p>
-          <p class="ml-ref-source">
-            原书此处只印经名；经文取自：{{ zhPick(commonPrayers[block.prayerId], 'source', hans) }}
+            <ZhText :text="repeated(zhPick(commonPrayers[block.prayerId], 'text', hans), block.times)" />
           </p>
           <p v-if="commonPrayers[block.prayerId].note && showRubrics" class="ml-zh-rubric">
             {{ zhPick(commonPrayers[block.prayerId], 'note', hans) }}

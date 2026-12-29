@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import type { AnchorBlock, LatinEntry, MassForm, Ordo1962Data } from './schema'
-import { defaultState, flagsFor, isPrayerExpanded, postureBadges, setAllPrayers, togglePrayer, visibleAnchors, visibleLatin, visibleSections, whenMatches, zhPick } from './state'
+import { defaultState, flagsFor, isPrayerExpanded, postureBadges, setAllPrayers, togglePrayer, visibleAnchors, visibleLatin, visibleSections, whenMatches, zhPick, zhSegments } from './state'
 
 const data = JSON.parse(readFileSync('public/data/missale1962/ordo.json', 'utf8')) as Ordo1962Data
 const zhSource = JSON.parse(readFileSync('resources/missale1962/ordo-zh-1948.json', 'utf8')) as { steps: Record<string, { blocks: { type: string, prayerId?: string }[] }> }
@@ -174,7 +174,7 @@ describe('弥撒形式条件过滤', () => {
     expect(idsFor('low', { gloria: false })).not.toContain('j06')
     expect(idsFor('low', { credo: false })).not.toContain('j11')
     expect(idsFor('low', { asperges: true })).toContain('pre-asperges')
-    expect(idsFor('low')).not.toContain('pre-asperges')
+    expect(idsFor('low', { asperges: false })).not.toContain('pre-asperges')
     expect(spoken(latinOf('c03', 'low', { gloria: false }))).toContain('Benedicámus Dómino')
     expect(whenMatches({ requiem: false, gloria: true }, flags('requiem'))).toBe(false)
     expect(whenMatches(undefined, flags('low'))).toBe(true)
@@ -249,6 +249,9 @@ describe('DO 标记清洗无残留', () => {
 describe('状态', () => {
   it('公经一键展开 / 收起，单个可独立覆盖', () => {
     const s = defaultState()
+    // 默认全部展开
+    expect(isPrayerExpanded(s, 'j03', 0)).toBe(true)
+    setAllPrayers(s, false)
     expect(isPrayerExpanded(s, 'j03', 0)).toBe(false)
     togglePrayer(s, 'j03', 0)
     expect(isPrayerExpanded(s, 'j03', 0)).toBe(true)
@@ -269,6 +272,8 @@ describe('状态', () => {
     expect(s.view).toBe('both')
     expect(s.hans).toBe(false)
     expect(s.showRubrics).toBe(true)
+    expect(s.asperges).toBe(true)
+    expect(s.expandAll).toBe(true)
     const low = visibleAnchors(data, flagsFor(s))
     expect(visibleSections(data, low).map(x => x.id)).toEqual(['before', 'jiangji', 'zhengji', 'cheji', 'post'])
     expect(low.some(a => a.id === 'post-leonine')).toBe(true)
@@ -282,5 +287,55 @@ describe('状态', () => {
     expect(postureBadges(anchor('z09').zh.postures)[0].label).toBe('三拊心')
     expect(postureBadges(anchor('c04').zh.postures).map(b => b.label)).toEqual(['俯首', '畫十字', '立起'])
     expect(postureBadges(anchor('post-leonine').zh.postures)[0].label).toBe('跪下')
+  })
+})
+
+describe('版面修订', () => {
+  const zhTexts = () => data.anchors.flatMap(a => a.zh.blocks.flatMap(b => [b.text, b.title, b.note, b.v, b.r].filter((x): x is string => !!x)))
+
+  it('遍数明文展开，不留“（三遍）”类括注', () => {
+    expect(anchor('j05').zh.blocks[0].text).toBe(Array(3).fill('吾主矜憐我等罪人。').join('\n'))
+    expect(anchor('j13b').zh.blocks[0].text!.split('\n')).toHaveLength(2)
+    expect(anchor('j18').zh.blocks[0].text!.split('\n')).toHaveLength(2)
+    const z04 = anchor('z04').zh.blocks[0].text!.split('\n')
+    expect(z04).toEqual(Array(3).fill('吾主矜憐我等。（拊心）'))
+    expect(anchor('post-leonine').zh.blocks[0].times).toBe(3)
+    expect(anchor('post-leonine').zh.blocks[1].times).toBeUndefined()
+    for (const a of data.anchors)
+      for (const b of a.zh.blocks)
+        expect((b as { repeat?: string }).repeat, a.id).toBeUndefined()
+  })
+
+  it('信经：跪下处写进正文，不再另注；大信經', () => {
+    expect(anchor('j11').zh.postures).toBeUndefined()
+    expect(anchor('j11').zh.blocks[0].note).toBeUndefined()
+    const credo = data.commonPrayers.credo
+    expect(credo.text).toContain('（跪下）*生於童貞瑪利亞。*（起來）')
+    expect(credo.note).toContain('大信經')
+    expect(credo.note).not.toContain('跪下')
+    expect(zhSegments(credo.text).map(s => s.kind)).toContain('em')
+    expect(zhSegments('我罪，（拊心）我罪')).toEqual([{ kind: 'plain', text: '我罪，' }, { kind: 'rubric', text: '（拊心）' }, { kind: 'plain', text: '我罪' }])
+  })
+
+  it('标题衍字、印刷错误说明已去掉', () => {
+    expect(anchor('j01').zh.blocks[0].title).toBe('定心祝文')
+    expect(zhTexts().filter(t => /原書第|印作|據文義/.test(t))).toEqual([])
+  })
+
+  it('谢圣体经补全：耶穌聖體禱文与領大赦誦有正文', () => {
+    const blocks = anchor('thanksgiving').zh.blocks
+    expect(blocks.some(b => b.title === '耶穌聖體禱文')).toBe(true)
+    expect(blocks.filter(b => b.type === 'versicle').length).toBeGreaterThan(60)
+    const indulgence = blocks.find(b => b.title === '領大赦誦')
+    expect(indulgence?.text).toContain('護佑當今教宗某')
+    expect(blocks.some(b => b.type === 'note' && /見後|僅列經名|未載正文/.test(b.text ?? ''))).toBe(false)
+  })
+
+  it('界面文字不提 DO；谢恩诵拉丁默认展开且无括注', () => {
+    const shown = data.anchors.flatMap(a => [a.laNote, a.laSummary, a.labelZh, a.rubricDiff1962, ...a.la.flatMap(e => [e.fallbackLabel])].filter((x): x is string => !!x))
+    expect(shown.filter(t => /\bDO\b|Divinum|\.txt/.test(t))).toEqual([])
+    expect(anchor('pre-intentions').laNote).toBe('无对应拉丁。')
+    expect(anchor('thanksgiving').laOptional).toBe(true)
+    expect(anchor('thanksgiving').laSummary).toBe('司铎弥撒后谢恩诵')
   })
 })

@@ -53,9 +53,9 @@ export function defaultState(): MissaleState {
     showRubrics: true,
     gloria: true,
     credo: true,
-    asperges: false,
+    asperges: true,
     paschal: false,
-    expandAll: false,
+    expandAll: true,
     expanded: {},
   }
 }
@@ -112,6 +112,27 @@ export function zhPick<T extends object>(obj: T, key: string, hans: boolean): st
     return hansValue
   const value = record[key]
   return typeof value === 'string' ? value : undefined
+}
+
+/** 中文正文里的行内标记：*斜体*、（礼规） */
+export interface ZhSegment {
+  kind: 'plain' | 'rubric' | 'em'
+  text: string
+}
+
+export function zhSegments(text: string): ZhSegment[] {
+  const out: ZhSegment[] = []
+  let last = 0
+  const re = /\*([^*]+)\*|（[^）]*）/g
+  for (let m = re.exec(text); m; m = re.exec(text)) {
+    if (m.index > last)
+      out.push({ kind: 'plain', text: text.slice(last, m.index) })
+    out.push(m[1] !== undefined ? { kind: 'em', text: m[1] } : { kind: 'rubric', text: m[0] })
+    last = m.index + m[0].length
+  }
+  if (last < text.length)
+    out.push({ kind: 'plain', text: text.slice(last) })
+  return out
 }
 
 export interface PostureBadge {
