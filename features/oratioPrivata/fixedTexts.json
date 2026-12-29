@@ -1,0 +1,1027 @@
+{
+ "schema": 1,
+ "note": "私人晨晚祷固定文本。由 scripts/oratio-privata/build-fixed-texts.mjs 生成，不要手改。status：official＝官方译本照用；sigao＝思高原文；sigao-mod＝思高按拉丁礼文改动；self＝自译。后两类 needsUserConfirmation。",
+ "items": {
+  "opening": {
+   "la": "Deus, ✠ in adiutórium meum inténde.\nDómine, ad adiuvándum me festína.\nGlória Patri et Fílio et Spirítui Sancto.\nSicut erat in princípio et nunc et semper et in sǽcula sæculórum. Amen. Allelúia.",
+   "laHtml": "<div class=\"respons\">\n<p class=\"respV\">Deus, <span class=\"lh-cross\">✠</span> in adiutórium meum inténde.</p>\n<p class=\"respR\">Dómine, ad adiuvándum me festína.</p>\n</div>\n<p class=\"strong\">Glória Patri et Fílio et Spirítui Sancto.\n<br/>Sicut erat in princípio et nunc et semper et in sǽcula sæculórum. Amen. Allelúia.</p>",
+   "key": "FIX:OPENING+ALLELUIA",
+   "zh": "领：天主，求你快来拯救我；\n答：上主，求你速来扶助我。\n愿光荣归于父、及子、及圣神。\n起初如何，今日亦然，直到永远。阿们。\n阿肋路亚。",
+   "source": {
+    "kind": "lh-engine",
+    "row": 566,
+    "key": "FIX:OPENING+ALLELUIA",
+    "la": "Liturgia Horarum（lh-engine rows.json）",
+    "zh": "万有真原（lh-engine zh/wanyou.json）"
+   },
+   "status": "official",
+   "needsUserConfirmation": false
+  },
+  "openingLent": {
+   "la": "Deus, ✠ in adiutórium meum inténde.\nDómine, ad adiuvándum me festína.\nGlória Patri et Fílio et Spirítui Sancto.\nSicut erat in princípio et nunc et semper et in sǽcula sæculórum. Amen.",
+   "laHtml": "<div class=\"respons\">\n<p class=\"respV\">Deus, <span class=\"lh-cross\">✠</span> in adiutórium meum inténde.</p>\n<p class=\"respR\">Dómine, ad adiuvándum me festína.</p>\n</div>\n<p class=\"strong\">Glória Patri et Fílio et Spirítui Sancto.\n<br/>Sicut erat in princípio et nunc et semper et in sǽcula sæculórum. Amen.</p>",
+   "key": "FIX:OPENING",
+   "zh": "领：天主，求你快来拯救我；\n答：上主，求你速来扶助我。\n愿光荣归于父、及子、及圣神。\n起初如何，今日亦然，直到永远。阿们。",
+   "source": {
+    "kind": "lh-engine",
+    "row": 648,
+    "key": "FIX:OPENING",
+    "la": "Liturgia Horarum（lh-engine rows.json）",
+    "zh": "万有真原（lh-engine zh/wanyou.json）"
+   },
+   "status": "official",
+   "needsUserConfirmation": false
+  },
+  "teDeum": {
+   "la": "Te Deum laudámus: *\nte Dóminum confitémur.\nTe ætérnum Patrem, *\nomnis terra venerátur.\nTibi omnes ángeli, *\ntibi cæli et univérsæ potestátes:\ntibi chérubim et séraphim *\nincessábili voce proclámant:\nSanctus, * Sanctus, * Sanctus *\nDóminus Deus Sábaoth.\nPleni sunt cæli et terra *\nmaiestátis glóriæ tuæ.\nTe gloriósus *\nApostolórum chorus,\nte prophetárum *\nlaudábilis númerus,\nte mártyrum candidátus *\nlaudat exércitus.\nTe per orbem terrárum *\nsancta confitétur Ecclésia,\nPatrem *\nimménsæ maiestátis;\nvenerándum tuum verum *\net únicum Fílium;\nSanctum quoque *\nParáclitum Spíritum.\nTu rex glóriæ, *\nChriste.\nTu Patris *\nsempitérnus es Fílius.\nTu, ad liberándum susceptúrus hóminem, *\nnon horruísti Vírginis úterum.\nTu, devícto mortis acúleo, *\naperuísti credéntibus regna cælórum.\nTu ad déxteram Dei sedes, *\nin glória Patris.\nIudex créderis *\nesse ventúrus.\nTe ergo quǽsumus, tuis fámulis súbveni, *\nquos pretióso sánguine redemísti.\nÆtérna fac cum sanctis tuis *\nin glória numerári.\nHæc ultima pars hymni ad libitum omitti potest.\nSalvum fac pópulum tuum, Dómine, *\net bénedic hereditáti tuæ.\nEt rege eos, *\net extólle illos usque in ætérnum.\nPer síngulos dies *\nbenedícimus te;\net laudámus nomen tuum in sǽculum, *\net in sǽculum sǽculi.\nDignáre, Dómine, die isto *\nsine peccáto nos custodíre.\nMiserére nostri, Dómine, *\nmiserére nostri.\nFiat misericórdia tua, Dómine, super nos, *\nquemádmodum sperávimus in te.\nIn te, Dómine, sperávi: *\nnon confúndar in ætérnum.",
+   "laHtml": "<div class=\"psalm\">\n<p class=\"verse start first\">Te Deum laudámus:&nbsp;*</p>\n<p class=\"verse cont\">te Dóminum confitémur.</p>\n<p class=\"verse start\">Te ætérnum Patrem,&nbsp;*</p>\n<p class=\"verse cont\">omnis terra venerátur.</p>\n<p class=\"verse start\">Tibi omnes ángeli,&nbsp;*</p>\n<p class=\"verse cont\">tibi cæli et univérsæ potestátes:</p>\n<p class=\"verse start\">tibi chérubim et séraphim&nbsp;*</p>\n<p class=\"verse cont\">incessábili voce proclámant:</p>\n<p class=\"verse start\">Sanctus,&nbsp;* Sanctus,&nbsp;* Sanctus&nbsp;*</p>\n<p class=\"verse cont\">Dóminus Deus Sábaoth.</p>\n<p class=\"verse start\">Pleni sunt cæli et terra&nbsp;*</p>\n<p class=\"verse cont\">maiestátis glóriæ tuæ.</p>\n<p class=\"verse start first\">Te gloriósus&nbsp;*</p>\n<p class=\"verse cont\">Apostolórum chorus,</p>\n<p class=\"verse start\">te prophetárum&nbsp;*</p>\n<p class=\"verse cont\">laudábilis númerus,</p>\n<p class=\"verse start\">te mártyrum candidátus&nbsp;*</p>\n<p class=\"verse cont\">laudat exércitus.</p>\n<p class=\"verse start\">Te per orbem terrárum&nbsp;*</p>\n<p class=\"verse cont\">sancta confitétur Ecclésia,</p>\n<p class=\"verse start\">Patrem&nbsp;*</p>\n<p class=\"verse cont\">imménsæ maiestátis;</p>\n<p class=\"verse start\">venerándum tuum verum&nbsp;*</p>\n<p class=\"verse cont\">et únicum Fílium;</p>\n<p class=\"verse start\">Sanctum quoque&nbsp;*</p>\n<p class=\"verse cont\">Paráclitum Spíritum.</p>\n<p class=\"verse start first\">Tu rex glóriæ,&nbsp;*</p>\n<p class=\"verse cont\">Christe.</p>\n<p class=\"verse start\">Tu Patris&nbsp;*</p>\n<p class=\"verse cont\">sempitérnus es Fílius.</p>\n<p class=\"verse start\">Tu, ad liberándum susceptúrus hóminem,&nbsp;*</p>\n<p class=\"verse cont\">non horruísti Vírginis úterum.</p>\n<p class=\"verse start\">Tu, devícto mortis acúleo,&nbsp;*</p>\n<p class=\"verse cont\">aperuísti credéntibus regna cælórum.</p>\n<p class=\"verse start\">Tu ad déxteram Dei sedes,&nbsp;*</p>\n<p class=\"verse cont\">in glória Patris.</p>\n<p class=\"verse start\">Iudex créderis&nbsp;*</p>\n<p class=\"verse cont\">esse ventúrus.</p>\n<p class=\"verse start\">Te ergo quǽsumus, tuis fámulis súbveni,&nbsp;*</p>\n<p class=\"verse cont\">quos pretióso sánguine redemísti.</p>\n<p class=\"verse start\">Ætérna fac cum sanctis tuis&nbsp;*</p>\n<p class=\"verse cont\">in glória numerári.</p>\n<p class=\"redsmall\">Hæc ultima pars hymni ad libitum omitti potest.</p>\n<p class=\"verse start\">Salvum fac pópulum tuum, Dómine,&nbsp;*</p>\n<p class=\"verse cont\">et bénedic hereditáti tuæ.</p>\n<p class=\"verse start\">Et rege eos,&nbsp;*</p>\n<p class=\"verse cont\">et extólle illos usque in ætérnum.</p>\n<p class=\"verse start\">Per síngulos dies&nbsp;*</p>\n<p class=\"verse cont\">benedícimus te;</p>\n<p class=\"verse start\">et laudámus nomen tuum in sǽculum,&nbsp;*</p>\n<p class=\"verse cont\">et in sǽculum sǽculi.</p>\n<p class=\"verse start\">Dignáre, Dómine, die isto&nbsp;*</p>\n<p class=\"verse cont\">sine peccáto nos custodíre.</p>\n<p class=\"verse start\">Miserére nostri, Dómine,&nbsp;*</p>\n<p class=\"verse cont\">miserére nostri.</p>\n<p class=\"verse start\">Fiat misericórdia tua, Dómine, super nos,&nbsp;*</p>\n<p class=\"verse cont\">quemádmodum sperávimus in te.</p>\n<p class=\"verse start\">In te, Dómine, sperávi:&nbsp;*</p>\n<p class=\"verse cont\">non confúndar in ætérnum.</p>\n</div>",
+   "key": "FIX:TE_DEUM",
+   "zh": "赞主诗\n天主，我们赞美你；†\n上主，我们颂扬你；※\n永生之父，万物敬拜你。\n所有天使，和天上的大能者，\n普智天使，炽爱天使不停地欢呼：†\n圣、圣、圣，上主，大能的天主，※\n你的荣耀充满天地。\n众使徒歌颂你的光荣，†\n众先知宣扬你的德能，※\n众殉道者却为你作证。\n普世教会也向你歌唱，†\n你是大父，无限尊威，\n你的唯一真子，令人敬爱，※\n你的圣神赐人安慰。\n基督，光荣的君王，\n你永远是父的爱子，†\n你为了拯救人类，※\n甘愿生于贞女，降凡尘世。\n你为世人征服了死亡，\n为信众重启天国之门，†\n你坐在天父之右，享受光荣，※\n你还要再度降来，审判万民。\n你用宝血赎回了子民，\n恳求你常常保佑他们；†\n使我们参加诸圣的行列，※\n分享你永恒的光荣。\n（以下数节可以省略）\n上主，求你拯救你的子民，\n降福他们，他们是你的羊群，†\n求你作他们的牧者，※\n护佑他们，直到永远。\n我们赞美你，日夜不停，\n世世代代颂扬你的圣名，†\n求你今天保护我们清洁无罪，※\n上主，求你垂怜我们、垂怜我们。\n上主，我们依赖你的宽仁，\n恳求你对我们广施慈恩；†\n上主，你是我们的仰仗，※\n勿使我们永久蒙羞失望。",
+   "source": {
+    "kind": "lh-engine",
+    "row": 338,
+    "key": "FIX:TE_DEUM",
+    "la": "Liturgia Horarum（lh-engine rows.json）",
+    "zh": "万有真原（lh-engine zh/wanyou.json）"
+   },
+   "status": "official",
+   "needsUserConfirmation": false
+  },
+  "benedictus": {
+   "la": "De Messia eiusque præcursore\nLc 1, 68-79\nBenedíctus ✠ Dóminus Deus Israel, *\nquia visitávit et fecit redemptiónem plebi suæ\net eréxit cornu salútis nobis *\nin domo David púeri sui,\nsicut locútus est per os sanctórum, *\nqui a sǽculo sunt, prophetárum eius,\nsalútem ex inimícis nostris *\net de manu ómnium, qui odérunt nos;\nad faciéndam misericórdiam cum pátribus nostris *\net memorári testaménti sui sancti,\niusiurándum, quod iurávit ad Abraham patrem nostrum, *\ndatúrum se nobis,\nut sine timóre, de manu inimicórum liberáti, *\nserviámus illi\nin sanctitáte et iustítia coram ipso *\nómnibus diébus nostris.\nEt tu, puer, prophéta Altíssimi vocáberis: *\npræíbis enim ante fáciem Dómini paráre vias eius,\nad dandam sciéntiam salútis plebi eius *\nin remissiónem peccatórum eórum,\nper víscera misericórdiæ Dei nostri, *\nin quibus visitábit nos óriens ex alto,\nillumináre his, qui in ténebris et in umbra mortis sedent *\nad dirigéndos pedes nostros in viam pacis.\nGlória Patri et Fílio *\net Spirítui Sancto,\nsicut erat in princípio et nunc et semper *\net in sǽcula sæculórum. Amen.",
+   "laHtml": "<div class=\"psalm\">\n<div class=\"psalm-title\">De Messia eiusque præcursore</div>\n<p class=\"bibleref\">Lc 1, 68-79</p>\n<p class=\"verse start\"><sup>68</sup>Benedíctus <span class=\"lh-cross\">✠</span> Dóminus Deus Israel,&nbsp;*</p>\n<p class=\"verse cont\">quia visitávit et fecit redemptiónem plebi suæ</p>\n<p class=\"verse start\"><sup>69</sup>et eréxit cornu salútis nobis&nbsp;*</p>\n<p class=\"verse cont\">in domo David púeri sui,</p>\n<p class=\"verse start\"><sup>70</sup>sicut locútus est per os sanctórum,&nbsp;*</p>\n<p class=\"verse cont\">qui a sǽculo sunt, prophetárum eius,</p>\n<p class=\"verse start\"><sup>71</sup>salútem ex inimícis nostris&nbsp;*</p>\n<p class=\"verse cont\">et de manu ómnium, qui odérunt nos;</p>\n<p class=\"verse start\"><sup>72</sup>ad faciéndam misericórdiam cum pátribus nostris&nbsp;*</p>\n<p class=\"verse cont\">et memorári testaménti sui sancti,</p>\n<p class=\"verse start\"><sup>73</sup>iusiurándum, quod iurávit ad Abraham patrem nostrum,&nbsp;*</p>\n<p class=\"verse cont\">datúrum se nobis,</p>\n<p class=\"verse start\"><sup>74</sup>ut sine timóre, de manu inimicórum liberáti,&nbsp;*</p>\n<p class=\"verse cont\">serviámus illi</p>\n<p class=\"verse start\"><sup>75</sup>in sanctitáte et iustítia coram ipso&nbsp;*</p>\n<p class=\"verse cont last\">ómnibus diébus nostris.</p>\n<p class=\"verse start\"><sup>76</sup>Et tu, puer, prophéta Altíssimi vocáberis:&nbsp;*</p>\n<p class=\"verse cont\">præíbis enim ante fáciem Dómini paráre vias eius,</p>\n<p class=\"verse start\"><sup>77</sup>ad dandam sciéntiam salútis plebi eius&nbsp;*</p>\n<p class=\"verse cont\">in remissiónem peccatórum eórum,</p>\n<p class=\"verse start\"><sup>78</sup>per víscera misericórdiæ Dei nostri,&nbsp;*</p>\n<p class=\"verse cont\">in quibus visitábit nos óriens ex alto,</p>\n<p class=\"verse start\"><sup>79</sup>illumináre his, qui in ténebris et in umbra mortis sedent&nbsp;*</p>\n<p class=\"verse cont\">ad dirigéndos pedes nostros in viam pacis.</p>\n<p class=\"verse start first\">Glória Patri et Fílio&nbsp;*</p>\n<p class=\"verse cont\">et Spirítui Sancto,</p>\n<p class=\"verse start\">sicut erat in princípio et nunc et semper&nbsp;*</p>\n<p class=\"verse cont\">et in sǽcula sæculórum. Amen.</p>\n</div>",
+   "key": "FIX:BENEDICTUS",
+   "zh": "赞主曲\n请赞美上主，以色列的天主，※\n因为他眷顾了他的子民，拯救了他的民族；\n他在自己仆人达味的家中，※\n为我们兴起了一位大能的救主。\n正如他曾藉众圣者的口说过，※\n就是藉他历代的先知所作的许诺：\n一位救主将救我们脱离敌手，※\n使我们摆脱仇人的掌握。\n他向我们的祖先广施仁慈，※\n他常念及他的神圣盟约。\n他曾向我们的先祖亚巴郎立誓：※\n赐我们脱离敌手，无忧无惧，\n生活圣洁，行为正直，※\n虔诚事主，终身不渝。\n至于你、我儿，你将称为至高者的先知，※\n你要作主的前驱，为他预备道路。\n使他的百姓认识救恩，※\n使他们的罪得到宽恕。\n这是出于我们天主的慈怀，※\n令旭日从高天向我们照耀，\n光照那坐在黑暗中、死影下的人群，※\n引领我们的脚步，走上平安的道路。\n愿光荣归于父、及子、及圣神。※\n起初如何，今日亦然，直到永远。阿们。",
+   "source": {
+    "kind": "lh-engine",
+    "row": 316,
+    "key": "FIX:BENEDICTUS",
+    "la": "Liturgia Horarum（lh-engine rows.json）",
+    "zh": "万有真原（lh-engine zh/wanyou.json）"
+   },
+   "status": "official",
+   "needsUserConfirmation": false
+  },
+  "magnificat": {
+   "la": "Exsultatio animæ in Domino\nLc 1, 46-55\nMagníficat ✠ *\nánima mea Dóminum,\net exsultávit spíritus meus *\nin Deo salvatóre meo,\nquia respéxit humilitátem ancíllæ suæ. *\nEcce enim ex hoc beátam me dicent omnes generatiónes,\nquia fecit mihi magna, qui potens est, *\net sanctum nomen eius,\net misericórdia eius in progénies et progénies *\ntiméntibus eum.\nFecit poténtiam in bráchio suo, *\ndispérsit supérbos mente cordis sui;\ndepósuit poténtes de sede *\net exaltávit húmiles;\nesuriéntes implévit bonis *\net dívites dimísit inánes.\nSuscépit Israel púerum suum, *\nrecordátus misericórdiæ,\nsicut locútus est ad patres nostros, *\nAbraham et sémini eius in sǽcula.\nGlória Patri et Fílio *\net Spirítui Sancto,\nsicut erat in princípio et nunc et semper *\net in sǽcula sæculórum. Amen.",
+   "laHtml": "<div class=\"psalm\">\n<div class=\"psalm-title\">Exsultatio animæ in Domino</div>\n<p class=\"bibleref\">Lc 1, 46-55</p>\n<p class=\"verse start\"><sup>46</sup>Magníficat <span class=\"lh-cross\">✠</span>&nbsp;*</p>\n<p class=\"verse cont\">ánima mea Dóminum,</p>\n<p class=\"verse start\"><sup>47</sup>et exsultávit spíritus meus&nbsp;*</p>\n<p class=\"verse cont\">in Deo salvatóre meo,</p>\n<p class=\"verse start\"><sup>48</sup>quia respéxit humilitátem ancíllæ suæ.&nbsp;*</p>\n<p class=\"verse cont\">Ecce enim ex hoc beátam me dicent omnes generatiónes,</p>\n<p class=\"verse start\"><sup>49</sup>quia fecit mihi magna, qui potens est,&nbsp;*</p>\n<p class=\"verse cont\">et sanctum nomen eius,</p>\n<p class=\"verse start\"><sup>50</sup>et misericórdia eius in progénies et progénies&nbsp;*</p>\n<p class=\"verse cont last\">timéntibus eum.</p>\n<p class=\"verse start\"><sup>51</sup>Fecit poténtiam in bráchio suo,&nbsp;*</p>\n<p class=\"verse cont\">dispérsit supérbos mente cordis sui;</p>\n<p class=\"verse start\"><sup>52</sup>depósuit poténtes de sede&nbsp;*</p>\n<p class=\"verse cont\">et exaltávit húmiles;</p>\n<p class=\"verse start\"><sup>53</sup>esuriéntes implévit bonis&nbsp;*</p>\n<p class=\"verse cont last\">et dívites dimísit inánes.</p>\n<p class=\"verse start\"><sup>54</sup>Suscépit Israel púerum suum,&nbsp;*</p>\n<p class=\"verse cont\">recordátus misericórdiæ,</p>\n<p class=\"verse start\"><sup>55</sup>sicut locútus est ad patres nostros,&nbsp;*</p>\n<p class=\"verse cont\">Abraham et sémini eius in sǽcula.</p>\n<p class=\"verse start first\">Glória Patri et Fílio&nbsp;*</p>\n<p class=\"verse cont\">et Spirítui Sancto,</p>\n<p class=\"verse start\">sicut erat in princípio et nunc et semper&nbsp;*</p>\n<p class=\"verse cont\">et in sǽcula sæculórum. Amen.</p>\n</div>",
+   "key": "FIX:MAGNIFICAT",
+   "zh": "谢主曲\n我的灵魂颂扬上主，※\n我的心灵欢跃于我的救主、天主；\n因为他垂顾了他卑微的使女，※\n今后万代的人都要称我有福。\n全能者给我做了奇事，※\n他的名号何其神圣。\n他对敬畏他的人们，※\n广施慈爱，千秋万世。\n他运用手臂，大施神威，※\n把心高气傲的人击溃。\n他从高位上推下权贵：※\n却提拔了弱小卑微。\n他使饥饿者饱飨美味，※\n却使富有者空手而回。\n他扶助了他的仆人以色列，※\n因为他常念及自己的仁慈。\n正如他曾应许我们的先祖，※\n永久眷顾亚巴郎和他的家族。\n愿光荣归于父、及子、及圣神。※\n起初如何，今日亦然，直到永远。阿们。",
+   "source": {
+    "kind": "lh-engine",
+    "row": 345,
+    "key": "FIX:MAGNIFICAT",
+    "la": "Liturgia Horarum（lh-engine rows.json）",
+    "zh": "万有真原（lh-engine zh/wanyou.json）"
+   },
+   "status": "official",
+   "needsUserConfirmation": false
+  },
+  "nuncDimittis": {
+   "la": "Christus lumen gentium et gloria Israel\nLc 2, 29-32\nNunc dimíttis ✠ servum tuum, Dómine, *\nsecúndum verbum tuum in pace,\nquia vidérunt óculi mei *\nsalutáre tuum,\nquod parásti *\nante fáciem ómnium populórum,\nlumen ad revelatiónem géntium *\net glóriam plebis tuæ Israel.\nGlória Patri et Fílio *\net Spirítui Sancto,\nsicut erat in princípio et nunc et semper *\net in sǽcula sæculórum. Amen.",
+   "laHtml": "<div class=\"psalm\">\n<div class=\"psalm-title\">Christus lumen gentium et gloria Israel</div>\n<p class=\"bibleref\">Lc 2, 29-32</p>\n<p class=\"verse start\"><sup>29</sup>Nunc dimíttis <span class=\"lh-cross\">✠</span> servum tuum, Dómine,&nbsp;*</p>\n<p class=\"verse cont\">secúndum verbum tuum in pace,</p>\n<p class=\"verse start\"><sup>30</sup>quia vidérunt óculi mei&nbsp;*</p>\n<p class=\"verse cont\">salutáre tuum,</p>\n<p class=\"verse start\"><sup>31</sup>quod parásti&nbsp;*</p>\n<p class=\"verse cont\">ante fáciem ómnium populórum,</p>\n<p class=\"verse start\"><sup>32</sup>lumen ad revelatiónem géntium&nbsp;*</p>\n<p class=\"verse cont\">et glóriam plebis tuæ Israel.</p>\n<p class=\"verse start first\">Glória Patri et Fílio&nbsp;*</p>\n<p class=\"verse cont\">et Spirítui Sancto,</p>\n<p class=\"verse start\">sicut erat in princípio et nunc et semper&nbsp;*</p>\n<p class=\"verse cont\">et in sǽcula sæculórum. Amen.</p>\n</div>",
+   "key": "FIX:NUNC_DIMITTIS",
+   "zh": "西默盎圣歌\n上主，现在可照你的话，※\n放你的仆人平安去吧！\n因为我已目睹，※\n你为万民准备的救主。\n就是启示列邦的光明，※\n以色列子民的光荣。\n愿光荣归于父、及子、及圣神。※\n起初如何，今日亦然，直到永远。阿们。",
+   "source": {
+    "kind": "lh-engine",
+    "row": 602,
+    "key": "FIX:NUNC_DIMITTIS",
+    "la": "Liturgia Horarum（lh-engine rows.json）",
+    "zh": "万有真原（lh-engine zh/wanyou.json）"
+   },
+   "status": "official",
+   "needsUserConfirmation": false
+  },
+  "pater": {
+   "la": "Pater noster, qui es in cælis,\nsanctificétur nomen tuum;\nadvéniat regnum tuum;\nfiat volúntas tua, sicut in cælo et in terra.\nPanem nostrum cotidiánum da nobis hódie;\net dimítte nobis débita nostra,\nsicut et nos dimíttimus debitóribus nostris;\net ne nos indúcas in tentatiónem;\nsed líbera nos a malo.",
+   "laHtml": "<p>\n<span class=\"bold\">Pater noster, qui es in cælis,\n<br/>sanctificétur nomen tuum;\n<br/>advéniat regnum tuum;\n<br/>fiat volúntas tua, sicut in cælo et in terra.\n<br/>Panem nostrum cotidiánum da nobis hódie;\n<br/>et dimítte nobis débita nostra,\n<br/>sicut et nos dimíttimus debitóribus nostris;\n<br/>et ne nos indúcas in tentatiónem;\n<br/>sed líbera nos a malo.</span></p>",
+   "key": "FIX:PATER",
+   "zh": "我们的天父，愿你的名受显扬；愿你的国来临；愿你的旨意奉行在人间，如同在天上。求你今天赏给我们日用的食粮；求你宽恕我们的罪过，如同我们宽恕别人一样；不要让我们陷于诱惑，但救我们免于凶恶。",
+   "source": {
+    "kind": "lh-engine",
+    "row": 267,
+    "key": "FIX:PATER",
+    "la": "Liturgia Horarum（lh-engine rows.json）",
+    "zh": "万有真原（lh-engine zh/wanyou.json）"
+   },
+   "status": "official",
+   "needsUserConfirmation": false
+  },
+  "blessingMorning": {
+   "la": "Dóminus nos benedícat,\net ab omni malo deféndat\net ad vitam perdúcat ætérnam.\nAmen.",
+   "laHtml": "<p class=\"strong\">Dóminus nos benedícat,\n<br/>et ab omni malo deféndat\n<br/>et ad vitam perdúcat ætérnam.</p>\n<p class=\"respR\">Amen.</p>",
+   "key": "FIX:CONCLUSIO_MAJOR",
+   "zh": "愿全能的天主降福我们，保护我们免于灾祸，引领我们到达永生。阿们。",
+   "source": {
+    "kind": "lh-engine",
+    "row": 318,
+    "key": "FIX:CONCLUSIO_MAJOR",
+    "la": "Liturgia Horarum（lh-engine rows.json）",
+    "zh": "万有真原（lh-engine zh/wanyou.json）"
+   },
+   "status": "official",
+   "needsUserConfirmation": false
+  },
+  "noctemQuietam": {
+   "la": "Noctem quiétam et finem perféctum concédat nobis Dóminus omnípotens.\nAmen.",
+   "laHtml": "<p class=\"strong\">Noctem quiétam et finem perféctum concédat nobis Dóminus omnípotens.</p>\n<p class=\"respR\">Amen.</p>",
+   "key": "FIX:CONCLUSIO_COMPLETORII",
+   "zh": "愿全能的上主使我们圆满地结束这一天，恩赐我们一夜平安。阿们。",
+   "source": {
+    "kind": "lh-engine",
+    "row": 606,
+    "key": "FIX:CONCLUSIO_COMPLETORII",
+    "la": "Liturgia Horarum（lh-engine rows.json）",
+    "zh": "万有真原（lh-engine zh/wanyou.json）"
+   },
+   "status": "official",
+   "needsUserConfirmation": false
+  },
+  "examen": {
+   "la": "Post brevem pausam silentii omnes simul faciunt confessionem:",
+   "laHtml": "<p class=\"redsmall\">Post brevem pausam silentii omnes simul faciunt confessionem:</p>",
+   "key": "FIX:CONF1_PAUSE",
+   "zh": "（静默片刻）",
+   "source": {
+    "kind": "lh-engine",
+    "row": 568,
+    "key": "FIX:CONF1_PAUSE",
+    "la": "Liturgia Horarum（lh-engine rows.json）",
+    "zh": "万有真原（lh-engine zh/wanyou.json）"
+   },
+   "status": "official",
+   "needsUserConfirmation": false
+  },
+  "invOpening": {
+   "la": "Dómine, lábia ✙ mea apéries.\nEt os meum annuntiábit laudem tuam.",
+   "laHtml": "<div class=\"respons\">\n<p class=\"respV\">Dómine, lábia <span class=\"lh-cross\">✙</span> mea apéries.</p>\n<p class=\"respR\">Et os meum annuntiábit laudem tuam.</p>\n</div>",
+   "key": "FIX:INV_OPENING",
+   "zh": "领：上主，求你开启我的口。\n答：我的口要赞美你。",
+   "source": {
+    "kind": "lh-engine",
+    "row": 3,
+    "key": "FIX:INV_OPENING",
+    "la": "Liturgia Horarum（lh-engine rows.json）",
+    "zh": "万有真原（lh-engine zh/wanyou.json）"
+   },
+   "status": "official",
+   "needsUserConfirmation": false
+  }
+ },
+ "marian": {
+  "alma": {
+   "la": "Alma Redemptóris Mater, quæ pérvia cæli porta manes,\net stella maris, succúrre cadénti,\nsúrgere qui curat, pópulo; tu quæ genuísti,\nnatúra miránte, tuum sanctum Genitórem,\nVirgo prius ac postérius, Gabriélis ab ore\nsumens illud Ave, peccatórum miserére.",
+   "laHtml": "<div class=\"hymn\">\n<p class=\"first\">Alma Redemptóris Mater, quæ pérvia cæli porta manes,</p>\n<p class=\"cont\">et stella maris, succúrre cadénti,</p>\n<p>súrgere qui curat, pópulo; tu quæ genuísti,</p>\n<p class=\"cont\">natúra miránte, tuum sanctum Genitórem,</p>\n<p>Virgo prius ac postérius, Gabriélis ab ore</p>\n<p class=\"cont last\">sumens illud Ave, peccatórum miserére.</p>\n</div>",
+   "key": "FIX:MARIAN_ALMA",
+   "zh": "大哉救主之母！您是天国之门，世海之星，求您扶助行将堕落的人，奋起前进，您接受佳播天使的问候。超乎自然地生育了创造您的主宰，毕生保持着童身，求您垂怜我们罪人。",
+   "source": {
+    "kind": "lh-engine",
+    "row": 608,
+    "key": "FIX:MARIAN_ALMA",
+    "la": "Liturgia Horarum（lh-engine rows.json）",
+    "zh": "万有真原（lh-engine zh/wanyou.json）"
+   },
+   "status": "official",
+   "needsUserConfirmation": false
+  },
+  "ave": {
+   "la": "Ave, Regína cælórum,\nave, Dómina angelórum,\nsalve, radix, salve, porta,\nex qua mundo lux est orta.\nGaude, Virgo gloriósa,\nsuper omnes speciósa;\nvale, o valde decóra,\net pro nobis Christum exóra.",
+   "laHtml": "<div class=\"hymn\">\n<p class=\"first\">Ave, Regína cælórum,</p>\n<p>ave, Dómina angelórum,</p>\n<p>salve, radix, salve, porta,</p>\n<p class=\"last\">ex qua mundo lux est orta.</p>\n\n<p>Gaude, Virgo gloriósa,</p>\n<p>super omnes speciósa;</p>\n<p>vale, o valde decóra,</p>\n<p class=\"last\">et pro nobis Christum exóra.</p>\n</div>",
+   "key": "FIX:MARIAN_AVE",
+   "zh": "万福，天上母后！万福，天使主母！万福，叶瑟之根！万福，天国之门！照世真光从您发出。荣耀贞女，美丽绝伦，请您踊跃欢欣！万福，光辉灿烂的贞女，请为我们转求基督。",
+   "source": {
+    "kind": "lh-engine",
+    "row": 609,
+    "key": "FIX:MARIAN_AVE",
+    "la": "Liturgia Horarum（lh-engine rows.json）",
+    "zh": "万有真原（lh-engine zh/wanyou.json）"
+   },
+   "status": "official",
+   "needsUserConfirmation": false
+  },
+  "regina": {
+   "la": "Regína cæli, lætáre, allelúia,\nquia quem meruísti portáre, allelúia,\nresurréxit sicut dixit, allelúia;\nora pro nobis Deum, allelúia.\n℣. Gaude et lætáre, Virgo María, allelúja.\n℟. Quia surréxit Dóminus vere, allelúja.",
+   "laHtml": "<div class=\"hymn\">\n<p class=\"first\">Regína cæli, lætáre, allelúia,</p>\n<p class=\"cont\">quia quem meruísti portáre, allelúia,</p>\n<p>resurréxit sicut dixit, allelúia;</p>\n<p class=\"cont last\">ora pro nobis Deum, allelúia.</p>\n</div>\n<div class=\"respons\"><p class=\"respV\">Gaude et lætáre, Virgo María, allelúja.</p><p class=\"respR\">Quia surréxit Dóminus vere, allelúja.</p></div>",
+   "key": "FIX:MARIAN_REGINA_CAELI",
+   "zh": "天上母后，欢乐吧！阿肋路亚。\n因为您亲生的爱子，阿肋路亚。\n正如他所预言，已经复活了。阿肋路亚。\n请为我们祈求天主。阿肋路亚。\n童贞玛利亚，欢乐吧。阿肋路亚。\n因为主真复活了。阿肋路亚。",
+   "source": {
+    "kind": "lh-engine",
+    "row": 655,
+    "key": "FIX:MARIAN_REGINA_CAELI",
+    "la": "Liturgia Horarum（lh-engine rows.json）",
+    "zh": "万有真原（lh-engine zh/wanyou.json）",
+    "laExtra": "应答句取 Divinum Officium Psalterium/Mariaant.txt [Paschalis]（中文行已含对应应答句）"
+   },
+   "status": "official",
+   "needsUserConfirmation": false
+  },
+  "salve": {
+   "la": "Salve, Regína, mater misericórdiæ;\nvita, dulcédo et spes nostra, salve.\nAd te clamámus, éxsules, fílii Evæ.\nAd te suspirámus, geméntes et flentes\nin hac lacrimárum valle.\nEia ergo, advocáta nostra,\nillos tuos misericórdes óculos\nad nos convérte.\nEt Iesum, benedíctum fructum ventris tui,\nnobis post hoc exsílium osténde.\nO clemens, o pia, o dulcis Virgo María.\n℣. Ora pro nobis, sancta Dei Génetrix.\n℟. Ut digni efficiámur promissiónibus Christi.",
+   "laHtml": "<div class=\"hymn\">\n<p class=\"first\">Salve, Regína, mater misericórdiæ;</p>\n<p class=\"cont\">vita, dulcédo et spes nostra, salve.</p>\n<p>Ad te clamámus, éxsules, fílii Evæ.</p>\n<p>Ad te suspirámus, geméntes et flentes</p>\n<p class=\"cont last\">in hac lacrimárum valle.</p>\n\n<p>Eia ergo, advocáta nostra,</p>\n<p class=\"cont\">illos tuos misericórdes óculos</p>\n<p class=\"cont\">ad nos convérte.</p>\n<p>Et Iesum, benedíctum fructum ventris tui,</p>\n<p class=\"cont\">nobis post hoc exsílium osténde.</p>\n<p class=\"last\">O clemens, o pia, o dulcis Virgo María.</p>\n</div>\n<div class=\"respons\"><p class=\"respV\">Ora pro nobis, sancta Dei Génetrix.</p><p class=\"respR\">Ut digni efficiámur promissiónibus Christi.</p></div>",
+   "key": "FIX:MARIAN_SALVE",
+   "zh": "母后万福！仁慈的母亲；我们的生命，我们的甘饴，我们的希望。厄娃子孙，在此尘世，向您哀呼。在这涕泣之谷，向您叹息哭求。我们的主保，求您回顾，怜视我们，一旦流亡期满，使我们得见您的圣子，万民称颂的耶稣。童贞玛利亚，您是宽仁的，慈悲的，甘饴的。天主圣母，请为我们祈求，使我们堪受基督的恩许。",
+   "source": {
+    "kind": "lh-engine",
+    "row": 610,
+    "key": "FIX:MARIAN_SALVE",
+    "la": "Liturgia Horarum（lh-engine rows.json）",
+    "zh": "万有真原（lh-engine zh/wanyou.json）",
+    "laExtra": "应答句取 Divinum Officium Psalterium/Mariaant.txt [Postpentecost]（中文行已含对应应答句）"
+   },
+   "status": "official",
+   "needsUserConfirmation": false
+  }
+ },
+ "confiteor": [
+  {
+   "id": "conf1",
+   "la": "Confíteor",
+   "zh": "忏悔词第一式",
+   "rows": [
+    {
+     "la": "Confíteor Deo omnipoténti et vobis, fratres,\nquia peccávi nimis\ncogitatióne, verbo, ópere et omissióne:",
+     "laHtml": "<p class=\"strong\">Confíteor Deo omnipoténti et vobis, fratres,\n<br/>quia peccávi nimis\n<br/>cogitatióne, verbo, ópere et omissióne:</p>",
+     "key": "FIX:CONF1_A",
+     "zh": "全体：我向全能的天主和各位教友，承认我思、言、行为上的过失。",
+     "row": 569
+    },
+    {
+     "la": "et, percutientes sibi pectus, dicunt:",
+     "laHtml": "<p class=\"redsmall\">et, percutientes sibi pectus, dicunt:</p>",
+     "key": "FIX:CONF1_PECTUS",
+     "zh": "（搥胸）",
+     "row": 570
+    },
+    {
+     "la": "mea culpa, mea culpa, mea máxima culpa.",
+     "laHtml": "<p class=\"strong\">mea culpa, mea culpa, mea máxima culpa.</p>",
+     "key": "FIX:CONF1_CULPA",
+     "zh": "我罪，我罪，我的重罪。",
+     "row": 571
+    },
+    {
+     "la": "Ideo precor beátam Maríam semper Vírginem,\nomnes Angelos et Sanctos,\net vos, fratres, oráre pro me\nad Dóminum Deum nostrum.",
+     "laHtml": "<p class=\"strong\">Ideo precor beátam Maríam semper Vírginem,\n<br/>omnes Angelos et Sanctos,\n<br/>et vos, fratres, oráre pro me\n<br/>ad Dóminum Deum nostrum.</p>",
+     "key": "FIX:CONF1_B",
+     "zh": "为此，恳请终身童贞圣母玛利亚、天使、圣人、和你们各位教友，为我祈求上主、我们的天主。",
+     "row": 573
+    },
+    {
+     "la": "Misereátur nostri omnípotens Deus\net, dimíssis peccátis nostris,\nperdúcat nos ad vitam ætérnam.",
+     "laHtml": "<p class=\"strong\">Misereátur nostri omnípotens Deus\n<br/>et, dimíssis peccátis nostris,\n<br/>perdúcat nos ad vitam ætérnam.</p>",
+     "key": "FIX:CONF1_ABS",
+     "zh": "主祭：愿全能的天主垂怜我们，赦免我们的罪，使我们得到永生。",
+     "row": 575
+    },
+    {
+     "la": "Amen.",
+     "laHtml": "<p class=\"strong\">Amen.</p>",
+     "key": "FIX:CONF1_AMEN",
+     "zh": "全体：阿们。",
+     "row": 577
+    }
+   ],
+   "source": "lh-engine 行 568–577",
+   "status": "official",
+   "needsUserConfirmation": false
+  },
+  {
+   "id": "conf2",
+   "la": "Miserére nostri",
+   "zh": "忏悔词第二式",
+   "rows": [
+    {
+     "la": "Miserére nostri, Dómine.",
+     "laHtml": "<p class=\"strong\">Miserére nostri, Dómine.</p>",
+     "key": "FIX:CONF2_A",
+     "zh": "主祭：上主，求祢垂怜我们。",
+     "row": 579
+    },
+    {
+     "la": "Quia peccávimus tibi.",
+     "laHtml": "<p class=\"strong\">Quia peccávimus tibi.</p>",
+     "key": "FIX:CONF2_B",
+     "zh": "信友：因为我们得罪了你。",
+     "row": 580
+    },
+    {
+     "la": "Osténde nobis, Dómine, misericórdiam tuam.",
+     "laHtml": "<p class=\"strong\">Osténde nobis, Dómine, misericórdiam tuam.</p>",
+     "key": "FIX:CONF2_C",
+     "zh": "主祭：上主，求祢大发慈悲。",
+     "row": 582
+    },
+    {
+     "la": "Et salutáre tuum da nobis.",
+     "laHtml": "<p class=\"strong\">Et salutáre tuum da nobis.</p>",
+     "key": "FIX:CONF2_D",
+     "zh": "信友：施给我们救恩。",
+     "row": 584
+    },
+    {
+     "la": "Misereátur nostri omnípotens Deus\net, dimíssis peccátis nostris,\nperdúcat nos ad vitam ætérnam.",
+     "laHtml": "<p class=\"strong\">Misereátur nostri omnípotens Deus\n<br/>et, dimíssis peccátis nostris,\n<br/>perdúcat nos ad vitam ætérnam.</p>",
+     "key": "FIX:CONF2_ABS",
+     "zh": "主祭：愿全能的天主垂怜我们，赦免我们的罪，使我们得到永生。",
+     "row": 585
+    },
+    {
+     "la": "Amen.",
+     "laHtml": "<p class=\"strong\">Amen.</p>",
+     "key": "FIX:CONF2_AMEN",
+     "zh": "信友：阿们。",
+     "row": 586
+    }
+   ],
+   "source": "lh-engine 行 579–586",
+   "status": "official",
+   "needsUserConfirmation": false
+  },
+  {
+   "id": "conf3",
+   "la": "Kýrie, eléison",
+   "zh": "忏悔词第三式",
+   "rows": [
+    {
+     "la": "Qui missus es sanáre contrítos corde: Kýrie, eléison.",
+     "laHtml": "<p class=\"strong\">Qui missus es sanáre contrítos corde: Kýrie, eléison.</p>",
+     "key": "FIX:CONF3_A",
+     "zh": "主祭：基督，祢奉命来拯救忏悔的人：求祢垂怜。",
+     "row": 588
+    },
+    {
+     "la": "Kýrie, eléison.",
+     "laHtml": "<p class=\"strong\">Kýrie, eléison.</p>",
+     "key": "FIX:CONF3_B",
+     "zh": "信友：求祢垂怜。",
+     "row": 589
+    },
+    {
+     "la": "Qui peccatóres vocáre venísti: Christe, eléison.",
+     "laHtml": "<p class=\"strong\">Qui peccatóres vocáre venísti: Christe, eléison.</p>",
+     "key": "FIX:CONF3_C",
+     "zh": "主祭：基督，祢来召唤罪人：求祢垂怜。",
+     "row": 590
+    },
+    {
+     "la": "Christe, eléison.",
+     "laHtml": "<p class=\"strong\">Christe, eléison.</p>",
+     "key": "FIX:CONF3_D",
+     "zh": "信友：求祢垂怜。",
+     "row": 591
+    },
+    {
+     "la": "Qui ad déxteram Patris sedes, ad interpellándum pro nobis: Kýrie, eléison.",
+     "laHtml": "<p class=\"strong\">Qui ad déxteram Patris sedes, ad interpellándum pro nobis: Kýrie, eléison.</p>",
+     "key": "FIX:CONF3_E",
+     "zh": "主祭：基督，祢在天父面前，为我们转达：求祢垂怜。",
+     "row": 592
+    },
+    {
+     "la": "Misereátur nostri omnípotens Deus\net, dimíssis peccátis nostris,\nperdúcat nos ad vitam ætérnam.",
+     "laHtml": "<p class=\"strong\">Misereátur nostri omnípotens Deus\n<br/>et, dimíssis peccátis nostris,\n<br/>perdúcat nos ad vitam ætérnam.</p>",
+     "key": "FIX:CONF3_ABS",
+     "zh": "主祭：愿全能的天主垂怜我们，赦免我们的罪，使我们得到永生。",
+     "row": 593
+    },
+    {
+     "la": "Amen.",
+     "laHtml": "<p class=\"strong\">Amen.</p>",
+     "key": "FIX:CONF3_AMEN",
+     "zh": "信友：阿们。",
+     "row": 594
+    }
+   ],
+   "source": "lh-engine 行 588–594",
+   "status": "official",
+   "needsUserConfirmation": false
+  }
+ ],
+ "ps94": {
+  "rows": [
+   {
+    "la": "Psalmus 94 (95)\nInvitatio ad laudem Dei\nAdhortamini vosmetipsos per singulos dies, donec illud « hodie » vocatur (Hebr 3, 13).\nVeníte, exsultémus Dómino; *\niubilémus Deo salutári nostro.\nPræoccupémus fáciem eius in confessióne *\net in psalmis iubilémus ei.",
+    "laHtml": "<div class=\"psalm\">\n<div class=\"psalm-name\">Psalmus 94 (95)</div>\n<div class=\"psalm-subtitle\">Invitatio ad laudem Dei</div>\n<div class=\"psalm-idea\"><i>Adhortamini vosmetipsos per singulos dies, donec illud «&#8239;hodie&#8239;» vocatur</i> (Hebr 3, 13).</div>\n<p class=\"verse start first\"><sup>1</sup>Veníte, exsultémus Dómino;&nbsp;*</p>\n<p class=\"verse cont\">iubilémus Deo salutári nostro.\n<p class=\"verse start\"><sup>2</sup>Præoccupémus fáciem eius in confessióne&nbsp;*</p>\n<p class=\"verse cont\">et in psalmis iubilémus ei.\n</p></div>",
+    "key": "FIX:INV_PS95#1",
+    "zh": "圣咏95(94)\n请大家前来，向上主欢呼，\n向拯救我们的磐石歌舞。\n一齐到他面前感恩赞颂，\n向他歌唱圣诗，欢呼吟咏。",
+    "row": 7,
+    "manual": [
+     {
+      "la": [
+       0,
+       2
+      ],
+      "zh": "请大家前来，向上主欢呼，\n向拯救我们的磐石歌舞。\n一齐到他面前感恩赞颂，\n向他歌唱圣诗，欢呼吟咏。"
+     }
+    ]
+   },
+   {
+    "la": "Quóniam Deus magnus Dóminus, *\net rex magnus super omnes deos.\nQuia in manu eius sunt profúnda terræ, *\net altitúdines móntium ipsíus sunt.\nQuóniam ipsíus est mare, et ipse fecit illud, *\net siccam manus eius formavérunt.",
+    "laHtml": "<div class=\"psalm\">\n<p class=\"verse start first\"><sup>3</sup>Quóniam Deus magnus Dóminus,&nbsp;*</p>\n<p class=\"verse cont\">et rex magnus super omnes deos.</p>\n<p class=\"verse start\"><sup>4</sup>Quia in manu eius sunt profúnda terræ,&nbsp;*</p>\n<p class=\"verse cont\">et altitúdines móntium ipsíus sunt.</p>\n<p class=\"verse start\"><sup>5</sup>Quóniam ipsíus est mare, et ipse fecit illud,&nbsp;*</p>\n<p class=\"verse cont\">et siccam manus eius formavérunt.\n</p></div>",
+    "key": "FIX:INV_PS95#2",
+    "zh": "因为上主是崇高的天主，\n是超越诸神的伟大君王；\n大地深渊都在他的手中，\n高山峻岭都是他的化工，\n海洋属于他，因为是他所创造，\n陆地属于他，因为是他所形成。",
+    "row": 9,
+    "manual": [
+     {
+      "la": [
+       0,
+       1
+      ],
+      "zh": "因为上主是崇高的天主，\n是超越诸神的伟大君王；"
+     },
+     {
+      "la": [
+       2,
+       3
+      ],
+      "zh": "大地深渊都在他的手中，\n高山峻岭都是他的化工，"
+     },
+     {
+      "la": [
+       4,
+       5
+      ],
+      "zh": "海洋属于他，因为是他所创造，\n陆地属于他，因为是他所形成。"
+     }
+    ]
+   },
+   {
+    "la": "Veníte, adorémus et procidámus, *\net génua flectámus ante Dóminum, qui fecit nos,\nquia ipse est Deus noster, *\net nos pópulus páscuæ eius et oves manus eius.",
+    "laHtml": "<div class=\"psalm\">\n<p class=\"verse start first\"><sup>6</sup>Veníte, adorémus et procidámus,&nbsp;*</p>\n<p class=\"verse cont\">et génua flectámus ante Dóminum, qui fecit nos,</p>\n<p class=\"verse start\"><sup>7</sup>quia ipse est Deus noster,&nbsp;*</p>\n<p class=\"verse cont\">et nos pópulus páscuæ eius et oves manus eius.\n</p></div>",
+    "key": "FIX:INV_PS95#3",
+    "zh": "请大家前来叩首致敬，\n向造我们的天主跪拜，\n因为他是我们的天主，\n我们是他牧养的子民，\n是他亲手领导的羊群。",
+    "row": 10,
+    "manual": [
+     {
+      "la": [
+       0,
+       1
+      ],
+      "zh": "请大家前来叩首致敬，\n向造我们的天主跪拜，"
+     },
+     {
+      "la": [
+       2,
+       3
+      ],
+      "zh": "因为他是我们的天主，\n我们是他牧养的子民，\n是他亲手领导的羊群。"
+     }
+    ]
+   },
+   {
+    "la": "Utinam hódie vocem eius audiátis: *\n« Nolíte obduráre corda vestra,\nsicut in Meríba secúndum diem Massa in desérto, †\nubi tentavérunt me patres vestri: *\nprobavérunt me, etsi vidérunt ópera mea.",
+    "laHtml": "<div class=\"psalm\">\n<p class=\"verse start first\"><sup>8</sup>Utinam hódie vocem eius audiátis:&nbsp;*</p>\n<p class=\"verse cont\">«&#8239;Nolíte obduráre corda vestra,\n<p class=\"verse start\"><sup>9</sup>sicut in Meríba secúndum diem Massa in desérto,&nbsp;†</p>\n<p class=\"verse cont\">ubi tentavérunt me patres vestri:&nbsp;*</p>\n<p class=\"verse cont\">probavérunt me, etsi vidérunt ópera mea.</p>\n</div>",
+    "key": "FIX:INV_PS95#4",
+    "zh": "你们今天要听从他的声音，\n不要像在默黎巴那样心硬，\n不要像在旷野中玛撒那天，\n你们的祖先看到我的工作，\n在那里仍然试探我，考验我。",
+    "row": 11,
+    "manual": [
+     {
+      "la": [
+       0,
+       3
+      ],
+      "zh": "你们今天要听从他的声音，\n不要像在默黎巴那样心硬，\n不要像在旷野中玛撒那天，\n你们的祖先看到我的工作，\n在那里仍然试探我，考验我。"
+     }
+    ]
+   },
+   {
+    "la": "Quadragínta annis tǽduit me generatiónis illíus, *\net dixi: Pópulus errántium corde sunt isti.\nEt ipsi non cognovérunt vias meas; †\nídeo iurávi in ira mea: *\nNon introíbunt in réquiem meam ».",
+    "laHtml": "<div class=\"psalm\">\n<p class=\"verse start first\"><sup>10</sup>Quadragínta annis tǽduit me generatiónis illíus,&nbsp;*</p>\n<p class=\"verse cont\">et dixi: Pópulus errántium corde sunt isti.</p>\n<p class=\"verse start\"><sup>11</sup>Et ipsi non cognovérunt vias meas;&nbsp;†</p>\n<p class=\"verse cont\">ídeo iurávi in ira mea:&nbsp;*</p>\n<p class=\"verse cont\">Non introíbunt in réquiem meam&#8239;».</p>\n</div>",
+    "key": "FIX:INV_PS95#5",
+    "zh": "我四十年之久厌恶那一世代，\n我曾说：这个民族冥顽不灵，\n他们不肯承认我的道路；\n因此，我在盛怒之下起誓说：\n他们绝不得进入我的安居之所。",
+    "row": 12,
+    "manual": [
+     {
+      "la": [
+       0,
+       1
+      ],
+      "zh": "我四十年之久厌恶那一世代，\n我曾说：这个民族冥顽不灵，"
+     },
+     {
+      "la": [
+       2,
+       4
+      ],
+      "zh": "他们不肯承认我的道路；\n因此，我在盛怒之下起誓说：\n他们绝不得进入我的安居之所。"
+     }
+    ]
+   },
+   {
+    "la": "Glória Patri, et Fílio, *\net Spirítui Sancto.\nSicut erat in princípio, et nunc et semper, *\net in sǽcula sæculórum. Amen.",
+    "laHtml": "<div class=\"psalm\">\n<p class=\"verse start first\">Glória Patri, et Fílio,&nbsp;*</p>\n<p class=\"verse cont\">et Spirítui Sancto.</p>\n<p class=\"verse start\">Sicut erat in princípio, et nunc et semper,&nbsp;*</p>\n<p class=\"verse cont\">et in sǽcula sæculórum. Amen.</p>\n</div>",
+    "key": "FIX:INV_PS95#G",
+    "zh": "愿光荣归于父、及子、及圣神。\n起初如何，今日亦然，直到永远。阿们。",
+    "row": 13,
+    "manual": [
+     {
+      "la": [
+       0,
+       3
+      ],
+      "zh": "愿光荣归于父、及子、及圣神。\n起初如何，今日亦然，直到永远。阿们。"
+     }
+    ]
+   }
+  ],
+  "source": "lh-engine core.invPsalms[0]（时辰礼仪序经圣咏 94(95)）；中文万有真原",
+  "status": "official",
+  "needsUserConfirmation": false
+ },
+ "acclamations": {
+  "verbum": {
+   "la": "Verbum Dómini.",
+   "zh": "以上是天主的圣言。"
+  },
+  "deoGratias": {
+   "la": "Deo grátias.",
+   "zh": "感谢天主。"
+  },
+  "gloriaTibi": {
+   "la": "Glória tibi, Dómine.",
+   "zh": "主，愿光荣归于你。"
+  },
+  "laudTibi": {
+   "la": "Laus tibi, Christe.",
+   "zh": "基督，我们赞美你。"
+  },
+  "source": "弥撒常规（features/missale/ordoMissae.json；中文《感恩祭典》）；“上主的圣言”“基督的福音”取当日读经中文的结尾"
+ },
+ "paterLines": [
+  {
+   "la": "Pater noster, qui es in cælis,",
+   "zh": "我们的天父，"
+  },
+  {
+   "la": "sanctificétur nomen tuum;",
+   "zh": "愿你的名受显扬；"
+  },
+  {
+   "la": "advéniat regnum tuum;",
+   "zh": "愿你的国来临；"
+  },
+  {
+   "la": "fiat volúntas tua, sicut in cælo et in terra.",
+   "zh": "愿你的旨意奉行在人间，如同在天上。"
+  },
+  {
+   "la": "Panem nostrum cotidiánum da nobis hódie;",
+   "zh": "求你今天赏给我们日用的食粮；"
+  },
+  {
+   "la": "et dimítte nobis débita nostra,",
+   "zh": "求你宽恕我们的罪过，"
+  },
+  {
+   "la": "sicut et nos dimíttimus debitóribus nostris;",
+   "zh": "如同我们宽恕别人一样；"
+  },
+  {
+   "la": "et ne nos indúcas in tentatiónem;",
+   "zh": "不要让我们陷于诱惑，"
+  },
+  {
+   "la": "sed líbera nos a malo.",
+   "zh": "但救我们免于凶恶。"
+  }
+ ],
+ "kyrieLines": [
+  {
+   "la": "Kýrie, eléison.",
+   "zh": "上主，求你垂怜。"
+  },
+  {
+   "la": "Christe, eléison.",
+   "zh": "基督，求你垂怜。"
+  },
+  {
+   "la": "Kýrie, eléison.",
+   "zh": "上主，求你垂怜。"
+  }
+ ],
+ "kyrie": {
+  "la": "Kýrie, eléison. Christe, eléison. Kýrie, eléison.",
+  "zh": "上主，求你垂怜。基督，求你垂怜。上主，求你垂怜。",
+  "source": "用户任务书 2026-12-29",
+  "status": "official",
+  "needsUserConfirmation": false
+ },
+ "preces": [
+  {
+   "n": 1,
+   "ref": "咏41:5",
+   "V": {
+    "la": "Ego dixi: Dómine, miserére mei.",
+    "zh": "我曾哀求你：上主，求你怜悯我；",
+    "status": "sigao"
+   },
+   "R": {
+    "la": "Sana ánimam meam quia peccávi tibi.",
+    "zh": "求你治愈我，因为我得罪了你。",
+    "status": "sigao"
+   },
+   "needsUserConfirmation": false
+  },
+  {
+   "n": 2,
+   "ref": "咏90:13",
+   "V": {
+    "la": "Convértere, Dómine, úsquequo?",
+    "zh": "上主，求你归来，尚待何时？",
+    "status": "sigao"
+   },
+   "R": {
+    "la": "Et deprecábilis esto super servos tuos.",
+    "zh": "求你快来怜恤你的仆役！",
+    "status": "sigao"
+   },
+   "needsUserConfirmation": false
+  },
+  {
+   "n": 3,
+   "ref": "咏33:22",
+   "V": {
+    "la": "Fiat misericórdia tua, Dómine, super nos.",
+    "zh": "上主，求你向我们广施慈爱，",
+    "status": "sigao"
+   },
+   "R": {
+    "la": "Quemádmodum sperávimus in te.",
+    "zh": "有如我们对你所存的期待。",
+    "status": "sigao"
+   },
+   "needsUserConfirmation": false
+  },
+  {
+   "n": 4,
+   "ref": "咏132:9",
+   "V": {
+    "la": "Sacerdótes tui induántur justítiam.",
+    "zh": "愿你的司祭身披正义，",
+    "status": "sigao"
+   },
+   "R": {
+    "la": "Et sancti tui exsúltent.",
+    "zh": "愿你的信徒踊跃欢喜。",
+    "status": "sigao"
+   },
+   "needsUserConfirmation": false
+  },
+  {
+   "n": 5,
+   "ref": "咏41:3（必→愿）",
+   "V": {
+    "la": "Orémus pro beatíssimo Papa nostro N.",
+    "zh": "请为我们的教宗某祈祷。",
+    "status": "self"
+   },
+   "R": {
+    "la": "Dóminus consérvet eum, et vivíficet eum, et beátum fáciat eum in terra, et non tradat eum in ánimam inimicórum ejus.",
+    "zh": "愿上主保护他，赐他生存，在世上蒙福，决不将他交给他的仇敌而任敌所欲。",
+    "status": "sigao-mod"
+   },
+   "subst": "pope",
+   "needsUserConfirmation": true
+  },
+  {
+   "n": 6,
+   "ref": "米5:3",
+   "V": {
+    "la": "Orémus et pro Antístite nostro N.",
+    "zh": "请为我们的主教某祈祷。",
+    "status": "self"
+   },
+   "R": {
+    "la": "Stet et pascat in fortitúdine tua, Dómine, in sublimitáte nóminis tui.",
+    "zh": "上主，愿他卓然屹立，以你的能力及你圣名的威权，牧放自己的羊群。",
+    "status": "sigao-mod"
+   },
+   "subst": "bishop",
+   "needsUserConfirmation": true
+  },
+  {
+   "n": 7,
+   "ref": "咏20:10",
+   "V": {
+    "la": "Dómine, salvum fac regem.",
+    "zh": "上主，求你赐予君王获胜，",
+    "status": "sigao"
+   },
+   "R": {
+    "la": "Et exáudi nos in die, qua invocavérimus te.",
+    "zh": "我们求你时，请俯允我们。",
+    "status": "sigao"
+   },
+   "needsUserConfirmation": false
+  },
+  {
+   "n": 8,
+   "ref": "咏28:9",
+   "V": {
+    "la": "Salvum fac pópulum tuum, Dómine, et bénedic hereditáti tuæ.",
+    "zh": "求你拯救你的人民，祝福你的百姓，",
+    "status": "sigao"
+   },
+   "R": {
+    "la": "Et rege eos, et extólle illos usque in ætérnum.",
+    "zh": "求你牧养他们，提携他们直至永恒。",
+    "status": "sigao"
+   },
+   "needsUserConfirmation": false
+  },
+  {
+   "n": 9,
+   "ref": "咏74:2（拆句）",
+   "V": {
+    "la": "Meménto Congregatiónis tuæ.",
+    "zh": "求你怀念你的会伴，",
+    "status": "sigao-mod"
+   },
+   "R": {
+    "la": "Quam possedísti ab inítio.",
+    "zh": "就是你自古所占有的。",
+    "status": "sigao-mod"
+   },
+   "needsUserConfirmation": true
+  },
+  {
+   "n": 10,
+   "ref": "咏122:7",
+   "V": {
+    "la": "Fiat pax in virtúte tua.",
+    "zh": "愿在你的城垣内有平安，",
+    "status": "sigao"
+   },
+   "R": {
+    "la": "Et abundántia in túrribus tuis.",
+    "zh": "愿在你的堡垒中有安全！",
+    "status": "sigao"
+   },
+   "needsUserConfirmation": false
+  },
+  {
+   "n": 11,
+   "ref": null,
+   "V": {
+    "la": "Orémus pro benefactóribus nostris.",
+    "zh": "请为我们的恩人祈祷。",
+    "status": "self"
+   },
+   "R": {
+    "la": "Retribúere dignáre, Dómine, ómnibus, nobis bona faciéntibus propter nomen tuum, vitam ætérnam. Amen.",
+    "zh": "上主，求你为了你的圣名，赏赐一切施恩于我们的人获得永生。阿们。",
+    "status": "self"
+   },
+   "needsUserConfirmation": true
+  },
+  {
+   "n": 12,
+   "ref": null,
+   "V": {
+    "la": "Orémus pro fidélibus defúnctis.",
+    "zh": "请为已亡信者祈祷。",
+    "status": "self"
+   },
+   "R": {
+    "la": "Réquiem ætérnam dona eis, Dómine, et lux perpétua lúceat eis.",
+    "zh": "上主，求你赐给他们永远的安息，并以永光照耀他们。",
+    "status": "self"
+   },
+   "needsUserConfirmation": true
+  },
+  {
+   "n": 13,
+   "ref": null,
+   "V": {
+    "la": "Requiéscant in pace.",
+    "zh": "愿他们安息。",
+    "status": "self"
+   },
+   "R": {
+    "la": "Amen.",
+    "zh": "阿们。",
+    "status": "self"
+   },
+   "needsUserConfirmation": true
+  },
+  {
+   "n": 14,
+   "ref": "咏86:2",
+   "V": {
+    "la": "Pro frátribus nostris abséntibus.",
+    "zh": "为我们不在场的弟兄。",
+    "status": "self"
+   },
+   "R": {
+    "la": "Salvos fac servos tuos, Deus meus, sperántes in te.",
+    "zh": "我的天主，求你拯救仰望你的仆人们。",
+    "status": "sigao-mod"
+   },
+   "needsUserConfirmation": true
+  },
+  {
+   "n": 15,
+   "ref": "咏25:22",
+   "V": {
+    "la": "Pro afflíctis et captívis.",
+    "zh": "为受苦和被掳的人。",
+    "status": "self"
+   },
+   "R": {
+    "la": "Líbera eos, Deus Israël, ex ómnibus tribulatiónibus suis.",
+    "zh": "以色列的天主，求你拯救他们脱离一切祸灾。",
+    "status": "sigao-mod"
+   },
+   "needsUserConfirmation": true
+  },
+  {
+   "n": 16,
+   "ref": "咏20:3",
+   "V": {
+    "la": "Mitte eis, Dómine, auxílium de sancto.",
+    "zh": "上主，求你从圣所救护他们，",
+    "status": "sigao-mod"
+   },
+   "R": {
+    "la": "Et de Sion tuére eos.",
+    "zh": "由熙雍扶助他们。",
+    "status": "sigao-mod"
+   },
+   "needsUserConfirmation": true
+  },
+  {
+   "n": 17,
+   "ref": "咏80:20",
+   "V": {
+    "la": "Dómine, Deus virtútum, convérte nos.",
+    "zh": "上主万军的天主，求你复兴我们，",
+    "status": "sigao"
+   },
+   "R": {
+    "la": "Et osténde fáciem tuam, et salvi érimus.",
+    "zh": "显示你的慈颜，好拯救我们！",
+    "status": "sigao"
+   },
+   "needsUserConfirmation": false
+  },
+  {
+   "n": 18,
+   "ref": "咏44:27",
+   "V": {
+    "la": "Exsúrge, Christe, ádjuva nos.",
+    "zh": "基督，求你站起来，援助我们，",
+    "status": "sigao-mod"
+   },
+   "R": {
+    "la": "Et líbera nos propter nomen tuum.",
+    "zh": "为了你的名，拯救我们。",
+    "status": "sigao-mod"
+   },
+   "needsUserConfirmation": true
+  },
+  {
+   "n": 19,
+   "ref": "咏102:2",
+   "V": {
+    "la": "Dómine, exáudi oratiónem meam.",
+    "zh": "上主，求你允我的祈求，",
+    "status": "sigao"
+   },
+   "R": {
+    "la": "Et clamor meus ad te véniat.",
+    "zh": "愿我的呼声上达于你。",
+    "status": "sigao"
+   },
+   "needsUserConfirmation": false
+  }
+ ],
+ "credo": [
+  {
+   "id": "credo-1",
+   "la": "Symbolum Nicænum-Constantinopolitanum",
+   "zh": "信经第一式",
+   "rows": [
+    {
+     "rubric": false,
+     "la": "Credo in unum Deum,\nPatrem omnipoténtem,\nfactórem cæli et terræ,\nvisibílium ómnium et invisibílium.",
+     "zh": "我信唯一的天主，\n全能的圣父，\n天地万物，\n无论有形无形，都是他所创造的。"
+    },
+    {
+     "rubric": false,
+     "la": "Et in unum Dóminum Iesum Christum,\nFílium Dei Unigénitum,\net ex Patre natum ante ómnia sǽcula.\nDeum de Deo, lumen de lúmine, Deum verum de Deo vero,\ngénitum, non factum, consubstantiálem Patri:\nper quem ómnia facta sunt.\nQui propter nos hómines et propter nostram salútem\ndescéndit de cælis.",
+     "zh": "我信唯一的主、耶稣基督、\n天主的独生子。\n他在万世之前，由圣父所生。\n他是出自天主的天主，出自光明的光明，出自真天主的真天主。\n他是圣父所生，而非圣父所造，与圣父同性同体，\n万物是藉着他而造成的。\n他为了我们人类，并为了我们的得救，\n从天降下。"
+    },
+    {
+     "rubric": true,
+     "la": "Ad verba quæ sequuntur, usque ad factus est, omnes se inclinant.",
+     "zh": "（鞠躬）"
+    },
+    {
+     "rubric": false,
+     "la": "Et incarnátus est de Spíritu Sancto\nex María Vírgine, et homo factus est.",
+     "zh": "他因圣神\n由童贞玛利亚取得肉躯，而成为人。"
+    },
+    {
+     "rubric": false,
+     "la": "Crucifíxus étiam pro nobis sub Póntio Piláto;\npassus et sepúltus est,\net resurréxit tértia die, secúndum Scriptúras,\net ascéndit in cælum, sedet ad déxteram Patris.\nEt íterum ventúrus est cum glória,\niudicáre vivos et mórtuos,\ncuius regni non erit finis.",
+     "zh": "他在般雀比拉多执政时，为我们被钉在十字架上，\n受难而被埋葬。\n他正如圣经所载，第三日复活了。\n他升了天，坐在圣父的右边。\n他还要光荣地降来，\n审判生者死者，\n他的神国万世无疆。"
+    },
+    {
+     "rubric": false,
+     "la": "Et in Spíritum Sanctum, Dóminum et vivificántem:\nqui ex Patre Filióque procédit.\nQui cum Patre et Fílio simul adorátur et conglorificátur:\nqui locútus est per prophétas.",
+     "zh": "我信圣神，他是主及赋予生命者，\n由圣父圣子所共发。\n他和圣父圣子，同受钦崇，同享光荣，\n他曾藉先知们发言。"
+    },
+    {
+     "rubric": false,
+     "la": "Et unam, sanctam, cathólicam et apostólicam Ecclésiam.",
+     "zh": "我信唯一、至圣、至公、从宗徒传下来的教会。"
+    },
+    {
+     "rubric": false,
+     "la": "Confíteor unum baptísma in remissiónem peccatórum.",
+     "zh": "我承认赦罪的圣洗，只有一个。"
+    },
+    {
+     "rubric": false,
+     "la": "Et exspécto resurrectiónem mortuórum,\net vitam ventúri sǽculi. Amen.",
+     "zh": "我期待死人的复活，\n及来世的生命。阿们。"
+    }
+   ]
+  },
+  {
+   "id": "credo-2",
+   "la": "Symbolum Apostolorum",
+   "zh": "信经第二式（宗徒信经）",
+   "rows": [
+    {
+     "rubric": false,
+     "la": "Credo in unum Deum,\nPatrem omnipoténtem, Creatórem cæli et terræ,",
+     "zh": "我信\n全能的天主父，天地万物的创造者。"
+    },
+    {
+     "rubric": false,
+     "la": "et in Iesum Christum, Fílium eius únicum,\nDóminum nostrum,",
+     "zh": "我信父的唯一子，\n我们的主耶稣基督。"
+    },
+    {
+     "rubric": false,
+     "la": "qui concéptus est de Spíritu Sancto,\nnatus ex María Vírgine,",
+     "zh": "我信他因圣神降孕，\n由童贞玛利亚诞生。"
+    },
+    {
+     "rubric": false,
+     "la": "passus sub Póntio Piláto,\ncrucifíxus, mórtuus, et sepúltus,",
+     "zh": "我信他在比拉多执政时蒙难，\n被钉在十字架上，死而安葬。"
+    },
+    {
+     "rubric": false,
+     "la": "descéndit ad ínferos,\ntértia die resurréxit a mórtuis,",
+     "zh": "我信他下降阴府，\n第三日从死者中复活。"
+    },
+    {
+     "rubric": false,
+     "la": "ascéndit ad cælos,\nsedet ad déxteram Dei Patris omnipoténtis,",
+     "zh": "我信他升了天，\n坐在全能天主父的右边。"
+    },
+    {
+     "rubric": false,
+     "la": "inde ventúrus est iudicáre vivos et mórtuos.",
+     "zh": "我信他要从天降来，审判生者死者。"
+    },
+    {
+     "rubric": false,
+     "la": "Credo in Spíritum Sanctum,",
+     "zh": "我信圣神。"
+    },
+    {
+     "rubric": false,
+     "la": "sanctam Ecclésiam cathólicam,\nsanctórum communiónem,",
+     "zh": "我信圣而公教会，\n诸圣的相通。"
+    },
+    {
+     "rubric": false,
+     "la": "remissiónem peccatórum,",
+     "zh": "我信罪过的赦免。"
+    },
+    {
+     "rubric": false,
+     "la": "carnis resurrectiónem,",
+     "zh": "我信肉身的复活。"
+    },
+    {
+     "rubric": false,
+     "la": "vitam ætérnam. Amen.",
+     "zh": "我信永恒的生命。阿们。"
+    }
+   ]
+  }
+ ],
+ "goodFridayCollect": {
+  "la": "Reminíscere miseratiónum tuárum, Dómine,\net fámulos tuos ætérna protectióne sanctífica,\npro quibus Christus, Fílius tuus,\nper suum cruórem instítuit paschále mystérium.\nQui vivit et regnat in sǽcula sæculórum.",
+  "zh": "上主，你的圣子基督为了拯救人类倾尽圣血，订立了逾越的奥迹，使我们追随他经过苦难而进入光荣。求你大发慈悲，常常护佑我们，圣化我们。以上……",
+  "source": "圣周五主受难日礼仪“祷词（一）”（features/missale/ordoTriduum.json；中文《感恩祭典》）",
+  "status": "official",
+  "needsUserConfirmation": false
+ },
+ "credoSource": "拉丁 Missale Romanum 2002；中文《感恩祭典》台湾地区主教团礼仪委员会译本（features/missale/ordoMissae.json）"
+}

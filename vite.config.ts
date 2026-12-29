@@ -37,6 +37,8 @@ function isClientOnlyRoute(route: string) {
     '/missale-1670/',
     '/shengjiao-rike-kangxi',
     '/shengjiao-rike-kangxi/',
+    '/oratio-privata',
+    '/oratio-privata/',
     '/officium-sinicum',
     '/officium-sinicum/',
     '/missale-1962',
