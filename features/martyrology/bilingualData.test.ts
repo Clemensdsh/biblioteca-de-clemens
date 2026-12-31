@@ -22,10 +22,10 @@ describe('martyrology bilingual data', () => {
     expect(all.filter(([, day]) => !day.la)).toEqual([])
   })
 
-  it('has Chinese for January to February and July to December only (until March to June are translated)', () => {
+  it('has Chinese for January to March and July to December only (until April to June are translated)', () => {
     const withChinese = all.filter(([, day]) => day.zh).map(([key]) => key)
-    expect(withChinese).toHaveLength(244)
-    expect(withChinese.every(key => Number(key.slice(0, 2)) <= 2 || Number(key.slice(0, 2)) >= 7)).toBe(true)
+    expect(withChinese).toHaveLength(275)
+    expect(withChinese.every(key => Number(key.slice(0, 2)) <= 3 || Number(key.slice(0, 2)) >= 7)).toBe(true)
   })
 
   it('numbers Latin entries consecutively from 1, except entries the 2004 Latin edition lacks', () => {
