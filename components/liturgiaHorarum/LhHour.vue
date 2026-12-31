@@ -123,6 +123,15 @@ const CHINESE_TITLES: Record<string, string> = {
   'LECTIO PRIOR': '诵读一',
   'LECTIO ALTERA': '诵读二',
   'TE DEUM': '赞主诗',
+  // 延长守夜（附录「圣歌与福音」）和复活守夜的诵读日课
+  CANTICA: '圣歌',
+  EVANGELIUM: '福音',
+  EPISTOLA: '书信',
+  'LECTIO TERTIA': '诵读三',
+  'LECTIO QUARTA': '诵读四',
+  'LECTIO QUINTA': '诵读五',
+  'LECTIO SEXTA': '诵读六',
+  'LECTIO SEPTIMA': '诵读七',
 }
 
 function chineseTitle(title: string | null, block: string) {

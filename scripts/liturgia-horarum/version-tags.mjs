@@ -37,6 +37,7 @@ const RULES = [
   [/^loco psalmi/, 'alt:psalter'],
   [/^圣咏及对经改用/, 'alt:psalter'],
   [/^另一首短答唱咏/, 'alt:responsory'],
+  [/^延长守夜/, 'alt:vigil'],         // 诵读日课的延长守夜：二读之后加圣歌与福音（《总则》73，附录「圣歌与福音」）
 ]
 
 export function versionTag(label) {

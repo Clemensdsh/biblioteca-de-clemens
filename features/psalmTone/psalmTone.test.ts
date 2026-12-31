@@ -194,7 +194,7 @@ describe('all tones and terminations', () => {
     expect([flex, mediant, ter].map(s => (s.match(/<b>/g) ?? []).length)).toEqual([1, accents(t.mediant), accents(termination)])
   })
 
-  // all 667 distinct psalm texts in all 29 choices is 19,343 pointings (about 50 s): PSALM_TONE_FULL=1; by default 8G over all of them and every choice over every 10th
+  // all 670 distinct psalm texts in all 29 choices is 19,430 pointings (about 50 s): PSALM_TONE_FULL=1; by default 8G over all of them and every choice over every 10th
   const FULL = process.env.PSALM_TONE_FULL === '1'
   it('every psalm of the site: no word is changed, and only verses with the few mark patterns jgabc does not cover are left out', async () => {
     const psalms = allPsalms()
@@ -212,7 +212,7 @@ describe('all tones and terminations', () => {
           skippedVerses += r.skipped.length
       }
     }
-    expect(psalms.length).toBe(667)
+    expect(psalms.length).toBe(670)
     expect(skippedVerses).toBe(10)
   }, 300000)
 })
