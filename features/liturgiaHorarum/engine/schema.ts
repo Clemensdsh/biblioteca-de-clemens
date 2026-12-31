@@ -271,6 +271,8 @@ export interface OfficeHoursRecipe {
 }
 
 export interface SaintCelebrationEntry {
+  /** the person(s) the celebration is about; absent for the Lord, the angels, a dedication … (data/latin/saints.json, tools/latin/set-sex.ts) */
+  sex?: 'm' | 'f' | 'mixed'
   /** commons the celebration may take texts from, as declared in the book ("De Communi …, vel …"); first = the recipe's own. Informational: the options are already in the recipe (data/latin/commons.json) */
   commons?: string[]
   /** Keyed by season bucket: 'pascha' | 'quadragesima' | 'adventus' | 'nativitas' | 'sun' | 'default' */
