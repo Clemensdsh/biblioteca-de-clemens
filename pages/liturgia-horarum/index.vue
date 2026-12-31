@@ -50,6 +50,12 @@ const hour = ref<TabSlug>('laudes')
 /** 勾选“加圣人录”：接在当前时辰之后（只在 MARTYROLOGY_AFTER 的时辰、且没选“加弥撒”时有效） */
 const ms = ref(false)
 const inv = ref(false)
+// a common (殉道者通用部分…) picked in one hour is carried on to the hours below it on the page (诵读日课 → 晨祷); see LhHour
+const lastSource = ref<{ src: string, order: number, seq: number } | null>(null)
+let sourceSeq = 0
+function onSource(order: number, src: string) {
+  lastSource.value = { src, order, seq: ++sourceSeq }
+}
 const celebration = ref(0)
 const loading = ref(false)
 const message = ref('')
@@ -496,9 +502,9 @@ function selectCelebration(event: Event) {
       <template v-else-if="combo.ol && combo.laudes && olHour && laudesHour">
         <p v-for="(line, k) in comboNotes" :key="k" class="lh-combo-note no-print" lang="zh-CN">{{ line }}</p>
         <h3 class="lh-combo-title" lang="la">{{ olHour.name_la }}<span v-if="display !== 'latin'" lang="zh-CN"> · {{ olHour.name_zh }}</span></h3>
-        <LhHour :key="`${day.date}-${celebration}-ol`" :hour="olHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :zh-version="chineseVersion" :show-posture="showPosture" :saint-name="saintName" :show-bio="false" :omit="olFilter({ inv: Boolean(invHour), followed: true }).omit" />
+        <LhHour :key="`${day.date}-${celebration}-ol`" :order="1" :source-event="lastSource" @source="onSource(1, $event)" :hour="olHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :zh-version="chineseVersion" :show-posture="showPosture" :saint-name="saintName" :show-bio="false" :omit="olFilter({ inv: Boolean(invHour), followed: true }).omit" />
         <h3 class="lh-combo-title" lang="la">{{ laudesHour.name_la }}<span v-if="display !== 'latin'" lang="zh-CN"> · {{ laudesHour.name_zh }}</span></h3>
-        <LhHour :key="`${day.date}-${celebration}-laudes`" :hour="laudesHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :zh-version="chineseVersion" :show-posture="showPosture" :saint-name="saintName" :show-bio="bioHours.has('mrch')" :omit="LAUDES_AFTER_OL.omit" :trim-end="msTrimsHourEnd" />
+        <LhHour :key="`${day.date}-${celebration}-laudes`" :order="2" :source-event="lastSource" @source="onSource(2, $event)" :hour="laudesHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :zh-version="chineseVersion" :show-posture="showPosture" :saint-name="saintName" :show-bio="bioHours.has('mrch')" :omit="LAUDES_AFTER_OL.omit" :trim-end="msTrimsHourEnd" />
       </template>
       <LhHour v-else :key="`${day.date}-${celebration}-${hour}`" :hour="mainHour" :blocks="day.blocks" :zh-blocks="zhBlocks" :display="display" :zh-version="chineseVersion" :show-posture="showPosture" :saint-name="saintName" :show-bio="bioHours.has(mainHour.code)" :omit="leadFilter(Boolean(invHour) && (mainHour.code === 'mpc' || mainHour.code === 'mrch')).omit" :trim-end="msTrimsHourEnd" />
       <!-- 接在本时辰结束祷词之后的圣人录 -->

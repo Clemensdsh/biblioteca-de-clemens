@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { formatZh } from '../../features/liturgiaHorarum/zhFormat'
+import { carrySource } from '../../features/liturgiaHorarum/carrySource'
 import { type RowRubrics, rubricsZh } from '../../features/liturgiaHorarum/rubricsZh'
 import { nameSaint } from '../../features/liturgiaHorarum/nameSlots'
 import { type AlignedGroup, alignPsalm, PSALM_KEY, splitZhPsalm } from '../../features/liturgiaHorarum/align'
@@ -43,7 +44,12 @@ const props = defineProps<{
    * （《殉道圣人录》程序第 1、4、6 条）。只裁显示，不动数据。
    */
   trimEnd?: boolean
+  /** 本时辰在页面上的先后（诵读日课与晨祷并排时：诵读日课 1、晨祷 2）；与 sourceEvent 一起，把前一时辰选的通用部分带到后一时辰 */
+  order?: number
+  /** 页面上最近一次“选了某个通用部分”：来自 order 更小的时辰时，本时辰的同来源选择跟着改 */
+  sourceEvent?: { src: string, order: number, seq: number } | null
 }>()
+const emit = defineEmits<{ source: [src: string] }>()
 
 /** the book prints "聖○○" in a hymn for any martyr, and the sources print one saint's name in other commons' texts (nameSlots.ts); the page names the day's saint there */
 function named(text: string, latin: string) {
@@ -86,6 +92,25 @@ const postures = computed(() => postureMarks(props.hour.code, parts.value))
 function chosen(part: Extract<Part, { choice: string }>) {
   return picked.value[part.choice] ?? part.default
 }
+
+// Options that come from a common (src: 殉道者通用部分、牧人通用部分…) are carried on down the page: pick one source in a
+// choice and the choices after it that offer the same source take it too; what is picked further down never changes
+// what is above. (Choices with the same name — a short reading and its responsory — still move together.)
+function carryOn(src: string, after: number) {
+  picked.value = carrySource(props.hour.versions[version.value].parts, picked.value, src, after)
+}
+function pick(part: Extract<Part, { choice: string }>, n: number) {
+  picked.value = { ...picked.value, [part.choice]: n }
+  const src = part.options[n].src
+  if (!src)
+    return
+  carryOn(src, props.hour.versions[version.value].parts.indexOf(part))
+  emit('source', src)
+}
+watch(() => props.sourceEvent, (event) => {
+  if (event && event.order < (props.order ?? 0))
+    carryOn(event.src, -1)
+})
 
 const CHINESE_TITLES: Record<string, string> = {
   HYMNUS: '赞美诗',
@@ -594,7 +619,7 @@ function noteBefore(block: string, n: number) {
       <p v-if="showPosture && postures[index]" class="lh-posture">{{ postures[index] }}</p>
       <label v-if="'choice' in part" class="lh-choice no-print" lang="zh-CN">
         <span>{{ display !== 'latin' && part.choice === '圣母歌' ? '圣母对经' : part.choice }}</span>
-        <select :value="chosen(part)" @change="picked = { ...picked, [part.choice]: ($event.target as HTMLSelectElement).selectedIndex }">
+        <select :value="chosen(part)" @change="pick(part, ($event.target as HTMLSelectElement).selectedIndex)">
           <option v-for="(option, n) in part.options" :key="n" :value="n">{{ option.label }}</option>
         </select>
       </label>

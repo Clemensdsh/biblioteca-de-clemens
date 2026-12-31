@@ -33,7 +33,8 @@ export type ZhText = [kind: 't' | 's' | 'o' | 'c' | 'm', text: string, borrowedF
 export type Part
   = | { title: string | null, block: string }
     // title: the section a choice stands for (ORATIO, LECTIO ALTERA …) when it replaces a titled part (the Compline choices have none)
-    | { choice: string, default: number, options: Array<{ label: string, block: string }>, title?: string | null }
+    // src (option): the common an option comes from; a pick of it is carried on to the choices below it on the page (LhHour)
+    | { choice: string, default: number, options: Array<{ label: string, block: string, src?: string }>, title?: string | null }
 
 export interface Celebration {
   title_la: string

@@ -25,7 +25,8 @@ export type RowId = number
 export type Part =
   | { title: string | null, block: string }
   /** title: the section a choice stands for (ORATIO, LECTIO ALTERA …), when it replaces a titled part; absent for the Compline choices */
-  | { choice: string, default: number, options: Array<{ label: string, block: string }>, title?: string | null }
+  /** src (option): the common an option comes from (commons.json id); the page carries a pick of it on to the choices below */
+  | { choice: string, default: number, options: Array<{ label: string, block: string, src?: string }>, title?: string | null }
 
 export interface HourVersion {
   label: string
@@ -182,7 +183,8 @@ export type BlockExpr =
 
 export type RecipePart =
   | { t: string | null, b: BlockExpr }
-  | { c: string, d: number, o: Array<{ l: string, b: RowId[] }>, t?: string | null }
+  /** cm: the choice was made from the celebration's declared commons (tools/latin/expand-commons.ts); a memorial's "taken from the weekday" version still replaces it */
+  | { c: string, d: number, o: Array<{ l: string, b: RowId[], s?: string }>, t?: string | null, cm?: true }
 
 export interface ExtraVersionRecipe {
   label: string
@@ -269,6 +271,8 @@ export interface OfficeHoursRecipe {
 }
 
 export interface SaintCelebrationEntry {
+  /** commons the celebration may take texts from, as declared in the book ("De Communi …, vel …"); first = the recipe's own. Informational: the options are already in the recipe (data/latin/commons.json) */
+  commons?: string[]
   /** Keyed by season bucket: 'pascha' | 'quadragesima' | 'adventus' | 'nativitas' | 'sun' | 'default' */
   variants: Record<string, OfficeHoursRecipe>
   /** GILH 239 commemoration components for Lent, Dec 17-24, Dec 29-31 */

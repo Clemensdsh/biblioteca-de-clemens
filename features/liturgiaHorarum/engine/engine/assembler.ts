@@ -245,7 +245,7 @@ export function selectSaintVariant(
 interface EvaluatedPart {
   title: string | null
   rows?: RowId[]
-  choice?: { name: string, defaultIdx: number, options: Array<{ label: string, rows: RowId[] }> }
+  choice?: { name: string, defaultIdx: number, options: Array<{ label: string, rows: RowId[], src?: string }>, commons?: true }
 }
 
 function evalBlockExpr(
@@ -301,7 +301,8 @@ function evalRecipeParts(
         choice: {
           name: p.c,
           defaultIdx: p.d,
-          options: p.o.map(opt => ({ label: opt.l, rows: opt.b })),
+          options: p.o.map(opt => ({ label: opt.l, rows: opt.b, ...(opt.s ? { src: opt.s } : {}) })),
+          ...(p.cm ? { commons: true as const } : {}),
         },
       }
     }
@@ -360,7 +361,7 @@ function replacePartByTitle(
 ): EvaluatedPart[] {
   const set = new Set(titles)
   return base.map((p) => {
-    if (!p.choice && set.has(p.title)) {
+    if ((!p.choice || p.choice.commons) && set.has(p.title)) {
       const fp = feria.find(x => !x.choice && x.title === p.title)
       if (fp) return fp
     }
@@ -529,6 +530,7 @@ class BlockRegistrar {
           options: ep.choice.options.map(opt => ({
             label: opt.label,
             block: this.register(opt.rows),
+            ...(opt.src ? { src: opt.src } : {}),
           })),
         }
       }
@@ -850,15 +852,17 @@ export function assembleDayWithRows(data: LhCorpusData, date: string): Assembled
 
     // Helper for Pater & Closing versions on mrch / mv
     const pushPaterVersions = (out: HourVersion[], base: EvaluatedPart[], only2: boolean) => {
-      const prIdx = base.findIndex(p => !p.choice && p.title === 'PRECES')
-      if (prIdx < 0 || !base[prIdx].rows) return
-      const prRows = base[prIdx].rows!
+      // PRECES is plain rows, or a choice made from the declared commons (each option ends with the same Pater rows)
+      const prIdx = base.findIndex(p => p.title === 'PRECES' && (p.rows || p.choice?.commons))
+      if (prIdx < 0) return
+      const pr = base[prIdx]
       const maxIdx = only2 ? 1 : data.core.paterIntros.length - 1
       for (let i = 1; i <= maxIdx; i++) {
-        const nextRows = prRows.slice()
-        nextRows[nextRows.length - 2] = data.core.paterIntros[i]
+        const swapPater = (rows: readonly RowId[]) => { const r = rows.slice(); r[r.length - 2] = data.core.paterIntros[i]; return r }
         const nextParts = base.slice()
-        nextParts[prIdx] = { title: 'PRECES', rows: nextRows }
+        nextParts[prIdx] = pr.choice
+          ? { title: 'PRECES', choice: { ...pr.choice, options: pr.choice.options.map(o => ({ ...o, rows: swapPater(o.rows) })) } }
+          : { title: 'PRECES', rows: swapPater(pr.rows!) }
         out.push({
           label: `天主经的另一种引言（${i + 1}）`,
           tag: 'alt:pater',
@@ -876,7 +880,7 @@ export function assembleDayWithRows(data: LhCorpusData, date: string): Assembled
       const orPart = base[orIdx]
       const nextParts = base.slice()
       nextParts[orIdx] = orPart.choice
-        ? { title: orPart.title, choice: { ...orPart.choice, options: orPart.choice.options.map(o => ({ label: o.label, rows: swap(o.rows) })) } }
+        ? { title: orPart.title, choice: { ...orPart.choice, options: orPart.choice.options.map(o => ({ ...o, rows: swap(o.rows) })) } }
         : { title: orPart.title, rows: swap(orPart.rows!) }
       out.push({
         label: '结束式：司铎或执事主礼时',
@@ -982,9 +986,10 @@ export function assembleDayWithRows(data: LhCorpusData, date: string): Assembled
       mvVersions.push({ label: ex.label, tag: ex.tag, parts: reg.toParts(applyExtraPatch(data, mvBase, ex, mvFeriaCtx)) })
     }
     // Universal alt:litany-short on mv
-    const mvPrIdx = mvBase.findIndex(p => !p.choice && p.title === 'PRECES')
-    if (mvPrIdx >= 0 && mvBase[mvPrIdx].rows) {
-      const prRows = mvBase[mvPrIdx].rows!
+    const mvPrIdx = mvBase.findIndex(p => p.title === 'PRECES' && (p.rows || p.choice?.commons))
+    if (mvPrIdx >= 0) {
+      const mvPr = mvBase[mvPrIdx]
+      const prRows = mvPr.rows ?? mvPr.choice!.options[mvPr.choice!.defaultIdx].rows   // the short litany replaces the whole part
       // Keep @title('PRECES') at [0], replace body up to [len-2] (or keep <p></p> spacer if shortLitany expects it — let's check!)
       const hasSpacer = prRows.length >= 4 && getRow(data, prRows[prRows.length - 3])[0].replace(/\s+/g, '') === '<p></p>'
       const nextPr: RowId[] = [

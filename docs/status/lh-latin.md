@@ -12,13 +12,14 @@
   - `data/latin/{core,rows,saints,temporal}.json`：拉丁语料与配方，是权威源。最初由 `tools/legacy/` 从 lh 目录的 SQLite 底库抽出，`tools/legacy/` 不要重跑。
 - 同步到网站：`features/liturgiaHorarum/engine/`（同步产物，不要手改）、`public/data/liturgia-horarum-bundles/`（55 个文件，约 17.4 MB，未压缩）。
 - 网站侧接口：`features/liturgiaHorarum/data.ts` 的 `LiturgiaHorarumLoader`（manifest/day/eve/chinese）不变，内部调用 `BrowserLhClient`。测试数据来自 `features/liturgiaHorarum/engineTestData.ts`（按 2021–2036 逐日拼装）。
-- 上游 `Q:\文库\新礼拉丁日课进度\lh`：2014 年拉丁 PDF、旧 sourcekit 运行时与 SQLite 底库。M4 审计工具与结果已本地提交（`94abd38`）；`vel_reach.py` 未运行，`pdf_units.py` 的 `SITE` 仍指向已移走的旧导出。
+- 上游 `Q:\文库\新礼拉丁日课进度\lh`：2014 年拉丁 PDF、旧 sourcekit 运行时与 SQLite 底库。12-31 审计（脚本 `coverage_scan.py`、`corpus_audit.py`、`option_blocks.py`、`commons_decl.py`，`pdf_units.py`/`vel_reach.py` 已改读 lh-engine `rows.json`，结果在 `check/`）：PDF 全书正文对底库覆盖 89.0%、对语料 82.3%；季节、平日、圣人专有没有缺文本（B 类只是标题与礼规行）；总则与 Ordinarium 是礼规说明文，不补。**真缺文本约 20 篇**：Hilarius 讲 Ps 126（Pro fundatore Ecclesiæ）、圣母午时祷短对答「O quam gloriósa est mater」、四篇福音 Mc 15,1–41 / Lc 23,1–49 / Mc 15,42–47 / Lc 23,50–56（四旬期附录）、祝福式 Formulae benedictionis 约 10 多式（四卷各一份）、4 月 28 日 Ludovicus Maria 集祷经「Deus, qui gressus」、Formulae actus 一段。其余在底库里有，只是配方没给选项。
+- **通用部分选项（12-31 试点，只做了 1 月 20 日 Fabianus）**：印本在圣人专有部分写「De Communi unius martyris, 1531, vel pastorum: pro papis, 1555」，即庆典可取几个通用部分。`data/latin/commons.json` 定义通用部分（标签、底库块前缀）并声明庆典→通用部分；`tools/latin/expand-commons.ts` 据此把配方里取自通用部分的栏目（赞美诗、简短读经与短对答咏、福音颂对经、祈求）改成 choice，默认项仍是原来的行，选项是另一通用部分的同栏目（`commons-render.ts` 渲染，已对语料现有行逐类核对）。选项带 `src`（来源）：页面上选了某个来源，后面同来源的选择自动跟着选，前面的不变（`features/liturgiaHorarum/carrySource.ts`）。拼装器 3 处要认这类 choice（`cm` 标记）。验证：`verify-hours` 与基线逐行一致，300 年 109,573 天 0 报错。
 - 新开会话继续补齐：提示词见 `docs/prompts/lh-completion.md`。
 - 旧流程已作废：旧导出 `public/data/liturgia-horarum/` 和只针对它的 `scripts/liturgia-horarum/*.mjs` 已于 12-23 移出仓库（提交 `79b8a2fb`），放在本地归档 `Q:\Web-biblioteca\_archive\liturgia-horarum-old-export-2026-12-23\`，用几天没问题后删除。仓库里 `scripts/liturgia-horarum/` 只剩 `wanyou/`、`codex/` 原始素材和两个小脚本。
 
 ## 待办
 
-1. **Vel 审计**：lh 目录的 `vel_reach.py` 还没跑。跑之前要改成以 lh-engine 的语料（`data/latin/`）为对象，不再对旧导出。
+1. **通用部分选项铺开**：试点已通过（用户 12-31 确认）。下一步：把印本 101 条「De Communi」声明（`lh/check/commons-decl.tsv`，其中 43 条带 vel / 多个通用部分）逐条对应到 `commons.json` 的通用部分与细分（教宗、主教、司铎、贞女、修会等），对不上的列给用户看，确认后批量生成；复活期分支（`…ve` 块）未试；没有专有诵读二、只写取自通用部分的圣人，诵读二要提供全套通用备选。之后补真缺文本（见上）与零星缺口（复活期八日后平日赞美诗 ad libitum 三组、夜祷节日变体约 6 条）。
 2. ~~补充圣咏~~ 已了结（12-23 更正：此前写成“待定 (a)(b)”是误记）。11-14 已全量核对：节日的午前/午时/午后祷都已挂上补充圣咏（Ps 119–127），拉丁与中文对应；用户定中文沿用香港本/万有真原（写“他”），不另立《每日颂祷》版本。当时提到的 `装配状态` 内部提示行，引擎拼装时已去掉。资料：`docs/SUPPLEMENTAL_PSALMS_OCR_SOURCE.md`、`docs/archive/progress-2026-11.md`「下一步」第 2 条。
 3. **短对答咏里的选项拆分**：具体范围待确认。
 4. **回归基线将消失**：`tools/difftest/verify-hours.ts`、`verify-html.ts` 现在读本地归档 `Q:\Web-biblioteca\_archive\liturgia-horarum-old-export-2026-12-23\`。该归档按用户定几天后删除，删除后这两个对拍就跑不了，到时要决定改用什么基线（或从网站 git 历史取回）。
