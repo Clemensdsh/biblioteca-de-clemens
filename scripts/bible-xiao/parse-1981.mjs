@@ -5,6 +5,14 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
+const LA_VERSES = (() => {
+  try {
+    return JSON.parse(fs.readFileSync('public/data/biblia/vulgata/books.json', 'utf8')).books.map((b) => b.verses)
+  }
+  catch {
+    return []
+  }
+})()
 const PDF_OFFSET = 11 // pdf 页 = 印刷页 + 11
 const MAIN_MIN_H = 41 // 行框高 ≥ 此值为正文，否则为章末注释
 const INDENT_X = 128 // 首行缩进起点
@@ -380,7 +388,13 @@ export function parseBook(ocrDir, idx, report) {
         // 注释里偶有很短的尾行（高度≥44）被误判成正文，按所在位置改回注释。
         // 注释开始之前出现的整行小字（字宽≈41，不以节号起头）是正文里的夹排释义，不是注释
         if (ln.kind === 'note' && !inNotes && ln.nw >= 40 && !/^\d/.test(ln.t)) ln.kind = 'main'
-        if (ln.kind === 'note' && ln.indent && ln.nw <= 39 && /^\d/.test(ln.t)) inNotes = true // 注释：缩进、以节号起头、字宽≈35–38；正文里整行小字释义字宽≈41，不算
+        if (ln.kind === 'note' && ln.indent && ln.nw <= 39 && /^\d/.test(ln.t) && !inNotes) {
+          // 注释区从末节之后才开始：用拉丁本的章节数作依据（萧译偶有并节/分节，容差 2），避免把章中间的小字行当成注释起点
+          flushPara()
+          const lastV = ch?.verses[ch.verses.length - 1]?.v ?? 0
+          const expect = LA_VERSES[idx]?.[(ch?.n ?? 1) - 1] ?? 0
+          if (lastV >= expect - 2) inNotes = true
+        } // 注释：缩进、以节号起头、字宽≈35–38；正文里整行小字释义字宽≈41，不算
         else if (inNotes && ln.kind === 'main' && ln.t.length <= 16) ln.kind = 'note' // 只收短尾行，长行仍按正文
         const newPara = ln.indent
         const kind = ln.kind

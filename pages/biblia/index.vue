@@ -39,8 +39,18 @@ const zhChapter = computed(() => zh.value?.chapters.find((c) => c.n === chapter.
 const hasZh = computed(() => !!zhChapter.value?.verses.length)
 const shownDisplay = computed<Display>(() => (hasZh.value ? display.value : 'latin'))
 const chapterNums = computed(() => Array.from({ length: book.value?.chapters ?? 0 }, (_, i) => i + 1))
-/** 卷名简称：一个字（玛、谷、路、若）；以后加入的卷若有重字再在此处区分 */
-const abbr = (zhName: string) => zhName[0]
+/** 卷目按组排列（福音、宗徒行实、保禄书信……）；简称取自 books.json 的 abbr */
+const groups = computed(() => {
+  const out: Array<{ name: string, items: BookInfo[] }> = []
+  for (const b of books.value) {
+    const g = out[out.length - 1]
+    if (g && g.name === b.group)
+      g.items.push(b)
+    else
+      out.push({ name: b.group, items: [b] })
+  }
+  return out
+})
 const clamp = (v: number, lo: number, hi: number, d: number) => Number.isFinite(v) && v > 0 ? Math.min(hi, Math.max(lo, v)) : d
 const CN = '零一二三四五六七八九'
 function cnNum(n: number): string {
@@ -201,9 +211,14 @@ const next = computed(() => {
     <section class="bb-tools no-print" aria-label="卷章与显示设置">
       <!-- 窄屏（右侧栏收起时）用的卷目；宽屏时卷目在右侧栏 -->
       <nav class="bb-tabs bb-tabs-inline" aria-label="选择卷">
-        <button v-for="b in books" :key="b.id" type="button" :class="{ 'is-current': bookId === b.id }" :title="b.zh" :aria-label="b.zh" @click="go(b.id, 1)">
-          {{ abbr(b.zh) }}
-        </button>
+        <label class="bb-field">
+          <span>卷</span>
+          <select :value="bookId" aria-label="卷" @change="go(($event.target as HTMLSelectElement).value, 1)">
+            <optgroup v-for="g in groups" :key="g.name" :label="g.name">
+              <option v-for="b in g.items" :key="b.id" :value="b.id">{{ b.zh }}</option>
+            </optgroup>
+          </select>
+        </label>
       </nav>
 
       <div class="bb-row">
@@ -250,12 +265,14 @@ const next = computed(() => {
     <Teleport v-if="asideReady" to=".yun-aside">
       <nav class="bb-aside no-print" aria-label="选择卷">
         <h2>圣经</h2>
-        <h3>福音</h3>
-        <div class="bb-aside-grid">
-          <button v-for="b in books" :key="b.id" type="button" :class="{ 'is-current': bookId === b.id }" :title="`${b.zh} · ${b.la}`" :aria-label="b.zh" @click="go(b.id, 1)">
-            {{ abbr(b.zh) }}
-          </button>
-        </div>
+        <template v-for="g in groups" :key="g.name">
+          <h3>{{ g.name }}</h3>
+          <div class="bb-aside-grid">
+            <button v-for="b in g.items" :key="b.id" type="button" :class="{ 'is-current': bookId === b.id }" :title="`${b.zh} · ${b.la}`" :aria-label="b.zh" @click="go(b.id, 1)">
+              {{ b.abbr }}
+            </button>
+          </div>
+        </template>
       </nav>
     </Teleport>
 
@@ -344,7 +361,7 @@ const next = computed(() => {
 @media (min-width: 1280px) {
   .bb-tabs-inline { display: none; }
 }
-.bb-tabs-inline button, .bb-icon, .bb-pager button {
+.bb-icon, .bb-pager button {
   min-height: 2.5rem;
   border: 1px solid var(--va-c-divider);
   border-radius: 4px;
@@ -352,8 +369,6 @@ const next = computed(() => {
   color: var(--va-c-text);
   cursor: pointer;
 }
-.bb-tabs-inline button { min-width: 2.8rem; padding-inline: 0.7rem; }
-.bb-tabs-inline button.is-current { border-color: var(--va-c-primary); font-weight: 700; }
 .bb-icon { display: inline-grid; width: 2.5rem; padding: 0; place-items: center; font-size: 1.1rem; }
 .bb-icon:disabled, .bb-pager button:disabled { cursor: not-allowed; opacity: 0.42; }
 .bb-field { display: inline-flex; gap: 0.4rem; align-items: center; }
@@ -365,7 +380,7 @@ const next = computed(() => {
   background: var(--va-c-bg);
   color: var(--va-c-text);
 }
-.bb-tabs-inline button:focus-visible, .bb-icon:focus-visible, .bb-page select:focus-visible, .bb-pager button:focus-visible, .bb-fn:focus-visible {
+.bb-icon:focus-visible, .bb-page select:focus-visible, .bb-pager button:focus-visible, .bb-fn:focus-visible {
   outline: 3px solid var(--va-c-primary);
   outline-offset: 2px;
 }

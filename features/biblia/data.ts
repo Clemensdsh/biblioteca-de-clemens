@@ -6,6 +6,10 @@ export interface BookInfo {
   id: string
   la: string
   zh: string
+  /** 卷名简称（按钮用），如 玛、格前 */
+  abbr: string
+  /** 分组（福音/宗徒行实/保禄书信/公函/默示录） */
+  group: string
   chapters: number
   /** 各章节数 */
   verses: number[]

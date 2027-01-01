@@ -6,12 +6,61 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 const [src, out = 'public/data/biblia/xiao'] = process.argv.slice(2)
-const ID = { 玛窦福音: 'mt', 玛尔谷福音: 'mc', 路加福音: 'lc', 若望福音: 'jo' }
+const ID = {
+  玛窦福音: 'mt', 玛尔谷福音: 'mc', 路加福音: 'lc', 若望福音: 'jo', 宗徒行实: 'act', 罗马人书: 'rom', 格林多前书: '1cor', 格林多后书: '2cor',
+  加拉达书: 'gal', 厄弗所书: 'eph', 斐理伯书: 'phil', 格罗森书: 'col', 得撒洛尼前书: '1thes', 得撒洛尼后书: '2thes', 弟茂德前书: '1tim',
+  弟茂德后书: '2tim', 弟铎书: 'tit', 费赖孟书: 'phlm', 希伯来书: 'heb', 雅各伯书: 'jac', 伯多禄前书: '1pet', 伯多禄后书: '2pet',
+  若望一书: '1jo', 若望二书: '2jo', 若望三书: '3jo', 如达书: 'jud', 默示录: 'apc',
+}
 fs.mkdirSync(out, { recursive: true })
+
+// 已知的节号问题（OCR 漏了节号，按拉丁本与上下文手工归位）。萧译自己的分节与通行本不同之处（如宗徒行实 7:60、格林多前书 5:14）不动。
+//   split：把 v 节在 marker 处切开，后半成为 newNum 节；shiftFrom：原编号 ≥ 此值的各节先 +1
+const SPLITS = [
+  { book: '得撒洛尼前书', ch: 2, v: 7, marker: '我们是这样爱慕你们', newNum: 8 },
+  { book: '得撒洛尼前书', ch: 4, v: 11, marker: '这样行去', newNum: 12, shiftFrom: 12 },
+  { book: '宗徒行实', ch: 28, v: 30, marker: '传扬天主的国', newNum: 31 },
+]
+function applySplits(b) {
+  for (const s of SPLITS.filter((x) => x.book === b.name)) {
+    const c = b.chapters.find((x) => x.n === s.ch)
+    const i = c?.verses.findIndex((x) => x.v === s.v) ?? -1
+    const at = i >= 0 ? c.verses[i].text.indexOf(s.marker) : -1
+    if (at < 0) {
+      console.warn('分节补丁没对上', s.book, s.ch, s.v, s.marker)
+      continue
+    }
+    if (s.shiftFrom) for (const x of c.verses) if (x.v >= s.shiftFrom) x.v++
+    const v = c.verses[i]
+    const head = { ...v, text: v.text.slice(0, at) }
+    const tail = { v: s.newNum, text: v.text.slice(at) }
+    const gs = v.g ?? []
+    head.g = gs.map(([a, e]) => [a, Math.min(e, at)]).filter(([a, e]) => e > a)
+    tail.g = gs.map(([a, e]) => [Math.max(a, at) - at, e - at]).filter(([a, e]) => e > a)
+    if (!head.g.length) delete head.g
+    if (!tail.g.length) delete tail.g
+    c.verses.splice(i, 1, head, tail)
+  }
+  // 节号与上一节相同的“节”，其实是章末注释的首行被识成了正文：改回注释
+  for (const c of b.chapters) {
+    const keep = []
+    for (const v of c.verses) {
+      const prev = keep[keep.length - 1]
+      if (prev && v.v <= prev.v) {
+        const k = c.notes.findIndex((n) => n.a != null && n.a >= v.v)
+        c.notes.splice(k < 0 ? c.notes.length : k, 0, { a: v.v, b: v.v, text: v.text })
+        console.log('重号节改作注释', b.name, c.n, v.v, v.text.slice(0, 10))
+      }
+      else keep.push(v)
+    }
+    c.verses = keep
+  }
+}
 for (const f of fs.readdirSync(src).filter((x) => /^\d\d\.json$/.test(x))) {
   const b = JSON.parse(fs.readFileSync(path.join(src, f), 'utf8'))
   const id = ID[b.name]
   if (!id) continue
+  applySplits(b)
   // 末节里残留的“\n”续文是章末注释被误接过来的尾行（路加 15:32）：剪回最后一条注释
   for (const c of b.chapters) {
     const last = c.verses[c.verses.length - 1]

@@ -21,7 +21,7 @@ const SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5
 const norm = (s) => s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (c) => SUP[c])
 const CJK = /[一-鿿]/
 const PUNCT = /[，。、；：！？（）()“”‘’「」『』《》—…·,.;:!?]/
-const BOOK_TITLES = ['圣玛窦福音', '圣玛尔谷福音', '圣路加福音', '圣若望福音', '宗徒行实']
+const BOOK_TITLES = ['圣玛窦福音', '圣玛尔谷福音', '圣路加福音', '圣若望福音', '宗徒行实', '圣保禄致罗马人书', '圣保禄致格林多人一书', '圣保禄致格林多人二书', '圣保禄致加拉达人书', '圣保禄致厄弗所人书', '圣保禄致斐理伯人书', '圣保禄致格罗森人书', '圣保禄致德撒洛尼人一书', '圣保禄致德撒洛尼人二书', '圣保禄致弟茂德一书', '圣保禄致弟茂德二书', '圣保禄致弟铎书', '圣保禄致费赖孟书', '圣保禄致希伯来人书', '圣雅各伯书', '圣伯多禄一书', '圣伯多禄二书', '圣若望一书', '圣若望二书', '圣若望三书', '圣如达书', '圣若望默示录']
 // 字形变体：两版 OCR/排版的常见差异，比较前先归一
 const VARIANT = { 撤: '撒', 坏: '壤', 他: '他', 她: '他', 祂: '他' }
 const key = (s) => [...s].filter((c) => CJK.test(c)).map((c) => VARIANT[c] ?? c).join('')
@@ -74,10 +74,9 @@ function parse2020(firstPdf, lastPdf) {
       if (l.box[1] > 1400 && /^[\d]+$/.test(flat)) continue // 页码
       if (flat.length <= 3 && /^\d+$/.test(flat)) continue
       if (flat === '新经全集') continue
-      if (BOOK_TITLES.includes(flat.replace(/[.．。]+$/, '')) && l.box[0] > 250) {
+      const bi = l.box[0] > 250 ? BOOK_TITLES.findIndex((x) => flat.replace(/[.．。]+$/, '') === x || (x === '圣如达书' && flat.startsWith(x))) : -1
+      if (bi >= 0 && (bi !== 5 || p > 290) && (bi !== 4 || p > 230)) {
         flushPara()
-        const bi = BOOK_TITLES.indexOf(flat.replace(/[.．。]+$/, ''))
-        if (bi >= 4) return books
         book = { name: BOOK_TITLES[bi], chapters: [] }
         books.push(book)
         ch = null
@@ -241,7 +240,7 @@ for (let i = +a0; i <= +a1; i++) books81.push(JSON.parse(fs.readFileSync(path.jo
 const books20 = parse2020(8, 612)
 const rep = { same: 0, textDiff: [], review: [], unmatched20: [], only20: [], only81: [], moved: [], chapterMismatch: [] }
 for (const b81 of books81) {
-  const b20 = books20.find((b) => b.name === b81.title.replace('圣', '圣'))
+  const b20 = books20.find((b) => b.name === b81.title || b.name.endsWith(b81.title))
   if (!b20) continue
   for (const c81 of b81.chapters) {
     const c20 = b20.chapters.find((c) => c.n === c81.n)
