@@ -13,9 +13,11 @@ const props = defineProps<{
   /** 左拉丁右中文对照 */
   parallel?: boolean
   latin?: LatinData
+  /** items 已去掉篇名标题行时，按此篇名查拉丁 */
+  leadTitle?: string
 }>()
 
-const source = computed(() => (props.parallel && props.latin ? attachLatin(props.items, props.latin) : props.items))
+const source = computed(() => (props.parallel && props.latin ? attachLatin(props.items, props.latin, props.leadTitle) : props.items))
 
 function runsOf(item: Item): Run[] {
   return markNames(props.hans && item.hans ? item.hans : item.runs)

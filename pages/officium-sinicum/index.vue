@@ -357,7 +357,7 @@ function onKey(event: KeyboardEvent, id: ModuleId) {
 // ---- 各模块的经文 ----
 const rosary = computed(() => (yaojing.value ? splitRosary(yaojing.value.rosary) : undefined))
 
-interface Block { id: ModuleId, title: string, subtitle?: string, items: Item[], note?: string, supNote?: string }
+interface Block { id: ModuleId, title: string, subtitle?: string, items: Item[], note?: string, supNote?: string, leadTitle?: string }
 const blocks = computed<Block[]>(() => {
   const y = yaojing.value
   if (!y)
@@ -383,7 +383,7 @@ const blocks = computed<Block[]>(() => {
         }
       }
       case 'angelus':
-        return { id, title: season.value.paschal ? '圣母喜乐经' : '三钟经', subtitle: `${ANGELUS_TIME[watchNow.value]}`, items: (season.value.paschal ? y.reginaCaeli : y.angelus).slice(1), note: season.value.paschal ? '复活时节当念（书中注）。' : '日出、正午、日没三时诵（书中注）；每次三组启应连念。', supNote: '圣母经据本书补入' }
+        return { id, title: season.value.paschal ? '圣母喜乐经' : '三钟经', subtitle: `${ANGELUS_TIME[watchNow.value]}`, items: (season.value.paschal ? y.reginaCaeli : y.angelus).slice(1), note: season.value.paschal ? '复活时节当念（书中注）。' : '日出、正午、日没三时诵（书中注）；每次三组启应连念。', supNote: '圣母经据本书补入', leadTitle: season.value.paschal ? '圣母喜乐经' : '三钟经' }
       case 'rosary': {
         const set = rosary.value?.sets.find(g => g.title.includes(s?.mysteries ?? '')) ?? rosary.value?.sets[0]
         // 呼吁法蒂玛圣母诵：书中注“每瞻礼七……虔诵此经”，只在瞻礼七显示（buildRosary 里处理）
@@ -538,7 +538,7 @@ const blocks = computed<Block[]>(() => {
         </div>
         <p v-if="block.note" class="os-block-note">{{ block.note }}</p>
         <p v-if="block.id === 'annual' && annualLoading" class="os-status" role="status">正在加载……</p>
-        <OsItems :items="block.items" :hans="block.id === 'annual' && annualHans" :sup-note="block.supNote" :parallel="parallel && !!latin" :latin="latin" />
+        <OsItems :items="block.items" :hans="block.id === 'annual' && annualHans" :sup-note="block.supNote" :parallel="parallel && !!latin" :latin="latin" :lead-title="block.leadTitle" />
       </section>
     </article>
 

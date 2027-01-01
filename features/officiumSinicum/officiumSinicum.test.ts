@@ -274,6 +274,11 @@ describe('data', () => {
     expect(angelus).toHaveLength(12)
     expect(angelus.every(it => it.la)).toBe(true)
     expect(angelus[0].la).toBe('V. Angelus Domini nuntiavit Mariae.')
+    // 页面去掉篇名标题行后（slice(1)），用 leadTitle 仍能配上
+    const bare = attachLatin(yaojing.angelus.slice(1), latin, '三钟经').filter(it => it.k === 'p')
+    expect(bare).toHaveLength(12)
+    expect(bare.every(it => it.la)).toBe(true)
+    expect(attachLatin(yaojing.reginaCaeli.slice(1), latin, '圣母喜乐经').filter(it => it.k === 'p' && it.la)).toHaveLength(8)
     // 早课求恩经：11 段里 2 段（主保、天主圣母）没有拉丁，不硬配
     const preces = paired(yaojing.morning).filter((it, n, all) => it.k === 'p' && all.slice(0, n).reverse().find(x => x.k === 'h2')?.la === 'Preces (Prima)')
     expect(preces).toHaveLength(11)

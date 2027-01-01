@@ -156,7 +156,13 @@ const plainText = (item: Item): string => (item.hans ?? item.runs).map(r => r[1]
  * 给经文段落配上拉丁：按标题查 latin.json 的条目，正文各段（p）逐段对应，段数对不上或标了 block 就整块对照；
  * 没有标题的零散短句按 lines 里的字串匹配。对不上的不配（不硬配）。返回新数组，不改原数据。
  */
-export function attachLatin(items: Item[], latin: LatinData): Item[] {
+export function attachLatin(items: Item[], latin: LatinData, leadTitle?: string): Item[] {
+  // 页面把篇名提到模块标题里、去掉了首个标题行时，用 leadTitle 补一个标题来查拉丁（算完去掉）
+  if (leadTitle && !(items[0]?.k === 'h1' || items[0]?.k === 'h2')) {
+    const lead: Item = { k: 'h2', runs: [['h', leadTitle]] }
+    const done = attachLatin([lead, ...items], latin)
+    return done.slice(1)
+  }
   const out = items.map(it => ({ ...it }))
   const isHead = (it: Item) => it.k === 'h1' || it.k === 'h2'
   for (let i = 0; i < out.length; i++) {
