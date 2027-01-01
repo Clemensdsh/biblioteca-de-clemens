@@ -16,12 +16,22 @@ fs.mkdirSync(out, { recursive: true })
 
 // 已知的节号问题（OCR 漏了节号，按拉丁本与上下文手工归位）。萧译自己的分节与通行本不同之处（如宗徒行实 7:60、格林多前书 5:14）不动。
 //   split：把 v 节在 marker 处切开，后半成为 newNum 节；shiftFrom：原编号 ≥ 此值的各节先 +1
+// 1981 版 OCR 把“一”识成了“--”等的个别处
+const TEXT_FIXES = [
+  { book: '格林多后书', ch: 11, v: 18, from: '--', to: '一' },
+  { book: '默示录', ch: 6, v: 10, from: '六草', to: '' }, // 页眉“六章”被识成“六草”，混进了正文
+]
 const SPLITS = [
   { book: '得撒洛尼前书', ch: 2, v: 7, marker: '我们是这样爱慕你们', newNum: 8 },
   { book: '得撒洛尼前书', ch: 4, v: 11, marker: '这样行去', newNum: 12, shiftFrom: 12 },
   { book: '宗徒行实', ch: 28, v: 30, marker: '传扬天主的国', newNum: 31 },
 ]
 function applySplits(b) {
+  for (const f of TEXT_FIXES.filter((x) => x.book === b.name)) {
+    const v = b.chapters.find((c) => c.n === f.ch)?.verses.find((x) => x.v === f.v)
+    if (v?.text.includes(f.from)) v.text = v.text.replace(f.from, f.to)
+    else console.warn('文字补丁没对上', f.book, f.ch, f.v)
+  }
   for (const s of SPLITS.filter((x) => x.book === b.name)) {
     const c = b.chapters.find((x) => x.n === s.ch)
     const i = c?.verses.findIndex((x) => x.v === s.v) ?? -1

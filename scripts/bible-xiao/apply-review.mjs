@@ -15,7 +15,9 @@ const dec = JSON.parse(fs.readFileSync(decFile, 'utf8'))
 const bookFiles = fs.readdirSync(path.join(reconDir, 'final')).filter((f) => f.endsWith('.json'))
 const books = bookFiles.map((f) => ({ f, d: JSON.parse(fs.readFileSync(path.join(reconDir, 'final', f), 'utf8')) }))
 
-const todo = rep.review.filter((r) => dec[r.id]?.choice === '20').sort((x, y) => y.tpos - x.tpos)
+// choice 也可以是 "other"，并在 text 里给出扫描本上实际的字（两版都不对时用，如“褡”“阄”）
+const todo = rep.review.filter((r) => dec[r.id]?.choice === '20' || (dec[r.id]?.choice === 'other' && dec[r.id].text)).sort((x, y) => y.tpos - x.tpos)
+for (const r of todo) if (dec[r.id].choice === 'other') r.b = dec[r.id].text
 const log = { applied: [], failed: [], counts: {} }
 for (const r of rep.review) {
   const c = dec[r.id]?.choice || 'undecided'
