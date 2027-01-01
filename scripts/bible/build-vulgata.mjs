@@ -24,7 +24,14 @@ for (const b of BOOKS) {
     const [c, v] = [+m[1], +m[2]]
     const ch = (chapters[c - 1] ??= [])
     if (v !== ch.length + 1) throw new Error(`${b.id} ${c}:${v} 节号不连续（应为 ${ch.length + 1}）`)
-    ch.push(m[3].trim())
+    // 源文本的标记：“/”＝诗体换行，“\”＝段末记号，“[ ]”＝引用的诗体段落。换行留作 \n，其余去掉。
+    const text = m[3]
+      .replace(/\\/g, '')
+      .replace(/[[\]]/g, '')
+      .replace(/\s*\/\s*/g, '\n')
+      .replace(/[ \t]+/g, ' ')
+      .trim()
+    ch.push(text)
   }
   if (chapters.some((c) => !c)) throw new Error(`${b.id}: 章号不连续`)
   fs.writeFileSync(path.join(out, `${b.id}.json`), JSON.stringify({ id: b.id, la: b.la, zh: b.zh, chapters }))

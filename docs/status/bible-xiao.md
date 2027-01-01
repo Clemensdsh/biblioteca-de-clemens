@@ -23,7 +23,7 @@
 
 ## 站内“圣经”组件（12-31，拉丁已填，中文待 agy 核对后填）
 
-- 页面 `/biblia/`（`pages/biblia/index.vue`，noindex，暂无导航入口）：四福音，卷/章选择，显示“拉丁/中文/对照”，字号与拉丁栏宽照时辰礼仪页（设置存 localStorage 的 `biblia.*`，缺省沿用 `liturgiaHorarum.*`）；对照按节号对齐，小标题、夹排小字（小号灰字）、章末注释都有位置；中文缺失时只显示拉丁。未做手机/暗色目视检查，未在浏览器里跑过。
+- 页面 `/biblia/`（`pages/biblia/index.vue`，noindex；入口在汉文馆链接“圣经”）：四福音，卷目在右侧栏（Teleport 进 `.yun-aside`，窄屏页内另有一份），章选择“第 N 章”，首次进入默认若望福音 1 章（之后记住上次位置），注释在节末以右上角编号记号点开浮框、章末另列“第 N 节注释”，显示“拉丁/中文/对照”，字号与拉丁栏宽照时辰礼仪页（设置存 localStorage 的 `biblia.*`，缺省沿用 `liturgiaHorarum.*`）；对照按节号对齐，小标题、夹排小字（小号灰字）、章末注释都有位置；中文缺失时只显示拉丁。未做手机/暗色目视检查，未在浏览器里跑过。
 - 数据层 `features/biblia/data.ts`（+`data.test.ts`，6 项通过）。拉丁 `public/data/biblia/vulgata/{mt,mc,lc,jo}.json` + `books.json`，由 `scripts/bible/build-vulgata.mjs` 从 Clementine Vulgate Project（公有领域，GitHub `BibleGet-I-O/Clementine-Vulgate` 的 `src/utf8/*.lat`，本机 `_sources\vulgate-clementina\`）生成；节数 1070/677/1151/879，与萧译完全一致。
 - 中文分片 `public/data/biblia/xiao/<id>.json`：`{id,name,chapters:[{n,title?,verses:[{v,text,h?,pb?,g?}],notes:[{a,b,text}]}]}`，`g` 是小字区间 `[起,止)`，`notes.a` 为空＝全章总注。由 `scripts/bible/build-xiao.mjs` 从 `parsed\recon\final`（或人工核对后的 `final-reviewed`）生成。**尚未生成，也没有放进 public。**
 

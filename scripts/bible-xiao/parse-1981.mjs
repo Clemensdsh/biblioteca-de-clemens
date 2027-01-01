@@ -349,7 +349,9 @@ export function parseBook(ocrDir, idx, report) {
 
   for (let p = p0 + PDF_OFFSET; p <= p1 + PDF_OFFSET && !ended; p++) {
     const pg = readPage(ocrDir, p, full)
-    for (const ln of pg.lines) {
+    for (const [li, ln] of pg.lines.entries()) {
+      // 注释区开始前、不以节号起头、后面紧跟正文行的小字行＝正文里夹排释义的行（整行小字）
+      if (ln.kind === 'note' && !inNotes && !/^\d/.test(ln.t) && pg.lines[li + 1]?.kind === 'main' && pg.lines[li + 1].t.length > 16) ln.kind = 'main'
       if (ln.s < 0.9) report.lowConf.push({ book: short, page: p, printed: p - PDF_OFFSET, s: ln.s, text: ln.t.slice(0, 40) })
       if (ln.kind === 'title') {
         if (isTitle(ln.t, full)) started = true
@@ -376,6 +378,8 @@ export function parseBook(ocrDir, idx, report) {
       if (ln.kind === 'main' || ln.kind === 'note') {
         // 章末注释区：一章的注释一旦开始，直到下一章标题都是注释。
         // 注释里偶有很短的尾行（高度≥44）被误判成正文，按所在位置改回注释。
+        // 注释开始之前出现的整行小字（字宽≈41，不以节号起头）是正文里的夹排释义，不是注释
+        if (ln.kind === 'note' && !inNotes && ln.nw >= 40 && !/^\d/.test(ln.t)) ln.kind = 'main'
         if (ln.kind === 'note' && ln.indent && ln.nw <= 39 && /^\d/.test(ln.t)) inNotes = true // 注释：缩进、以节号起头、字宽≈35–38；正文里整行小字释义字宽≈41，不算
         else if (inNotes && ln.kind === 'main' && ln.t.length <= 16) ln.kind = 'note' // 只收短尾行，长行仍按正文
         const newPara = ln.indent

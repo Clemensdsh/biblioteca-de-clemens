@@ -40,6 +40,8 @@ export interface ZhNote {
 export interface ZhChapter {
   n: number
   title?: string
+  /** 章首说明（原书小字，如“此章大意……”） */
+  intro?: string
   verses: ZhVerse[]
   notes: ZhNote[]
 }
