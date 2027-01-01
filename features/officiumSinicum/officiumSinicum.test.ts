@@ -2,11 +2,12 @@ import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { loadOldRiteDay } from '../dies/oldRite'
 import { annualFor, easter, firstAdventSunday, isHolyDayOfObligation, mysteriesFor, type RiteDay, seasonOf, weeklyIndexFor } from './calendar'
-import { type AnnualIndex, type AnnualSection, applyAnnualRules, blockOf, buildRosary, dropOutOfSeason, insertBefore, splitRosary, type Yaojing } from './data'
+import { type AnnualIndex, type AnnualSection, applyAnnualRules, attachLatin, type Item, type LatinData, blockOf, buildRosary, buildVia, dropOutOfSeason, markNames, insertBefore, splitRosary, type Yaojing } from './data'
 import { move, presetLayout, watchOf } from './modules'
 
 const ROOT = 'public/data/officium-sinicum'
 const yaojing = JSON.parse(readFileSync(`${ROOT}/yaojing.json`, 'utf8')) as Yaojing
+const latin = JSON.parse(readFileSync(`${ROOT}/latin.json`, 'utf8')) as LatinData
 const annualIndex = JSON.parse(readFileSync(`${ROOT}/annual/index.json`, 'utf8')) as AnnualIndex
 const titleOf = (runs: [string, string][]) => runs.map(r => r[1]).join('')
 
@@ -229,6 +230,82 @@ describe('data', () => {
     const firstDecade = text.indexOf('天主经一遍、圣母经十遍、圣三光荣颂一遍')
     expect(text[firstDecade - 1].startsWith('求')).toBe(true)
     expect(buildRosary(yaojing, sets[0], 'litany', true).some(it => titleOf(it.runs as [string, string][]).startsWith('呼吁法蒂玛'))).toBe(true)
+  })
+
+  it('expands each decade with the three prayers', () => {
+    const { sets } = splitRosary(yaojing.rosary)
+    const items = buildRosary(yaojing, sets[0], 'salve', false)
+    const text = items.map(it => titleOf(it.runs as [string, string][]))
+    const at = text.indexOf('天主经一遍、圣母经十遍、圣三光荣颂一遍')
+    expect(text.slice(at + 1, at + 4)).toEqual(['天主经', expect.stringMatching(/^在天我等父者/), '圣母经'])
+    expect(text[at + 4]).toBe('十遍')
+    expect(text.slice(at + 5, at + 8)).toEqual([expect.stringMatching(/^万福玛利亚/), '圣三光荣颂', expect.stringMatching(/^天主圣父/)])
+  })
+
+  it('completes the via crucis cloze lines and closing rubrics', () => {
+    const items = buildVia(yaojing)
+    const text = items.map(it => titleOf(it.runs as [string, string][]))
+    expect(text.some(t => t.includes('云云'))).toBe(false)
+    expect(text).toContain('【首唱者念】在天我等父者、我等愿尔名见圣、尔国临格、尔旨承行於地如於天焉。')
+    expect(text.some(t => t.startsWith('【众应】我等望尔今日与我') && t.endsWith('亚孟。'))).toBe(true)
+    expect(text).toContain('【众应】尔因此圣架救赎普世。')
+    // 【首唱者念】 is split so 首唱者念 is a small-print run
+    const big = items.find(it => titleOf(it.runs as [string, string][]).startsWith('【首唱者念】我等钦崇赞美救赎者天主'))!
+    expect(big.runs.slice(0, 3)).toEqual([['t', '【'], ['r', '首唱者念'], ['t', expect.stringMatching(/^】我等钦崇/)]])
+    const tail = text.slice(text.indexOf('念天主经、圣母经、圣三光荣颂、各五遍、为恭敬耶稣五伤。'))
+    expect(tail.filter(t => t === '天主经')).toHaveLength(2)
+    expect(tail.at(-2)).toBe('圣号经')
+    expect(tail).toContain('作圣号、工毕。')
+  })
+
+  it('marks name blanks as （某） runs', () => {
+    expect(markNames([['t', '护佑当今教宗某。']])).toEqual([['t', '护佑当今教宗'], ['n', '（某）'], ['t', '。']])
+    expect(markNames([['t', '我们教宗〔某〕、因']])).toEqual([['t', '我们教宗'], ['n', '（某）'], ['t', '、因']])
+    expect(markNames([['t', '教宗（某）']])).toEqual([['t', '教宗'], ['n', '（某）']])
+    // 校记里引号内的“某”不是填名处
+    expect(markNames([['t', '（原书“啓”誤排作“某”）']])).toEqual([['t', '（原书“啓”誤排作“某”）']])
+  })
+
+  it('pairs the A-class prayers with Latin', () => {
+    const paired = (items: Item[]) => attachLatin(items, latin)
+    const la = (items: Item[], title: string) => paired(items).filter((it, n, all) => it.k === 'p' && it.la && all.slice(0, n).reverse().find(x => x.k === 'h2')?.la === title)
+    // 三钟经：12 段中文逐段对 12 段拉丁，圣母经补入段也有
+    const angelus = paired(yaojing.angelus).filter(it => it.k === 'p')
+    expect(angelus).toHaveLength(12)
+    expect(angelus.every(it => it.la)).toBe(true)
+    expect(angelus[0].la).toBe('V. Angelus Domini nuntiavit Mariae.')
+    // 早课求恩经：11 段里 2 段（主保、天主圣母）没有拉丁，不硬配
+    const preces = paired(yaojing.morning).filter((it, n, all) => it.k === 'p' && all.slice(0, n).reverse().find(x => x.k === 'h2')?.la === 'Preces (Prima)')
+    expect(preces).toHaveLength(11)
+    expect(preces.filter(it => it.la)).toHaveLength(9)
+    expect(preces[0].la).toMatch(/^Misereatur nostri/)
+    // 同一个标题“求恩经”，晚课配的是睡前经
+    expect(paired(yaojing.evening).some(it => it.la === 'Preces (Completorium)')).toBe(true)
+    // 祷文整块对照
+    const loreto = paired(yaojing.evening).find(it => it.laSpan)!
+    expect(loreto.laSpan).toBe(69)
+    expect(loreto.la).toContain('Mater Ecclesiae')
+    expect(loreto.la).toContain('Regina pacis')
+    // 标题查拉丁时不受《周年瞻礼经》繁体影响（取简体）
+    expect(la(yaojing.weekly[0].items, 'Litaniae de Sanctissimo Nomine Jesu').length).toBe(1)
+    // 玫瑰经每端展开的三篇经文、苦路补全的首唱/众应
+    const rosary = paired(buildRosary(yaojing, splitRosary(yaojing.rosary).sets[0], 'salve', false))
+    expect(rosary.filter(it => it.la === 'Ave Maria')).toHaveLength(5 + 1)
+    const via = paired(buildVia(yaojing)).map(it => it.la ?? '')
+    expect(via.some(t => t.startsWith('V. Pater noster'))).toBe(true)
+    expect(via.some(t => t.startsWith('R. Sancta Maria, Mater Dei'))).toBe(true)
+    expect(via).toContain('Adoramus te, Christe, et benedicimus tibi.')
+  })
+
+  it('latin.json: every entry is well formed', () => {
+    for (const [zh, variants] of Object.entries(latin.prayers)) {
+      for (const v of variants) {
+        expect(v.title, zh).toBeTruthy()
+        expect(v.la.every(t => typeof t === 'string'), zh).toBe(true)
+        // 拉丁用去掉重音的通行拼写
+        expect(v.la.join('\n'), zh).not.toMatch(/[áéíóúæœǽ]/i)
+      }
+    }
   })
 
   it('keeps one of 三钟经 / 圣母喜乐经 in the morning prayer', () => {

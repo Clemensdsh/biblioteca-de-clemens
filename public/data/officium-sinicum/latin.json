@@ -1,0 +1,900 @@
+{
+ "source": "拉丁：Divinum Officium（officium-data 1960）与教会通行文本；见各条 src。",
+ "prayers": {
+  "圣号经": [
+   {
+    "title": "Signum Crucis",
+    "la": [
+     "Per signum Crucis de inimicis nostris libera nos, Deus noster. In nomine Patris, et Filii, et Spiritus Sancti. Amen."
+    ],
+    "src": "Rituale Romanum（圣号）"
+   }
+  ],
+  "天主经": [
+   {
+    "title": "Pater noster",
+    "la": [
+     "Pater noster, qui es in caelis, sanctificetur nomen tuum: adveniat regnum tuum: fiat voluntas tua, sicut in caelo et in terra. Panem nostrum cotidianum da nobis hodie: et dimitte nobis debita nostra, sicut et nos dimittimus debitoribus nostris: et ne nos inducas in tentationem: sed libera nos a malo. Amen."
+    ],
+    "src": "Divinum Officium, Prayers: Pater noster"
+   }
+  ],
+  "圣母经": [
+   {
+    "title": "Ave Maria",
+    "la": [
+     "Ave Maria, gratia plena; Dominus tecum: benedicta tu in mulieribus, et benedictus fructus ventris tui Jesus. Sancta Maria, Mater Dei, ora pro nobis peccatoribus, nunc et in hora mortis nostrae. Amen."
+    ],
+    "src": "Divinum Officium, Prayers: Ave Maria"
+   }
+  ],
+  "又圣母经": [
+   {
+    "title": "Salve Regina",
+    "la": [
+     "Salve, Regina, mater misericordiae;\nvita, dulcedo et spes nostra, salve.\nAd te clamamus exsules filii Hevae.\nAd te suspiramus gementes et flentes\nin hac lacrimarum valle.\nEja ergo, advocata nostra,\nillos tuos misericordes oculos ad nos converte.\nEt Jesum, benedictum fructum ventris tui,\nnobis post hoc exsilium ostende.\nO clemens, o pia, o dulcis Virgo Maria."
+    ],
+    "src": "Divinum Officium, Mariaant: Postpentecost"
+   }
+  ],
+  "信经": [
+   {
+    "title": "Symbolum Apostolorum",
+    "la": [
+     "Credo in Deum, Patrem omnipotentem, Creatorem caeli et terrae. Et in Jesum Christum, Filium ejus unicum, Dominum nostrum: qui conceptus est de Spiritu Sancto, natus ex Maria Virgine, passus sub Pontio Pilato, crucifixus, mortuus, et sepultus: descendit ad inferos; tertia die resurrexit a mortuis; ascendit ad caelos; sedet ad dexteram Dei Patris omnipotentis: inde venturus est judicare vivos et mortuos. Credo in Spiritum Sanctum, sanctam Ecclesiam catholicam, Sanctorum communionem, remissionem peccatorum, carnis resurrectionem, vitam aeternam. Amen."
+    ],
+    "src": "Divinum Officium, Prayers: Credo（使徒信经）"
+   }
+  ],
+  "圣三光荣颂": [
+   {
+    "title": "Gloria Patri",
+    "la": [
+     "Gloria Patri, et Filio, et Spiritui Sancto. Sicut erat in principio, et nunc, et semper, et in saecula saeculorum. Amen."
+    ],
+    "src": "Roman Breviary"
+   }
+  ],
+  "解罪经": [
+   {
+    "title": "Confiteor",
+    "la": [
+     "Confiteor Deo omnipotenti, beatae Mariae semper Virgini, beato Michaeli Archangelo, beato Joanni Baptistae, sanctis Apostolis Petro et Paulo, omnibus Sanctis, et tibi, pater: quia peccavi nimis cogitatione, verbo et opere: mea culpa, mea culpa, mea maxima culpa. Ideo precor beatam Mariam semper Virginem, beatum Michaelem Archangelum, beatum Joannem Baptistam, sanctos Apostolos Petrum et Paulum, omnes Sanctos, et te, pater, orare pro me ad Dominum Deum nostrum."
+    ],
+    "note": "拉丁为弥撒经书中信友对司铎所念的《Confiteor》；中文多有增补（愿文、“今者昔者”等），不逐句对应。",
+    "src": "Missale Romanum, Ordo Missae"
+   }
+  ],
+  "三钟经": [
+   {
+    "title": "Angelus Domini",
+    "when": "主之天神报玛利亚",
+    "la": [
+     "V. Angelus Domini nuntiavit Mariae.",
+     "R. Et concepit de Spiritu Sancto.",
+     "Ave Maria, gratia plena; Dominus tecum: benedicta tu in mulieribus, et benedictus fructus ventris tui Jesus. Sancta Maria, Mater Dei, ora pro nobis peccatoribus, nunc et in hora mortis nostrae. Amen.",
+     "V. Ecce ancilla Domini. R. Fiat mihi secundum verbum tuum.",
+     "Ave Maria, gratia plena; Dominus tecum: benedicta tu in mulieribus, et benedictus fructus ventris tui Jesus. Sancta Maria, Mater Dei, ora pro nobis peccatoribus, nunc et in hora mortis nostrae. Amen.",
+     "V. Et Verbum caro factum est. R. Et habitavit in nobis.",
+     "Ave Maria, gratia plena; Dominus tecum: benedicta tu in mulieribus, et benedictus fructus ventris tui Jesus. Sancta Maria, Mater Dei, ora pro nobis peccatoribus, nunc et in hora mortis nostrae. Amen.",
+     "V. Ora pro nobis, sancta Dei Genetrix.",
+     "R. Ut digni efficiamur promissionibus Christi.",
+     "Oremus. Gratiam tuam, quaesumus, Domine, mentibus nostris infunde; ut qui, Angelo nuntiante, Christi Filii tui incarnationem cognovimus, per passionem ejus et crucem ad resurrectionis gloriam perducamur. Per eumdem Christum Dominum nostrum.",
+     "R. Amen.",
+     "V. Fidelium animae per misericordiam Dei requiescant in pace. R. Amen."
+    ],
+    "src": "Angelus Domini（Raccolta；Breviarium Romanum 附录）"
+   }
+  ],
+  "圣母喜乐经": [
+   {
+    "title": "Regina caeli",
+    "when": "天上母皇欢乐",
+    "la": [
+     "Regina caeli, laetare, alleluja;",
+     "Quia quem meruisti portare, alleluja,",
+     "Resurrexit, sicut dixit, alleluja:",
+     "Ora pro nobis Deum, alleluja.",
+     "V. Gaude et laetare, Virgo Maria, alleluja.",
+     "R. Quia surrexit Dominus vere, alleluja.",
+     "Oremus. Deus, qui per resurrectionem Filii tui, Domini nostri Jesu Christi, mundum laetificare dignatus es: praesta, quaesumus; ut, per ejus Genetricem Virginem Mariam, perpetuae capiamus gaudia vitae. Per eumdem Christum Dominum nostrum.",
+     "R. Amen."
+    ],
+    "src": "Divinum Officium, Mariaant: Paschalis"
+   }
+  ],
+  "向耶稣圣灵诵": [
+   {
+    "title": "Anima Christi",
+    "la": [
+     "Anima Christi, sanctifica me.\nCorpus Christi, salva me.\nSanguis Christi, inebria me.\nAqua lateris Christi, lava me.\nPassio Christi, conforta me.\nO bone Jesu, exaudi me.\nIntra tua vulnera absconde me.\nNe permittas me separari a te.\nAb hoste maligno defende me.\nIn hora mortis meae voca me.\nEt jube me venire ad te,\nut cum Sanctis tuis laudem te\nin saecula saeculorum. Amen."
+    ],
+    "src": "Anima Christi（Raccolta）"
+   }
+  ],
+  "初行工夫": [
+   {
+    "title": "Actiones nostras",
+    "la": [
+     "Actiones nostras, quaesumus, Domine, aspirando praeveni et adjuvando prosequere: ut cuncta nostra operatio et a te semper incipiat, et per te coepta finiatur. Per Christum Dominum nostrum. Amen."
+    ],
+    "src": "Roman Breviary, oratio（Actiones nostras）"
+   }
+  ],
+  "圣神降福诵": [
+   {
+    "title": "Veni, Sancte Spiritus",
+    "la": [
+     "Veni, Sancte Spiritus,\net emitte caelitus\nlucis tuae radium.\nVeni, pater pauperum,\nveni, dator munerum,\nveni, lumen cordium.\nConsolator optime,\ndulcis hospes animae,\ndulce refrigerium.\nIn labore requies,\nin aestu temperies,\nin fletu solatium.",
+     "Lava quod est sordidum,\nriga quod est aridum,\nsana quod est saucium.\nFlecte quod est rigidum,\nfove quod est frigidum,\nrege quod est devium.",
+     "Oremus. Deus, qui corda fidelium Sancti Spiritus illustratione docuisti: da nobis in eodem Spiritu recta sapere, et de ejus semper consolatione gaudere. Per Christum Dominum nostrum. Amen."
+    ],
+    "note": "中文为对续抒的意译，取其大意，与拉丁的诗节不逐句对应。",
+    "src": "Missale Romanum, Sequentia Pentecostes；Oratio Deus, qui corda fidelium"
+   }
+  ],
+  "圣神降临诵": [
+   {
+    "title": "Veni, Sancte Spiritus",
+    "la": [
+     "Veni, Sancte Spiritus,\net emitte caelitus\nlucis tuae radium.\nVeni, pater pauperum,\nveni, dator munerum,\nveni, lumen cordium.\nConsolator optime,\ndulcis hospes animae,\ndulce refrigerium.\nIn labore requies,\nin aestu temperies,\nin fletu solatium.\nLava quod est sordidum,\nriga quod est aridum,\nsana quod est saucium.\nFlecte quod est rigidum,\nfove quod est frigidum,\nrege quod est devium.",
+     "Oremus. Deus, qui corda fidelium Sancti Spiritus illustratione docuisti: da nobis in eodem Spiritu recta sapere, et de ejus semper consolatione gaudere. Per Christum Dominum nostrum. Amen."
+    ],
+    "note": "中文为对续抒的意译，取其大意，与拉丁的诗节不逐句对应。",
+    "src": "Missale Romanum, Sequentia Pentecostes；Oratio Deus, qui corda fidelium"
+   }
+  ],
+  "求恩经": [
+   {
+    "title": "Preces (Prima)",
+    "when": "吾主今日赐保我等",
+    "la": [
+     "Misereatur nostri omnipotens Deus, et dimissis peccatis nostris, perducat nos ad vitam aeternam. Amen.",
+     "Dignare, Domine, die isto sine peccato nos custodire.",
+     "Miserere nostri, Domine, miserere nostri.",
+     "Fiat misericordia tua, Domine, super nos, quemadmodum speravimus in te.",
+     "Domine, exaudi orationem meam. Et clamor meus ad te veniat.",
+     "Domine Deus omnipotens, qui ad principium hujus diei nos pervenire fecisti: tua nos hodie salva virtute; ut in hac die ad nullum declinemus peccatum, sed semper ad tuam justitiam faciendam nostra procedant eloquia, dirigantur cogitationes et opera. Per Christum Dominum nostrum. Amen.",
+     "Dirigere et sanctificare, regere et gubernare dignare, Domine Deus, Rex caeli et terrae, hodie corda et corpora nostra, sensus, sermones et actus nostros in lege tua, et in operibus mandatorum tuorum: ut hic et in aeternum, te auxiliante, salvi et liberi esse mereamur, Salvator mundi: Qui vivis et regnas in saecula saeculorum. Amen.",
+     "",
+     "Angele Dei, qui custos es mei, me tibi commissum pietate superna hodie illumina, custodi, rege et guberna. Amen.",
+     "",
+     "Dominus nos benedicat, et ab omni malo defendat, et ad vitam perducat aeternam. Et fidelium animae per misericordiam Dei requiescant in pace. Amen."
+    ],
+    "note": "早课《求恩经》由“一时经”（Prima）的结束经文与通行短祷拼成；中文的“天主圣母、我等主保……”与“真福主保圣人”两条无对应拉丁，第六、七条中文有增补。",
+    "src": "Breviarium Romanum, Prima（Misereatur; Dignare; Fiat misericordia; Domine Deus omnipotens; Dirigere et sanctificare; Benedictio）；Angele Dei"
+   },
+   {
+    "title": "Preces (Completorium)",
+    "when": "昼光未尽",
+    "la": [
+     "Misereatur nostri omnipotens Deus, et dimissis peccatis nostris, perducat nos ad vitam aeternam. Amen.",
+     "Te lucis ante terminum,\nRerum Creator, poscimus,\nUt pro tua clementia\nSis praesul et custodia.\n\nProcul recedant somnia,\nEt noctium phantasmata;\nHostemque nostrum comprime,\nNe polluantur corpora.\n\nPraesta, Pater piissime,\nPatrique compar Unice,\nCum Spiritu Paraclito\nRegnans per omne saeculum.\nAmen.",
+     "Salva nos, Domine, vigilantes, custodi nos dormientes; ut vigilemus cum Christo, et requiescamus in pace.",
+     "Custodi nos, Domine, ut pupillam oculi; sub umbra alarum tuarum protege nos.",
+     "Dignare, Domine, nocte ista sine peccato nos custodire.",
+     "Miserere nostri, Domine, miserere nostri.",
+     "Visita, quaesumus, Domine, habitationem istam, et omnes insidias inimici ab ea longe repelle: Angeli tui sancti habitent in ea, qui nos in pace custodiant; et benedictio tua sit super nos semper. Per Christum Dominum nostrum. Amen.",
+     "",
+     "Angele Dei, qui custos es mei, me tibi commissum pietate superna illumina, custodi, rege et guberna. Amen.",
+     "",
+     "Benedicat et custodiat nos omnipotens et misericors Dominus, Pater, et Filius, et Spiritus Sanctus. Amen."
+    ],
+    "note": "晚课《求恩经》由“睡前经”（Completorium）的经文与通行短祷拼成；中文多有增补，第六条后半、“仁慈圣母玛利亚”与“天主忠臣、我之主保”三处无对应拉丁。",
+    "src": "Breviarium Romanum, Completorium（Misereatur; Te lucis ante terminum; Salva nos; Custodi nos; Visita quaesumus; Benedictio）；Angele Dei"
+   }
+  ],
+  "向圣母无原罪始胎诵": [
+   {
+    "title": "O Maria sine labe concepta",
+    "la": [
+     "O Maria, sine labe originali concepta, ora pro nobis, qui ad te confugimus."
+    ],
+    "note": "中文末句“右经当念三遍”是礼规，拉丁无。",
+    "src": "Raccolta"
+   }
+  ],
+  "求圣若瑟垂佑诵": [
+   {
+    "title": "Ad te, beate Joseph",
+    "la": [
+     "Ad te, beate Joseph, in tribulatione nostra confugimus, atque, implorato Sponsae tuae sanctissimae auxilio, patrocinium quoque tuum fidenter exposcimus. Per eam, quaesumus, quae te cum immaculata Virgine Dei Genitrice conjunxit, caritatem, perque paternum, quo Puerum Jesum amplexus es, amorem, supplices deprecamur, ut ad hereditatem, quam Jesus Christus acquisivit Sanguine suo, benignus respicias, ac necessitatibus nostris tua virtute et ope succurras.\nTuere, o Custos providentissime divinae Familiae, Jesu Christi electam sobolem; prohibe a nobis, amantissime Pater, omnem errorum ac corruptelarum luem; propitius nobis, sospitator noster fortissime, in hoc cum potestate tenebrarum certamine e caelo adesto; et sicut olim Puerum Jesum e summo eripuisti vitae discrimine, ita nunc Ecclesiam sanctam Dei ab hostilibus insidiis atque ab omni adversitate defende; nosque singulos perpetuo tege patrocinio, ut ad tui exemplar et ope tua suffulti, sancte vivere, pie emori, sempiternamque in caelis beatitudinem assequi possimus. Amen."
+    ],
+    "note": "中文为早期译本，文字略有出入。",
+    "src": "Leo XIII, Ad te, beate Joseph（1889，Raccolta）"
+   }
+  ],
+  "达味圣王痛悔经第四端": [
+   {
+    "title": "Psalmus 50 (Miserere)",
+    "la": [
+     "Miserere mei, Deus, secundum magnam misericordiam tuam.\nEt secundum multitudinem miserationum tuarum, dele iniquitatem meam.\nAmplius lava me ab iniquitate mea: et a peccato meo munda me.\nQuoniam iniquitatem meam ego cognosco: et peccatum meum contra me est semper.\nTibi soli peccavi, et malum coram te feci: ut justificeris in sermonibus tuis, et vincas cum judicaris.\nEcce enim, in iniquitatibus conceptus sum: et in peccatis concepit me mater mea.\nEcce enim, veritatem dilexisti: incerta et occulta sapientiae tuae manifestasti mihi.\nAsperges me hyssopo, et mundabor: lavabis me, et super nivem dealbabor.\nAuditui meo dabis gaudium et laetitiam: et exsultabunt ossa humiliata.\nAverte faciem tuam a peccatis meis: et omnes iniquitates meas dele.\nCor mundum crea in me, Deus: et spiritum rectum innova in visceribus meis.\nNe proicias me a facie tua: et spiritum sanctum tuum ne auferas a me.\nRedde mihi laetitiam salutaris tui: et spiritu principali confirma me.\nDocebo iniquos vias tuas: et impii ad te convertentur.\nLibera me de sanguinibus, Deus, Deus salutis meae: et exsultabit lingua mea justitiam tuam.\nDomine, labia mea aperies: et os meum annuntiabit laudem tuam.\nQuoniam si voluisses sacrificium, dedissem utique: holocaustis non delectaberis.\nSacrificium Deo spiritus contribulatus: cor contritum, et humiliatum, Deus, non despicies.\nBenigne fac, Domine, in bona voluntate tua Sion: ut aedificentur muri Jerusalem.\nTunc acceptabis sacrificium justitiae, oblationes, et holocausta: tunc imponent super altare tuum vitulos."
+    ],
+    "note": "拉丁为通行本（Clementina）圣咏 50:3–21。",
+    "src": "Divinum Officium, Psalm 50（Vulgata）"
+   }
+  ],
+  "达味圣王痛悔经第六端": [
+   {
+    "title": "Psalmus 129 (De profundis)",
+    "la": [
+     "De profundis clamavi ad te, Domine: Domine, exaudi vocem meam:\nFiant aures tuae intendentes, in vocem deprecationis meae.\nSi iniquitates observaveris, Domine: Domine, quis sustinebit?\nQuia apud te propitiatio est: et propter legem tuam sustinui te, Domine.\nSustinuit anima mea in verbo ejus: speravit anima mea in Domino.\nA custodia matutina usque ad noctem: speret Israel in Domino.\nQuia apud Dominum misericordia: et copiosa apud eum redemptio.\nEt ipse redimet Israel, ex omnibus iniquitatibus ejus.\nGloria Patri, et Filio, et Spiritui Sancto. Sicut erat in principio, et nunc, et semper, et in saecula saeculorum. Amen."
+    ],
+    "note": "拉丁为通行本（Clementina）圣咏 129，末附圣三光荣颂。",
+    "src": "Divinum Officium, Psalm 129（Vulgata）"
+   }
+  ],
+  "为诸已亡祝文": [
+   {
+    "title": "Libera me, Domine",
+    "la": [
+     "Libera me, Domine, de morte aeterna, in die illa tremenda:\nQuando caeli movendi sunt et terra:\nDum veneris judicare saeculum per ignem.\nTremens factus sum ego, et timeo, dum discussio venerit, atque ventura ira.\nQuando caeli movendi sunt et terra.\nDies illa, dies irae, calamitatis et miseriae, dies magna et amara valde.\nDum veneris judicare saeculum per ignem.\nRequiem aeternam dona eis, Domine: et lux perpetua luceat eis.\nLibera me, Domine, de morte aeterna, in die illa tremenda:\nQuando caeli movendi sunt et terra:\nDum veneris judicare saeculum per ignem.\nKyrie, eleison. Christe, eleison. Kyrie, eleison.\nPater noster, qui es in caelis, sanctificetur nomen tuum: adveniat regnum tuum: fiat voluntas tua, sicut in caelo et in terra. Panem nostrum cotidianum da nobis hodie: et dimitte nobis debita nostra, sicut et nos dimittimus debitoribus nostris.",
+     "V. Et ne nos inducas in tentationem.",
+     "R. Sed libera nos a malo.",
+     "V. A porta inferi.",
+     "R. Erue, Domine, animas eorum.",
+     "V. Requiescant in pace.",
+     "R. Amen.",
+     "V. Domine, exaudi orationem meam.",
+     "R. Et clamor meus ad te veniat.",
+     "Oremus. Fidelium Deus omnium Conditor et Redemptor, animabus famulorum famularumque tuarum remissionem cunctorum tribue peccatorum: ut indulgentiam, quam semper optaverunt, piis supplicationibus consequantur. Qui vivis et regnas in saecula saeculorum. Amen.",
+     "V. Requiem aeternam dona eis, Domine.",
+     "R. Et lux perpetua luceat eis.",
+     "V. Requiescant in pace.",
+     "R. Amen."
+    ],
+    "note": "《Libera me》及其后的启应，取自追思已亡日课。",
+    "src": "Breviarium Romanum, Officium Defunctorum（Libera me, Domine）"
+   }
+  ],
+  "圣母德叙祷文": [
+   {
+    "title": "Litaniae Lauretanae",
+    "when": "教会之母",
+    "mode": "block",
+    "la": [
+     "Kyrie, eleison.",
+     "Christe, eleison.",
+     "Kyrie, eleison.",
+     "Christe, audi nos.",
+     "Christe, exaudi nos.",
+     "Pater de caelis, Deus, miserere nobis.",
+     "Fili, Redemptor mundi, Deus, miserere nobis.",
+     "Spiritus Sancte, Deus, miserere nobis.",
+     "Sancta Trinitas, unus Deus, miserere nobis.",
+     "Sancta Maria, ora pro nobis.",
+     "Sancta Dei Genetrix, ora pro nobis.",
+     "Sancta Virgo virginum, ora pro nobis.",
+     "Mater Christi, ora pro nobis.",
+     "Mater Ecclesiae, ora pro nobis.",
+     "Mater misericordiae, ora pro nobis.",
+     "Mater divinae gratiae, ora pro nobis.",
+     "Mater spei, ora pro nobis.",
+     "Mater purissima, ora pro nobis.",
+     "Mater castissima, ora pro nobis.",
+     "Mater inviolata, ora pro nobis.",
+     "Mater intemerata, ora pro nobis.",
+     "Mater amabilis, ora pro nobis.",
+     "Mater admirabilis, ora pro nobis.",
+     "Mater boni consilii, ora pro nobis.",
+     "Mater Creatoris, ora pro nobis.",
+     "Mater Salvatoris, ora pro nobis.",
+     "Virgo prudentissima, ora pro nobis.",
+     "Virgo veneranda, ora pro nobis.",
+     "Virgo praedicanda, ora pro nobis.",
+     "Virgo potens, ora pro nobis.",
+     "Virgo clemens, ora pro nobis.",
+     "Virgo fidelis, ora pro nobis.",
+     "Speculum justitiae, ora pro nobis.",
+     "Sedes sapientiae, ora pro nobis.",
+     "Causa nostrae laetitiae, ora pro nobis.",
+     "Vas spirituale, ora pro nobis.",
+     "Vas honorabile, ora pro nobis.",
+     "Vas insigne devotionis, ora pro nobis.",
+     "Rosa mystica, ora pro nobis.",
+     "Turris Davidica, ora pro nobis.",
+     "Turris eburnea, ora pro nobis.",
+     "Domus aurea, ora pro nobis.",
+     "Foederis arca, ora pro nobis.",
+     "Janua caeli, ora pro nobis.",
+     "Stella matutina, ora pro nobis.",
+     "Salus infirmorum, ora pro nobis.",
+     "Refugium peccatorum, ora pro nobis.",
+     "Solacium migrantium, ora pro nobis.",
+     "Consolatrix afflictorum, ora pro nobis.",
+     "Auxilium Christianorum, ora pro nobis.",
+     "Regina Angelorum, ora pro nobis.",
+     "Regina Patriarcharum, ora pro nobis.",
+     "Regina Prophetarum, ora pro nobis.",
+     "Regina Apostolorum, ora pro nobis.",
+     "Regina Martyrum, ora pro nobis.",
+     "Regina Confessorum, ora pro nobis.",
+     "Regina Virginum, ora pro nobis.",
+     "Regina Sanctorum omnium, ora pro nobis.",
+     "Regina sine labe originali concepta, ora pro nobis.",
+     "Regina in caelum assumpta, ora pro nobis.",
+     "Regina sacratissimi Rosarii, ora pro nobis.",
+     "Regina familiarum, ora pro nobis.",
+     "Regina pacis, ora pro nobis.",
+     "Agnus Dei, qui tollis peccata mundi, parce nobis, Domine.",
+     "Agnus Dei, qui tollis peccata mundi, exaudi nos, Domine.",
+     "Agnus Dei, qui tollis peccata mundi, miserere nobis.",
+     "V. Angelus Domini nuntiavit Mariae.",
+     "R. Et concepit de Spiritu Sancto.",
+     "Oremus. Gratiam tuam, quaesumus, Domine, mentibus nostris infunde; ut qui, Angelo nuntiante, Christi Filii tui incarnationem cognovimus, per passionem ejus et crucem ad resurrectionis gloriam perducamur. Per eumdem Christum Dominum nostrum.",
+     "R. Amen.",
+     "V. Divinum auxilium maneat semper nobiscum. R. Amen."
+    ],
+    "src": "Litaniae Lauretanae（现行本，含 2020 年增补：Mater Ecclesiae、Mater misericordiae、Mater spei、Solacium migrantium、Regina familiarum）"
+   },
+   {
+    "title": "Litaniae Lauretanae",
+    "mode": "block",
+    "la": [
+     "Kyrie, eleison.",
+     "Christe, eleison.",
+     "Kyrie, eleison.",
+     "Christe, audi nos.",
+     "Christe, exaudi nos.",
+     "Pater de caelis, Deus, miserere nobis.",
+     "Fili, Redemptor mundi, Deus, miserere nobis.",
+     "Spiritus Sancte, Deus, miserere nobis.",
+     "Sancta Trinitas, unus Deus, miserere nobis.",
+     "Sancta Maria, ora pro nobis.",
+     "Sancta Dei Genetrix, ora pro nobis.",
+     "Sancta Virgo virginum, ora pro nobis.",
+     "Mater Christi, ora pro nobis.",
+     "Mater divinae gratiae, ora pro nobis.",
+     "Mater purissima, ora pro nobis.",
+     "Mater castissima, ora pro nobis.",
+     "Mater inviolata, ora pro nobis.",
+     "Mater intemerata, ora pro nobis.",
+     "Mater amabilis, ora pro nobis.",
+     "Mater admirabilis, ora pro nobis.",
+     "Mater boni consilii, ora pro nobis.",
+     "Mater Creatoris, ora pro nobis.",
+     "Mater Salvatoris, ora pro nobis.",
+     "Virgo prudentissima, ora pro nobis.",
+     "Virgo veneranda, ora pro nobis.",
+     "Virgo praedicanda, ora pro nobis.",
+     "Virgo potens, ora pro nobis.",
+     "Virgo clemens, ora pro nobis.",
+     "Virgo fidelis, ora pro nobis.",
+     "Speculum justitiae, ora pro nobis.",
+     "Sedes sapientiae, ora pro nobis.",
+     "Causa nostrae laetitiae, ora pro nobis.",
+     "Vas spirituale, ora pro nobis.",
+     "Vas honorabile, ora pro nobis.",
+     "Vas insigne devotionis, ora pro nobis.",
+     "Rosa mystica, ora pro nobis.",
+     "Turris Davidica, ora pro nobis.",
+     "Turris eburnea, ora pro nobis.",
+     "Domus aurea, ora pro nobis.",
+     "Foederis arca, ora pro nobis.",
+     "Janua caeli, ora pro nobis.",
+     "Stella matutina, ora pro nobis.",
+     "Salus infirmorum, ora pro nobis.",
+     "Refugium peccatorum, ora pro nobis.",
+     "Consolatrix afflictorum, ora pro nobis.",
+     "Auxilium Christianorum, ora pro nobis.",
+     "Regina Angelorum, ora pro nobis.",
+     "Regina Patriarcharum, ora pro nobis.",
+     "Regina Prophetarum, ora pro nobis.",
+     "Regina Apostolorum, ora pro nobis.",
+     "Regina Martyrum, ora pro nobis.",
+     "Regina Confessorum, ora pro nobis.",
+     "Regina Virginum, ora pro nobis.",
+     "Regina Sanctorum omnium, ora pro nobis.",
+     "Regina sine labe originali concepta, ora pro nobis.",
+     "Regina sacratissimi Rosarii, ora pro nobis.",
+     "Regina pacis, ora pro nobis.",
+     "Agnus Dei, qui tollis peccata mundi, parce nobis, Domine.",
+     "Agnus Dei, qui tollis peccata mundi, exaudi nos, Domine.",
+     "Agnus Dei, qui tollis peccata mundi, miserere nobis.",
+     "V. Angelus Domini nuntiavit Mariae.",
+     "R. Et concepit de Spiritu Sancto.",
+     "Oremus. Gratiam tuam, quaesumus, Domine, mentibus nostris infunde; ut qui, Angelo nuntiante, Christi Filii tui incarnationem cognovimus, per passionem ejus et crucem ad resurrectionis gloriam perducamur. Per eumdem Christum Dominum nostrum.",
+     "R. Amen.",
+     "V. Divinum auxilium maneat semper nobiscum. R. Amen."
+    ],
+    "note": "中文此本无“教会之母”等后增的几条，拉丁照同一本排列。",
+    "src": "Litaniae Lauretanae（1917 年以来通行本，至 Regina pacis）"
+   }
+  ],
+  "耶稣圣名祷文": [
+   {
+    "title": "Litaniae de Sanctissimo Nomine Jesu",
+    "mode": "block",
+    "la": [
+     "Kyrie, eleison.",
+     "Christe, eleison.",
+     "Kyrie, eleison.",
+     "Christe, audi nos.",
+     "Christe, exaudi nos.",
+     "Pater de caelis, Deus, miserere nobis.",
+     "Fili, Redemptor mundi, Deus, miserere nobis.",
+     "Spiritus Sancte, Deus, miserere nobis.",
+     "Sancta Trinitas, unus Deus, miserere nobis.",
+     "Jesu, Fili Dei vivi, miserere nobis.",
+     "Jesu, splendor Patris, miserere nobis.",
+     "Jesu, candor lucis aeternae, miserere nobis.",
+     "Jesu, rex gloriae, miserere nobis.",
+     "Jesu, sol justitiae, miserere nobis.",
+     "Jesu, Fili Mariae Virginis, miserere nobis.",
+     "Jesu amabilis, miserere nobis.",
+     "Jesu admirabilis, miserere nobis.",
+     "Jesu, Deus fortis, miserere nobis.",
+     "Jesu, pater futuri saeculi, miserere nobis.",
+     "Jesu, magni consilii Angele, miserere nobis.",
+     "Jesu potentissime, miserere nobis.",
+     "Jesu patientissime, miserere nobis.",
+     "Jesu obedientissime, miserere nobis.",
+     "Jesu, mitis et humilis corde, miserere nobis.",
+     "Jesu, amator castitatis, miserere nobis.",
+     "Jesu, amator noster, miserere nobis.",
+     "Jesu, Deus pacis, miserere nobis.",
+     "Jesu, auctor vitae, miserere nobis.",
+     "Jesu, exemplar virtutum, miserere nobis.",
+     "Jesu, zelator animarum, miserere nobis.",
+     "Jesu, Deus noster, miserere nobis.",
+     "Jesu, refugium nostrum, miserere nobis.",
+     "Jesu, pater pauperum, miserere nobis.",
+     "Jesu, thesaurus fidelium, miserere nobis.",
+     "Jesu, bone Pastor, miserere nobis.",
+     "Jesu, lux vera, miserere nobis.",
+     "Jesu, sapientia aeterna, miserere nobis.",
+     "Jesu, bonitas infinita, miserere nobis.",
+     "Jesu, via et vita nostra, miserere nobis.",
+     "Jesu, gaudium Angelorum, miserere nobis.",
+     "Jesu, rex Patriarcharum, miserere nobis.",
+     "Jesu, magister Apostolorum, miserere nobis.",
+     "Jesu, doctor Evangelistarum, miserere nobis.",
+     "Jesu, fortitudo Martyrum, miserere nobis.",
+     "Jesu, lumen Confessorum, miserere nobis.",
+     "Jesu, puritas Virginum, miserere nobis.",
+     "Jesu, corona Sanctorum omnium, miserere nobis.",
+     "Propitius esto, parce nobis, Jesu.",
+     "Propitius esto, exaudi nos, Jesu.",
+     "Ab omni malo, libera nos, Jesu.",
+     "Ab omni peccato, libera nos, Jesu.",
+     "Ab ira tua, libera nos, Jesu.",
+     "A laqueis diaboli, libera nos, Jesu.",
+     "A spiritu fornicationis, libera nos, Jesu.",
+     "A morte perpetua, libera nos, Jesu.",
+     "A neglectu inspirationum tuarum, libera nos, Jesu.",
+     "Per mysterium sanctae Incarnationis tuae, libera nos, Jesu.",
+     "Per nativitatem tuam, libera nos, Jesu.",
+     "Per infantiam tuam, libera nos, Jesu.",
+     "Per divinissimam vitam tuam, libera nos, Jesu.",
+     "Per labores tuos, libera nos, Jesu.",
+     "Per agoniam et passionem tuam, libera nos, Jesu.",
+     "Per crucem et derelictionem tuam, libera nos, Jesu.",
+     "Per languores tuos, libera nos, Jesu.",
+     "Per mortem et sepulturam tuam, libera nos, Jesu.",
+     "Per resurrectionem tuam, libera nos, Jesu.",
+     "Per ascensionem tuam, libera nos, Jesu.",
+     "Per sanctissimae Eucharistiae institutionem tuam, libera nos, Jesu.",
+     "Per gaudia tua, libera nos, Jesu.",
+     "Per gloriam tuam, libera nos, Jesu.",
+     "Agnus Dei, qui tollis peccata mundi, parce nobis, Jesu.",
+     "Agnus Dei, qui tollis peccata mundi, exaudi nos, Jesu.",
+     "Agnus Dei, qui tollis peccata mundi, miserere nobis, Jesu.",
+     "Jesu, audi nos. Jesu, exaudi nos.",
+     "Oremus. Domine Jesu Christe, qui dixisti: Petite, et accipietis; quaerite, et invenietis; pulsate, et aperietur vobis: quaesumus, da nobis petentibus divinissimi tui amoris affectum, ut te toto corde, ore et opere diligamus, et a tua numquam laude cessemus.\nSancti nominis tui, Domine, timorem pariter et amorem fac nos habere perpetuum: quia numquam tua gubernatione destituis, quos in soliditate tuae dilectionis instituis. Qui vivis et regnas in saecula saeculorum. Amen."
+    ],
+    "src": "Litaniae de Sanctissimo Nomine Jesu（1886 年 Leo XIII 批准，Rituale Romanum 附录）"
+   }
+  ],
+  "耶稣圣心祷文": [
+   {
+    "title": "Litaniae Sacratissimi Cordis Jesu",
+    "mode": "block",
+    "la": [
+     "Kyrie, eleison.",
+     "Christe, eleison.",
+     "Kyrie, eleison.",
+     "Christe, audi nos.",
+     "Christe, exaudi nos.",
+     "Pater de caelis, Deus, miserere nobis.",
+     "Fili, Redemptor mundi, Deus, miserere nobis.",
+     "Spiritus Sancte, Deus, miserere nobis.",
+     "Sancta Trinitas, unus Deus, miserere nobis.",
+     "Cor Jesu, Filii Patris aeterni, miserere nobis.",
+     "Cor Jesu, in sinu Virginis Matris a Spiritu Sancto formatum, miserere nobis.",
+     "Cor Jesu, Verbo Dei substantialiter unitum, miserere nobis.",
+     "Cor Jesu, majestatis infinitae, miserere nobis.",
+     "Cor Jesu, templum Dei sanctum, miserere nobis.",
+     "Cor Jesu, tabernaculum Altissimi, miserere nobis.",
+     "Cor Jesu, domus Dei et porta caeli, miserere nobis.",
+     "Cor Jesu, fornax ardens caritatis, miserere nobis.",
+     "Cor Jesu, justitiae et amoris receptaculum, miserere nobis.",
+     "Cor Jesu, bonitate et amore plenum, miserere nobis.",
+     "Cor Jesu, virtutum omnium abyssus, miserere nobis.",
+     "Cor Jesu, omni laude dignissimum, miserere nobis.",
+     "Cor Jesu, rex et centrum omnium cordium, miserere nobis.",
+     "Cor Jesu, in quo sunt omnes thesauri sapientiae et scientiae, miserere nobis.",
+     "Cor Jesu, in quo habitat omnis plenitudo divinitatis, miserere nobis.",
+     "Cor Jesu, in quo Pater sibi bene complacuit, miserere nobis.",
+     "Cor Jesu, de cujus plenitudine omnes nos accepimus, miserere nobis.",
+     "Cor Jesu, desiderium collium aeternorum, miserere nobis.",
+     "Cor Jesu, patiens et multae misericordiae, miserere nobis.",
+     "Cor Jesu, dives in omnes qui invocant te, miserere nobis.",
+     "Cor Jesu, fons vitae et sanctitatis, miserere nobis.",
+     "Cor Jesu, propitiatio pro peccatis nostris, miserere nobis.",
+     "Cor Jesu, saturatum opprobriis, miserere nobis.",
+     "Cor Jesu, attritum propter scelera nostra, miserere nobis.",
+     "Cor Jesu, usque ad mortem obediens factum, miserere nobis.",
+     "Cor Jesu, lancea perforatum, miserere nobis.",
+     "Cor Jesu, fons totius consolationis, miserere nobis.",
+     "Cor Jesu, vita et resurrectio nostra, miserere nobis.",
+     "Cor Jesu, pax et reconciliatio nostra, miserere nobis.",
+     "Cor Jesu, victima peccatorum, miserere nobis.",
+     "Cor Jesu, salus in te sperantium, miserere nobis.",
+     "Cor Jesu, spes in te morientium, miserere nobis.",
+     "Cor Jesu, deliciae Sanctorum omnium, miserere nobis.",
+     "Agnus Dei, qui tollis peccata mundi, parce nobis, Domine.",
+     "Agnus Dei, qui tollis peccata mundi, exaudi nos, Domine.",
+     "Agnus Dei, qui tollis peccata mundi, miserere nobis.",
+     "V. Jesu, mitis et humilis Corde. R. Fac cor nostrum secundum Cor tuum.",
+     "Oremus. Omnipotens sempiterne Deus, respice in Cor dilectissimi Filii tui, et in laudes et satisfactiones, quas in nomine peccatorum tibi persolvit, iisque misericordiam tuam petentibus, tu veniam concede placatus, in nomine ejusdem Filii tui Jesu Christi: Qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Litaniae Sacratissimi Cordis Jesu（1899 年 Leo XIII 批准）"
+   }
+  ],
+  "大圣若瑟祷文": [
+   {
+    "title": "Litaniae de Sancto Joseph",
+    "mode": "block",
+    "la": [
+     "Kyrie, eleison.",
+     "Christe, eleison.",
+     "Kyrie, eleison.",
+     "Christe, audi nos.",
+     "Christe, exaudi nos.",
+     "Pater de caelis, Deus, miserere nobis.",
+     "Fili, Redemptor mundi, Deus, miserere nobis.",
+     "Spiritus Sancte, Deus, miserere nobis.",
+     "Sancta Trinitas, unus Deus, miserere nobis.",
+     "Sancta Maria, ora pro nobis.",
+     "Sancte Joseph, ora pro nobis.",
+     "Proles David inclita, ora pro nobis.",
+     "Lumen Patriarcharum, ora pro nobis.",
+     "Dei Genitricis Sponse, ora pro nobis.",
+     "Custos pudice Virginis, ora pro nobis.",
+     "Filii Dei nutricie, ora pro nobis.",
+     "Christi defensor sedule, ora pro nobis.",
+     "Almae Familiae praeses, ora pro nobis.",
+     "Joseph justissime, ora pro nobis.",
+     "Joseph castissime, ora pro nobis.",
+     "Joseph prudentissime, ora pro nobis.",
+     "Joseph fortissime, ora pro nobis.",
+     "Joseph obedientissime, ora pro nobis.",
+     "Joseph fidelissime, ora pro nobis.",
+     "Speculum patientiae, ora pro nobis.",
+     "Amator paupertatis, ora pro nobis.",
+     "Exemplar opificum, ora pro nobis.",
+     "Domesticae vitae decus, ora pro nobis.",
+     "Custos virginum, ora pro nobis.",
+     "Familiarum columen, ora pro nobis.",
+     "Solatium miserorum, ora pro nobis.",
+     "Spes aegrotantium, ora pro nobis.",
+     "Patrone morientium, ora pro nobis.",
+     "Terror daemonum, ora pro nobis.",
+     "Protector Sanctae Ecclesiae, ora pro nobis.",
+     "Agnus Dei, qui tollis peccata mundi, parce nobis, Domine.",
+     "Agnus Dei, qui tollis peccata mundi, exaudi nos, Domine.",
+     "Agnus Dei, qui tollis peccata mundi, miserere nobis.",
+     "V. Constituit eum dominum domus suae. R. Et principem omnis possessionis suae.",
+     "Oremus. Deus, qui ineffabili providentia beatum Joseph sanctissimae Genitricis tuae sponsum eligere dignatus es: praesta, quaesumus; ut quem protectorem veneramur in terris, intercessorem habere mereamur in caelis. Qui vivis et regnas in saecula saeculorum. Amen."
+    ],
+    "src": "Litaniae de Sancto Joseph（1909 年 Pius X 批准）"
+   }
+  ],
+  "圣人列品祷文": [
+   {
+    "title": "Litaniae Sanctorum",
+    "mode": "block",
+    "la": [
+     "Kyrie, eleison.",
+     "Christe, eleison.",
+     "Kyrie, eleison.",
+     "Christe, audi nos.",
+     "Christe, exaudi nos.",
+     "",
+     "Pater de caelis, Deus, miserere nobis.",
+     "Fili, Redemptor mundi, Deus, miserere nobis.",
+     "Spiritus Sancte, Deus, miserere nobis.",
+     "Sancta Trinitas, unus Deus, miserere nobis.",
+     "",
+     "Sancta Maria, ora pro nobis.",
+     "Sancta Dei Genetrix, ora pro nobis.",
+     "Sancta Virgo virginum, ora pro nobis.",
+     "Sancte Michael, ora pro nobis.",
+     "Sancte Gabriel, ora pro nobis.",
+     "Sancte Raphael, ora pro nobis.",
+     "Omnes sancti Angeli et Archangeli, orate pro nobis.",
+     "Omnes sancti beatorum Spirituum ordines, orate pro nobis.",
+     "",
+     "Sancte Joannes Baptista, ora pro nobis.",
+     "Sancte Joseph, ora pro nobis.",
+     "Omnes sancti Patriarchae et Prophetae, orate pro nobis.",
+     "Sancte Petre, ora pro nobis.",
+     "Sancte Paule, ora pro nobis.",
+     "Sancte Andrea, ora pro nobis.",
+     "Sancte Jacobe, ora pro nobis.",
+     "Sancte Joannes, ora pro nobis.",
+     "Sancte Thoma, ora pro nobis.",
+     "Sancte Jacobe, ora pro nobis.",
+     "Sancte Philippe, ora pro nobis.",
+     "Sancte Bartolomaee, ora pro nobis.",
+     "Sancte Matthaee, ora pro nobis.",
+     "Sancte Simon, ora pro nobis.",
+     "Sancte Thaddaee, ora pro nobis.",
+     "Sancte Matthia, ora pro nobis.",
+     "Sancte Barnaba, ora pro nobis.",
+     "Sancte Luca, ora pro nobis.",
+     "Sancte Marce, ora pro nobis.",
+     "Omnes sancti Apostoli et Evangelistae, orate pro nobis.",
+     "Omnes sancti Discipuli Domini, orate pro nobis.",
+     "",
+     "Omnes sancti Innocentes, orate pro nobis.",
+     "Sancte Stephane, ora pro nobis.",
+     "Sancte Laurenti, ora pro nobis.",
+     "Sancte Vincenti, ora pro nobis.",
+     "Sancti Fabiane et Sebastiane, orate pro nobis.",
+     "Sancti Joannes et Paule, orate pro nobis.",
+     "Sancti Cosma et Damiane, orate pro nobis.",
+     "Sancti Gervasi et Protasi, orate pro nobis.",
+     "Omnes sancti Martyres, orate pro nobis.",
+     "Sancte Silvester, ora pro nobis.",
+     "Sancte Gregori, ora pro nobis.",
+     "Sancte Ambrosi, ora pro nobis.",
+     "Sancte Augustine, ora pro nobis.",
+     "Sancte Hieronyme, ora pro nobis.",
+     "Sancte Martine, ora pro nobis.",
+     "Sancte Nicolae, ora pro nobis.",
+     "Omnes sancti Pontifices et Confessores, orate pro nobis.",
+     "Omnes sancti Doctores, orate pro nobis.",
+     "Sancte Antoni, ora pro nobis.",
+     "Sancte Benedicte, ora pro nobis.",
+     "Sancte Bernarde, ora pro nobis.",
+     "Sancte Dominice, ora pro nobis.",
+     "Sancte Francisce, ora pro nobis.",
+     "Omnes sancti Sacerdotes et Levitae, orate pro nobis.",
+     "Omnes sancti Monachi et Eremitae, orate pro nobis.",
+     "",
+     "Sancta Maria Magdalena, ora pro nobis.",
+     "Sancta Agatha, ora pro nobis.",
+     "Sancta Lucia, ora pro nobis.",
+     "Sancta Agnes, ora pro nobis.",
+     "Sancta Caecilia, ora pro nobis.",
+     "Sancta Catharina, ora pro nobis.",
+     "Sancta Anastasia, ora pro nobis.",
+     "Omnes sanctae Virgines et Viduae, orate pro nobis.",
+     "Omnes Sancti et Sanctae Dei, intercedite pro nobis.",
+     "",
+     "Propitius esto, parce nobis, Domine.",
+     "Propitius esto, exaudi nos, Domine.",
+     "Ab omni malo, libera nos, Domine.",
+     "Ab omni peccato, libera nos, Domine.",
+     "Ab ira tua, libera nos, Domine.",
+     "A subitanea et improvisa morte, libera nos, Domine.",
+     "Ab insidiis diaboli, libera nos, Domine.",
+     "Ab ira et odio et omni mala voluntate, libera nos, Domine.",
+     "A spiritu fornicationis, libera nos, Domine.",
+     "A fulgure et tempestate, libera nos, Domine.",
+     "A flagello terraemotus, libera nos, Domine.",
+     "A peste, fame et bello, libera nos, Domine.",
+     "A morte perpetua, libera nos, Domine.",
+     "Per mysterium sanctae Incarnationis tuae, libera nos, Domine.",
+     "Per adventum tuum, libera nos, Domine.",
+     "Per nativitatem tuam, libera nos, Domine.",
+     "Per baptismum et sanctum jejunium tuum, libera nos, Domine.",
+     "Per crucem et passionem tuam, libera nos, Domine.",
+     "Per mortem et sepulturam tuam, libera nos, Domine.",
+     "Per sanctam resurrectionem tuam, libera nos, Domine.",
+     "Per admirabilem ascensionem tuam, libera nos, Domine.",
+     "Per adventum Spiritus Sancti Paracliti, libera nos, Domine.",
+     "In die judicii, libera nos, Domine.",
+     "",
+     "Peccatores, te rogamus, audi nos.",
+     "Ut nobis parcas, te rogamus, audi nos.",
+     "Ut nobis indulgeas, te rogamus, audi nos.",
+     "Ut ad veram poenitentiam nos perducere digneris, te rogamus, audi nos.",
+     "Ut Ecclesiam tuam sanctam regere et conservare digneris, te rogamus, audi nos.",
+     "Ut domnum Apostolicum et omnes ecclesiasticos ordines in sancta religione conservare digneris, te rogamus, audi nos.",
+     "Ut inimicos sanctae Ecclesiae humiliare digneris, te rogamus, audi nos.",
+     "Ut regibus et principibus christianis pacem et veram concordiam donare digneris, te rogamus, audi nos.",
+     "Ut cuncto populo christiano pacem et unitatem largiri digneris, te rogamus, audi nos.",
+     "Ut omnes errantes ad unitatem Ecclesiae revocare, et infideles universos ad Evangelii lumen perducere digneris, te rogamus, audi nos.",
+     "Ut nosmetipsos in tuo sancto servitio confortare et conservare digneris, te rogamus, audi nos.",
+     "Ut mentes nostras ad caelestia desideria erigas, te rogamus, audi nos.",
+     "Ut omnibus benefactoribus nostris sempiterna bona retribuas, te rogamus, audi nos.",
+     "Ut animas nostras, fratrum, propinquorum et benefactorum nostrorum ab aeterna damnatione eripias, te rogamus, audi nos.",
+     "Ut fructus terrae dare et conservare digneris, te rogamus, audi nos.",
+     "Ut omnibus fidelibus defunctis requiem aeternam donare digneris, te rogamus, audi nos.",
+     "Ut nos exaudire digneris, te rogamus, audi nos.",
+     "Fili Dei, te rogamus, audi nos.",
+     "",
+     "Agnus Dei, qui tollis peccata mundi, parce nobis, Domine.",
+     "Agnus Dei, qui tollis peccata mundi, exaudi nos, Domine.",
+     "Agnus Dei, qui tollis peccata mundi, miserere nobis.",
+     "",
+     "Christe, audi nos.",
+     "Christe, exaudi nos.",
+     "Kyrie, eleison.",
+     "Christe, eleison.",
+     "Kyrie, eleison."
+    ],
+    "note": "拉丁为《日课》所附诸圣祷文（至结束的 Kyrie）；中文较长的本子在其后还有启应与祝文，此处只对到祷文本身。",
+    "src": "Divinum Officium, Preces: Litania"
+   }
+  ],
+  "欢喜一端。天神朝拜童贞玛利亚、报曰天主特选为母。": [
+   {
+    "title": "Mysterium gaudii I: Annuntiatio Angeli ad Mariam Virginem",
+    "la": [],
+    "note": "各端名目的拉丁（Mysteria Rosarii）；其后的默想、献、求是中文自撰，无对应拉丁。"
+   }
+  ],
+  "欢喜二端。圣母往见圣妇依撒伯尔。": [
+   {
+    "title": "Mysterium gaudii II: Visitatio Mariae ad Elisabeth",
+    "la": [],
+    "note": "各端名目的拉丁（Mysteria Rosarii）；其后的默想、献、求是中文自撰，无对应拉丁。"
+   }
+  ],
+  "欢喜三端。吾主耶稣基利斯督降诞。": [
+   {
+    "title": "Mysterium gaudii III: Nativitas Domini",
+    "la": [],
+    "note": "各端名目的拉丁（Mysteria Rosarii）；其后的默想、献、求是中文自撰，无对应拉丁。"
+   }
+  ],
+  "欢喜四端。圣母献耶稣於主堂。": [
+   {
+    "title": "Mysterium gaudii IV: Praesentatio Jesu in Templo",
+    "la": [],
+    "note": "各端名目的拉丁（Mysteria Rosarii）；其后的默想、献、求是中文自撰，无对应拉丁。"
+   }
+  ],
+  "欢喜五端。耶稣十二龄讲道。": [
+   {
+    "title": "Mysterium gaudii V: Inventio Jesu in Templo",
+    "la": [],
+    "note": "各端名目的拉丁（Mysteria Rosarii）；其后的默想、献、求是中文自撰，无对应拉丁。"
+   }
+  ],
+  "光明一端。耶稣约旦河畔受洗。": [
+   {
+    "title": "Mysterium lucis I: Baptismus Jesu in Jordane",
+    "la": [],
+    "note": "各端名目的拉丁（Mysteria Rosarii）；其后的默想、献、求是中文自撰，无对应拉丁。"
+   }
+  ],
+  "光明二端。耶稣参与加纳婚宴。": [
+   {
+    "title": "Mysterium lucis II: Autorevelatio Jesu apud nuptias Canae",
+    "la": [],
+    "note": "各端名目的拉丁（Mysteria Rosarii）；其后的默想、献、求是中文自撰，无对应拉丁。"
+   }
+  ],
+  "光明三端。耶稣宣讲天国福音。": [
+   {
+    "title": "Mysterium lucis III: Regni Dei annuntiatio cum invitatione ad conversionem",
+    "la": [],
+    "note": "各端名目的拉丁（Mysteria Rosarii）；其后的默想、献、求是中文自撰，无对应拉丁。"
+   }
+  ],
+  "光明四端。耶稣大博尔山显圣容。": [
+   {
+    "title": "Mysterium lucis IV: Transfiguratio Jesu",
+    "la": [],
+    "note": "各端名目的拉丁（Mysteria Rosarii）；其后的默想、献、求是中文自撰，无对应拉丁。"
+   }
+  ],
+  "光明五端。耶稣建立圣体圣事。": [
+   {
+    "title": "Mysterium lucis V: Eucharistiae institutio",
+    "la": [],
+    "note": "各端名目的拉丁（Mysteria Rosarii）；其后的默想、献、求是中文自撰，无对应拉丁。"
+   }
+  ],
+  "痛苦一端。耶稣山园祈祷。": [
+   {
+    "title": "Mysterium doloris I: Agonia Jesu in horto",
+    "la": [],
+    "note": "各端名目的拉丁（Mysteria Rosarii）；其后的默想、献、求是中文自撰，无对应拉丁。"
+   }
+  ],
+  "痛苦二端。耶稣系受鞭笞。": [
+   {
+    "title": "Mysterium doloris II: Flagellatio Jesu",
+    "la": [],
+    "note": "各端名目的拉丁（Mysteria Rosarii）；其后的默想、献、求是中文自撰，无对应拉丁。"
+   }
+  ],
+  "痛苦三端。耶稣受茨冠之苦辱。": [
+   {
+    "title": "Mysterium doloris III: Coronatio Jesu spinis",
+    "la": [],
+    "note": "各端名目的拉丁（Mysteria Rosarii）；其后的默想、献、求是中文自撰，无对应拉丁。"
+   }
+  ],
+  "痛苦四端。耶稣负十字架陟山受死。": [
+   {
+    "title": "Mysterium doloris IV: Bajulatio Crucis",
+    "la": [],
+    "note": "各端名目的拉丁（Mysteria Rosarii）；其后的默想、献、求是中文自撰，无对应拉丁。"
+   }
+  ],
+  "痛苦五端。耶稣被钉十字架上死。": [
+   {
+    "title": "Mysterium doloris V: Crucifixio et mors Jesu",
+    "la": [],
+    "note": "各端名目的拉丁（Mysteria Rosarii）；其后的默想、献、求是中文自撰，无对应拉丁。"
+   }
+  ],
+  "荣福一端。耶稣复活。": [
+   {
+    "title": "Mysterium gloriae I: Resurrectio Domini",
+    "la": [],
+    "note": "各端名目的拉丁（Mysteria Rosarii）；其后的默想、献、求是中文自撰，无对应拉丁。"
+   }
+  ],
+  "荣福二端。耶稣升天。": [
+   {
+    "title": "Mysterium gloriae II: Ascensio Domini",
+    "la": [],
+    "note": "各端名目的拉丁（Mysteria Rosarii）；其后的默想、献、求是中文自撰，无对应拉丁。"
+   }
+  ],
+  "荣福三端。圣神降临。": [
+   {
+    "title": "Mysterium gloriae III: Descensus Spiritus Sancti",
+    "la": [],
+    "note": "各端名目的拉丁（Mysteria Rosarii）；其后的默想、献、求是中文自撰，无对应拉丁。"
+   }
+  ],
+  "荣福四端。圣母荣召升天。": [
+   {
+    "title": "Mysterium gloriae IV: Assumptio Beatae Mariae Virginis",
+    "la": [],
+    "note": "各端名目的拉丁（Mysteria Rosarii）；其后的默想、献、求是中文自撰，无对应拉丁。"
+   }
+  ],
+  "荣福五端。天主立圣母於九品天神之上、以为天地之母皇、及世人之主保。": [
+   {
+    "title": "Mysterium gloriae V: Coronatio Beatae Mariae Virginis in caelis",
+    "la": [],
+    "note": "各端名目的拉丁（Mysteria Rosarii）；其后的默想、献、求是中文自撰，无对应拉丁。"
+   }
+  ]
+ },
+ "lines": [
+  [
+   "】在天我等父者、",
+   "V. Pater noster, qui es in caelis, sanctificetur nomen tuum: adveniat regnum tuum: fiat voluntas tua, sicut in caelo et in terra."
+  ],
+  [
+   "】我等望尔今日与我",
+   "R. Panem nostrum cotidianum da nobis hodie: et dimitte nobis debita nostra, sicut et nos dimittimus debitoribus nostris: et ne nos inducas in tentationem: sed libera nos a malo. Amen."
+  ],
+  [
+   "】万福玛利亚、满被圣宠者",
+   "V. Ave Maria, gratia plena; Dominus tecum: benedicta tu in mulieribus, et benedictus fructus ventris tui Jesus."
+  ],
+  [
+   "】天主圣母玛利亚。为我等罪人",
+   "R. Sancta Maria, Mater Dei, ora pro nobis peccatoribus, nunc et in hora mortis nostrae. Amen."
+  ],
+  [
+   "我等钦崇尔、赞美尔",
+   "Adoramus te, Christe, et benedicimus tibi."
+  ],
+  [
+   "尔因此圣架救赎普世",
+   "Quia per sanctam crucem tuam redemisti mundum."
+  ]
+ ]
+}

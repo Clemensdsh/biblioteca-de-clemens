@@ -2,8 +2,35 @@
 // yaojing.json：《要经汇集》横排简体本 PDF 文字层抽取（scripts/officium-sinicum/extract-yaojing.py）。
 // annual/：站内《周年瞻礼经》录文分篇（scripts/officium-sinicum/build-annual.mjs）。
 
-/** t = 正文，r = 小字礼规，b = 粗体（启、应），h = 标题字（标题里夹的小字礼规为 r） */
-export type Run = [style: 't' | 'r' | 'b' | 'h' | 'H', text: string]
+/** t = 正文，r = 小字礼规，b = 粗体（启、应），h = 标题字（标题里夹的小字礼规为 r），n = 待填姓名处“（某）”（只在显示时由 markNames 生成） */
+export type Run = [style: 't' | 'r' | 'b' | 'h' | 'H' | 'n', text: string]
+
+/**
+ * 待填姓名处的“某”（教宗某、主保某、我某……）统一写成“（某）”并单独成 n 段；已括注的（某）〔某〕也归一。
+ * 书中校记里引号内的“某”（误排字）不是填名处，不动。
+ */
+export function markNames(runs: Run[]): Run[] {
+  const out: Run[] = []
+  for (const [style, text] of runs) {
+    if (style === 'n' || !text.includes('某')) {
+      out.push([style, text])
+      continue
+    }
+    let last = 0
+    for (const m of text.matchAll(/[（(〔[]?某[）)〕\]]?/g)) {
+      const at = m.index!
+      if (text[at - 1] === '“')
+        continue
+      if (at > last)
+        out.push([style, text.slice(last, at)])
+      out.push(['n', '（某）'])
+      last = at + m[0].length
+    }
+    if (last < text.length)
+      out.push([style, text.slice(last)])
+  }
+  return out
+}
 
 export interface Item {
   k: 'h1' | 'h2' | 'p' | 'rubric'
@@ -16,6 +43,29 @@ export interface Item {
   ind?: number
   /** 书在此处只印标题，经文据本书别处补入 */
   sup?: number
+  /** 拉丁对照（attachLatin 补上）：标题行是拉丁标题，正文行是该段拉丁（可含换行） */
+  la?: string
+  /** 从本行起连续几行共用一块拉丁（整块对照；含本行） */
+  laSpan?: number
+  /** 拉丁栏下的小字说明（标题行） */
+  laNote?: string
+}
+
+/** latin.json（scripts/officium-sinicum/build-latin.mjs 生成） */
+export interface LatinEntry {
+  title: string
+  /** 与正文各段（p）逐段对应；mode 为 block 或段数对不上时整块对照；空串表示该段无拉丁；空数组只有标题 */
+  la: string[]
+  when?: string
+  mode?: 'block'
+  note?: string
+  src?: string
+}
+export interface LatinData {
+  source: string
+  prayers: Record<string, LatinEntry[]>
+  /** [中文句子里含有的字串, 拉丁]，用于没有标题的零散短句（苦路） */
+  lines: [string, string][]
 }
 
 export interface Group {
@@ -65,6 +115,7 @@ async function getJson<T>(url: string, fetcher: typeof fetch): Promise<T> {
 export class OfficiumSinicumLoader {
   private yaojingPromise?: Promise<Yaojing>
   private indexPromise?: Promise<AnnualIndex>
+  private latinPromise?: Promise<LatinData>
   private sections = new Map<number, Promise<AnnualSection>>()
   constructor(private fetcher: typeof fetch = (...args) => fetch(...args)) {}
 
@@ -78,6 +129,12 @@ export class OfficiumSinicumLoader {
     return this.indexPromise
   }
 
+  latin(): Promise<LatinData> {
+    this.latinPromise ??= getJson<LatinData>(`${ROOT}/latin.json`, this.fetcher)
+    this.latinPromise.catch(() => { this.latinPromise = undefined })
+    return this.latinPromise
+  }
+
   annual(n: number): Promise<AnnualSection> {
     if (!this.sections.has(n)) {
       const request = getJson<AnnualSection>(`${ROOT}/annual/${n}.json`, this.fetcher)
@@ -86,6 +143,63 @@ export class OfficiumSinicumLoader {
     }
     return this.sections.get(n)!
   }
+}
+
+/** 标题的简体文字（不含标题里夹的小字礼规），用来查拉丁；周年瞻礼经取简体 */
+export function titleKey(item: Item): string {
+  return (item.hans ?? item.runs).filter(r => r[0] !== 'r').map(r => r[1]).join('').replace(/\s/g, '').replace(/敍/g, '叙')
+}
+
+const plainText = (item: Item): string => (item.hans ?? item.runs).map(r => r[1]).join('').replace(/\s+/g, ' ').trim()
+
+/**
+ * 给经文段落配上拉丁：按标题查 latin.json 的条目，正文各段（p）逐段对应，段数对不上或标了 block 就整块对照；
+ * 没有标题的零散短句按 lines 里的字串匹配。对不上的不配（不硬配）。返回新数组，不改原数据。
+ */
+export function attachLatin(items: Item[], latin: LatinData): Item[] {
+  const out = items.map(it => ({ ...it }))
+  const isHead = (it: Item) => it.k === 'h1' || it.k === 'h2'
+  for (let i = 0; i < out.length; i++) {
+    if (!isHead(out[i]))
+      continue
+    const variants = latin.prayers[titleKey(out[i])]
+    if (!variants)
+      continue
+    let end = i + 1
+    while (end < out.length && !isHead(out[end]))
+      end++
+    const body = out.slice(i + 1, end)
+    const paragraphs = body.flatMap((it, n) => (it.k === 'p' ? [i + 1 + n] : []))
+    const zh = body.map(plainText).join('')
+    const entry = variants.find(v => !v.when || zh.includes(v.when))
+    if (!entry)
+      continue
+    out[i].la = entry.title
+    if (entry.note)
+      out[i].laNote = entry.note
+    if (!entry.la.length || !paragraphs.length)
+      continue
+    if (entry.mode !== 'block' && entry.la.length === paragraphs.length) {
+      paragraphs.forEach((at, n) => {
+        if (entry.la[n])
+          out[at].la = entry.la[n]
+      })
+    }
+    else {
+      const first = paragraphs[0]
+      out[first].la = entry.la.join('\n')
+      out[first].laSpan = paragraphs.at(-1)! - first + 1
+    }
+  }
+  for (const it of out) {
+    if (it.k !== 'p' || it.la)
+      continue
+    const text = plainText(it)
+    const hit = latin.lines.find(([zh]) => text.includes(zh))
+    if (hit)
+      it.la = hit[1]
+  }
+  return out
 }
 
 function headingOf(item: Item): string | undefined {
@@ -180,8 +294,12 @@ export function buildRosary(y: Yaojing, set: Group, ending: 'salve' | 'litany', 
   out.push(heading('圣母经'), rubric('三遍'), ...p['圣母经'], heading('圣三光荣颂'), ...p['圣三光荣颂'])
 
   out.push(heading(set.title.replace(/[【】]/g, ''), 'h1'))
+  // 每端的“天主经一遍、圣母经十遍、圣三光荣颂一遍”：留原句，下面展开经文（同七日祷文补入经名的做法）
   const decade = (): Item[] => [
     rubric('天主经一遍、圣母经十遍、圣三光荣颂一遍'),
+    heading('天主经'), ...p['天主经'],
+    heading('圣母经'), rubric('十遍'), ...p['圣母经'],
+    heading('圣三光荣颂'), ...p['圣三光荣颂'],
     ...(addText ? [rubric('圣三光荣颂后加念'), { ...addText, sup: 1 }] : []),
   ]
   // 书中第一端题下的“诵天主经一遍……后十四端仿此”改为每端之末的一行
@@ -203,6 +321,53 @@ export function buildRosary(y: Yaojing, set: Group, ending: 'salve' | 'litany', 
   out.push(rubric('划十字圣号结束'), heading('圣号经'), ...p['圣号经'])
   if (rest.length)
     out.push(heading('附诵', 'h1'), ...rest)
+  return out
+}
+
+/**
+ * 苦路（圣路善工）：把书中省略或只印经名的地方补全——
+ * 各处“首唱者念、众应”的天主经、圣母经“云云”、“尔因此圣架云云”，文末“念天主经、圣母经、圣三光荣颂、各五遍”“又念……各一遍”“作圣号”；
+ * 并把正文里没按小字排的“【首唱者念】”拆成小字。补入的标 sup。
+ */
+export function buildVia(y: Yaojing): Item[] {
+  const p = y.rosaryPrayers
+  const lord = plain(p['天主经'][0])
+  const hail = plain(p['圣母经'][0])
+  const lordAt = lord.indexOf('我等望尔')
+  const hailAt = hail.indexOf('天主圣母玛利亚')
+  const full: Record<string, string> = {
+    在天我等父者: lord.slice(0, lordAt),
+    我等望尔: lord.slice(lordAt),
+    万福玛利亚: hail.slice(0, hailAt),
+    天主圣母玛利亚: hail.slice(hailAt),
+    尔因此圣架: '尔因此圣架救赎普世。',
+  }
+  const prayers = (): Item[] => [
+    heading('天主经'), ...p['天主经'],
+    heading('圣母经'), ...p['圣母经'],
+    heading('圣三光荣颂'), ...p['圣三光荣颂'],
+  ]
+  const out: Item[] = []
+  for (const it of y.via) {
+    const text = plain(it)
+    const cloze = /^【(首唱者念|众应)】(.+?)云云[、。]?$/.exec(text)
+    if (it.k === 'p' && cloze && full[cloze[2]]) {
+      out.push({ ...it, runs: [['t', '【'], ['r', cloze[1]], ['t', `】${full[cloze[2]]}`]], sup: 1 })
+      continue
+    }
+    const lead = /^【(首唱者念|众应)】/.exec(text)
+    if (it.k === 'p' && lead && it.runs.length === 1) {
+      out.push({ ...it, runs: [['t', '【'], ['r', lead[1]], ['t', text.slice(lead[0].length - 1)]] })
+      continue
+    }
+    out.push(it)
+    if (it.k !== 'rubric')
+      continue
+    if (text.startsWith('念天主经、圣母经、圣三光荣颂、各五遍') || text.startsWith('又念天主经、圣母经、圣三光荣颂、各一遍、求'))
+      out.push(...prayers())
+    else if (text.startsWith('作圣号'))
+      out.push(heading('圣号经'), ...p['圣号经'])
+  }
   return out
 }
 

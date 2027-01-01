@@ -6,7 +6,7 @@ import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import OsItems from '../../components/officiumSinicum/OsItems.vue'
 import { loadOldRiteDay, type OldRiteDay } from '../../features/dies/oldRite'
 import { addDays, annualFor, type AnnualMatch, type RiteDay, seasonOf, WEEKDAY_ZH, weekday } from '../../features/officiumSinicum/calendar'
-import { type AnnualIndex, type AnnualSection, applyAnnualRules, blockOf, buildRosary, dropOutOfSeason, insertBefore, type Item, OfficiumSinicumLoader, splitRosary, type Yaojing } from '../../features/officiumSinicum/data'
+import { type AnnualIndex, type AnnualSection, applyAnnualRules, blockOf, buildRosary, buildVia, dropOutOfSeason, insertBefore, type Item, type LatinData, OfficiumSinicumLoader, splitRosary, type Yaojing } from '../../features/officiumSinicum/data'
 import { availableModules, cycle, cycles, defaultState, type Layout, MODULE_NAME, type ModuleId, type ModuleState, move, presetLayout, type Watch, WATCH_ZH, watchOf, WEEKLY_SHORT } from '../../features/officiumSinicum/modules'
 
 const description = '圣教日课：早课、晚课、三钟经、玫瑰经、七日祷文、周年瞻礼经与苦路，按 1962 年礼历与时辰编排，可自行拖动排序。'
@@ -52,6 +52,17 @@ watch(fontScale, (value) => {
 })
 /** 《周年瞻礼经》：简体 / 繁体原文 */
 const annualHans = ref(true)
+
+// 拉中对照：不保存；第一次打开时才取拉丁数据
+const parallel = ref(false)
+const latin = ref<LatinData>()
+async function toggleParallel() {
+  parallel.value = !parallel.value
+  if (parallel.value && !latin.value) {
+    try { latin.value = await loader.latin() }
+    catch { parallel.value = false; message.value = '拉丁对照数据加载失败。' }
+  }
+}
 /** 周年瞻礼模块里手动选的篇（不在当日篇目里时） */
 const annualPick = ref<number | null>(null)
 
@@ -393,7 +404,7 @@ const blocks = computed<Block[]>(() => {
       case 'annual':
         return { id, title: MODULE_NAME.annual, subtitle: annualText.value ? (annualHans.value ? annualText.value.titleHans : annualText.value.title) : undefined, items: annualItems.value, note: annualCurrent.value?.match?.note }
       case 'via':
-        return { id, title: '苦路', subtitle: '圣路善工', items: y.via }
+        return { id, title: '苦路', subtitle: '圣路善工', items: buildVia(y), supNote: '原书此处省略或只印经名，经文据本书别处补入' }
       case 'seasonal':
         return { id, title: MODULE_NAME.seasonal, items: [...(season.value.ashes ? y.ashes : []), ...(season.value.palms ? y.palms : [])] }
       case 'sixiang':
@@ -404,11 +415,11 @@ const blocks = computed<Block[]>(() => {
 </script>
 
 <template>
-  <main class="os-page">
+  <main class="os-page" :style="parallel ? { '--os-width': '80rem' } : undefined">
     <header class="os-page-header">
       <p class="os-eyebrow">Officium Sinicum</p>
       <h1>圣教日课</h1>
-      <p class="os-subtitle">早晚课据《要经汇集》，瞻礼经据《周年瞻礼经》（1948）；礼历按 1962 年</p>
+      <p class="os-subtitle">早晚课据《要经汇集》，周年瞻礼据《周年瞻礼经》（1948）；瞻礼单按 1962 年</p>
     </header>
 
     <section class="os-tools no-print" aria-label="日期与模块">
@@ -428,6 +439,9 @@ const blocks = computed<Block[]>(() => {
           <span>字号</span>
           <input v-model.number="fontScale" type="range" min="0.85" max="1.6" step="0.05" aria-label="正文字号">
         </label>
+        <button class="os-command os-parallel-toggle" type="button" :aria-pressed="parallel" :class="{ 'is-on': parallel }" title="左拉丁右中文；已有确定拉丁原文的经文才有对照" @click="toggleParallel">
+          拉中对照
+        </button>
       </div>
 
       <div class="os-row os-presets" role="group" aria-label="公念式">
@@ -524,7 +538,7 @@ const blocks = computed<Block[]>(() => {
         </div>
         <p v-if="block.note" class="os-block-note">{{ block.note }}</p>
         <p v-if="block.id === 'annual' && annualLoading" class="os-status" role="status">正在加载……</p>
-        <OsItems :items="block.items" :hans="block.id === 'annual' && annualHans" :sup-note="block.supNote" />
+        <OsItems :items="block.items" :hans="block.id === 'annual' && annualHans" :sup-note="block.supNote" :parallel="parallel && !!latin" :latin="latin" />
       </section>
     </article>
 
@@ -548,7 +562,8 @@ const blocks = computed<Block[]>(() => {
 .os-page {
   --os-red: #b3261e;
   --os-heading: #6d3530;
-  width: min(100%, 64rem);
+  --os-name: #1b6fd1;
+  width: min(100%, var(--os-width, 64rem));
   margin-inline: auto;
   padding: 1rem clamp(0.75rem, 3vw, 2rem) 3rem;
   background: var(--va-c-bg-opacity, var(--va-c-bg));
@@ -650,6 +665,13 @@ const blocks = computed<Block[]>(() => {
 
 .os-command {
   padding-inline: 0.75rem;
+}
+
+.os-command.is-on {
+  border-color: var(--os-red);
+  background: color-mix(in srgb, var(--os-red) 12%, var(--va-c-bg));
+  color: var(--os-red);
+  font-weight: 700;
 }
 
 .os-presets button {
@@ -895,6 +917,7 @@ const blocks = computed<Block[]>(() => {
 html.dark .os-page {
   --os-red: #ee9d97;
   --os-heading: #f0b3ad;
+  --os-name: #7dbbff;
 }
 
 :global(body:has(.os-page) .yun-aside),
