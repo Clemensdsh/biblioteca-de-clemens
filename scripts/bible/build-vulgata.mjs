@@ -36,6 +36,20 @@ export const BOOKS = [
   { id: 'apc', file: 'Apc', la: 'Apocalypsis Beati Joannis Apostoli', zh: '若望默示录', abbr: '默', group: '默示录' },
 ]
 
+
+// 和合本（新教）的卷名、简称与分组：选了和合本时，卷目按这套用语显示（见 pages/biblia/index.vue 的“卷名用语”）
+export const CUV = {
+  mt: ['马太福音', '太', '福音书'], mc: ['马可福音', '可', '福音书'], lc: ['路加福音', '路', '福音书'], jo: ['约翰福音', '约', '福音书'],
+  act: ['使徒行传', '徒', '使徒行传'],
+  rom: ['罗马书', '罗', '保罗书信'], '1cor': ['哥林多前书', '林前', '保罗书信'], '2cor': ['哥林多后书', '林后', '保罗书信'], gal: ['加拉太书', '加', '保罗书信'],
+  eph: ['以弗所书', '弗', '保罗书信'], phil: ['腓立比书', '腓', '保罗书信'], col: ['歌罗西书', '西', '保罗书信'],
+  '1thes': ['帖撒罗尼迦前书', '帖前', '保罗书信'], '2thes': ['帖撒罗尼迦后书', '帖后', '保罗书信'], '1tim': ['提摩太前书', '提前', '保罗书信'],
+  '2tim': ['提摩太后书', '提后', '保罗书信'], tit: ['提多书', '多', '保罗书信'], phlm: ['腓利门书', '门', '保罗书信'],
+  heb: ['希伯来书', '来', '普通书信'], jac: ['雅各书', '雅', '普通书信'], '1pet': ['彼得前书', '彼前', '普通书信'], '2pet': ['彼得后书', '彼后', '普通书信'],
+  '1jo': ['约翰一书', '约一', '普通书信'], '2jo': ['约翰二书', '约二', '普通书信'], '3jo': ['约翰三书', '约三', '普通书信'], jud: ['犹大书', '犹', '普通书信'],
+  apc: ['启示录', '启', '启示录'],
+}
+
 fs.mkdirSync(out, { recursive: true })
 const index = []
 for (const b of BOOKS) {
@@ -60,7 +74,7 @@ for (const b of BOOKS) {
   if (chapters.some((c) => !c)) throw new Error(`${b.id}: 章号不连续`)
   fs.writeFileSync(path.join(out, `${b.id}.json`), JSON.stringify({ id: b.id, la: b.la, zh: b.zh, chapters }))
   const nv = chapters.reduce((s, c) => s + c.length, 0)
-  index.push({ id: b.id, la: b.la, zh: b.zh, abbr: b.abbr, group: b.group, chapters: chapters.length, verses: chapters.map((c) => c.length) })
+  index.push({ id: b.id, la: b.la, zh: b.zh, abbr: b.abbr, group: b.group, cuv: { zh: CUV[b.id][0], abbr: CUV[b.id][1], group: CUV[b.id][2] }, chapters: chapters.length, verses: chapters.map((c) => c.length) })
   console.log(b.id, 'chapters', chapters.length, 'verses', nv)
 }
 fs.writeFileSync(path.join(out, 'books.json'), JSON.stringify({ source: 'Clementine Vulgate Project (public domain)', books: index }))

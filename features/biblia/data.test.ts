@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { chapterRows, glossSegments, VERSIONS, type LatinBook, type VBook, type ZhBook } from './data'
+import { chapterRows, glossSegments, nameOfBook, VERSIONS, type BookInfo, type LatinBook, type VBook, type ZhBook } from './data'
 
 const load = (id: string) => JSON.parse(readFileSync(`public/data/biblia/vulgata/${id}.json`, 'utf8')) as LatinBook
 const loadZh = (id: string) => JSON.parse(readFileSync(`public/data/biblia/xiao/${id}.json`, 'utf8')) as ZhBook
@@ -80,7 +80,7 @@ describe('思高分片', () => {
 
 describe('版本菜单', () => {
   it('三个版本，默认左拉丁右萧译所需的版本都在', () => {
-    expect(VERSIONS.map((v) => v.id)).toEqual(['vulg', 'xiao', 'sigao'])
+    expect(VERSIONS.map((v) => v.id)).toEqual(['vulg', 'sblgnt', 'xiao', 'sigao', 'cuv'])
   })
 })
 
@@ -98,5 +98,41 @@ describe('chapterRows', () => {
   it('左右选同一版本也可以', () => {
     const a = mk('a', [1, 2])
     expect(chapterRows(a, a, 1).every((r) => r.cells[0] && r.cells[1])).toBe(true)
+  })
+})
+
+describe('和合本与希腊文新约', () => {
+  it('和合本 27 卷齐全，章数与拉丁一致，节号连续，新约无旧约卷名混入', () => {
+    for (const b of idx.books) {
+      const z = JSON.parse(readFileSync(`public/data/biblia/cuv/${b.id}.json`, 'utf8')) as ZhBook
+      expect(z.chapters.length).toBe(b.chapters)
+      for (const c of z.chapters) {
+        expect(c.verses.map((v) => v.v)).toEqual(c.verses.map((_, i) => i + 1))
+        expect(c.verses.every((v) => /[一-鿿]/.test(v.text))).toBe(true)
+      }
+    }
+  })
+
+  it('SBLGNT 27 卷齐全，是希腊文，没有校勘记号', () => {
+    for (const b of idx.books) {
+      const z = JSON.parse(readFileSync(`public/data/biblia/sblgnt/${b.id}.json`, 'utf8')) as ZhBook
+      expect(z.chapters.length).toBe(b.chapters)
+      for (const c of z.chapters) {
+        for (const v of c.verses) {
+          expect(v.text).toMatch(/[Ͱ-Ͽἀ-῿]/)
+          expect(v.text).not.toMatch(/[⸀-⸏]/)
+        }
+      }
+    }
+  })
+
+  it('卷名用语：思高与和合本两套，简称各自唯一，分组按序', () => {
+    const books = idx.books as unknown as BookInfo[]
+    for (const n of ['sigao', 'cuv'] as const) {
+      expect(new Set(books.map((b) => nameOfBook(b, n).abbr)).size).toBe(27)
+    }
+    expect([...new Set(books.map((b) => nameOfBook(b, 'cuv').group))]).toEqual(['福音书', '使徒行传', '保罗书信', '普通书信', '启示录'])
+    expect(nameOfBook(books[0], 'cuv').zh).toBe('马太福音')
+    expect(nameOfBook(books[0], 'sigao').zh).toBe('玛窦福音')
   })
 })

@@ -46,6 +46,14 @@
 - 对前两批 skip/未决的 65 项重新定位（按页眉章号过滤；脚本 `_sources\xiao-tools\crop_review2.py`，联系表在 `review3\`），逐项看图：改 17 处（千/干、渎/读、睛、己/已、录、诫 等，含 1981 印错改正：玛 13:46 卖→买、路 22:47 入→人、来 2:2 诚→诫），两处两版都不对的改作实印字（路 10:4 褡、路 23:34 阄），其余确认扫描本就是此字；页眉“六章”被识成“六草”混进默示录 6:10，已删。合并后的决策在 `_sources\xiao-bible\decisions-all.json`；`apply-review.mjs` 现支持 `choice:other` + `text`。
 - 仍未改的约 10 项（两版差一个字、裁图看不出）：玛 6:29、25:30，谷 6:10、8:11、15:25，路 10:42 等，保持 1981 OCR 原样。
 
+## 版本与卷名用语（01-03 起）
+
+- 页面的版本菜单现有五项：`vulg` 克肋孟武加大、`sblgnt` SBLGNT 希腊文新约、`xiao` 萧译、`sigao` 思高、`cuv` 官话和合本 1919（`features/biblia/data.ts` 的 `VERSIONS`）。分片目录 `public/data/biblia/<版本>/<卷id>.json`，格式相同；希腊文的 `lang` 是 `grc`。
+- **SBLGNT**（`scripts/bible/build-sblgnt.mjs`，源 LogosBible/SBLGNT，CC BY 4.0，© 2010 SBL 与 Logos）：去掉校勘记号 ⸀⸁⸂⸃…，保留 ⟦⟧；SBLGNT 的文本文件不收约 7:53–8:11（通奸妇人段），已用 Nestle 1904（公有领域，取自 biblicalhumanities/Nestle1904 的 `xml/04-john.xml`，只取文字，本机 `_sources\nestle1904\`）补入，并在约 7、8 章各加一条注释说明；`build-sblgnt.mjs` 第三个参数给出该 xml 即可重现。
+- **和合本**（`scripts/bible/build-cuv.mjs`，源 Ezra-Zhao/bible-cuv-dataset，1919 年译文、数据 CC BY 4.0）：取简体字段；字形是圣经公会电子本的规范化字形（喫→吃 等，见其 DEVIATIONS.md）；用“神”版。与拉丁节数不同的章 13 个（按节号并排，不影响使用）。
+- **卷名用语**：`books.json` 里每卷有思高（`zh`/`abbr`/`group`）和和合本（`cuv.{zh,abbr,group}`）两套。页面“卷名用语”下拉：随版本（取左栏的中文版本，左栏不是中文就取右栏的；是和合本就用和合本用语，否则思高用语）/ 思高 / 和合本。所以“左天主教、右和合本”时以左栏为准，也可手动改。
+- 数据来源本机副本：`_sources\cuv-dataset\`、`_sources\sblgnt\`。
+
 ## 上线前检查
 
 1. 四福音每章节数与拉丁逐章一致（已做总数；逐章对比待做）。

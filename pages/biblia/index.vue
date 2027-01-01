@@ -7,8 +7,8 @@
 import { useHead } from '@unhead/vue'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import {
-  chapterOf, chapterRows, DEFAULT_LEFT, DEFAULT_RIGHT, glossSegments, loadBooks, loadVersion, NONE_LABEL, VERSIONS,
-  type BookInfo, type Side, type VBook, type VersionId, type ZhNote,
+  chapterOf, chapterRows, DEFAULT_LEFT, DEFAULT_RIGHT, glossSegments, loadBooks, loadVersion, nameOfBook, NONE_LABEL, VERSIONS,
+  type BookInfo, type Naming, type Side, type VBook, type VersionId, type ZhNote,
 } from '../../features/biblia/data'
 import { isWord, loadLaChapter, loadLaDict, morphZh, type LaChapter, type LaGloss, type LaToken } from '../../features/biblia/latinMorph'
 
@@ -33,6 +33,8 @@ const vbooks = ref<[VBook | null, VBook | null]>([null, null])
 const loading = ref(true)
 const message = ref('')
 const asideReady = ref(false)
+/** 卷名用语：auto＝随所选版本（先看左栏、再看右栏的中文版本：和合本用新教用语，其余用思高用语） */
+const naming = ref<'auto' | Naming>('auto')
 const openNote = ref<string | null>(null)
 /** 拉丁逐词：开关、当前章的逐词数据、释义词典、词义卡片 */
 const interlinear = ref(false)
@@ -49,14 +51,25 @@ const twoCols = computed(() => active.value.length === 2)
 const langOf = (i: number) => VERSIONS.find((v) => v.id === sides.value[i])?.lang ?? 'zh-CN'
 const labelOf = (i: number) => VERSIONS.find((v) => v.id === sides.value[i])?.label ?? ''
 const anyLatin = computed(() => active.value.some((i) => langOf(i) === 'la'))
-const anyZh = computed(() => active.value.some((i) => langOf(i) !== 'la'))
+const anyGreek = computed(() => active.value.some((i) => langOf(i) === 'grc'))
+const anyWest = computed(() => anyLatin.value || anyGreek.value)
+const isZh = (i: number) => langOf(i) === 'zh-CN'
+const anyZh = computed(() => active.value.some(isZh))
+/** 实际采用的卷名用语 */
+const scheme = computed<Naming>(() => {
+  if (naming.value !== 'auto')
+    return naming.value
+  const zhSide = active.value.find(isZh)
+  return zhSide != null && sides.value[zhSide] === 'cuv' ? 'cuv' : 'sigao'
+})
+const nameOf = (b: BookInfo) => nameOfBook(b, scheme.value)
 const rows = computed(() => chapterRows(active.value.includes(0) ? vbooks.value[0] : null, active.value.includes(1) ? vbooks.value[1] : null, chapter.value))
 const chapters = computed(() => [0, 1].map((i) => (sides.value[i] === 'none' ? undefined : chapterOf(vbooks.value[i], chapter.value))))
 const chapterNums = computed(() => Array.from({ length: book.value?.chapters ?? 0 }, (_, i) => i + 1))
 /** 章标题用的中文卷名：取第一个中文栏所选版本自己的卷名（萧译“宗徒行实”、思高“宗徒大事录”） */
 const zhName = computed(() => {
-  const i = active.value.find((k) => langOf(k) !== 'la')
-  return (i != null ? vbooks.value[i]?.name : null) ?? book.value?.zh ?? ''
+  const i = active.value.find(isZh)
+  return (i != null ? vbooks.value[i]?.name : null) ?? (book.value ? nameOf(book.value).zh : '')
 })
 const zhTitle = computed(() => {
   const i = active.value.find((k) => langOf(k) !== 'la')
@@ -84,10 +97,11 @@ const groups = computed(() => {
   const out: Array<{ name: string, items: BookInfo[] }> = []
   for (const b of books.value) {
     const g = out[out.length - 1]
-    if (g && g.name === b.group)
+    const gn = nameOf(b).group
+    if (g && g.name === gn)
       g.items.push(b)
     else
-      out.push({ name: b.group, items: [b] })
+      out.push({ name: gn, items: [b] })
   }
   return out
 })
@@ -104,7 +118,22 @@ const notesByVerse = computed(() => notes.value.map((list) => {
   return m
 }))
 const refText = (n: ZhNote) => (n.a == null ? '全章总注' : n.a === n.b ? `第 ${n.a} 节注释` : `第 ${n.a}—${n.b} 节注释`)
-const toggleNote = (key: string) => { openNote.value = openNote.value === key ? null : key }
+const popPos = ref<{ x: number, y: number, above: boolean } | null>(null)
+const openNoteData = computed(() => (openNote.value ? notes.value.flat().find((n) => n.key === openNote.value) : undefined))
+const popStyle = computed(() => (popPos.value ? (popPos.value.above ? { left: `${popPos.value.x}px`, bottom: `${popPos.value.y}px` } : { left: `${popPos.value.x}px`, top: `${popPos.value.y}px` }) : {}))
+/** 注释框：固定定位、限制在视口内（靠近右缘或下缘时自动左移/翻到记号上方），避免被右侧栏或屏幕边缘截掉 */
+function toggleNote(key: string, e: MouseEvent) {
+  if (openNote.value === key) {
+    openNote.value = null
+    return
+  }
+  const r = (e.currentTarget as HTMLElement).getBoundingClientRect()
+  const w = Math.min(384, window.innerWidth - 16)
+  const above = r.bottom > window.innerHeight * 0.55
+  popPos.value = { x: Math.max(8, Math.min(r.left - 16, window.innerWidth - w - 8)), y: above ? window.innerHeight - r.top + 6 : r.bottom + 6, above }
+  openNote.value = key
+}
+const closeNote = () => { openNote.value = null }
 const onDocClick = (e: MouseEvent) => {
   const el = e.target as HTMLElement
   if (openNote.value != null && !el.closest('.bb-fn-wrap'))
@@ -179,12 +208,14 @@ function onWordClick(e: MouseEvent) {
     placeCard(h.el, h.tok, true)
 }
 
+const isNaming = (s: string | null): s is 'auto' | Naming => s === 'auto' || s === 'sigao' || s === 'cuv'
 const isSide = (s: string | null): s is Side => s === 'none' || VERSIONS.some((v) => v.id === s)
 
 onMounted(async () => {
   asideReady.value = !!document.querySelector('.yun-aside')
   document.addEventListener('click', onDocClick)
   document.addEventListener('keydown', onKey)
+  window.addEventListener('scroll', closeNote, { passive: true })
   const q = new URLSearchParams(location.search)
   let last: { id: string, c: number } | null = null
   try {
@@ -200,6 +231,9 @@ onMounted(async () => {
     }
     last = JSON.parse(localStorage.getItem(`${KEY}last`) ?? 'null')
     interlinear.value = localStorage.getItem(`${KEY}interlinear`) === '1'
+    const nm = localStorage.getItem(`${KEY}naming`)
+    if (isNaming(nm))
+      naming.value = nm
   }
   catch {}
   // 网址参数 ?l=vulg&r=sigao 优先（none 表示空）
@@ -240,9 +274,10 @@ onMounted(async () => {
 onBeforeUnmount(() => {
   document.removeEventListener('click', onDocClick)
   document.removeEventListener('keydown', onKey)
+  window.removeEventListener('scroll', closeNote)
 })
 
-watch([fontScale, zhFontScale, columnWidth, left, right], () => {
+watch([fontScale, zhFontScale, columnWidth, left, right, naming], () => {
   if (!ready)
     return
   try {
@@ -251,6 +286,7 @@ watch([fontScale, zhFontScale, columnWidth, left, right], () => {
     localStorage.setItem(`${KEY}columnWidth`, String(columnWidth.value))
     localStorage.setItem(`${KEY}left`, left.value)
     localStorage.setItem(`${KEY}right`, right.value)
+    localStorage.setItem(`${KEY}naming`, naming.value)
   }
   catch {}
   syncUrl()
@@ -340,7 +376,11 @@ const next = computed(() => {
       <h1>圣经</h1>
       <p class="bb-subtitle">
         <span lang="la">Biblia Sacra Vulgatæ Editionis, Sixti V Pontificis Maximi jussu recognita, atque Clementis VIII auctoritate edita</span><br>
-        中文：萧静山《新经全集》（1981 年中国天主教教务委员会准本）、思高圣经
+        中文：萧静山《新经全集》（1981 年中国天主教教务委员会准本）、思高圣经、官话和合本（1919）
+      </p>
+      <p class="bb-credit">
+        希腊文：<a href="https://github.com/LogosBible/SBLGNT" target="_blank" rel="noopener">SBL Greek New Testament</a> © 2010 Society of Biblical Literature and Logos Bible Software（CC BY 4.0，已略去校勘记号；约 7:53–8:11 据 Nestle 1904 补入）；
+        和合本数据：<a href="https://github.com/Ezra-Zhao/bible-cuv-dataset" target="_blank" rel="noopener">bible-cuv-dataset</a>（CC BY 4.0，圣经公会电子本字形）。和合本为新教译本，列入仅供对照。
       </p>
     </header>
 
@@ -351,7 +391,7 @@ const next = computed(() => {
           <span>卷</span>
           <select :value="bookId" aria-label="卷" @change="go(($event.target as HTMLSelectElement).value, 1)">
             <optgroup v-for="g in groups" :key="g.name" :label="g.name">
-              <option v-for="b in g.items" :key="b.id" :value="b.id">{{ b.zh }}</option>
+              <option v-for="b in g.items" :key="b.id" :value="b.id">{{ nameOf(b).zh }}</option>
             </optgroup>
           </select>
         </label>
@@ -394,11 +434,19 @@ const next = computed(() => {
       </div>
 
       <div class="bb-row">
+        <label class="bb-field" title="右侧卷目的卷名、简称和分组用哪套用语。随版本：取左栏的中文版本（左栏不是中文就取右栏的），是和合本就用和合本用语，否则用思高用语；左右都是中文时以左栏为准，也可手动指定">
+          <span>卷名用语</span>
+          <select v-model="naming" aria-label="卷名用语">
+            <option value="auto">随版本（当前：{{ scheme === 'cuv' ? '和合本' : '思高' }}）</option>
+            <option value="sigao">思高（天主教）</option>
+            <option value="cuv">和合本（新教）</option>
+          </select>
+        </label>
         <label v-if="latinSide >= 0" class="bb-field bb-check" title="拉丁原文每词下显示中文简义，悬停或点击看词元与词形（试验，机器生成）">
           <input v-model="interlinear" type="checkbox">
           <span>拉丁逐词（试验）</span>
         </label>
-        <label v-if="anyLatin" class="bb-field">
+        <label v-if="anyWest" class="bb-field">
           <span>拉丁字号</span>
           <input v-model.number="fontScale" type="range" min="0.9" max="1.35" step="0.05">
         </label>
@@ -420,8 +468,8 @@ const next = computed(() => {
         <template v-for="g in groups" :key="g.name">
           <h3>{{ g.name }}</h3>
           <div class="bb-aside-grid">
-            <button v-for="b in g.items" :key="b.id" type="button" :class="{ 'is-current': bookId === b.id }" :title="`${b.zh} · ${b.la}`" :aria-label="b.zh" @click="go(b.id, 1)">
-              {{ b.abbr }}
+            <button v-for="b in g.items" :key="b.id" type="button" :class="{ 'is-current': bookId === b.id }" :title="`${nameOf(b).zh} · ${b.la}`" :aria-label="nameOf(b).zh" @click="go(b.id, 1)">
+              {{ nameOf(b).abbr }}
             </button>
           </div>
         </template>
@@ -436,6 +484,8 @@ const next = computed(() => {
       <p v-if="card.tok.u" class="bb-card-u">两个标注模型意见不一致，词性与词形仅供参考</p>
     </div>
 
+    <div v-if="openNoteData" class="bb-pop no-print" :style="popStyle" role="note"><b>{{ refText(openNoteData) }}</b>{{ openNoteData.text }}</div>
+
     <section v-if="loading && !vbooks[0] && !vbooks[1]" class="bb-status" role="status" aria-live="polite">正在加载经文……</section>
     <section v-else-if="message" class="bb-status is-error" role="alert">{{ message }}</section>
 
@@ -447,12 +497,12 @@ const next = computed(() => {
     >
       <header class="bb-chapter-header">
         <h2 v-if="anyLatin" lang="la">{{ book.la }}<small>Caput {{ chapter }}</small></h2>
+        <h2 v-else-if="anyGreek" lang="grc">{{ vbooks[active.find((k) => langOf(k) === 'grc')!]?.name }}<small>κεφ. {{ chapter }}</small></h2>
         <p v-if="anyZh" class="bb-title-zh" lang="zh-CN">
           {{ zhName }}　第{{ cnNum(chapter) }}章<template v-if="zhTitle">　{{ zhTitle }}</template>
           <template v-for="i in active" :key="`t${i}`">
             <span v-for="n in notes[i].filter((x) => x.a == null)" :key="n.key" class="bb-fn-wrap">
-              <button type="button" class="bb-fn" :aria-expanded="openNote === n.key" :title="refText(n)" @click.stop="toggleNote(n.key)">{{ n.no }}</button>
-              <span v-if="openNote === n.key" class="bb-pop" role="note"><b>{{ refText(n) }}</b>{{ n.text }}</span>
+              <button type="button" class="bb-fn" :aria-expanded="openNote === n.key" :title="refText(n)" @click.stop="toggleNote(n.key, $event)">{{ n.no }}</button>
             </span>
           </template>
         </p>
@@ -473,13 +523,12 @@ const next = computed(() => {
             v-for="i in active"
             :key="i"
             class="bb-cell"
-            :class="langOf(i) === 'la' ? 'bb-la' : 'bb-zh'"
-            :lang="langOf(i) === 'la' ? 'la' : 'zh-CN'"
+            :class="langOf(i) === 'zh-CN' ? 'bb-zh' : 'bb-la'"
+            :lang="langOf(i)"
           >
             <sup class="bb-num">{{ r.v }}</sup><template v-if="i === latinSide && laVerse(r.v)"><template v-for="(line, li) in laVerse(r.v)!.lines" :key="li"><br v-if="li > 0"><template v-for="(tok, ti) in line" :key="ti"><span v-if="isWord(tok)" class="bb-w" :data-w="`${r.v}.${li}.${ti}`" @mouseover="onWordOver" @mouseout="onWordOut" @click="onWordClick"><span class="bb-w-t">{{ tok.t }}</span><span class="bb-w-g">{{ glossOf(tok)?.g ?? '' }}</span></span><span v-else class="bb-w-p">{{ tok.t }}</span></template></template></template><template v-else-if="r.cells[i]"><template v-for="(s, k) in glossSegments(r.cells[i]!.text, r.cells[i]!.g)" :key="k"><small v-if="s.small" class="bb-gloss">{{ s.t }}</small><template v-else>{{ s.t }}</template></template></template>
             <span v-for="n in notesByVerse[i].get(r.v) ?? []" :key="n.key" class="bb-fn-wrap">
-              <button type="button" class="bb-fn" :aria-expanded="openNote === n.key" :title="refText(n)" @click.stop="toggleNote(n.key)">{{ n.no }}</button>
-              <span v-if="openNote === n.key" class="bb-pop" role="note"><b>{{ refText(n) }}</b>{{ n.text }}</span>
+              <button type="button" class="bb-fn" :aria-expanded="openNote === n.key" :title="refText(n)" @click.stop="toggleNote(n.key, $event)">{{ n.no }}</button>
             </span>
           </p>
         </div>
@@ -515,6 +564,8 @@ const next = computed(() => {
 .bb-eyebrow, .bb-subtitle { margin: 0.2rem 0; color: var(--va-c-text-light); }
 .bb-eyebrow { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; }
 .bb-subtitle { font-size: 0.85rem; line-height: 1.6; }
+.bb-credit { margin: 0.3rem 0 0; color: var(--va-c-text-light); font-size: 0.75rem; line-height: 1.6; }
+.bb-credit a { color: inherit; text-decoration: underline; }
 .bb-header h1 { margin: 0.25rem 0; font-size: clamp(1.7rem, 4vw, 2.35rem); line-height: 1.2; letter-spacing: 0; }
 
 .bb-tools {
@@ -578,6 +629,7 @@ const next = computed(() => {
 .bb-cell { margin: 0; }
 /* 诗体：拉丁文里的“/”已在数据里换成换行 */
 .bb-la { white-space: pre-line; font-size: calc(1rem * var(--bb-font-scale, 1)); line-height: 1.7; }
+.bb-la[lang='grc'] { white-space: normal; font-family: 'Gentium Plus', 'Times New Roman', 'Noto Serif', serif; }
 .bb-zh { font-size: calc(1rem * var(--bb-zh-font-scale, 1)); line-height: 1.85; }
 .bb-num { margin-right: 0.3em; color: var(--va-c-text-light); font-size: 0.7em; font-family: var(--va-font-sans, system-ui, sans-serif); }
 .bb-gloss { color: var(--va-c-text-light); font-size: 0.82em; }
@@ -605,11 +657,11 @@ const next = computed(() => {
 .bb-fn[aria-expanded='true'], .bb-fn-static { background: var(--va-c-primary); color: #fff; }
 .bb-fn-static { display: inline-block; margin: 0 0.5em 0 0; vertical-align: baseline; cursor: default; }
 .bb-pop {
-  position: absolute;
-  z-index: 20;
-  top: 1.7em;
-  left: -1rem;
-  width: min(24rem, 78vw);
+  position: fixed;
+  z-index: 60;
+  width: min(24rem, calc(100vw - 1rem));
+  max-height: 55vh;
+  overflow-y: auto;
   padding: 0.7rem 0.85rem;
   border: 1px solid var(--va-c-divider);
   border-radius: 6px;

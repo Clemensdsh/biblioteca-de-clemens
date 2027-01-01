@@ -8,8 +8,10 @@ export interface BookInfo {
   zh: string
   /** 卷名简称（按钮用），如 玛、格前 */
   abbr: string
-  /** 分组（福音/宗徒行实/保禄书信/公函/默示录） */
+  /** 分组（福音/宗徒大事录/保禄书信/公函/默示录） */
   group: string
+  /** 和合本（新教）的卷名、简称与分组；选了和合本时卷目用这套 */
+  cuv: { zh: string, abbr: string, group: string }
   chapters: number
   /** 各章节数（拉丁本） */
   verses: number[]
@@ -59,21 +61,27 @@ export interface ZhBook {
 /** 版本的统一形态：拉丁本也转成同样的“章→节”结构，name 是该版本自己的卷名 */
 export type VBook = ZhBook
 
-export type VersionId = 'vulg' | 'xiao' | 'sigao'
+export type VersionId = 'vulg' | 'sblgnt' | 'xiao' | 'sigao' | 'cuv'
 export type Side = VersionId | 'none'
 
 export interface VersionInfo {
   id: VersionId
   /** 下拉菜单里的全名 */
   label: string
-  lang: 'la' | 'zh-CN'
+  lang: 'la' | 'grc' | 'zh-CN'
 }
 
 export const VERSIONS: VersionInfo[] = [
   { id: 'vulg', label: 'Vulgata Clementina（拉丁）', lang: 'la' },
+  { id: 'sblgnt', label: 'SBLGNT（希腊文）', lang: 'grc' },
   { id: 'xiao', label: '新经全集（萧静山译）', lang: 'zh-CN' },
-  { id: 'sigao', label: '思高圣经', lang: 'zh-CN' },
+  { id: 'sigao', label: '思高圣经（天主教）', lang: 'zh-CN' },
+  { id: 'cuv', label: '和合本（1919，新教）', lang: 'zh-CN' },
 ]
+
+/** 卷目用语：思高（天主教）或和合本（新教） */
+export type Naming = 'sigao' | 'cuv'
+export const nameOfBook = (b: BookInfo, n: Naming) => (n === 'cuv' ? b.cuv : { zh: b.zh, abbr: b.abbr, group: b.group })
 /** 某一栏不选版本时的菜单文字（该栏空着，页面变成单栏） */
 export const NONE_LABEL = '— 空（单栏）—'
 export const DEFAULT_LEFT: VersionId = 'vulg'
