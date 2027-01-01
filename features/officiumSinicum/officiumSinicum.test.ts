@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { loadOldRiteDay } from '../dies/oldRite'
 import { annualFor, easter, firstAdventSunday, isHolyDayOfObligation, mysteriesFor, type RiteDay, seasonOf, weeklyIndexFor } from './calendar'
-import { type AnnualIndex, type AnnualSection, applyAnnualRules, attachLatin, type Item, type LatinData, blockOf, buildRosary, buildVia, dropOutOfSeason, markNames, insertBefore, splitRosary, type Yaojing } from './data'
+import { type AnnualIndex, type AnnualSection, applyAnnualRules, attachLatin, expandResponses, type Item, type LatinData, blockOf, buildRosary, buildVia, dropOutOfSeason, markNames, insertBefore, splitRosary, type Yaojing } from './data'
 import { move, presetLayout, watchOf } from './modules'
 
 const ROOT = 'public/data/officium-sinicum'
@@ -300,6 +300,30 @@ describe('data', () => {
     expect(via.some(t => t.startsWith('V. Pater noster'))).toBe(true)
     expect(via.some(t => t.startsWith('R. Sancta Maria, Mater Dei'))).toBe(true)
     expect(via).toContain('Adoramus te, Christe, et benedicimus tibi.')
+  })
+
+  it('expands the response on every litany line', () => {
+    const lines = (items: Item[], title: string) => {
+      const out = expandResponses(items)
+      const at = out.findIndex(it => it.k === 'h2' && titleOf(it.runs as [string, string][]).startsWith(title))
+      const end = out.findIndex((it, n) => n > at && it.k === 'h2')
+      return out.slice(at + 1, end < 0 ? undefined : end).map(it => titleOf(it.runs as [string, string][]))
+    }
+    const text = lines(yaojing.weekly[4].items, '耶稣圣体祷文')
+    expect(text).toContain('於肉身之私欲。   应：主救我等。')
+    expect(text).toContain('为主圣躬五伤为吾侪所受者。   应：主救我等。')
+    expect(text).toContain('求免我等、陷诸异端与诸恶情。   应：主俯听我等。')
+    expect(lines(yaojing.evening, '圣母德叙祷文')).toContain('天主圣母。   应：为我等祈。')
+    // 没有冒号的版式（耶稣受难祷文）照它自己的写法；行内自带“应”的不重复补
+    const passion = lines(yaojing.weekly[6].items, '耶稣受难祷文')
+    expect(passion).toContain('赎世天主子者。   应 矜怜我等。')
+    expect(passion).toContain('求恕我过。   应 主俯听我等。')
+    expect(passion.filter(t => /应.*应/.test(t))).toEqual([])
+    // 凡缩进的祷文行都有“应”
+    const all = [yaojing.evening, ...yaojing.weekly.map(g => g.items)].flatMap(expandResponses)
+    const bare = all.filter(it => it.ind && it.k === 'p' && !/应/.test(titleOf(it.runs as [string, string][])))
+    // 剩下的不是连祷：苦路与法蒂玛圣母诵的缩进行在别处
+    expect(bare).toHaveLength(0)
   })
 
   it('latin.json: every entry is well formed', () => {

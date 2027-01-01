@@ -2,7 +2,7 @@
 // 经文段落：标题、正文、小字礼规（红字）、连祷缩进行；parallel 时左拉丁右中文逐段（或整块）对照。
 import { computed } from 'vue'
 import type { Item, LatinData, Run } from '../../features/officiumSinicum/data'
-import { attachLatin, markNames } from '../../features/officiumSinicum/data'
+import { attachLatin, expandResponses, markNames } from '../../features/officiumSinicum/data'
 
 const props = defineProps<{
   items: Item[]
@@ -17,7 +17,8 @@ const props = defineProps<{
   leadTitle?: string
 }>()
 
-const source = computed(() => (props.parallel && props.latin ? attachLatin(props.items, props.latin, props.leadTitle) : props.items))
+const expanded = computed(() => expandResponses(props.items))
+const source = computed(() => (props.parallel && props.latin ? attachLatin(expanded.value, props.latin, props.leadTitle) : expanded.value))
 
 function runsOf(item: Item): Run[] {
   return markNames(props.hans && item.hans ? item.hans : item.runs)
@@ -78,6 +79,7 @@ function isSupStart(index: number): boolean {
               <span v-if="run[0] === 'r'" class="os-r">{{ run[1] }}</span>
               <b v-else-if="run[0] === 'b'" class="os-b">{{ run[1] }}</b>
               <i v-else-if="run[0] === 'n'" class="os-n">{{ run[1] }}</i>
+              <span v-else-if="run[0] === 'x'" class="os-x">{{ run[1] }}</span>
               <template v-else>{{ run[1] }}</template>
             </template>
           </p>
@@ -135,6 +137,11 @@ function isSupStart(index: number): boolean {
   color: var(--os-name, #1b6fd1);
   font-style: italic;
   font-weight: 600;
+}
+
+/* 连祷各行补上的“应”：比原文略淡 */
+.os-x {
+  opacity: 0.7;
 }
 
 .os-sup-note {

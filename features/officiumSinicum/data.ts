@@ -2,8 +2,8 @@
 // yaojing.json：《要经汇集》横排简体本 PDF 文字层抽取（scripts/officium-sinicum/extract-yaojing.py）。
 // annual/：站内《周年瞻礼经》录文分篇（scripts/officium-sinicum/build-annual.mjs）。
 
-/** t = 正文，r = 小字礼规，b = 粗体（启、应），h = 标题字（标题里夹的小字礼规为 r），n = 待填姓名处“（某）”（只在显示时由 markNames 生成） */
-export type Run = [style: 't' | 'r' | 'b' | 'h' | 'H' | 'n', text: string]
+/** t = 正文，r = 小字礼规，b = 粗体（启、应），h = 标题字（标题里夹的小字礼规为 r），n = 待填姓名处“（某）”（只在显示时由 markNames 生成），x = 连祷各行补上的“应”（expandResponses 生成） */
+export type Run = [style: 't' | 'r' | 'b' | 'h' | 'H' | 'n' | 'x', text: string]
 
 /**
  * 待填姓名处的“某”（教宗某、主保某、我某……）统一写成“（某）”并单独成 n 段；已括注的（某）〔某〕也归一。
@@ -143,6 +143,31 @@ export class OfficiumSinicumLoader {
     }
     return this.sections.get(n)!
   }
+}
+
+/**
+ * 祷文（连祷）里“启：…应：…”之后缩进的各行只印呼名、没印“应”：按最近一次的“应”给每行补上（补入的字段标 x）。
+ * 各行自带“应”的不补，并以它作为其后各行的“应”；遇到标题重置。《周年瞻礼经》每行的启、应本来就分写，不受影响。
+ */
+export function expandResponses(items: Item[]): Item[] {
+  let resp: { colon: string, text: string } | undefined
+  return items.map((item) => {
+    if (item.k === 'h1' || item.k === 'h2') {
+      resp = undefined
+      return item
+    }
+    if (item.k !== 'p')
+      return item
+    const text = item.runs.map(r => r[1]).join('')
+    const found = /(?:^|[\s。])应(：|\s)\s*(\S.*?)\s*$/.exec(text)
+    if (found) {
+      resp = { colon: found[1] === '：' ? '：' : ' ', text: found[2] }
+      return item
+    }
+    if (item.ind && resp)
+      return { ...item, runs: [...item.runs, ['x', `   应${resp.colon}${resp.text}`] as Run] }
+    return item
+  })
 }
 
 /** 标题的简体文字（不含标题里夹的小字礼规），用来查拉丁；周年瞻礼经取简体 */
