@@ -23,13 +23,18 @@
 - 新礼中文：万有真原缺口、《每日颂祷》全书 OCR、圣咏对齐 → `docs/status/lh-zh.md`
 - 弥撒礼仪：离线脚本要改用引擎礼历、post-2002 庆日、专用颂谢词 → `docs/status/missale.md`
 - 1962 日课：中文缺口（夜课读经、集祷经）、利类思分行 → `docs/status/officium1962.md`
+- 1962 夜课圣经读经（据拉丁通行本改思高）：12-30 由 Sonnet 子代理分组在做，共 128 组。因额度暂停：12 组已完成，6 组暂停时在跑，从 g-0937 起没派发，还没合回 lines.json。复核清单在 `resources/officium1962-readings/groups/REVIEW.md`，接手方法见 `docs/status/officium1962.md`。
+- 1962 赞美诗翻译库：12-30 导出 150 首，按诗节，需要译 723 节；用户交给 agy 逐首翻译、自己逐首审。体例和提示词在 `resources/officium1962-hymns-zh/`；导入脚本和页面并排显示还没做 → `docs/status/officium1962.md`
+- 1956 港版《罗马弥撒经书》译文选项：12-30 只做了可行性调查。PDF 只有节期部分；2025–27 年拉丁块命中 12.9%，节期祝文命中 157/169。未实施，等用户决定 → `docs/status/officium1962.md`
 - 哥特日课：正式页 `/breviarium-gothicum/` 是 PL 86 版（数据 `public/data/breviarium-gothicum-pl/`，由 `Q:\文库\西班牙日课-v2` 导出）；纸本 ver2、ver1 存档 → `docs/status/gothicum.md`
 - 殉道圣人录：暂停，等译稿翻完 → `docs/status/martyrology.md`
 - 瞻礼单 `/dies/`（原名今日礼仪）：五个礼都有逐日信息（12-27 加加色丁礼；同日加东叙利亚传统 · 儒略历，依 Maclean 1894，含礼仪读经）→ `docs/status/dies.md`
 - 每日犹太祈祷/读经：在未合并分支 `origin/siddur-daily` → `docs/status/siddur.md`
+- 《彌撒經典》（1670）中拉对照：12-26 试点 3 篇（将临二、圣诞子夜、精修主教），拉丁取 Divinum Officium 1570 系统；中文须逐篇对页图重切，拉丁全部对上。用户定：拉丁照录 DO，中拉不合处当利类思意译不改，重点在切分配对；17 世纪印本 3 种已下载到 `_sources\missale-romanum-17c`，按需查。卷一按篇对印本页码/DO；卷二已完成（逐篇精校＋本人通读，`resources/missale1670-latin/curated-vol-2.json`，777 段、574 段配拉丁，乱码 7 段据页图补录），脚本在 `scripts/missale1670/`，输出 `vol-1.json`、`vol-2.json`；卷一：总礼规（RG，unavoce-ve.it）、弥撒礼节（RS，Documenta Catholica）已逐条精校（`curated-vol-1.json`，拉丁在 `latin-front.json`，脚本 `front-sources.mjs`、`build-latin-front.mjs`）；缺憾处理、预备经、年历说由 Haiku 子任务精校（卷一 8 篇全部有精校表，`check-curated.mjs` 校验通过）。Haiku 试改卷二第一批：多为无谓的起点截短，且把将临三进台经圣咏句并进礼规（改坏），未并入；其文字问题清单保留：`artifacts/m1670-curate/issues-vol1-batch3.json`（12 条）、`issues-vol2-batch1.json`（27 条），供日后定位页图重扫。注意 Read 工具单行超 2000 字会截断，精校材料要分行。**12-27 全书重识别**：PP-OCRv5（本机 GPU，环境 `Q:\Web-biblioteca\_sources\ocr-env`，torch 不装）＋ `_sources\ocr-tools\reorder.py` 按坐标排阅读顺序（双行小字先右后左），726 页结果在 `_sources\ocr-v5\`；`build-text-v5.mjs` 按篇接成 `text-v5/vol-N.json`；`port-curated-v5.mjs` 把旧精校表移植到新文本，移植不全的 16 篇由 Haiku 修；`segment-masses.mjs <卷> --v5` 输出 `vol-N.v5.json`（卷二 731 段、536 段配拉丁，DO 各部分无缺；卷一 8 篇 305 行，已经 Haiku 复查合并）。新文本无标点；弥撒常规/正典页（卷三开头）与礼历表的排序还要另调。新会话接手用 `docs/prompts/missale1670-latin.md`。卷三至五待做 → `docs/missale1670/LATIN_PARALLEL_PILOT.md`。未接页面、未提交。
 - 圣教日课 `/officium-sinicum/`（12-28 已推送）：两排可拖动模块，早/中/晚公念式，不存状态；早晚课等据《要经汇集》，瞻礼经据站内《周年瞻礼经》、按 1962 礼历配篇（含移期）。同日修周年瞻礼经录文 5 篇圣母德叙祷文、误加小字等。四样经未录入 → `docs/status/officium-sinicum.md`
 - 弥撒规程 `/missale-1962/`（12-29 已推送）：1962 拉丁弥撒常规 × 1948《彌撒規程》双栏对照，模式一完成；第二阶段当日专有经文、右栏切换、手机/暗色目视检查待做 → `docs/status/missale-1962.md`
 - 私人晨晚祷 `/oratio-privata/`（12-29 已合并 main 并推送，分支已删）：晨祷取当日弥撒读经与结束祷词，晚祷取次日诵读日课两篇，余为固定经文；版式照时辰礼仪页；入口只在首页文章置顶（星期六纪念圣母取消置顶）；规则与引擎逐日比对，测试 124 项通过；弥撒数据仅 2021–2036 → `docs/status/oratio-privata.md`
+- 圣经页 `/biblia/`（12-31 已推送，入口在汉文馆）：四福音拉丁（西斯笃克肋孟武加大）×中文（萧静山《新经全集》1981 扫描本，OCR 后与 2020 整理版对校分节，199 处小差异经 agy 看图核对，见 `docs/prompts/bible-xiao-review.md`）；页面没在浏览器里目视检查过；宗徒行实与书信未做 → `docs/status/bible-xiao.md`
 - 周年瞻礼经：已上到 PDF 第 317 页，之后是否继续待确认（记录见 `docs/archive/progress-2026-11.md`、`-12.md`）。
 
 ## 待用户决定
@@ -84,6 +89,7 @@
 
 - `CLAUDE.md`：协作规则；`AGENTS.md` 指向它；`README.md`：项目简介。
 - `docs/status/*.md`：各领域现状、待办、入口。
+- `docs/prompts/missale1670-latin.md`：新开会话继续《彌撒經典》中拉对照的提示词。
 - `docs/prompts/lh-completion.md`：新开会话继续时辰礼仪补齐（拉丁 Vel、《每日颂祷》OCR、中文）的提示词。
 - 长期说明：`docs/MARTYROLOGY_HANDOFF.md`、`docs/PSALM_TONES_HANDOFF.md`、`docs/SCORE_LAYOUT_LESSONS.md`、`docs/BOOKS_COLLECTIONS.md`、`docs/SUPPLEMENTAL_PSALMS_OCR_SOURCE.md`、`docs/LH_BOOK_GAP_FILL_RESULT.md`（旧流程）、`docs/missale/{MISSALE,HORAE-MISSA-CONIUNCTIO}.md`、`docs/officium1962/{PRODUCTION_RUNBOOK,LI_LEISI,TRANSLATION_WORKFLOW,DATA_PROVENANCE,LICENSES}.md`。
 - 引擎自己的文档：lh-engine `README.md`；officium-engine `HANDOFF.md`、`docs/PORTING_NOTES.md`。

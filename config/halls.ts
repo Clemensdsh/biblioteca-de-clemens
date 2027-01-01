@@ -67,6 +67,7 @@ export const halls: Hall[] = [
       { name: '圣教日课', url: '/officium-sinicum/', icon: 'i-ri-book-open-line', color: '#E8913A' },
       { name: '周年瞻礼经', url: '/annual-feasts/', icon: 'i-ri-file-text-line', color: '#E8913A' },
       { name: '弥撒经典', url: '/missale-1670/', icon: 'i-ri-book-open-line', color: '#E8913A' },
+      { name: '圣经（武加大·萧译）', url: '/biblia/', icon: 'i-ri-book-open-line', color: '#E8913A' },
       { name: '圣教日课（康熙年间）', url: '/shengjiao-rike-kangxi/', icon: 'i-ri-book-open-line', color: '#E8913A' },
     ],
     sections: ['周年瞻礼经', '公经与日诵', '教会文献', '译名研究'],

@@ -1,0 +1,48 @@
+# 萧静山《新经全集》上站（进行中）
+
+更新：2026-12-31。目标：先把萧译本放进站内“圣经”组件；思高本之前的天主教中文译本陆续补入。
+
+## 底本与分工（用户 12-31 定）
+
+- **正文、章末注释**：`Q:\文库\未分类\电子书\新经全集 (中国天主教教务委员会准) (Z-Library).pdf`（1981 年，857 页，超星图像扫描，无文字层）。PDF 页 = 印刷页 + 11；正文印刷页 1–845；目录在 PDF 第 5–6 页；第 7–11 页是“周年主日占礼圣经目录”（尚未录）。
+- **引言**：`Q:\下载\萧静山译本圣经（附吴经雄译圣咏）.pdf`（2020 整理版，617 页，Word 导出）。文字层 597 页乱码（字体映射错位，如 的→癿、人→亰、天→夛），页面图像清晰，要重新识别；末尾约第 599 页起是吴经熊译《圣咏》。
+- 民国献县原刊（1922，1937 年第六版）没有找到公开扫描。1981 版据说删了各章引言；2020 版是否完整保留待核。
+- 原书“诱感”等异体或误字照录，不改（用户定）。
+
+## 已做
+
+- 1981 版全书 PP-OCRv5（本机 GPU，约 11–16 分钟）。脚本在 `Q:\Web-biblioteca\_sources\xiao-tools\`：`ocr_pages_w.py`（带字框）、`add_ink.py`（补每字墨迹高度，用来区分夹排小字）。输出 `_sources\xiao-bible\ocr81w\json\`。
+- 解析脚本 `scripts/bible-xiao/parse-1981.mjs`（`debug-page.mjs` 看单页各行）：输出 `_sources\xiao-bible\parsed\books\NN.json` 与 `report.json`。每章 `{n,title,verses:[{v,text,h(小标题),pb(段首),g(夹排小字区间)}],notes:[{a,b,text}]}`，注释按章末、按节号。
+- 27 卷共 7946 节（通行本 7957）；Vulgate 对照差 ±1–5 的卷：宗徒行实 −5、得前 −2，其余 ±1。
+
+## 两版对照（12-31，四福音）
+
+- 2020 版也做了 OCR（`_sources\xiao-bible\ocr20w\`，5–617 页，约 12 分钟）。`scripts/bible-xiao/reconcile.mjs` 把两版正文去标点后按文字对位，以 2020 的节号校 1981 的分节；输出 `_sources\xiao-bible\parsed\recon\final\NN.json`（已清 OCR 杂质）和 `reconcile-report.json`。
+- 结果：节号与分界两版一致，仅路加 3:4 为 1981 漏号，据 2020 自动切开；四福音里 7 处“按空隙补切”的节号都与 2020 一致。两版同节文字完全相同 3180 节，有差异 252 节（单处差异 229，其中单字互换 137）；多为 2020 改字（哪/那、让/叫）或任一边 OCR 错字（干/千、已/己），未逐条核页图。
+- 2020 自己漏识 7 章标题、约 48 个节号，不影响 1981 的结构。
+
+## 站内“圣经”组件（12-31，拉丁已填，中文待 agy 核对后填）
+
+- 页面 `/biblia/`（`pages/biblia/index.vue`，noindex，暂无导航入口）：四福音，卷/章选择，显示“拉丁/中文/对照”，字号与拉丁栏宽照时辰礼仪页（设置存 localStorage 的 `biblia.*`，缺省沿用 `liturgiaHorarum.*`）；对照按节号对齐，小标题、夹排小字（小号灰字）、章末注释都有位置；中文缺失时只显示拉丁。未做手机/暗色目视检查，未在浏览器里跑过。
+- 数据层 `features/biblia/data.ts`（+`data.test.ts`，6 项通过）。拉丁 `public/data/biblia/vulgata/{mt,mc,lc,jo}.json` + `books.json`，由 `scripts/bible/build-vulgata.mjs` 从 Clementine Vulgate Project（公有领域，GitHub `BibleGet-I-O/Clementine-Vulgate` 的 `src/utf8/*.lat`，本机 `_sources\vulgate-clementina\`）生成；节数 1070/677/1151/879，与萧译完全一致。
+- 中文分片 `public/data/biblia/xiao/<id>.json`：`{id,name,chapters:[{n,title?,verses:[{v,text,h?,pb?,g?}],notes:[{a,b,text}]}]}`，`g` 是小字区间 `[起,止)`，`notes.a` 为空＝全章总注。由 `scripts/bible/build-xiao.mjs` 从 `parsed\recon\final`（或人工核对后的 `final-reviewed`）生成。**尚未生成，也没有放进 public。**
+
+## 外包给 agy（12-31）
+
+- 任务：四福音 199 处 1981/2020 小差异看图选字。提示词 `docs/prompts/bible-xiao-review.md`；工作区 `_sources\xiao-bible\review\`（`items.json`、`crops\`、`decisions.json`）；裁图脚本 `_sources\xiao-tools\crop_review.py`；落地脚本 `scripts/bible-xiao/apply-review.mjs`。其中 21 项没定位到页，先 skip。
+- 回来后我做：`apply-review.mjs` → `build-xiao.mjs parsed\recon\final-reviewed` → 抽样看页面 → 再决定是否放 public、加入口。
+- 没进裁图的：53 节较大差异（多为 2020 少了夹排小字）只留在 `reconcile-report.json` 的 `textDiff`；四福音 1981 版置信度 <0.9 的 24 行；2020 版引言、吴经熊《圣咏》。
+- 之后扩展到宗徒行实与书信：`reconcile.mjs` 的 2020 解析目前只到四福音（`BOOK_TITLES`），需放宽。
+
+## 上线前检查
+
+1. 四福音每章节数与拉丁逐章一致（已做总数；逐章对比待做）。
+2. 抽几章对照页图：小标题、小字、注释位置。
+3. 页面注明所据版本与“非法定译本”性质（1981 年中国天主教教务委员会准印；与 2020 整理版对校）。
+4. 决定入口位置（汉文馆或新增“圣经”入口）；目前没有导航。
+
+## 待核（report.json）
+
+- `verseGaps` 12 处（节号缺失/错认，未能自动补）；`guessed` 25 处（按句末大空隙补切的节号，需对页图）；`repaired` 12 处（3↔8、5↔6 等数位认错，按序号改）；`lowConf` 81 行（置信度 <0.9）。
+- 夹排小字边界可能差 1 个字；章末注释的段落合并规则见脚本。
+- 未做：2020 版引言 OCR、吴经熊《圣咏》、周年主日目录、页面组件与数据格式落地。
