@@ -39,7 +39,8 @@ const zhChapter = computed(() => zh.value?.chapters.find((c) => c.n === chapter.
 const hasZh = computed(() => !!zhChapter.value?.verses.length)
 const shownDisplay = computed<Display>(() => (hasZh.value ? display.value : 'latin'))
 const chapterNums = computed(() => Array.from({ length: book.value?.chapters ?? 0 }, (_, i) => i + 1))
-const shortName = (zhName: string) => zhName.replace(/福音$/, '')
+/** 卷名简称：一个字（玛、谷、路、若）；以后加入的卷若有重字再在此处区分 */
+const abbr = (zhName: string) => zhName[0]
 const clamp = (v: number, lo: number, hi: number, d: number) => Number.isFinite(v) && v > 0 ? Math.min(hi, Math.max(lo, v)) : d
 const CN = '零一二三四五六七八九'
 function cnNum(n: number): string {
@@ -200,8 +201,8 @@ const next = computed(() => {
     <section class="bb-tools no-print" aria-label="卷章与显示设置">
       <!-- 窄屏（右侧栏收起时）用的卷目；宽屏时卷目在右侧栏 -->
       <nav class="bb-tabs bb-tabs-inline" aria-label="选择卷">
-        <button v-for="b in books" :key="b.id" type="button" :class="{ 'is-current': bookId === b.id }" @click="go(b.id, 1)">
-          {{ shortName(b.zh) }}
+        <button v-for="b in books" :key="b.id" type="button" :class="{ 'is-current': bookId === b.id }" :title="b.zh" :aria-label="b.zh" @click="go(b.id, 1)">
+          {{ abbr(b.zh) }}
         </button>
       </nav>
 
@@ -251,8 +252,8 @@ const next = computed(() => {
         <h2>圣经</h2>
         <h3>福音</h3>
         <div class="bb-aside-grid">
-          <button v-for="b in books" :key="b.id" type="button" :class="{ 'is-current': bookId === b.id }" :title="`${b.zh} · ${b.la}`" @click="go(b.id, 1)">
-            {{ shortName(b.zh) }}
+          <button v-for="b in books" :key="b.id" type="button" :class="{ 'is-current': bookId === b.id }" :title="`${b.zh} · ${b.la}`" :aria-label="b.zh" @click="go(b.id, 1)">
+            {{ abbr(b.zh) }}
           </button>
         </div>
       </nav>
@@ -351,7 +352,7 @@ const next = computed(() => {
   color: var(--va-c-text);
   cursor: pointer;
 }
-.bb-tabs-inline button { padding-inline: 0.9rem; }
+.bb-tabs-inline button { min-width: 2.8rem; padding-inline: 0.7rem; }
 .bb-tabs-inline button.is-current { border-color: var(--va-c-primary); font-weight: 700; }
 .bb-icon { display: inline-grid; width: 2.5rem; padding: 0; place-items: center; font-size: 1.1rem; }
 .bb-icon:disabled, .bb-pager button:disabled { cursor: not-allowed; opacity: 0.42; }
@@ -459,5 +460,5 @@ const next = computed(() => {
   cursor: pointer;
 }
 :global(.bb-aside-grid button:hover) { background: var(--va-c-bg-soft, rgba(127, 127, 127, 0.12)); }
-:global(.bb-aside-grid button.is-current) { background: #4caf50; color: #fff; }
+:global(.bb-aside-grid button.is-current) { background: var(--va-c-primary); color: #fff; }
 </style>
