@@ -36,7 +36,7 @@
 
 ## 全新约上线（1-2，第二批）
 
-- `public/data/biblia/{vulgata,xiao}/` 现有 27 卷（宗徒行实至默示录的中文**未经看图核对**：`review2\` 的 210 项交 agy，提示词 `docs/prompts/bible-xiao-review-2.md`；回来后 `apply-review.mjs parsed\recon2 …` → 重新合并 `parsed\all` → `build-xiao.mjs`）。`books.json` 带 `abbr`（单字或二字简称）与 `group`。
+- `public/data/biblia/{vulgata,xiao}/` 现有 27 卷（宗徒行实至默示录的 210 项小差异已由 agy 看图核对：改 37、保持 142、skip 31，2026-01-02 已落到数据；提示词 `docs/prompts/bible-xiao-review-2.md`，报告 `review2\REPORT.md`。流程：`apply-review.mjs parsed\recon2 …` → 合并 `parsed\all`（四福音取 `recon\final-reviewed`，其余取 `recon2\final-reviewed`）→ `build-xiao.mjs`）。`books.json` 带 `abbr`（单字或二字简称）与 `group`。
 - 节号：拉丁（Clementine Project）与萧译每章节数一致，仅 4 章萧译自己分节不同（宗徒行实 7:60、罗马书 7:26、格林多前书 5:14、格林多后书 1:24），保留萧译编号；该处拉丁整节对应中文前一节，页面按节号并排，略有错位。另有手工补丁（`build-xiao.mjs` 的 `SPLITS`）：得前 2:8、得前 4:12（及其后各节 +1）、宗徒行实 28:31；重号节（章末注释首行被识成正文）自动改作注释。
 - 已知不足：部分章末注释的个别尾行位置不对（解析时短行归属有误，末节后的“\n”尾行被并到最后一条注释；路加 15 已手工归位，其他章未逐一核对）。
 - 解析脚本改动：注释区起点要求已读到拉丁本章节数附近（容差 2）才认（`LA_VERSES`）。
