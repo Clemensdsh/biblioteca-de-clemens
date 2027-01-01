@@ -1,6 +1,6 @@
 # 时辰礼仪（新礼）· 拉丁与引擎
 
-更新：2026-12-23。中文部分见 `lh-zh.md`。
+更新：2027-01-01。中文部分见 `lh-zh.md`。
 
 ## 现状
 
@@ -14,6 +14,7 @@
 - 网站侧接口：`features/liturgiaHorarum/data.ts` 的 `LiturgiaHorarumLoader`（manifest/day/eve/chinese）不变，内部调用 `BrowserLhClient`。测试数据来自 `features/liturgiaHorarum/engineTestData.ts`（按 2021–2036 逐日拼装）。
 - 上游 `Q:\文库\新礼拉丁日课进度\lh`：2014 年拉丁 PDF、旧 sourcekit 运行时与 SQLite 底库。12-31 审计（脚本 `coverage_scan.py`、`corpus_audit.py`、`option_blocks.py`、`commons_decl.py`，`pdf_units.py`/`vel_reach.py` 已改读 lh-engine `rows.json`，结果在 `check/`）：PDF 全书正文对底库覆盖 89.0%、对语料 82.3%；季节、平日、圣人专有没有缺文本（B 类只是标题与礼规行）；总则与 Ordinarium 是礼规说明文，不补。**真缺文本约 20 篇**：Hilarius 讲 Ps 126（Pro fundatore Ecclesiæ）、圣母午时祷短对答「O quam gloriósa est mater」、四篇福音 Mc 15,1–41 / Lc 23,1–49 / Mc 15,42–47 / Lc 23,50–56（四旬期附录）、祝福式 Formulae benedictionis 约 10 多式（四卷各一份）、4 月 28 日 Ludovicus Maria 集祷经「Deus, qui gressus」、Formulae actus 一段。其余在底库里有，只是配方没给选项。
 - **通用部分选项（12-31 试点，只做了 1 月 20 日 Fabianus）**：印本在圣人专有部分写「De Communi unius martyris, 1531, vel pastorum: pro papis, 1555」，即庆典可取几个通用部分。`data/latin/commons.json` 定义通用部分（标签、底库块前缀）并声明庆典→通用部分；`tools/latin/expand-commons.ts` 据此把配方里取自通用部分的栏目（赞美诗、简短读经与短对答咏、福音颂对经、祈求）改成 choice，默认项仍是原来的行，选项是另一通用部分的同栏目（`commons-render.ts` 渲染，已对语料现有行逐类核对）。选项带 `src`（来源）：页面上选了某个来源，后面同来源的选择自动跟着选，前面的不变（`features/liturgiaHorarum/carrySource.ts`）。拼装器 3 处要认这类 choice（`cm` 标记）。验证：`verify-hours` 与基线逐行一致，300 年 109,573 天 0 报错。
+- **延长守夜（附录「Cantica et Evangelia」，2027-01-01 拉丁全部做完，中文未做）**：礼规 GILH 73——诵读日课两篇读经之后、《赞主诗》（四旬期无）之前，加圣歌和福音。印本四卷各有一份附录（1319–1346、3246–3294、5128–5161、6976–7008 页；书签范围有缺页，按整段取）。数据 lh-engine/data/latin/vigil.json（由 lh/build_vigil.py 生成，不要手改）：78 个庆日 → 254 个配方版本（lt:vigil，标签「延长守夜：…」）：将临期至常年期各主日、圣周（周五三篇受难记、周六三篇福音）、复活期、圣三、圣体、圣心、基督普世君王、降生、主显、圣家、天主之母、洗礼、圣母始胎无染原罪、报喜、献主、洗者若翰、伯多禄保禄、显圣容、升天、举扬圣十字架、天使长、诸圣、圣若瑟，以及通用部分（祝圣教堂、圣母、宗徒、殉道者〔两组〕、一位圣人/贞女〔两组对经〕）挂到 20 个无专有条目的节日上（宗徒各节、圣母访亲与诞辰、拉特朗、斯德望、劳楞佐、圣婴殉道、抹大拉）。做法：圣歌正文和对经取底库（chval_*vg、*_cantvg），版头（序号、出处、标题、新约引言）按印本覆盖（底库出处写法不同：Sir/Eccli、Tob/Tb、Chr/Par、Ap/Apc），印本与底库字句不同的三处用 patch 改成印本（uild_vigil.py 的 PATCH）；福音正文取 PDF 文字层（igil_parse2.py：同一基线被拆开的行并回，节号后、引号内的 ./i 是文字层对空格的写法；各卷同一段福音字句偶有不同，按印本各存一份，相同的共用一行）；礼规行（「Evangelium de Communi, e Lectionario Missæ」等）原样成行。对经前后各一遍；第二卷各对经印「(T. P. allelúia)」，照印。对印本核对：lh/check_vigil.py（圣歌 0 处实质差异，对经全部找到）。erify-hours 忽略 lt:vigil，与基线逐行一致。网站测试：psalmTone.test 圣咏篇数 670→712，ubricsZh.test 对附录福音礼规行放过（中文待补，来自三册中文附录，不自译）。
 - 新开会话继续补齐：提示词见 `docs/prompts/lh-completion.md`。
 - 旧流程已作废：旧导出 `public/data/liturgia-horarum/` 和只针对它的 `scripts/liturgia-horarum/*.mjs` 已于 12-23 移出仓库（提交 `79b8a2fb`），放在本地归档 `Q:\Web-biblioteca\_archive\liturgia-horarum-old-export-2026-12-23\`，用几天没问题后删除。仓库里 `scripts/liturgia-horarum/` 只剩 `wanyou/`、`codex/` 原始素材和两个小脚本。
 
