@@ -1,6 +1,6 @@
-// 圣经页的数据层：拉丁（西斯笃克肋孟武加大）与中文（萧静山译本）各存一套分片，按“卷 id + 章 + 节号”对齐。
+// 圣经页的数据层：各版本按“卷 id + 章 + 节号”对齐，左右两栏可任选版本。
 // 拉丁：public/data/biblia/vulgata/<id>.json，由 scripts/bible/build-vulgata.mjs 生成。
-// 中文：public/data/biblia/xiao/<id>.json（文件缺失就只显示拉丁）；格式见 docs/status/bible-xiao.md。
+// 中文：public/data/biblia/{xiao,sigao}/<id>.json（文件缺失就当作该版本没有这一卷）；格式见 docs/status/bible-xiao.md。
 
 export interface BookInfo {
   id: string
@@ -11,7 +11,7 @@ export interface BookInfo {
   /** 分组（福音/宗徒行实/保禄书信/公函/默示录） */
   group: string
   chapters: number
-  /** 各章节数 */
+  /** 各章节数（拉丁本） */
   verses: number[]
 }
 
@@ -19,7 +19,7 @@ export interface LatinBook {
   id: string
   la: string
   zh: string
-  /** chapters[c-1][v-1] */
+  /** chapters[c-1][v-1]；诗体行以 \n 分开 */
   chapters: string[][]
 }
 
@@ -56,6 +56,29 @@ export interface ZhBook {
   chapters: ZhChapter[]
 }
 
+/** 版本的统一形态：拉丁本也转成同样的“章→节”结构，name 是该版本自己的卷名 */
+export type VBook = ZhBook
+
+export type VersionId = 'vulg' | 'xiao' | 'sigao'
+export type Side = VersionId | 'none'
+
+export interface VersionInfo {
+  id: VersionId
+  /** 下拉菜单里的全名 */
+  label: string
+  lang: 'la' | 'zh-CN'
+}
+
+export const VERSIONS: VersionInfo[] = [
+  { id: 'vulg', label: 'Vulgata Clementina（拉丁）', lang: 'la' },
+  { id: 'xiao', label: '新经全集（萧静山译）', lang: 'zh-CN' },
+  { id: 'sigao', label: '思高圣经', lang: 'zh-CN' },
+]
+/** 某一栏不选版本时的菜单文字（该栏空着，页面变成单栏） */
+export const NONE_LABEL = '— 空（单栏）—'
+export const DEFAULT_LEFT: VersionId = 'vulg'
+export const DEFAULT_RIGHT: VersionId = 'xiao'
+
 const BASE = '/data/biblia'
 const cache = new Map<string, Promise<unknown>>()
 
@@ -86,6 +109,19 @@ export async function loadZh(id: string): Promise<ZhBook | null> {
   return getJson<ZhBook>(`${BASE}/xiao/${id}.json`, true)
 }
 
+/** 读某个版本的一卷；没有这一卷（或文件缺失）返回 null */
+export async function loadVersion(version: VersionId, id: string): Promise<VBook | null> {
+  if (version === 'vulg') {
+    const la = await loadLatin(id)
+    return {
+      id,
+      name: la.la,
+      chapters: la.chapters.map((vs, i) => ({ n: i + 1, verses: vs.map((text, k) => ({ v: k + 1, text })), notes: [] })),
+    }
+  }
+  return getJson<VBook>(`${BASE}/${version}/${id}.json`, true)
+}
+
 /** 文本按夹排小字区间切段：[{t, small}] */
 export function glossSegments(text: string, g?: Array<[number, number]>): Array<{ t: string, small: boolean }> {
   if (!g?.length)
@@ -103,19 +139,18 @@ export function glossSegments(text: string, g?: Array<[number, number]>): Array<
   return out
 }
 
-/** 一章的对照行：按节号合并拉丁与中文；中文没有的节只显示拉丁 */
+/** 一章的对照行：两栏按节号合并，某栏没有该节就留空；只选一栏时另一栏恒为 undefined */
 export interface Row {
   v: number
-  la?: string
-  zh?: ZhVerse
+  cells: [ZhVerse | undefined, ZhVerse | undefined]
 }
 
-export function chapterRows(latin: LatinBook, zh: ZhBook | null, c: number): Row[] {
-  const la = latin.chapters[c - 1] ?? []
-  const zc = zh?.chapters.find((x) => x.n === c)
-  const byV = new Map<number, ZhVerse>((zc?.verses ?? []).map((v) => [v.v, v]))
-  const max = Math.max(la.length, ...byV.keys(), 0)
-  const rows: Row[] = []
-  for (let v = 1; v <= max; v++) rows.push({ v, la: la[v - 1], zh: byV.get(v) })
-  return rows
+export function chapterOf(book: VBook | null | undefined, c: number): ZhChapter | undefined {
+  return book?.chapters.find((x) => x.n === c)
+}
+
+export function chapterRows(left: VBook | null, right: VBook | null, c: number): Row[] {
+  const maps = [left, right].map((b) => new Map<number, ZhVerse>((chapterOf(b, c)?.verses ?? []).map((v) => [v.v, v])))
+  const nums = new Set<number>([...maps[0].keys(), ...maps[1].keys()])
+  return [...nums].sort((a, b) => a - b).map((v) => ({ v, cells: [maps[0].get(v), maps[1].get(v)] as Row['cells'] }))
 }

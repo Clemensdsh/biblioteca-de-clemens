@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { chapterRows, glossSegments, type LatinBook, type ZhBook } from './data'
+import { chapterRows, glossSegments, VERSIONS, type LatinBook, type VBook, type ZhBook } from './data'
 
 const load = (id: string) => JSON.parse(readFileSync(`public/data/biblia/vulgata/${id}.json`, 'utf8')) as LatinBook
 const loadZh = (id: string) => JSON.parse(readFileSync(`public/data/biblia/xiao/${id}.json`, 'utf8')) as ZhBook
@@ -20,7 +20,7 @@ describe('拉丁分片', () => {
 
   it('简称唯一，分组按序', () => {
     expect(new Set(idx.books.map((b) => b.abbr)).size).toBe(27)
-    expect([...new Set(idx.books.map((b) => b.group))]).toEqual(['福音', '宗徒行实', '保禄书信', '公函', '默示录'])
+    expect([...new Set(idx.books.map((b) => b.group))]).toEqual(['福音', '宗徒大事录', '保禄书信', '公函', '默示录'])
   })
 
   it('已知节数：玛 1070、谷 677、路 1151、若 879', () => {
@@ -65,16 +65,38 @@ describe('glossSegments', () => {
   })
 })
 
-describe('chapterRows', () => {
-  const la: LatinBook = { id: 'x', la: 'X', zh: '甲', chapters: [['a', 'b', 'c']] }
-  it('没有中文时只给拉丁', () => {
-    expect(chapterRows(la, null, 1).map((r) => [r.v, r.la, r.zh])).toEqual([[1, 'a', undefined], [2, 'b', undefined], [3, 'c', undefined]])
+describe('思高分片', () => {
+  it('27 卷齐全，章数与拉丁一致，节号连续', () => {
+    for (const b of idx.books) {
+      const z = JSON.parse(readFileSync(`public/data/biblia/sigao/${b.id}.json`, 'utf8')) as ZhBook
+      expect(z.chapters.length).toBe(b.chapters)
+      for (const c of z.chapters) {
+        expect(c.verses.length).toBeGreaterThan(0)
+        expect(c.verses.every((v) => v.text.length > 0)).toBe(true)
+      }
+    }
   })
-  it('按节号合并中文（缺的节留空）', () => {
-    const zh: ZhBook = { id: 'x', name: '甲', chapters: [{ n: 1, verses: [{ v: 1, text: '一' }, { v: 3, text: '三', h: '小标题' }], notes: [] }] }
-    const rows = chapterRows(la, zh, 1)
-    expect(rows[0].zh?.text).toBe('一')
-    expect(rows[1].zh).toBeUndefined()
-    expect(rows[2].zh?.h).toBe('小标题')
+})
+
+describe('版本菜单', () => {
+  it('三个版本，默认左拉丁右萧译所需的版本都在', () => {
+    expect(VERSIONS.map((v) => v.id)).toEqual(['vulg', 'xiao', 'sigao'])
+  })
+})
+
+describe('chapterRows', () => {
+  const mk = (id: string, nums: number[]): VBook => ({ id, name: id, chapters: [{ n: 1, verses: nums.map((v) => ({ v, text: `t${v}` })), notes: [] }] })
+  it('单栏：只列有的节', () => {
+    expect(chapterRows(mk('a', [1, 2, 3]), null, 1).map((r) => [r.v, r.cells[0]?.text, r.cells[1]])).toEqual([[1, 't1', undefined], [2, 't2', undefined], [3, 't3', undefined]])
+  })
+  it('两栏：按节号合并，缺的节留空', () => {
+    const rows = chapterRows(mk('a', [1, 2, 3]), mk('b', [1, 3, 4]), 1)
+    expect(rows.map((r) => r.v)).toEqual([1, 2, 3, 4])
+    expect(rows[1].cells[1]).toBeUndefined()
+    expect(rows[3].cells[0]).toBeUndefined()
+  })
+  it('左右选同一版本也可以', () => {
+    const a = mk('a', [1, 2])
+    expect(chapterRows(a, a, 1).every((r) => r.cells[0] && r.cells[1])).toBe(true)
   })
 })

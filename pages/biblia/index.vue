@@ -1,11 +1,16 @@
 <script setup lang="ts">
-// 圣经：拉丁（西斯笃克肋孟武加大）× 中文（萧静山《新经全集》）对照。目前只有四福音，之后会加入其他版本与注释。
-// 版式、工具栏、字号/栏宽/显示方式的保存方式照时辰礼仪页（pages/liturgia-horarum/index.vue）。
-// 卷目放在右侧栏（.yun-aside）里；窄屏侧栏收起时，页内有一份同样的卷目。
+// 圣经：左右两栏各选一个版本（拉丁克肋孟武加大、萧静山《新经全集》、思高圣经），可选同一版本，也可一栏选“空”变成单栏。
+// 第一次进入：左栏拉丁、右栏新经全集，若望福音第 1 章；之后记住上次的选择。目前只有新约。
+// 版式、工具栏、字号/栏宽的保存方式照时辰礼仪页（pages/liturgia-horarum/index.vue）。
+// 卷目放在右侧栏（.yun-aside）里；窄屏侧栏收起时，页内有一个下拉选单。
 // 数据层见 features/biblia/data.ts；说明见 docs/status/bible-xiao.md。
 import { useHead } from '@unhead/vue'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { chapterRows, glossSegments, loadBooks, loadLatin, loadZh, type BookInfo, type LatinBook, type ZhBook, type ZhNote } from '../../features/biblia/data'
+import {
+  chapterOf, chapterRows, DEFAULT_LEFT, DEFAULT_RIGHT, glossSegments, loadBooks, loadVersion, NONE_LABEL, VERSIONS,
+  type BookInfo, type Side, type VBook, type VersionId, type ZhNote,
+} from '../../features/biblia/data'
+import { isWord, loadLaChapter, loadLaDict, morphZh, type LaChapter, type LaGloss, type LaToken } from '../../features/biblia/latinMorph'
 
 useHead({
   title: '圣经',
@@ -13,44 +18,55 @@ useHead({
   meta: [{ name: 'robots', content: 'noindex' }],
 })
 
-type Display = 'latin' | 'chinese' | 'parallel'
 const KEY = 'biblia.'
 const DEFAULT = { id: 'jo', c: 1 } // 第一次进入：若望福音第 1 章
 
 const books = ref<BookInfo[]>([])
 const bookId = ref(DEFAULT.id)
 const chapter = ref(DEFAULT.c)
-const display = ref<Display>('parallel')
-const fontScale = ref(1)
-const zhFontScale = ref(1)
-const columnWidth = ref(50)
-const latin = ref<LatinBook | null>(null)
-const zh = ref<ZhBook | null>(null)
+const left = ref<Side>(DEFAULT_LEFT)
+const right = ref<Side>(DEFAULT_RIGHT)
+const fontScale = ref(1.2)
+const zhFontScale = ref(1.2)
+const columnWidth = ref(53)
+const vbooks = ref<[VBook | null, VBook | null]>([null, null])
 const loading = ref(true)
 const message = ref('')
 const asideReady = ref(false)
-const openNote = ref<number | null>(null)
+const openNote = ref<string | null>(null)
+/** 拉丁逐词：开关、当前章的逐词数据、释义词典、词义卡片 */
+const interlinear = ref(false)
+const laChapter = ref<LaChapter | null>(null)
+const laDict = ref<Record<string, LaGloss> | null>(null)
+const card = ref<{ tok: LaToken, x: number, y: number, pinned: boolean } | null>(null)
 let ready = false
 let ticket = 0
 
 const book = computed(() => books.value.find((b) => b.id === bookId.value))
-const rows = computed(() => (latin.value ? chapterRows(latin.value, zh.value, chapter.value) : []))
-const zhChapter = computed(() => zh.value?.chapters.find((c) => c.n === chapter.value))
-const hasZh = computed(() => !!zhChapter.value?.verses.length)
-const shownDisplay = computed<Display>(() => (hasZh.value ? display.value : 'latin'))
+const sides = computed<Side[]>(() => [left.value, right.value])
+const active = computed(() => [0, 1].filter((i) => sides.value[i] !== 'none'))
+const twoCols = computed(() => active.value.length === 2)
+const langOf = (i: number) => VERSIONS.find((v) => v.id === sides.value[i])?.lang ?? 'zh-CN'
+const labelOf = (i: number) => VERSIONS.find((v) => v.id === sides.value[i])?.label ?? ''
+const anyLatin = computed(() => active.value.some((i) => langOf(i) === 'la'))
+const anyZh = computed(() => active.value.some((i) => langOf(i) !== 'la'))
+const rows = computed(() => chapterRows(active.value.includes(0) ? vbooks.value[0] : null, active.value.includes(1) ? vbooks.value[1] : null, chapter.value))
+const chapters = computed(() => [0, 1].map((i) => (sides.value[i] === 'none' ? undefined : chapterOf(vbooks.value[i], chapter.value))))
 const chapterNums = computed(() => Array.from({ length: book.value?.chapters ?? 0 }, (_, i) => i + 1))
-/** 卷目按组排列（福音、宗徒行实、保禄书信……）；简称取自 books.json 的 abbr */
-const groups = computed(() => {
-  const out: Array<{ name: string, items: BookInfo[] }> = []
-  for (const b of books.value) {
-    const g = out[out.length - 1]
-    if (g && g.name === b.group)
-      g.items.push(b)
-    else
-      out.push({ name: b.group, items: [b] })
-  }
-  return out
+/** 章标题用的中文卷名：取第一个中文栏所选版本自己的卷名（萧译“宗徒行实”、思高“宗徒大事录”） */
+const zhName = computed(() => {
+  const i = active.value.find((k) => langOf(k) !== 'la')
+  return (i != null ? vbooks.value[i]?.name : null) ?? book.value?.zh ?? ''
 })
+const zhTitle = computed(() => {
+  const i = active.value.find((k) => langOf(k) !== 'la')
+  return i != null ? chapters.value[i]?.title : undefined
+})
+const zhIntro = computed(() => {
+  const i = active.value.find((k) => langOf(k) !== 'la')
+  return i != null ? chapters.value[i]?.intro : undefined
+})
+const missing = computed(() => active.value.filter((i) => !chapters.value[i]?.verses.length).map((i) => labelOf(i)))
 const clamp = (v: number, lo: number, hi: number, d: number) => Number.isFinite(v) && v > 0 ? Math.min(hi, Math.max(lo, v)) : d
 const CN = '零一二三四五六七八九'
 function cnNum(n: number): string {
@@ -63,26 +79,107 @@ function cnNum(n: number): string {
   return String(n)
 }
 
-/** 本章注释，编号 1…n（按书中顺序）；a 为空的是全章总注，记号挂在章标题上 */
-const notes = computed<Array<ZhNote & { no: number }>>(() => (zhChapter.value?.notes ?? []).map((n, i) => ({ ...n, no: i + 1 })))
-const notesByVerse = computed(() => {
-  const m = new Map<number, Array<ZhNote & { no: number }>>()
-  for (const n of notes.value) {
-    if (n.a == null)
-      continue
-    m.set(n.a, [...(m.get(n.a) ?? []), n])
+/** 卷目按组排列；简称取自 books.json 的 abbr */
+const groups = computed(() => {
+  const out: Array<{ name: string, items: BookInfo[] }> = []
+  for (const b of books.value) {
+    const g = out[out.length - 1]
+    if (g && g.name === b.group)
+      g.items.push(b)
+    else
+      out.push({ name: b.group, items: [b] })
+  }
+  return out
+})
+
+/** 各栏的注释，编号 1…n；a 为空的是全章总注，记号挂在章标题上 */
+type N = ZhNote & { no: number, key: string }
+const notes = computed<N[][]>(() => [0, 1].map((i) => (chapters.value[i]?.notes ?? []).map((n, k) => ({ ...n, no: k + 1, key: `${i}-${k + 1}` }))))
+const notesByVerse = computed(() => notes.value.map((list) => {
+  const m = new Map<number, N[]>()
+  for (const n of list) {
+    if (n.a != null)
+      m.set(n.a, [...(m.get(n.a) ?? []), n])
   }
   return m
-})
-const chapterNotes = computed(() => notes.value.filter((n) => n.a == null))
+}))
 const refText = (n: ZhNote) => (n.a == null ? '全章总注' : n.a === n.b ? `第 ${n.a} 节注释` : `第 ${n.a}—${n.b} 节注释`)
-/** 点记号：开/关注释框 */
-const toggleNote = (no: number) => { openNote.value = openNote.value === no ? null : no }
+const toggleNote = (key: string) => { openNote.value = openNote.value === key ? null : key }
 const onDocClick = (e: MouseEvent) => {
-  if (openNote.value != null && !(e.target as HTMLElement).closest('.bb-fn-wrap'))
+  const el = e.target as HTMLElement
+  if (openNote.value != null && !el.closest('.bb-fn-wrap'))
     openNote.value = null
+  if (card.value?.pinned && !el.closest('.bb-card') && !el.closest('[data-w]'))
+    card.value = null
 }
-const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') openNote.value = null }
+const onKey = (e: KeyboardEvent) => {
+  if (e.key === 'Escape') {
+    openNote.value = null
+    card.value = null
+  }
+}
+
+/** 拉丁逐词：只在某一栏选了拉丁本、且这一章有逐词数据时生效 */
+const latinSide = computed(() => sides.value.findIndex((s) => s === 'vulg'))
+const interOn = computed(() => interlinear.value && latinSide.value >= 0 && !!laChapter.value)
+const laVerse = (v: number) => (interOn.value ? laChapter.value!.verses.find((x) => x.v === v) : undefined)
+const glossOf = (t: LaToken) => laDict.value?.[t.l]
+async function loadInter() {
+  if (!interlinear.value || latinSide.value < 0) {
+    laChapter.value = null
+    return
+  }
+  const [ch, dict] = await Promise.all([loadLaChapter(bookId.value, chapter.value).catch(() => null), laDict.value ? Promise.resolve(laDict.value) : loadLaDict().catch(() => null)])
+  laChapter.value = ch
+  laDict.value = dict
+}
+watch([interlinear, bookId, chapter, left, right], () => {
+  card.value = null
+  if (ready)
+    loadInter()
+  try {
+    localStorage.setItem(`${KEY}interlinear`, interlinear.value ? '1' : '0')
+  }
+  catch {}
+})
+
+/** 词义卡片：单例；悬停预览，点击钉住（再点或点空白处关闭），事件委托在栏容器上 */
+function tokenFrom(e: Event): { tok: LaToken, el: HTMLElement } | null {
+  const el = (e.target as HTMLElement).closest<HTMLElement>('[data-w]')
+  if (!el || !laChapter.value)
+    return null
+  const [v, li, ti] = el.dataset.w!.split('.').map(Number)
+  const tok = laChapter.value.verses.find((x) => x.v === v)?.lines[li]?.[ti]
+  return tok ? { tok, el } : null
+}
+function placeCard(el: HTMLElement, tok: LaToken, pinned: boolean) {
+  const r = el.getBoundingClientRect()
+  const w = Math.min(320, window.innerWidth - 16)
+  card.value = { tok, x: Math.max(8, Math.min(r.left, window.innerWidth - w - 8)), y: r.bottom + 6, pinned }
+}
+function onWordOver(e: MouseEvent) {
+  if (card.value?.pinned)
+    return
+  const h = tokenFrom(e)
+  if (h)
+    placeCard(h.el, h.tok, false)
+}
+function onWordOut(e: MouseEvent) {
+  if (!card.value?.pinned && !(e.relatedTarget as HTMLElement | null)?.closest?.('[data-w]'))
+    card.value = null
+}
+function onWordClick(e: MouseEvent) {
+  const h = tokenFrom(e)
+  if (!h)
+    return
+  e.stopPropagation()
+  if (card.value?.pinned && card.value.tok === h.tok)
+    card.value = null
+  else
+    placeCard(h.el, h.tok, true)
+}
+
+const isSide = (s: string | null): s is Side => s === 'none' || VERSIONS.some((v) => v.id === s)
 
 onMounted(async () => {
   asideReady.value = !!document.querySelector('.yun-aside')
@@ -91,15 +188,27 @@ onMounted(async () => {
   const q = new URLSearchParams(location.search)
   let last: { id: string, c: number } | null = null
   try {
-    fontScale.value = clamp(Number(localStorage.getItem(`${KEY}font`) ?? localStorage.getItem('liturgiaHorarum.font')), 0.9, 1.35, 1)
-    zhFontScale.value = clamp(Number(localStorage.getItem(`${KEY}zhFont`) ?? localStorage.getItem('liturgiaHorarum.zhFont')), 0.9, 1.35, 1)
-    columnWidth.value = clamp(Number(localStorage.getItem(`${KEY}columnWidth`) ?? localStorage.getItem('liturgiaHorarum.columnWidth')), 35, 65, 50)
-    const d = localStorage.getItem(`${KEY}display`) ?? localStorage.getItem('liturgiaHorarum.display')
-    if (d === 'latin' || d === 'chinese' || d === 'parallel')
-      display.value = d
+    // 缺省：拉丁字号 1.2、中文字号 1.2、左栏宽 53%（不再沿用时辰礼仪页的设置）
+    fontScale.value = clamp(Number(localStorage.getItem(`${KEY}font`) ?? 1.2), 0.9, 1.35, 1.2)
+    zhFontScale.value = clamp(Number(localStorage.getItem(`${KEY}zhFont`) ?? 1.2), 0.9, 1.35, 1.2)
+    columnWidth.value = clamp(Number(localStorage.getItem(`${KEY}columnWidth`) ?? 53), 35, 65, 53)
+    const l = localStorage.getItem(`${KEY}left`)
+    const r = localStorage.getItem(`${KEY}right`)
+    if (isSide(l) && isSide(r) && !(l === 'none' && r === 'none')) {
+      left.value = l
+      right.value = r
+    }
     last = JSON.parse(localStorage.getItem(`${KEY}last`) ?? 'null')
+    interlinear.value = localStorage.getItem(`${KEY}interlinear`) === '1'
   }
   catch {}
+  // 网址参数 ?l=vulg&r=sigao 优先（none 表示空）
+  const ql = q.get('l')
+  const qr = q.get('r')
+  if (isSide(ql) && isSide(qr) && !(ql === 'none' && qr === 'none')) {
+    left.value = ql
+    right.value = qr
+  }
   try {
     books.value = await loadBooks()
   }
@@ -122,6 +231,7 @@ onMounted(async () => {
   }
   ready = true
   await load()
+  loadInter()
   const hash = location.hash.replace('#', '')
   if (hash)
     requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView({ block: 'center' }))
@@ -132,16 +242,31 @@ onBeforeUnmount(() => {
   document.removeEventListener('keydown', onKey)
 })
 
-watch([fontScale, zhFontScale, columnWidth, display], () => {
+watch([fontScale, zhFontScale, columnWidth, left, right], () => {
   if (!ready)
     return
   try {
     localStorage.setItem(`${KEY}font`, String(fontScale.value))
     localStorage.setItem(`${KEY}zhFont`, String(zhFontScale.value))
     localStorage.setItem(`${KEY}columnWidth`, String(columnWidth.value))
-    localStorage.setItem(`${KEY}display`, display.value)
+    localStorage.setItem(`${KEY}left`, left.value)
+    localStorage.setItem(`${KEY}right`, right.value)
   }
   catch {}
+  syncUrl()
+})
+
+// 两栏都选“空”没有意义：退回刚才的选择
+watch([left, right], ([l, r], [pl, pr]) => {
+  if (l === 'none' && r === 'none') {
+    if (l !== pl)
+      left.value = pl
+    else
+      right.value = pr
+    return
+  }
+  if (ready && (l !== pl || r !== pr))
+    load()
 })
 
 async function load() {
@@ -149,11 +274,11 @@ async function load() {
   loading.value = true
   message.value = ''
   try {
-    const [la, zhBook] = await Promise.all([loadLatin(bookId.value), loadZh(bookId.value).catch(() => null)])
+    const get = (s: Side) => (s === 'none' ? Promise.resolve(null) : loadVersion(s as VersionId, bookId.value).catch(() => null))
+    const [a, b] = await Promise.all([get(left.value), get(right.value)])
     if (mine !== ticket)
       return
-    latin.value = la
-    zh.value = zhBook
+    vbooks.value = [a, b]
   }
   catch (e) {
     if (mine === ticket)
@@ -165,6 +290,16 @@ async function load() {
   }
 }
 
+function syncUrl() {
+  const url = new URL(location.href)
+  url.searchParams.set('b', bookId.value)
+  url.searchParams.set('c', String(chapter.value))
+  url.searchParams.set('l', left.value)
+  url.searchParams.set('r', right.value)
+  url.hash = ''
+  history.replaceState(null, '', url)
+}
+
 function go(id: string, c: number) {
   const bookChanged = id !== bookId.value
   bookId.value = id
@@ -174,14 +309,15 @@ function go(id: string, c: number) {
     localStorage.setItem(`${KEY}last`, JSON.stringify({ id, c }))
   }
   catch {}
-  const url = new URL(location.href)
-  url.searchParams.set('b', id)
-  url.searchParams.set('c', String(c))
-  url.hash = ''
-  history.replaceState(null, '', url)
+  syncUrl()
   if (bookChanged)
     load()
   nextTick(() => window.scrollTo({ top: 0 }))
+}
+function swap() {
+  const l = left.value
+  left.value = right.value
+  right.value = l
 }
 const prev = computed(() => {
   if (chapter.value > 1)
@@ -204,11 +340,11 @@ const next = computed(() => {
       <h1>圣经</h1>
       <p class="bb-subtitle">
         <span lang="la">Biblia Sacra Vulgatæ Editionis, Sixti V Pontificis Maximi jussu recognita, atque Clementis VIII auctoritate edita</span><br>
-        中文：萧静山《新经全集》（1981 年中国天主教教务委员会准本）
+        中文：萧静山《新经全集》（1981 年中国天主教教务委员会准本）、思高圣经
       </p>
     </header>
 
-    <section class="bb-tools no-print" aria-label="卷章与显示设置">
+    <section class="bb-tools no-print" aria-label="卷章与版本设置">
       <!-- 窄屏（右侧栏收起时）用的卷目；宽屏时卷目在右侧栏 -->
       <nav class="bb-tabs bb-tabs-inline" aria-label="选择卷">
         <label class="bb-field">
@@ -239,29 +375,45 @@ const next = computed(() => {
 
       <div class="bb-row">
         <label class="bb-field">
-          <span>显示</span>
-          <select v-model="display">
-            <option value="latin">拉丁</option>
-            <option value="chinese" :disabled="!hasZh">中文</option>
-            <option value="parallel" :disabled="!hasZh">对照</option>
+          <span>左栏</span>
+          <select v-model="left" aria-label="左栏版本">
+            <option v-for="v in VERSIONS" :key="v.id" :value="v.id">{{ v.label }}</option>
+            <option value="none">{{ NONE_LABEL }}</option>
           </select>
         </label>
+        <button class="bb-icon" type="button" aria-label="左右栏对调" title="左右栏对调" @click="swap">
+          <span class="i-ri-arrow-left-right-line" aria-hidden="true" />
+        </button>
         <label class="bb-field">
+          <span>右栏</span>
+          <select v-model="right" aria-label="右栏版本">
+            <option v-for="v in VERSIONS" :key="v.id" :value="v.id">{{ v.label }}</option>
+            <option value="none">{{ NONE_LABEL }}</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="bb-row">
+        <label v-if="latinSide >= 0" class="bb-field bb-check" title="拉丁原文每词下显示中文简义，悬停或点击看词元与词形（试验，机器生成）">
+          <input v-model="interlinear" type="checkbox">
+          <span>拉丁逐词（试验）</span>
+        </label>
+        <label v-if="anyLatin" class="bb-field">
           <span>拉丁字号</span>
           <input v-model.number="fontScale" type="range" min="0.9" max="1.35" step="0.05">
         </label>
-        <label v-if="shownDisplay !== 'latin'" class="bb-field">
+        <label v-if="anyZh" class="bb-field">
           <span>中文字号</span>
           <input v-model.number="zhFontScale" type="range" min="0.9" max="1.35" step="0.05">
         </label>
-        <label v-if="shownDisplay === 'parallel'" class="bb-field">
-          <span>拉丁栏宽 {{ columnWidth }}%</span>
+        <label v-if="twoCols" class="bb-field">
+          <span>左栏宽度 {{ columnWidth }}%</span>
           <input v-model.number="columnWidth" type="range" min="35" max="65" step="1">
         </label>
       </div>
     </section>
 
-    <!-- 右侧栏：选卷（以后加入思高、希腊文、希伯来文等版本时，在此按约/类分组） -->
+    <!-- 右侧栏：选卷（以后加入希腊文、希伯来文等版本时，在此按约/类分组） -->
     <Teleport v-if="asideReady" to=".yun-aside">
       <nav class="bb-aside no-print" aria-label="选择卷">
         <h2>圣经</h2>
@@ -276,53 +428,71 @@ const next = computed(() => {
       </nav>
     </Teleport>
 
-    <section v-if="loading && !latin" class="bb-status" role="status" aria-live="polite">正在加载经文……</section>
+    <!-- 词义卡片（单例） -->
+    <div v-if="card" class="bb-card no-print" :style="{ left: `${card.x}px`, top: `${card.y}px` }" role="tooltip">
+      <p class="bb-card-t"><span lang="la">{{ card.tok.t }}</span><small v-if="card.tok.l.toLowerCase() !== card.tok.t.toLowerCase()"> ← <span lang="la">{{ card.tok.l }}</span></small></p>
+      <p class="bb-card-g">{{ glossOf(card.tok)?.g ?? '（暂无释义）' }}<small v-if="glossOf(card.tok)?.n">　{{ glossOf(card.tok)?.n }}</small></p>
+      <p class="bb-card-m">{{ morphZh(card.tok.p, card.tok.m) }}</p>
+      <p v-if="card.tok.u" class="bb-card-u">两个标注模型意见不一致，词性与词形仅供参考</p>
+    </div>
+
+    <section v-if="loading && !vbooks[0] && !vbooks[1]" class="bb-status" role="status" aria-live="polite">正在加载经文……</section>
     <section v-else-if="message" class="bb-status is-error" role="alert">{{ message }}</section>
 
     <article
-      v-if="latin && book"
+      v-if="book && (vbooks[0] || vbooks[1] || !loading)"
       class="bb-chapter"
       :class="{ 'is-loading': loading }"
       :style="{ '--bb-font-scale': fontScale, '--bb-zh-font-scale': zhFontScale, '--bb-column-width': `${columnWidth}%` }"
     >
       <header class="bb-chapter-header">
-        <h2 lang="la">{{ book.la }}<small>Caput {{ chapter }}</small></h2>
-        <p v-if="shownDisplay !== 'latin'" class="bb-title-zh" lang="zh-CN">
-          {{ book.zh }}　第{{ cnNum(chapter) }}章<template v-if="zhChapter?.title">　{{ zhChapter.title }}</template>
-          <span v-for="n in chapterNotes" :key="n.no" class="bb-fn-wrap">
-            <button type="button" class="bb-fn" :aria-expanded="openNote === n.no" :title="refText(n)" @click.stop="toggleNote(n.no)">{{ n.no }}</button>
-            <span v-if="openNote === n.no" class="bb-pop" role="note"><b>{{ refText(n) }}</b>{{ n.text }}</span>
-          </span>
+        <h2 v-if="anyLatin" lang="la">{{ book.la }}<small>Caput {{ chapter }}</small></h2>
+        <p v-if="anyZh" class="bb-title-zh" lang="zh-CN">
+          {{ zhName }}　第{{ cnNum(chapter) }}章<template v-if="zhTitle">　{{ zhTitle }}</template>
+          <template v-for="i in active" :key="`t${i}`">
+            <span v-for="n in notes[i].filter((x) => x.a == null)" :key="n.key" class="bb-fn-wrap">
+              <button type="button" class="bb-fn" :aria-expanded="openNote === n.key" :title="refText(n)" @click.stop="toggleNote(n.key)">{{ n.no }}</button>
+              <span v-if="openNote === n.key" class="bb-pop" role="note"><b>{{ refText(n) }}</b>{{ n.text }}</span>
+            </span>
+          </template>
         </p>
-        <p v-if="zhChapter?.intro && shownDisplay !== 'latin'" class="bb-intro" lang="zh-CN">{{ zhChapter.intro }}</p>
-        <p v-if="!hasZh" class="bb-note-missing">此章中文尚未录入。</p>
+        <p v-if="zhIntro && anyZh" class="bb-intro" lang="zh-CN">{{ zhIntro }}</p>
+        <p v-if="!loading && missing.length" class="bb-note-missing">此章尚未录入：{{ missing.join('、') }}。</p>
+        <p v-if="interlinear && latinSide >= 0 && !laChapter && !loading" class="bb-note-missing">此章暂无拉丁逐词数据（目前只有四福音）。</p>
+        <p v-if="interOn" class="bb-note-missing">逐词的词元、词形由 LatinCy 自动标注，中文简义为机器生成，均待校对。</p>
       </header>
 
       <template v-for="r in rows" :key="r.v">
-        <div v-if="r.zh?.h && shownDisplay !== 'latin'" class="bb-heading-row" :class="{ 'bb-parallel': shownDisplay === 'parallel' }">
-          <div v-if="shownDisplay === 'parallel'" class="bb-cell" />
-          <h3 class="bb-heading" lang="zh-CN">{{ r.zh.h }}</h3>
+        <div v-if="active.some((i) => r.cells[i]?.h)" class="bb-heading-row" :class="{ 'bb-parallel': twoCols }">
+          <div v-for="i in active" :key="i" class="bb-cell">
+            <h3 v-if="r.cells[i]?.h" class="bb-heading" lang="zh-CN">{{ r.cells[i]!.h }}</h3>
+          </div>
         </div>
-        <div :id="`v${r.v}`" class="bb-verse" :class="{ 'bb-parallel': shownDisplay === 'parallel', 'is-para': r.zh?.pb }">
-          <p v-if="shownDisplay !== 'chinese'" class="bb-cell bb-la" lang="la">
-            <sup class="bb-num">{{ r.v }}</sup>{{ r.la }}
-          </p>
-          <p v-if="shownDisplay !== 'latin'" class="bb-cell bb-zh" lang="zh-CN">
-            <sup class="bb-num">{{ r.v }}</sup><template v-if="r.zh"><template v-for="(s, i) in glossSegments(r.zh.text, r.zh.g)" :key="i"><small v-if="s.small" class="bb-gloss">{{ s.t }}</small><template v-else>{{ s.t }}</template></template></template>
-            <span v-for="n in notesByVerse.get(r.v) ?? []" :key="n.no" class="bb-fn-wrap">
-              <button type="button" class="bb-fn" :aria-expanded="openNote === n.no" :title="refText(n)" @click.stop="toggleNote(n.no)">{{ n.no }}</button>
-              <span v-if="openNote === n.no" class="bb-pop" role="note"><b>{{ refText(n) }}</b>{{ n.text }}</span>
+        <div :id="`v${r.v}`" class="bb-verse" :class="{ 'bb-parallel': twoCols, 'is-para': active.some((i) => r.cells[i]?.pb) }">
+          <p
+            v-for="i in active"
+            :key="i"
+            class="bb-cell"
+            :class="langOf(i) === 'la' ? 'bb-la' : 'bb-zh'"
+            :lang="langOf(i) === 'la' ? 'la' : 'zh-CN'"
+          >
+            <sup class="bb-num">{{ r.v }}</sup><template v-if="i === latinSide && laVerse(r.v)"><template v-for="(line, li) in laVerse(r.v)!.lines" :key="li"><br v-if="li > 0"><template v-for="(tok, ti) in line" :key="ti"><span v-if="isWord(tok)" class="bb-w" :data-w="`${r.v}.${li}.${ti}`" @mouseover="onWordOver" @mouseout="onWordOut" @click="onWordClick"><span class="bb-w-t">{{ tok.t }}</span><span class="bb-w-g">{{ glossOf(tok)?.g ?? '' }}</span></span><span v-else class="bb-w-p">{{ tok.t }}</span></template></template></template><template v-else-if="r.cells[i]"><template v-for="(s, k) in glossSegments(r.cells[i]!.text, r.cells[i]!.g)" :key="k"><small v-if="s.small" class="bb-gloss">{{ s.t }}</small><template v-else>{{ s.t }}</template></template></template>
+            <span v-for="n in notesByVerse[i].get(r.v) ?? []" :key="n.key" class="bb-fn-wrap">
+              <button type="button" class="bb-fn" :aria-expanded="openNote === n.key" :title="refText(n)" @click.stop="toggleNote(n.key)">{{ n.no }}</button>
+              <span v-if="openNote === n.key" class="bb-pop" role="note"><b>{{ refText(n) }}</b>{{ n.text }}</span>
             </span>
           </p>
         </div>
       </template>
 
-      <section v-if="notes.length && shownDisplay !== 'latin'" class="bb-notes" lang="zh-CN">
-        <h3>注释</h3>
-        <p v-for="n in notes" :key="n.no">
-          <span class="bb-ref"><span class="bb-fn bb-fn-static">{{ n.no }}</span>{{ refText(n) }}</span>{{ n.text }}
-        </p>
-      </section>
+      <template v-for="i in active" :key="`n${i}`">
+        <section v-if="notes[i].length" class="bb-notes" lang="zh-CN">
+          <h3>注释<small v-if="twoCols">　{{ labelOf(i) }}</small></h3>
+          <p v-for="n in notes[i]" :key="n.key">
+            <span class="bb-ref"><span class="bb-fn bb-fn-static">{{ n.no }}</span>{{ refText(n) }}</span>{{ n.text }}
+          </p>
+        </section>
+      </template>
 
       <nav class="bb-pager no-print" aria-label="章导航">
         <button type="button" :disabled="!prev" @click="prev && go(prev.id, prev.c)">← 上一章</button>
@@ -374,6 +544,7 @@ const next = computed(() => {
 .bb-field { display: inline-flex; gap: 0.4rem; align-items: center; }
 .bb-field select {
   min-height: 2.5rem;
+  max-width: 100%;
   padding-inline: 0.55rem;
   border: 1px solid var(--va-c-divider);
   border-radius: 4px;
@@ -405,7 +576,7 @@ const next = computed(() => {
   align-items: start;
 }
 .bb-cell { margin: 0; }
-/* 诗体：拉丁文里的“/”已在数据里换成换行；续行缩进一点 */
+/* 诗体：拉丁文里的“/”已在数据里换成换行 */
 .bb-la { white-space: pre-line; font-size: calc(1rem * var(--bb-font-scale, 1)); line-height: 1.7; }
 .bb-zh { font-size: calc(1rem * var(--bb-zh-font-scale, 1)); line-height: 1.85; }
 .bb-num { margin-right: 0.3em; color: var(--va-c-text-light); font-size: 0.7em; font-family: var(--va-font-sans, system-ui, sans-serif); }
@@ -414,7 +585,7 @@ const next = computed(() => {
 .bb-heading { margin: 0; color: #6d3530; font-size: calc(0.95rem * var(--bb-zh-font-scale, 1)); font-weight: 700; letter-spacing: 0; }
 @media (max-width: 40rem) {
   .bb-parallel { grid-template-columns: 1fr; }
-  .bb-parallel > .bb-zh { margin-bottom: 0.7rem; padding-left: 0.8rem; border-left: 2px solid var(--va-c-divider); }
+  .bb-parallel > .bb-cell + .bb-cell { margin-top: 0.3rem; padding-left: 0.8rem; border-left: 2px solid var(--va-c-divider); }
 }
 
 /* 注释记号：节末右上角的小数字，点开注释框 */
@@ -454,8 +625,39 @@ const next = computed(() => {
 
 .bb-notes { margin-top: 2rem; padding-top: 0.8rem; border-top: 1px solid var(--va-c-divider); font-size: calc(0.9rem * var(--bb-zh-font-scale, 1)); line-height: 1.8; color: var(--va-c-text-light); }
 .bb-notes h3 { margin: 0 0 0.4rem; font-size: 1rem; letter-spacing: 0; }
+.bb-notes h3 small { color: var(--va-c-text-light); font-weight: 400; }
 .bb-notes p { margin: 0 0 0.6rem; white-space: pre-line; }
 .bb-ref { margin-right: 0.6em; font-weight: 700; color: var(--va-c-text); }
+
+/* 拉丁逐词：每词一列（原文在上、简义在下） */
+.bb-check input { width: 1.1rem; height: 1.1rem; accent-color: var(--va-c-primary); }
+.bb-w { display: inline-flex; flex-direction: column; align-items: flex-start; margin: 0 0.35em 0.45em 0; vertical-align: top; cursor: help; border-radius: 3px; }
+.bb-w:hover { background: rgba(255, 140, 0, 0.14); }
+.bb-w-t { white-space: nowrap; }
+.bb-w-g { min-height: 1.2em; color: var(--va-c-text-light); font-size: 0.72em; line-height: 1.3; font-family: var(--va-font-sans, system-ui, sans-serif); }
+.bb-w-p { margin-left: -0.3em; margin-right: 0.35em; vertical-align: top; display: inline-block; }
+.bb-card {
+  position: fixed;
+  z-index: 40;
+  width: min(20rem, calc(100vw - 1rem));
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--va-c-divider);
+  border-radius: 6px;
+  background: var(--va-c-bg);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.2);
+  color: var(--va-c-text);
+  font-family: var(--va-font-sans, system-ui, sans-serif);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  pointer-events: none;
+}
+.bb-card p { margin: 0; }
+.bb-card-t { font-size: 1.05rem; font-weight: 700; }
+.bb-card-t small { color: var(--va-c-text-light); font-weight: 400; }
+.bb-card-g { font-size: 1rem; }
+.bb-card-g small { color: var(--va-c-text-light); }
+.bb-card-m { color: var(--va-c-text-light); }
+.bb-card-u { margin-top: 0.2rem; color: #b3261e; font-size: 0.78rem; }
 
 .bb-pager { display: flex; justify-content: space-between; margin-top: 2rem; }
 .bb-pager button { padding-inline: 1rem; }

@@ -8,23 +8,23 @@ const [src, out = 'public/data/biblia/vulgata'] = process.argv.slice(2)
 // id 用网站内部小写缩写；file 是源文件名
 export const BOOKS = [
   { id: 'mt', file: 'Mt', la: 'Evangelium secundum Matthæum', zh: '玛窦福音', abbr: '玛', group: '福音' },
-  { id: 'mc', file: 'Mc', la: 'Evangelium secundum Marcum', zh: '玛尔谷福音', abbr: '谷', group: '福音' },
+  { id: 'mc', file: 'Mc', la: 'Evangelium secundum Marcum', zh: '马尔谷福音', abbr: '谷', group: '福音' },
   { id: 'lc', file: 'Lc', la: 'Evangelium secundum Lucam', zh: '路加福音', abbr: '路', group: '福音' },
   { id: 'jo', file: 'Jo', la: 'Evangelium secundum Joannem', zh: '若望福音', abbr: '若', group: '福音' },
-  { id: 'act', file: 'Act', la: 'Actus Apostolorum', zh: '宗徒行实', abbr: '宗', group: '宗徒行实' },
-  { id: 'rom', file: 'Rom', la: 'Epistola ad Romanos', zh: '罗马人书', abbr: '罗', group: '保禄书信' },
+  { id: 'act', file: 'Act', la: 'Actus Apostolorum', zh: '宗徒大事录', abbr: '宗', group: '宗徒大事录' },
+  { id: 'rom', file: 'Rom', la: 'Epistola ad Romanos', zh: '罗马书', abbr: '罗', group: '保禄书信' },
   { id: '1cor', file: '1Cor', la: 'Epistola I ad Corinthios', zh: '格林多前书', abbr: '格前', group: '保禄书信' },
   { id: '2cor', file: '2Cor', la: 'Epistola II ad Corinthios', zh: '格林多后书', abbr: '格后', group: '保禄书信' },
-  { id: 'gal', file: 'Gal', la: 'Epistola ad Galatas', zh: '加拉达书', abbr: '加', group: '保禄书信' },
-  { id: 'eph', file: 'Eph', la: 'Epistola ad Ephesios', zh: '厄弗所书', abbr: '厄', group: '保禄书信' },
+  { id: 'gal', file: 'Gal', la: 'Epistola ad Galatas', zh: '迦拉达书', abbr: '迦', group: '保禄书信' },
+  { id: 'eph', file: 'Eph', la: 'Epistola ad Ephesios', zh: '厄弗所书', abbr: '弗', group: '保禄书信' },
   { id: 'phil', file: 'Phlp', la: 'Epistola ad Philippenses', zh: '斐理伯书', abbr: '斐', group: '保禄书信' },
-  { id: 'col', file: 'Col', la: 'Epistola ad Colossenses', zh: '格罗森书', abbr: '哥', group: '保禄书信' },
+  { id: 'col', file: 'Col', la: 'Epistola ad Colossenses', zh: '哥罗森书', abbr: '哥', group: '保禄书信' },
   { id: '1thes', file: '1Thes', la: 'Epistola I ad Thessalonicenses', zh: '得撒洛尼前书', abbr: '得前', group: '保禄书信' },
   { id: '2thes', file: '2Thes', la: 'Epistola II ad Thessalonicenses', zh: '得撒洛尼后书', abbr: '得后', group: '保禄书信' },
   { id: '1tim', file: '1Tim', la: 'Epistola I ad Timotheum', zh: '弟茂德前书', abbr: '弟前', group: '保禄书信' },
   { id: '2tim', file: '2Tim', la: 'Epistola II ad Timotheum', zh: '弟茂德后书', abbr: '弟后', group: '保禄书信' },
   { id: 'tit', file: 'Tit', la: 'Epistola ad Titum', zh: '弟铎书', abbr: '铎', group: '保禄书信' },
-  { id: 'phlm', file: 'Phlm', la: 'Epistola ad Philemonem', zh: '费赖孟书', abbr: '费', group: '保禄书信' },
+  { id: 'phlm', file: 'Phlm', la: 'Epistola ad Philemonem', zh: '费肋孟书', abbr: '费', group: '保禄书信' },
   { id: 'heb', file: 'Hbr', la: 'Epistola ad Hebræos', zh: '希伯来书', abbr: '希', group: '保禄书信' },
   { id: 'jac', file: 'Jac', la: 'Epistola Jacobi', zh: '雅各伯书', abbr: '雅', group: '公函' },
   { id: '1pet', file: '1Ptr', la: 'Epistola I Petri', zh: '伯多禄前书', abbr: '伯前', group: '公函' },
@@ -32,8 +32,8 @@ export const BOOKS = [
   { id: '1jo', file: '1Jo', la: 'Epistola I Joannis', zh: '若望一书', abbr: '若一', group: '公函' },
   { id: '2jo', file: '2Jo', la: 'Epistola II Joannis', zh: '若望二书', abbr: '若二', group: '公函' },
   { id: '3jo', file: '3Jo', la: 'Epistola III Joannis', zh: '若望三书', abbr: '若三', group: '公函' },
-  { id: 'jud', file: 'Jud', la: 'Epistola Judæ', zh: '如达书', abbr: '达', group: '公函' },
-  { id: 'apc', file: 'Apc', la: 'Apocalypsis Beati Joannis Apostoli', zh: '默示录', abbr: '默', group: '默示录' },
+  { id: 'jud', file: 'Jud', la: 'Epistola Judæ', zh: '犹达书', abbr: '犹', group: '公函' },
+  { id: 'apc', file: 'Apc', la: 'Apocalypsis Beati Joannis Apostoli', zh: '若望默示录', abbr: '默', group: '默示录' },
 ]
 
 fs.mkdirSync(out, { recursive: true })
@@ -49,6 +49,7 @@ for (const b of BOOKS) {
     if (v !== ch.length + 1) throw new Error(`${b.id} ${c}:${v} 节号不连续（应为 ${ch.length + 1}）`)
     // 源文本的标记：“/”＝诗体换行，“\”＝段末记号，“[ ]”＝引用的诗体段落。换行留作 \n，其余去掉。
     const text = m[3]
+      .replace(/\u009c/g, 'œ') // 源文件把 œ 错编成 CP1252 的 0x9C（全书 220 处，如 pœnitentiam）
       .replace(/\\/g, '')
       .replace(/[[\]]/g, '')
       .replace(/\s*\/\s*/g, '\n')
