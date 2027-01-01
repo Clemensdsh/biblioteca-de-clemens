@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { rubricKey, rubricsZh, rubricText } from './rubricsZh'
 
-const VIGIL_PENDING = /^(Evangelium|Vel Evangelium|Qui celebrationem Vigiliæ|Pro opportunitate, fieri potest homilia)/
+const VIGIL_PENDING = /^(Evangelium|Vel Evangelium|Qui celebrationem Vigiliæ|Pro opportunitate, fieri potest homilia|Diaconus, vel, eo deficiente|\* Loco huius formulæ finalis|\(Benedictio aaronitica)/
 
 describe('rubricsZh', () => {
   it('translates a row that is only a rubric', () => {
@@ -40,7 +40,7 @@ describe('rubricsZh', () => {
           continue
         for (const m of found) {
           const key = rubricKey(m[0])
-          // the extended vigil's Gospel directions (Appendix "Cantica et Evangelia"): their Chinese is in the Appendix of the Chinese volumes, not yet in the data
+          // Appendix directions of the extended vigil ("Cantica et Evangelia") and of the blessing formulae: their Chinese is in the Appendix of the Chinese volumes, not yet in the data
           if (!rubricText(key) && !VIGIL_PENDING.test(key))
             missing.add(key)
         }
