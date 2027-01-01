@@ -6,6 +6,7 @@ import { type RowRubrics, rubricsZh } from '../../features/liturgiaHorarum/rubri
 import { nameSaint } from '../../features/liturgiaHorarum/nameSlots'
 import { type AlignedGroup, alignPsalm, PSALM_KEY, splitZhPsalm } from '../../features/liturgiaHorarum/align'
 import { checkManual, latinUnits, manualGroups } from '../../features/liturgiaHorarum/manualAlign'
+import { alignLines, LINE_KEY, OMIT_ZH } from '../../features/liturgiaHorarum/lineAlign'
 import { splitPsalms } from '../../features/psalmTone/psalmHtml'
 import { latinEndings, pointedGroups, pointLatinPsalm } from '../../features/psalmTone/latinTone'
 import { scoreWidth, startScoreWidth } from '../../features/psalmTone/scoreWidth'
@@ -548,18 +549,30 @@ function hiddenRow(part: Part, index: number, n: number) {
 // (features/liturgiaHorarum/align.ts), otherwise the whole text as one block as before.
 const alignCache = new WeakMap<ZhRow, AlignedGroup[] | null>()
 function aligned(row: ZhRow): AlignedGroup[] | null {
-  if (props.display !== 'parallel' || !row.key || !PSALM_KEY.test(row.key) || row.zh?.[0] !== 't')
+  if (props.display !== 'parallel' || !row.key || row.zh?.[0] !== 't')
+    return null
+  const lineKey = LINE_KEY.test(row.key)
+  if (!lineKey && !PSALM_KEY.test(row.key))
     return null
   if (!alignCache.has(row)) {
-    const formatted = formatZh(row.key, row.zh[1], row.la)
-    const { head, body } = splitZhPsalm(row.zh[1], formatted.filter(line => line.cls === 'body').length)
-    const result = alignPsalm(row.la, head, body)
-    let groups = result.ok ? result.groups : null
-    // otherwise a hand-made pairing of this exact text, used only if it still fits the text
-    if (!groups && row.manual) {
-      const units = latinUnits(row.la)
-      if (units && checkManual(row.manual, units.units, body.join('\n')).length === 0)
-        groups = manualGroups(row.manual, { la: units.head, zh: head }, units.units)
+    let groups: AlignedGroup[] | null = null
+    if (lineKey) {
+      // the Lord's Prayer and the Te Deum: fixed line pairings (lineAlign.ts)
+      groups = alignLines(row.key, row.la, row.zh[1])
+    }
+    else {
+      const formatted = formatZh(row.key, row.zh[1], row.la)
+      const { head, body } = splitZhPsalm(row.zh[1], formatted.filter(line => line.cls === 'body').length)
+      // a hand-made pairing of this exact text comes first, if it still fits the text
+      if (row.manual) {
+        const units = latinUnits(row.la)
+        if (units && checkManual(row.manual, units.units, body.join('\n')).length === 0)
+          groups = manualGroups(row.manual, { la: units.head, zh: head }, units.units)
+      }
+      if (!groups) {
+        const result = alignPsalm(row.la, head, body)
+        groups = result.ok ? result.groups : null
+      }
     }
     alignCache.set(row, groups)
   }
@@ -575,6 +588,9 @@ function zhContinues(lines: string[], i: number) {
 function rubricOf(row: ZhRow): RowRubrics | null {
   const rubrics = rubricsZh(row.la)
   if (!rubrics)
+    return null
+  // the Chinese prints the direction itself ("（以下数节可以省略）" in the Te Deum): no second one of ours
+  if (row.zh?.[0] === 't' && row.zh[1].split('\n').some(line => OMIT_ZH.test(line.trim())))
     return null
   if (rubrics.alone)
     return row.zh ? null : rubrics
@@ -670,6 +686,9 @@ function noteBefore(block: string, n: number) {
                 <p v-for="(text, k) in (g === 0 ? rubricOf(row)?.before : [])" :key="`rb${k}`" class="lh-zh-rubric">{{ text }}</p>
                 <template v-if="group.kind === 'head' || group.kind === 'section'">
                   <p v-for="(line, lineNo) in formatZh(row.key!, group.zh.join('\n'), group.la)" :key="lineNo" :class="`lh-zh-${line.cls === 'label' ? 'body' : line.cls}`">{{ line.text }}</p>
+                </template>
+                <template v-else-if="group.kind === 'rubric'">
+                  <p v-for="(line, lineNo) in group.zh" :key="lineNo" class="lh-zh-rubric">{{ line }}</p>
                 </template>
                 <template v-else>
                   <template v-for="(line, lineNo) in group.zh" :key="lineNo">

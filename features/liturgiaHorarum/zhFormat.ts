@@ -1,3 +1,5 @@
+import { OMIT_ZH, splitPaterZh } from './lineAlign'
+
 export type ZhLine = { cls: 'title' | 'subtitle' | 'idea' | 'ref' | 'label' | 'rubric' | 'body', text: string, content?: string }
 
 const reference = /^(?:參閱|参阅|參照|参照)?\s*[\u3400-\u9fff]{1,8}\s*\d+[：:]\s*\d/ 
@@ -73,7 +75,18 @@ export function formatZh(key: string, text: string, latinFragment: string): ZhLi
   else if (/CIT$/.test(key) && reference.test(lines[0] || '')) {
     add('ref', lines.shift()!)
   }
+  // the Lord's Prayer runs on in the Chinese; the Latin has a line for each petition
+  if (key === 'FIX:PATER' && lines.length === 1) {
+    const split = splitPaterZh(lines[0])
+    if (split)
+      lines.splice(0, 1, ...split)
+  }
   for (const line of lines) {
+    // a direction printed in the Chinese text ("（以下数节可以省略）" in the Te Deum)
+    if (OMIT_ZH.test(line.trim())) {
+      add('rubric', line.trim())
+      continue
+    }
     const label = /^([领領答眾众]：)(.*)$/.exec(line)
     if (label) {
       result.push({ cls: 'label', text: label[1], content: label[2] })

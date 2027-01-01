@@ -97,6 +97,7 @@
 
 ## 最近变更
 
+- **2027-01-02 时辰礼仪并排修正**（未提交）：圣母节诵读二中文末尾混入的对答咏移回其拉丁行（lh-engine `data/zh/wanyou.json`）；《赞主诗》“（以下数节可以省略）”识别为礼规，不再生成多余礼规，并按 29 节与拉丁逐节对齐；天主经中文拆 9 行与拉丁对齐；赞主曲、谢主曲、西默盎圣歌加手工配对（`manual`，两版本），手工配对改为优先于自动。新文件 `features/liturgiaHorarum/lineAlign.ts`（+测试）；liturgiaHorarum、psalmTone 测试 207 项通过，页面未目视检查。
 - **2026-12-28 瞻礼单按钮与圣教日课注释**（已推送）：瞻礼单罗马礼去“星期六纪念圣母”，1962 去“周年瞻礼经”“每日圣人录”（`config/dies.ts`）；圣教日课页补入说明、操作提示简化；《15圣教日课》一律改《圣教日课》（含康熙圣教日课校勘记 42 处）。dies、officiumSinicum、shengjiaoRikeKangxi 测试 104 项通过。→ `docs/status/dies.md`、`docs/status/officium-sinicum.md`
 - **2026-12-27 瞻礼单东叙利亚传统**（已推送）：第五行与月历第五个选项，`features/dies/eastSyriac.ts` + `eastSyriacData.ts`，儒略历，依 Maclean 1894 附录逐页图像录入的历法与五栏礼仪读经（录入稿 `docs/dies/`）；p.282–283 Kashkul 表里仍在守的 10 条作“地方纪念”；叙利亚语待审；网站自带叙利亚文字体子集（6.6 KB，`public/fonts/syriac/`）。dies 测试 76 项通过。→ `docs/status/dies.md`
 - **2026-12-27 瞻礼单加色丁礼**（`91db36c3`，已推送）：第四行与月历第四个选项，`features/dies/chaldean.ts` 按规则推算（2026 主日逐个核对，节日取 2021、2026 年历一致的）；等级主节 / 庆节 / 纪念；中文-叙利亚语-英文三语；现代圣人不收。叙利亚语待核对。dies 测试 64 项通过。→ `docs/status/dies.md`

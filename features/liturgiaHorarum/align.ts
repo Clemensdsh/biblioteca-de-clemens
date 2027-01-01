@@ -16,7 +16,7 @@
 // Plain TypeScript with erasable syntax only, so Node can run it directly for corpus checks.
 
 export interface AlignedGroup {
-  kind: 'head' | 'section' | 'verse' | 'doxology'
+  kind: 'head' | 'section' | 'verse' | 'doxology' | 'rubric'
   /** Latin HTML of this group (verse <p> elements, or header elements) */
   la: string
   /** Chinese lines of this group */
