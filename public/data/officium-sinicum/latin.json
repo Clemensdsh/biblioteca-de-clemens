@@ -116,9 +116,9 @@
    {
     "title": "Actiones nostras",
     "la": [
-     "Actiones nostras, quaesumus, Domine, aspirando praeveni et adjuvando prosequere: ut cuncta nostra operatio et a te semper incipiat, et per te coepta finiatur. Per Christum Dominum nostrum. Amen."
+     "Actiones nostras, quaesumus, Domine, aspirando praeveni et adjuvando prosequere: ut cuncta nostra oratio et operatio a te semper incipiat, et per te coepta finiatur. Per Christum Dominum nostrum. Amen."
     ],
-    "src": "Roman Breviary, oratio（Actiones nostras）"
+    "src": "Divinum Officium, Preces: Litania（诸圣祷文后的祝文之一，Actiones nostras）；罗马礼通行祷文"
    }
   ],
   "圣神降福诵": [
@@ -868,6 +868,545 @@
     "title": "Mysterium gloriae V: Coronatio Beatae Mariae Virginis in caelis",
     "la": [],
     "note": "各端名目的拉丁（Mysteria Rosarii）；其后的默想、献、求是中文自撰，无对应拉丁。"
+   }
+  ],
+  "立耶稣圣名祝文": [
+   {
+    "title": "Oratio",
+    "when": "天主圣父，因圣玛利亚童贞之有",
+    "la": [
+     "Deus, qui salutis aeternae, beatae Mariae virginitate fecunda, humano generi praemia praestitisti: tribue, quaesumus; ut ipsam pro nobis intercedere sentiamus, per quam meruimus auctorem vitae suscipere, Dominum nostrum Jesum Christum, Filium tuum: Qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/01-01（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "恭敬耶稣圣名祝文": [
+   {
+    "title": "Oratio",
+    "when": "天主，尔令惟一圣子救赎人类，",
+    "la": [
+     "Deus, qui unigenitum Filium tuum constituisti humani generis Salvatorem, et Jesum vocari jussisti: concede propitius; ut, cujus sanctum nomen veneramur in terris, ejus quoque aspectu perfruamur in caelis. Per eumdem Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Tempora/Nat2-0（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "三王来朝祝文": [
+   {
+    "title": "Oratio",
+    "when": "全能至仁之天主，望尔今日，亦",
+    "la": [
+     "Deus, qui hodierna die Unigenitum tuum gentibus stella duce revelasti: concede propitius; ut, qui jam te ex fide cognovimus, usque ad contemplandam speciem tuae celsitudinis perducamur. Per eumdem Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/01-06（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "圣母献耶稣于主堂祝文": [
+   {
+    "title": "Oratio",
+    "when": "无始无终全能天主、伏求尔巍巍",
+    "la": [
+     "Omnipotens sempiterne Deus, majestatem tuam supplices exoramus: ut, sicut unigenitus Filius tuus hodierna die cum nostrae carnis substantia in templo est praesentatus; ita nos facias purificatis tibi mentibus praesentari. Per eumdem Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/02-02（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "露德圣母祝文": [
+   {
+    "title": "Oratio",
+    "when": "天主、尔以童贞无原罪之始胎、",
+    "la": [
+     "Deus, qui per immaculatam Virginis Conceptionem dignum Filio tuo habitaculum praeparasti: supplices a te quaesumus; ut, ejusdem Virginis Apparitionem celebrantes, salutem mentis et corporis consequamur. Per eumdem Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen.",
+     ""
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/02-11（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "圣灰礼仪祝文": [
+   {
+    "title": "Oratio",
+    "when": "伏望天主、至仁至慈、随兹斋礼",
+    "la": [
+     "Praesta, Domine, fidelibus tuis: ut jejuniorum veneranda sollemnia, et congrua pietate suscipiant, et secura devotione percurrant. Per Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Tempora/Quadp3-3（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "圣玛弟亚宗徒祝文": [
+   {
+    "title": "Oratio",
+    "when": "天主。尔赐圣玛弟亚、入尔宗徒",
+    "la": [
+     "Deus, qui beatum Matthiam Apostolorum tuorum collegio sociasti: tribue, quaesumus; ut, eius interventione, tuae circa nos pietatis semper viscera sentiamus. Per Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/02-24（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "圣斐理伯雅各伯二位宗徒祝文": [
+   {
+    "title": "Oratio",
+    "when": "天主。尔赐我等于圣斐理伯、圣",
+    "la": [
+     "Deus, qui nos annua Apostolorum tuorum Philippi et Jacobi sollemnitate laetificas: praesta, quaesumus: ut, quorum gaudemus meritis, instruamur exemplis. Per Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/05-01（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "圣伯多禄保禄二位宗徒祝文": [
+   {
+    "title": "Oratio",
+    "when": "天主。视尔宗徒圣伯多禄、圣保",
+    "la": [
+     "",
+     "",
+     "Deus, qui hodiernam diem Apostolorum tuorum Petri et Pauli martyrio consecrasti: da Ecclesiae tuae, eorum in omnibus sequi praeceptum; per quos religionis sumpsit exordium. Per Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/06-29（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "圣雅各伯宗徒祝文": [
+   {
+    "title": "Oratio",
+    "when": "伏望吾主、圣尔之民、护尔之臣",
+    "la": [
+     "Esto, Domine, plebi tuae sanctificator et custos: ut, Apostoli tui Jacobi munita praesidiis, et conversatione tibi placeat, et secura mente deserviat. Per Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/07-25（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "圣巴尔多禄茂宗徒祝文": [
+   {
+    "title": "Oratio",
+    "when": "无始无终全能者天主。以尔所赐",
+    "la": [
+     "Omnipotens sempiterne Deus, qui hujus diei venerandam sanctamque laetitiam in beati Apostoli tui Bartholomaei festivitate tribuisti: da Ecclesiae tuae, quaesumus; et amare quod credidit, et praedicare quod docuit. Per Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/08-24（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "圣史玛窦宗徒祝文": [
+   {
+    "title": "Oratio",
+    "when": "伏望吾主、托圣史玛窦宗徒之祈",
+    "la": [
+     "Beati Apostoli et Evangelistae Matthaei, Domine, precibus adjuvemur: ut, quod possibilitas nostra non obtinet, ejus nobis intercessione donetur. Per Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/09-21（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "圣西满达陡二位宗徒祝文": [
+   {
+    "title": "Oratio",
+    "when": "天主。因圣西满、达陡、二位宗",
+    "la": [
+     "Deus, qui nos per beatos Apostolos tuos Simonem et Judam ad agnitionem tui nominis venire tribuisti: da nobis eorum gloriam sempiternam et proficiendo celebrare, et celebrando proficere. Per Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/10-28（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "圣安德肋宗徒祝文": [
+   {
+    "title": "Oratio",
+    "when": "巍巍天主。我等伏乞尔圣安德肋",
+    "la": [
+     "Majestatem tuam, Domine, suppliciter exoramus: ut, sicut Ecclesiae tuae beatus Andreas Apostolus exstitit praedicator et rector; ita apud te sit pro nobis perpetuus intercessor. Per Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/11-30（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "圣多默宗徒祝文": [
+   {
+    "title": "Oratio",
+    "when": "祈望天主。使我取荣于尔宗徒圣",
+    "la": [
+     "Da nobis, quaesumus, Domine, beati Apostoli tui Thomae sollemnitatibus gloriari: ut ejus semper et patrociniis sublevemur; et fidem congrua devotione sectemur. Per Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/12-21（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "圣史若望宗徒祝文": [
+   {
+    "title": "Oratio",
+    "when": "望主慈照尔会、因受光于圣史若",
+    "la": [
+     "Ecclesiam tuam, Domine, benignus illustra: ut, beati Joannis Apostoli tui et Evangelistae illuminata doctrinis, ad dona perveniat sempiterna. Per Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/12-27（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "圣母领报祝文": [
+   {
+    "title": "Oratio",
+    "when": "天主、尔昔因天神之报、俾尔子",
+    "la": [
+     "Deus, qui de beatae Mariae Virginis utero Verbum tuum, Angelo nuntiante, carnem suscipere voluisti: praesta supplicibus tuis; ut, qui vere eam Genetricem Dei credimus, ejus apud te intercessionibus adjuvemur. Per eumdem Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/03-25（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "圣枝礼仪祝文": [
+   {
+    "title": "Oratio",
+    "when": "无始无终全能者天主。尔为作人",
+    "la": [
+     "Omnipotens sempiterne Deus, qui humano generi, ad imitandum humilitatis exemplum, Salvatorem nostrum carnem sumere et crucem subire fecisti: concede propitius; ut et patientiae ipsius habere documenta et resurrectionis consortia mereamur. Per eumdem Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Tempora/Quad6-0（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "耶稣受难祝文": [
+   {
+    "title": "Oratio",
+    "when": "至仁至慈天主。昔茹答受厥罪罚",
+    "la": [
+     "Deus, a quo et Judas reatus sui poenam, et confessionis suae latro praemium sumpsit, concede nobis tuae propitiationis effectum: ut, sicut in passione sua Jesus Christus, Dominus noster, diversa utrisque intulit stipendia meritorum; ita nobis, ablato vetustatis errore, resurrectionis suae gratiam largiatur: Qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Missale Romanum, Feria VI in Parasceve（第二祝文 Deus, a quo et Judas；DO Tempora/Quad6-5）"
+   }
+  ],
+  "耶稣复活本瞻礼祝文": [
+   {
+    "title": "Oratio",
+    "when": "吾主天主。尔今日、因尔惟一子",
+    "la": [
+     "Deus, qui hodierna die per Unigenitum tuum aeternitatis nobis aditum, devicta morte, reserasti: vota nostra, quae praeveniendo aspiras, etiam adjuvando prosequere. Per eumdem Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Tempora/Pasc0-0（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "圣史玛尔谷祝文": [
+   {
+    "title": "Oratio",
+    "when": "天主。尔命圣史玛尔谷、以传教",
+    "la": [
+     "Deus, qui beatum Marcum Evangelistam tuum evangelicae praedicationis gratia sublimasti: tribue, quaesumus; ejus nos semper et eruditione proficere et oratione defendi. Per Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/04-25（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "寻获十字圣架祝文": [
+   {
+    "title": "Oratio",
+    "when": "请众同祷： 天主、尔因救世十",
+    "la": [
+     "Deus, qui in praeclara salutiferae Crucis Inventione passionis tuae miracula suscitasti: concede; ut, vitalis ligni pretio, aeternae vitae suffragia consequamur: Qui vivis et regnas cum Deo Patre, in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen.",
+     ""
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/05-03（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "圣母进教之佑祝文": [
+   {
+    "title": "Oratio",
+    "when": "全能至慈天主尔为保护教众。定",
+    "la": [
+     "Omnipotens et misericors Deus, qui ad defensionem populi christiani in beatissima Virgine Maria perpetuum auxilium mirabiliter constituisti: concede propitius; ut, tali praesidio muniti certantes in vita, victoriam de hoste maligno consequi valeamus in morte. Per Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/05-24pl（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "耶稣升天祝文": [
+   {
+    "title": "Oratio",
+    "when": "全能天主、我辈既信尔惟一子吾",
+    "la": [
+     "Concede, quaesumus, omnipotens Deus: ut, qui hodierna die Unigenitum tuum, Redemptorem nostrum, ad caelos ascendisse credimus; ipsi quoque mente in caelestibus habitemus. Per eumdem Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Tempora/Pasc5-4（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "圣母诸宠中保祝文": [
+   {
+    "title": "Oratio",
+    "when": "吾主耶稣基利斯多、尔在圣父台",
+    "la": [
+     "Domine Jesu Christe, noster apud Patrem mediator, qui beatissimam Virginem, Matrem tuam, matrem quoque nostram et apud te mediatricem constituere dignatus es: concede propitius; ut, quisquis ad te beneficia petiturus accesserit, cuncta se per eam impetrasse laetetur: Qui vivis et regnas cum eodem Deo Patre."
+    ],
+    "src": "Missale Romanum 1962, Proprium Sanctorum pro aliquibus locis（诸宠中保圣母弥撒集祷经；本机 DO 数据无，据通行本手录）"
+   }
+  ],
+  "圣神降临祝文": [
+   {
+    "title": "Oratio",
+    "when": "吾全能天主、尔因圣神宠照、今",
+    "la": [
+     "Deus, qui hodierna die corda fidelium Sancti Spiritus illustratione docuisti: da nobis in eodem Spiritu recta sapere; et de ejus semper consolatione gaudere. Per Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate ejusdem Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Tempora/Pasc7-0（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "天主圣三祝文": [
+   {
+    "title": "Oratio",
+    "when": "无始无终全能天主、使尔仆受真",
+    "la": [
+     "Omnipotens sempiterne Deus, qui dedisti famulis tuis in confessione verae fidei, aeternae Trinitatis gloriam agnoscere, et in potentia majestatis adorare Unitatem: quaesumus; ut, ejusdem fidei firmitate, ab omnibus semper muniamur adversis. Per Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Tempora/Pent01-0（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "耶稣圣体祝文": [
+   {
+    "title": "Oratio",
+    "when": "天主、尔奇异圣体之内、遗我等",
+    "la": [
+     "Deus, qui nobis sub Sacramento mirabili passionis tuae memoriam reliquisti: tribue, quaesumus, ita nos Corporis et Sanguinis tui sacra mysteria venerari; ut redemptionis tuae fructum in nobis jugiter sentiamus: Qui vivis et regnas cum Deo Patre, in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "note": "中文后半句（“脱免今世愁苦，而享永远欢乐”）是意译，与拉丁“redemptionis tuae fructum in nobis jugiter sentiamus”相去较远。",
+    "src": "Divinum Officium, missa/Latin/Tempora/Pent01-4（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "圣若翰保弟斯大祝文": [
+   {
+    "title": "Oratio",
+    "when": "天主、尔使圣若翰保弟斯大诞日",
+    "la": [
+     "Deus, qui praesentem diem honorabilem nobis in beati Joannis nativitate fecisti: da populis tuis spiritualium gratiam gaudiorum; et omnium fidelium mentes dirige in viam salutis aeternae. Per Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/06-24（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "耶稣宝血祝文": [
+   {
+    "title": "Oratio",
+    "when": "全能无始无终天主、以尔惟一圣",
+    "la": [
+     "Omnipotens sempiterne Deus, qui unigenitum Filium tuum mundi Redemptorem constituisti, ac ejus Sanguine placari voluisti: concede, quaesumus, salutis nostrae pretium sollemni cultu ita venerari, atque a praesentis vitae malis ejus virtute defendi in terris; ut fructu perpetuo laetemur in caelis. Per eumdem Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/07-01（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "圣味增爵祝文": [
+   {
+    "title": "Oratio",
+    "when": "吾主天主、尔以传教之德、坚固",
+    "la": [
+     "Deus, qui, ad evangelizandum pauperibus et ecclesiastici ordinis decorem promovendum, beatum Vincentium apostolica virtute roborasti: praesta, quaesumus; ut, cujus pia merita veneramur, virtutum quoque instruamur exemplis. Per Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/07-19（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "圣妇亚纳祝文": [
+   {
+    "title": "Oratio",
+    "when": "吾主天主、赐圣妇亚纳、为尔子",
+    "la": [
+     "Deus, qui beatae Annae gratiam conferre dignatus es, ut Genetricis unigeniti Filii tui mater effici mereretur: concede propitius; ut, cujus sollemnia celebramus, ejus apud te patrociniis adjuvemur. Per eumdem Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/07-26（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "圣母雪地殿祝文": [
+   {
+    "title": "Oratio",
+    "when": "恳祈吾主天主、使尔仆享神形永",
+    "la": [
+     "Concede nos famulos tuos, quaesumus, Domine Deus, perpetua mentis et corporis sanitate gaudere: et, gloriosa beatae Mariae semper Virginis intercessione, a praesenti liberari tristitia, et aeterna perfrui laetitia. Per Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "note": "拉丁为圣母通用（Commune B.M.V.）的集祷经。",
+    "src": "Divinum Officium, missa/Latin/Commune/C11（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "耶稣显圣容祝文": [
+   {
+    "title": "Oratio",
+    "when": "天主、吾天主。尔视我辈德劣、",
+    "la": [
+     "Deus, qui conspicis omni nos virtute destitui: interius exteriusque custodi; ut ab omnibus adversitatibus muniamur in corpore, et a pravis cogitationibus mundemur in mente. Per Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "note": "中文取的是四旬期第二主日（福音亦为显圣容）的集祷经，不是 8 月 6 日显圣容节本身的集祷经（Deus, qui fidei sacramenta）。",
+    "src": "Divinum Officium, missa/Latin/Tempora/Quad2-0（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "圣老楞佐祝文": [
+   {
+    "title": "Oratio",
+    "when": "全能天主。昔尔使圣老楞佐、克",
+    "la": [
+     "Da nobis, quaesumus, omnipotens Deus: vitiorum nostrorum flammas exstinguere; qui beato Laurentio tribuisti tormentorum suorum incendia superare. Per Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/08-10（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "圣母升天祝文": [
+   {
+    "title": "Oratio",
+    "when": "伏望天主、赦尔仆罪愆。我等功",
+    "la": [
+     "Famulorum tuorum quaesumus Domine, delictis ignosce ut, qui tibi placere de actibus nostris non valemus, Genitricis Filii tui Domini nostri intercessione salvemur. Qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "note": "拉丁为 1950 年前的旧集祷经（Famulorum tuorum）；1950 年后改为 Omnipotens sempiterne Deus, qui Immaculatam Virginem。",
+    "src": "Divinum Officium, missa/Latin/Sancti/08-15t（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "圣若亚敬祝文": [
+   {
+    "title": "Oratio",
+    "when": "伏望天主。尔于众圣之中、预简",
+    "la": [
+     "Deus, qui prae omnibus Sanctis tuis beatum Joachim Genetricis Filii tui patrem esse voluisti: concede, quaesumus; ut, cujus festa veneramur, ejus quoque perpetuo patrocinia sentiamus. Per eumdem Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/08-16（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "圣母圣诞祝文": [
+   {
+    "title": "Oratio",
+    "when": "仁慈天主、赐我特宠之大恩。既",
+    "la": [
+     "Famulis tuis, quaesumus, Domine, caelestis gratiae munus impertire: ut, quibus beatae Virginis partus exstitit salutis exordium; Nativitatis ejus votiva sollemnitas pacis tribuat incrementum. Per Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/09-08（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "赞颂圣母圣名祝文": [
+   {
+    "title": "Oratio",
+    "when": "卒世童贞玛利亚之转达、幸脱于",
+    "la": [
+     "",
+     "Concede, quaesumus, omnipotens Deus: ut fideles tui, qui sub sanctissimae Virginis Mariae Nomine et protectione laetantur; ejus pia intercessione a cunctis malis liberentur in terris, et ad gaudia aeterna pervenire mereantur in caelis. Per Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/09-12（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "光荣十字圣架祝文": [
+   {
+    "title": "Oratio",
+    "when": "天主。尔以每年今日光荣圣架之",
+    "la": [
+     "Deus, qui nos hodierna die Exaltationis sanctae Crucis annua sollemnitate laetificas: praesta, quaesumus; ut, cujus mysterium in terra cognovimus, ejus redemptionis praemia in caelo mereamur. Per eumdem Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/09-14（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "圣女婴孩耶稣德肋撒祝文": [
+   {
+    "title": "Oratio",
+    "when": "主、尔尝言曰、倘汝曹不变如婴",
+    "la": [
+     "Domine, qui dixisti: Nisi efficiamini sicut parvuli, non intrabitis in regnum caelorum: da nobis, quaesumus: ita sanctae Teresiae Virginis in humilitate et simplicitate cordis vestigia sectari, ut praemia consequamur aeterna. Qui vivis et regnas cum Deo Patre, in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/10-03（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "圣五伤方济各祝文": [
+   {
+    "title": "Oratio",
+    "when": "天主、因圣方济各功𪟝、以新",
+    "la": [
+     "Deus, qui Ecclesiam tuam, beati Francisci meritis foetu novae prolis amplificas: tribue nobis; ex ejus imitatione, terrena despicere et caelestium donorum semper participatione gaudere. Per Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/10-04（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "圣母玫瑰祝文": [
+   {
+    "title": "Oratio",
+    "when": "天主、既遣汝子、以其善行宝死",
+    "la": [
+     "Deus, cujus Unigenitus per vitam, mortem et resurrectionem suam nobis salutis aeternae praemia comparavit: concede, quaesumus; ut, haec mysteria sacratissimo beatae Mariae Virginis Rosario recolentes, et imitemur, quod continent, et quod promittunt, assequamur. Per eumdem Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/10-07（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "圣母为天主之母祝文": [
+   {
+    "title": "Oratio",
+    "when": "天主、昔因天神之报、使圣子于",
+    "la": [
+     "Deus, qui de beatae Mariae Virginis utero Verbum tuum, Angelo nuntiante, carnem suscipere voluisti: praesta supplicibus tuis; ut, qui vere eam Genitricem Dei credimus, ejus apud te intercessionibus adjuvemur. Per eumdem Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/10-11（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "圣史路加祝文": [
+   {
+    "title": "Oratio",
+    "when": "伏祈天主、以尔圣史路加之主保",
+    "la": [
+     "Interveniat pro nobis, quaesumus, Domine, sanctus tuus Lucas Evangelista: qui crucis mortificationem jugiter in suo corpore, pro tui nominis honore, portavit. Per Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/10-18（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "耶稣君王祝文": [
+   {
+    "title": "Oratio",
+    "when": "请众同祷： 全能永生之天主。",
+    "la": [
+     "Omnipotens sempiterne Deus, qui in dilecto Filio tuo, universorum Rege, omnia instaurare voluisti: concede propitius; ut cunctae familiae gentium, peccati vulnere disgregatae, ejus suavissimo subdantur imperio: Qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/10-DU（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "诸圣瞻礼祝文": [
+   {
+    "title": "Oratio",
+    "when": "无始无终全能天主。尔使诸圣功",
+    "la": [
+     "Omnipotens sempiterne Deus, qui nos omnium Sanctorum tuorum merita sub una tribuisti celebritate venerari: quaesumus; ut desideratam nobis tuae propitiationis abundantiam, multiplicatis intercessoribus, largiaris. Per Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/11-01（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "献圣母于主堂祝文": [
+   {
+    "title": "Oratio",
+    "when": "天主、尔欲真福卒世童贞玛利亚",
+    "la": [
+     "Deus, qui beatam Mariam semper Virginem, Spiritus Sancti habitaculum, hodierna die in templo praesentari voluisti: praesta, quaesumus; ut, ejus intercessione, in templo gloriae tuae praesentari mereamur. Per Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate ejusdem Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/11-21（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "耶稣圣诞子时祝文": [
+   {
+    "title": "Oratio",
+    "when": "天主。尔以真光照耀、俾此至圣",
+    "la": [
+     "Deus, qui hanc sacratissimam noctem veri luminis fecisti illustratione clarescere: da, quaesumus; ut, cujus lucis mysteria in terra cognovimus, ejus quoque gaudiis in caelo perfruamur: Qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/12-25m1（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "耶稣圣诞昧爽祝文": [
+   {
+    "title": "Oratio",
+    "when": "祈望吾主、全能天主。我等因尔",
+    "la": [
+     "Da nobis, quaesumus, omnipotens Deus: ut, qui nova incarnati Verbi tui luce perfundimur; hoc in nostro resplendeat opere, quod per fidem fulget in mente. Per eumdem Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/12-25m2（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "耶稣圣诞天明祝文": [
+   {
+    "title": "Oratio",
+    "when": "恳祈全能天主。我等久在罪范、",
+    "la": [
+     "Concede, quaesumus, omnipotens Deus: ut nos Unigeniti tui nova per carnem Nativitas liberet; quos sub peccati jugo vetusta servitus tenet. Per eumdem Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/12-25m3（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "圣斯德望祝文": [
+   {
+    "title": "Oratio",
+    "when": "祈望天主、俾我辈攸敬之斯德望",
+    "la": [
+     "Da nobis, quaesumus, Domine, imitari quod colimus: ut discamus et inimicos diligere; quia ejus natalicia celebramus, qui novit etiam pro persecutoribus exorare Dominum nostrum Jesum Christum Filium tuum: Qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/12-26（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
+   }
+  ],
+  "诸圣婴孩致命祝文": [
+   {
+    "title": "Oratio",
+    "when": "天主。今日诸婴孩致命者、不以",
+    "la": [
+     "Deus, cujus hodierna die praeconium Innocentes Martyres non loquendo, sed moriendo confessi sunt: omnia in nobis vitiorum mala mortifica; ut fidem tuam, quam lingua nostra loquitur, etiam moribus vita fateatur. Per Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen."
+    ],
+    "src": "Divinum Officium, missa/Latin/Sancti/12-28（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）"
    }
   ]
  },

@@ -326,6 +326,32 @@ describe('data', () => {
     expect(bare).toHaveLength(0)
   })
 
+  it('pairs each 祝文 in the annual prayers with the old-rite collect', () => {
+    let paired = 0
+    const titles: string[] = []
+    for (const s of annualIndex.sections) {
+      const section = JSON.parse(readFileSync(`${ROOT}/annual/${s.n}.json`, 'utf8')) as AnnualSection
+      const items = attachLatin(section.items, latin)
+      items.forEach((it, i) => {
+        if (it.k !== 'h2' || it.la !== 'Oratio')
+          return
+        let end = i + 1
+        while (end < items.length && items[end].k !== 'h2' && items[end].k !== 'h1')
+          end++
+        const ps = items.slice(i + 1, end).filter(x => x.k === 'p')
+        // 逐段对：恰有一段有拉丁，不是整块
+        expect(ps.filter(x => x.la), titleOf(it.runs as [string, string][])).toHaveLength(1)
+        expect(ps.some(x => x.laSpan), titleOf(it.runs as [string, string][])).toBe(false)
+        paired++
+        titles.push(titleOf(it.hans as [string, string][] ?? it.runs))
+      })
+    }
+    expect(paired).toBeGreaterThanOrEqual(53)
+    expect(titles).toContain('立耶稣圣名祝文')
+    expect(titles).toContain('圣伯多禄保禄二位宗徒祝文')
+    expect(titles.filter(t => t === '圣母为天主之母祝文')).toHaveLength(1)
+  })
+
   it('latin.json: every entry is well formed', () => {
     for (const [zh, variants] of Object.entries(latin.prayers)) {
       for (const v of variants) {

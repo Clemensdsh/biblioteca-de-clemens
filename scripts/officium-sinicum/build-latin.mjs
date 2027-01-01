@@ -5,6 +5,7 @@
 // 用法：node scripts/officium-sinicum/build-latin.mjs
 import fs from 'node:fs'
 import path from 'node:path'
+import { oratio as doOratio } from './do-missa.mjs'
 
 const SITE = path.resolve(import.meta.dirname, '../..')
 const DATA = path.resolve(SITE, '../officium-data/1960')
@@ -93,7 +94,7 @@ add('向耶稣圣灵诵', {
   la: ['Anima Christi, sanctifica me.\nCorpus Christi, salva me.\nSanguis Christi, inebria me.\nAqua lateris Christi, lava me.\nPassio Christi, conforta me.\nO bone Jesu, exaudi me.\nIntra tua vulnera absconde me.\nNe permittas me separari a te.\nAb hoste maligno defende me.\nIn hora mortis meae voca me.\nEt jube me venire ad te,\nut cum Sanctis tuis laudem te\nin saecula saeculorum. Amen.'],
   src: 'Anima Christi（Raccolta）',
 })
-add('初行工夫', { title: 'Actiones nostras', la: ['Actiones nostras, quaesumus, Domine, aspirando praeveni et adjuvando prosequere: ut cuncta nostra operatio et a te semper incipiat, et per te coepta finiatur. Per Christum Dominum nostrum. Amen.'], src: 'Roman Breviary, oratio（Actiones nostras）' })
+add('初行工夫', { title: 'Actiones nostras', la: ['Actiones nostras, quaesumus, Domine, aspirando praeveni et adjuvando prosequere: ut cuncta nostra oratio et operatio a te semper incipiat, et per te coepta finiatur. Per Christum Dominum nostrum. Amen.'], src: 'Divinum Officium, Preces: Litania（诸圣祷文后的祝文之一，Actiones nostras）；罗马礼通行祷文' })
 
 const VENI = 'Veni, Sancte Spiritus,\net emitte caelitus\nlucis tuae radium.\nVeni, pater pauperum,\nveni, dator munerum,\nveni, lumen cordium.\nConsolator optime,\ndulcis hospes animae,\ndulce refrigerium.\nIn labore requies,\nin aestu temperies,\nin fletu solatium.'
 const LAVA = 'Lava quod est sordidum,\nriga quod est aridum,\nsana quod est saucium.\nFlecte quod est rigidum,\nfove quod est frigidum,\nrege quod est devium.'
@@ -257,6 +258,125 @@ yaojing.rosary.forEach((group, g) => {
 })
 for (const [zh, la] of Object.entries(headings))
   add(zh, { title: la, la: [], note: '各端名目的拉丁（Mysteria Rosarii）；其后的默想、献、求是中文自撰，无对应拉丁。' })
+
+// ---- 周年瞻礼经各篇的“祝文”：旧礼当日的 Oratio（集祷经）。只收中文与拉丁逐句核过、对得上的 ----
+const CONCL = {
+  'Per Dominum': 'Per Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen.',
+  'Per Dominum eiusdem': 'Per Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate ejusdem Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen.',
+  'Per eundem': 'Per eumdem Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen.',
+  'Per eumdem': 'Per eumdem Dominum nostrum Jesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen.',
+  'Qui vivis': 'Qui vivis et regnas cum Deo Patre, in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen.',
+  'Qui tecum': 'Qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen.',
+}
+function missaOratio(key) {
+  const text = doOratio(key)
+  if (text.includes('<<'))
+    throw new Error(`DO oratio ${key}: ${text}`)
+  return text.split('\n').map(l => l.trim()).filter(Boolean).map((l) => {
+    const m = /^\$(.+)$/.exec(l)
+    if (!m)
+      return l
+    if (!CONCL[m[1]])
+      throw new Error(`unknown conclusion macro ${l} in ${key}`)
+    return CONCL[m[1]]
+  }).join(' ').replace(/coel/g, 'cael').replace(/Coel/g, 'Cael')
+}
+const MARY_MEDIATRIX = 'Domine Jesu Christe, noster apud Patrem mediator, qui beatissimam Virginem, Matrem tuam, matrem quoque nostram et apud te mediatricem constituere dignatus es: concede propitius; ut, quisquis ad te beneficia petiturus accesserit, cuncta se per eam impetrasse laetetur: Qui vivis et regnas cum eodem Deo Patre.'
+const GOOD_FRIDAY = 'Deus, a quo et Judas reatus sui poenam, et confessionis suae latro praemium sumpsit, concede nobis tuae propitiationis effectum: ut, sicut in passione sua Jesus Christus, Dominus noster, diversa utrisque intulit stipendia meritorum; ita nobis, ablato vetustatis errore, resurrectionis suae gratiam largiatur: Qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum. Amen.'
+/** 祝文标题 → DO 弥撒文件（或 { text, src, note }）。note 写中文与拉丁不尽相合处 */
+const ORATIO = {
+  立耶稣圣名祝文: 'Sancti/01-01',
+  恭敬耶稣圣名祝文: 'Tempora/Nat2-0',
+  三王来朝祝文: 'Sancti/01-06',
+  圣母献耶稣于主堂祝文: 'Sancti/02-02',
+  露德圣母祝文: 'Sancti/02-11',
+  圣灰礼仪祝文: 'Tempora/Quadp3-3',
+  圣玛弟亚宗徒祝文: 'Sancti/02-24',
+  圣斐理伯雅各伯二位宗徒祝文: 'Sancti/05-01',
+  圣伯多禄保禄二位宗徒祝文: 'Sancti/06-29',
+  圣雅各伯宗徒祝文: 'Sancti/07-25',
+  圣巴尔多禄茂宗徒祝文: 'Sancti/08-24',
+  圣史玛窦宗徒祝文: 'Sancti/09-21',
+  圣西满达陡二位宗徒祝文: 'Sancti/10-28',
+  圣安德肋宗徒祝文: 'Sancti/11-30',
+  圣多默宗徒祝文: 'Sancti/12-21',
+  圣史若望宗徒祝文: 'Sancti/12-27',
+  圣母领报祝文: 'Sancti/03-25',
+  圣枝礼仪祝文: 'Tempora/Quad6-0',
+  耶稣受难祝文: { text: GOOD_FRIDAY, src: 'Missale Romanum, Feria VI in Parasceve（第二祝文 Deus, a quo et Judas；DO Tempora/Quad6-5）' },
+  耶稣复活本瞻礼祝文: 'Tempora/Pasc0-0',
+  圣史玛尔谷祝文: 'Sancti/04-25',
+  寻获十字圣架祝文: 'Sancti/05-03',
+  圣母进教之佑祝文: 'Sancti/05-24pl',
+  耶稣升天祝文: 'Tempora/Pasc5-4',
+  圣母诸宠中保祝文: { text: MARY_MEDIATRIX, src: 'Missale Romanum 1962, Proprium Sanctorum pro aliquibus locis（诸宠中保圣母弥撒集祷经；本机 DO 数据无，据通行本手录）' },
+  圣神降临祝文: 'Tempora/Pasc7-0',
+  天主圣三祝文: 'Tempora/Pent01-0',
+  耶稣圣体祝文: { key: 'Tempora/Pent01-4', note: '中文后半句（“脱免今世愁苦，而享永远欢乐”）是意译，与拉丁“redemptionis tuae fructum in nobis jugiter sentiamus”相去较远。' },
+  圣若翰保弟斯大祝文: 'Sancti/06-24',
+  耶稣宝血祝文: 'Sancti/07-01',
+  圣味增爵祝文: 'Sancti/07-19',
+  圣妇亚纳祝文: 'Sancti/07-26',
+  圣母雪地殿祝文: { key: 'Commune/C11', note: '拉丁为圣母通用（Commune B.M.V.）的集祷经。' },
+  耶稣显圣容祝文: { key: 'Tempora/Quad2-0', note: '中文取的是四旬期第二主日（福音亦为显圣容）的集祷经，不是 8 月 6 日显圣容节本身的集祷经（Deus, qui fidei sacramenta）。' },
+  圣老楞佐祝文: 'Sancti/08-10',
+  圣母升天祝文: { key: 'Sancti/08-15t', note: '拉丁为 1950 年前的旧集祷经（Famulorum tuorum）；1950 年后改为 Omnipotens sempiterne Deus, qui Immaculatam Virginem。' },
+  圣若亚敬祝文: 'Sancti/08-16',
+  圣母圣诞祝文: 'Sancti/09-08',
+  赞颂圣母圣名祝文: 'Sancti/09-12',
+  光荣十字圣架祝文: 'Sancti/09-14',
+  圣女婴孩耶稣德肋撒祝文: 'Sancti/10-03',
+  圣五伤方济各祝文: 'Sancti/10-04',
+  圣母玫瑰祝文: 'Sancti/10-07',
+  圣母为天主之母祝文: 'Sancti/10-11',
+  圣史路加祝文: 'Sancti/10-18',
+  耶稣君王祝文: 'Sancti/10-DU',
+  诸圣瞻礼祝文: 'Sancti/11-01',
+  献圣母于主堂祝文: 'Sancti/11-21',
+  耶稣圣诞子时祝文: 'Sancti/12-25m1',
+  耶稣圣诞昧爽祝文: 'Sancti/12-25m2',
+  耶稣圣诞天明祝文: 'Sancti/12-25m3',
+  圣斯德望祝文: 'Sancti/12-26',
+  诸圣婴孩致命祝文: 'Sancti/12-28',
+}
+{
+  const annualDir = path.join(SITE, 'public/data/officium-sinicum/annual')
+  const index = JSON.parse(fs.readFileSync(path.join(annualDir, 'index.json'), 'utf8'))
+  const zhOf = it => (it.hans ?? it.runs).map(r => r[1]).join('').replace(/\s+/g, ' ').trim()
+  const found = new Map()
+  for (const sec of index.sections) {
+    const { items } = JSON.parse(fs.readFileSync(path.join(annualDir, `${sec.n}.json`), 'utf8'))
+    items.forEach((it, i) => {
+      if (it.k !== 'h2' && it.k !== 'h1')
+        return
+      const title = (it.hans ?? it.runs).filter(r => r[0] !== 'r').map(r => r[1]).join('').replace(/\s/g, '')
+      if (!ORATIO[title])
+        return
+      let end = i + 1
+      while (end < items.length && items[end].k !== 'h2' && items[end].k !== 'h1')
+        end++
+      const ps = items.slice(i + 1, end).filter(x => x.k === 'p').map(zhOf)
+      // 正文那段：第一个不是“当务之求/宜行之德”等小字说明与校记的长段
+      const at = ps.findIndex(t => t.length >= 30 && !/^(当务之求|当之求务|宜行之德|圣伯多禄：|圣保禄：|向圣母始胎诵|教皇|每次|原书|“|（)/.test(t))
+      if (at < 0)
+        throw new Error(`${title}: no oratio paragraph`)
+      const key = `${title}#${ps.length}#${at}#${ps[at].slice(0, 14)}`
+      if (!found.has(key))
+        found.set(key, { title, count: ps.length, at, when: ps[at].slice(0, 14) })
+    })
+  }
+  const missing = Object.keys(ORATIO).filter(t => ![...found.values()].some(f => f.title === t))
+  if (missing.length)
+    throw new Error(`祝文标题在数据里找不到：${missing.join('、')}`)
+  for (const f of found.values()) {
+    const spec = ORATIO[f.title]
+    const o = typeof spec === 'string' ? { key: spec } : spec
+    const text = o.text ?? missaOratio(o.key)
+    const la = Array.from({ length: f.count }, () => '')
+    la[f.at] = text
+    add(f.title, { title: 'Oratio', when: f.when, la, ...(o.note ? { note: o.note } : {}), src: o.src ?? `Divinum Officium, missa/Latin/${o.key}（旧礼弥撒集祷经，按 1570/1910/Divino Afflatu 取）` })
+  }
+}
 
 // ---- 苦路里的短句（按中文句子匹配） ----
 const lines = [
