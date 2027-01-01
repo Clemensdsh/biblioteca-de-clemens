@@ -1,5 +1,6 @@
 <script setup lang="ts">
 // 经文段落：标题、正文、小字礼规（红字）、连祷缩进行；parallel 时左拉丁右中文逐段（或整块）对照。
+import { computed } from 'vue'
 import type { Item, LatinData, Run } from '../../features/officiumSinicum/data'
 import { attachLatin, markNames } from '../../features/officiumSinicum/data'
 
