@@ -1,42 +1,48 @@
-# 新开会话提示词：时辰礼仪（新礼）补齐计划
+# 新开会话提示词：时辰礼仪（新礼）拉丁补齐与中文
 
-更新：2026-12-23。新开 agent 时，把下面「提示词」整段贴进去，并在第一行写明本次做哪个阶段（例如「本次只做阶段 1」）。一次会话只做一个阶段。各阶段的现状以 `docs/status/lh-latin.md`、`docs/status/lh-zh.md` 为准，本文件只写目标、顺序与规矩。
+更新：2027-01-01（晚）。新开 agent 时，把下面「提示词」整段贴进去，第一行写明本次做哪一步（例如「本次只做第 1 步」）。一次会话只做一步。现状以 `docs/status/lh-latin.md`、`docs/status/lh-zh.md`、`Q:\文库\新礼拉丁日课进度\lh\STATUS.md` 为准，本文件写目标、已定规矩、顺序和工具。
 
 ---
 
 ## 提示词
 
-你接手网站「时辰礼仪（新礼）」的补齐工作。先读：网站仓库 `Q:\Web-biblioteca\biblioteca-de-clemens` 的 `progress.md`、`docs/status/lh-latin.md`、`docs/status/lh-zh.md`、`CLAUDE.md`；lh-engine 的 `README.md`（`Q:\Web-biblioteca\lh-engine`）；上游拉丁目录 `Q:\文库\新礼拉丁日课进度\lh` 的 `HANDOFF-2026-12-18.md`（只看第 2、4、5、6 节，第 3 节第 5 步已作废）、`AGENTS.md`、`DECISIONS.md` 末尾几条。读完先用不超过 15 行复述你理解的现状与本阶段目标，等我确认再动手。
+你接手网站「时辰礼仪（新礼）」的补齐工作。先读：网站仓库 `Q:\Web-biblioteca\biblioteca-de-clemens` 的 `progress.md`、`docs/status/lh-latin.md`、`docs/status/lh-zh.md`、`CLAUDE.md`；lh-engine（`Q:\Web-biblioteca\lh-engine`）的 `README.md`；上游拉丁目录 `Q:\文库\新礼拉丁日课进度\lh` 的 `STATUS.md`、`DECISIONS.md` 末尾、`HANDOFF-2026-12-18.md` 第 2、4、5、6 节。读完先用不超过 15 行复述现状与本步目标，等我确认再动手。
 
-**总目标**：网页上拼出的每日日课是拉丁文完全版（2014 年梵蒂冈四卷本 PDF 里印出的文本与选项，用到时都有，有选项就能切换），再给每一行配上官方中文（香港本、万有真原、香港教区《每日颂祷》）。不做独立的「通用部分」浏览页。
+**总目标**：网页上拼出的每日日课是拉丁文完全版（2014 年梵蒂冈四卷本 PDF 印出的文本与选项，用到时都有，有选项就能切换），再给每一行配官方中文。一切以印本为准。不做独立的通用部分浏览页；不混入地方历。
 
-**数据与流程（已定，不要回到旧路）**
-- 权威源是 lh-engine 的 `data/`：`data/latin/rows.json`（拉丁行，下标即 RowId，新行只追加到末尾，改行就地改）、`data/latin/{core,temporal,saints}.json`（配方：每个时辰各部分用哪些行；选项用配方里的 choice 部分）、`data/zh/{hkdlc,wanyou}.json`（中文，按拉丁行内容哈希 rowKey 寻址，每条写 `src`，手工加的写 `from` 说明出处）。
-- 改完：`node tools/bundle/build-bundles.ts` → `node tools/difftest/verify-client.ts`（拉丁或配方有改动时再跑 `verify-calendar.ts`、`verify-hours.ts`、`verify-html.ts`，并逐条说明差异是不是有意的）→ `node tools/bundle/sync-to-site.ts ../biblioteca-de-clemens` → 网站 `npx vitest run features/liturgiaHorarum features/coniunctio features/missale features/dies features/psalmTone`。
-- 查行：`node tools/zh/find-row.ts <锚点或拉丁片段>`。注意编译时还有三条规则（集祷经去结语、相同 HTML 共用译文、跨版本 alt），查表看到 `(none)` 不等于页面没中文，要看编出的分片或实际拼一天。
-- 作废、不要用：网站的旧导出 `public/data/liturgia-horarum/` 与 `scripts/liturgia-horarum/*.mjs`（已移到 `Q:\Web-biblioteca\_archive\`）；lh 目录的 `office.py`/`export.py` → `build-data.mjs` 管线；lh-engine 的 `tools/legacy/`（会覆盖 `data/`）。
-- lh 目录的 SQLite 底库（`vendor/sourcekit/liturgia_horarum.sqlite3`，只读）与 PDF 仍是对照来源；`pdf_units.py` 的 `SITE` 指向已移走的旧导出，用之前改成读 lh-engine `data/latin/rows.json`。
+### 已定的三条拉丁文规矩（用户 2027-01-01 定）
+1. **拉丁文也有网络来源**（lh 目录的 Breviar.sk SQLite 底库，lh-engine 语料由它而来）。底库的文本若没有语法错误、并且已对应到中文，就认；**只有对应不到中文的、或有疑点的，才要逐条对印本特别查询。** 不要为了求全去重写整个语料。
+2. **底库比 2014 印本旧或有差异是允许的**（例如底库用「sanctum」而印本是封圣前的「beátum」，底库是后来有意更新的；印本自己的错字如 `Preges`、`perpétuum benignitátem`、`bǽtam` 也不改）。但是**底库里没有的文本，必须从印本补**（PDF 文字层，修重音错位与断行）。
+3. **审计出的缺口都要补**：印本约 1700 条对经里 192 条在语料中找不到（多数是通用部分的诗篇对经与短块，另有圣母升天、降生期的几条）；集祷经约 470 篇里约 6 篇真有差异/缺失；另有 2027-01-01 发现的：圣母升天节晨祷、午间、晚祷集祷经「Omnípotens sempitérne Deus, qui immaculátam Vírginem Maríam…」（底库没有，现在全用第一晚祷那条「Deus, qui beátam…」）；圣母访亲节晨祷祈求（引擎现用圣母周六的，印本有自己的、与底库不同，印本 PDF 2910 页 / 4685 页）；复活期第六周四、五、六在升天改主日时的集祷经（底库有块 `vn1_modlitba6stv/pi/so`，语料没有，放库）。
 
-**阶段（按顺序；每阶段结束更新对应 status 页并本地提交）**
-1. **拉丁 Vel 审计**：把 `vel_reach.py` 的比对对象从旧导出改成 lh-engine 语料，扫描范围从 2026 年改为用 lh-engine 礼历（可多年），跑出 385 条 Vel 的定性：页面已有 / 算法没露出（语料有、被调用、配方没给选项）/ 语料有但通用历不会调用 / 缺文本。只出清单和统计，不改数据。门槛：清单每类给数字和 5 个例子，我确认后进阶段 2。
-2. **拉丁补齐**：算法类改配方（加 choice 选项，标签用印本的 Vel/Pro…/alia 原文）；缺文本类从 PDF 文字层取文本（PDF 有干净文字层，不 OCR；修重音错位、℟℣ 乱码、断行连字符），追加到 `rows.json` 并接进配方。每条记入 lh 目录 `DECISIONS.md`。界面不用改：`LhHour.vue` 能渲染任意 choice，配方的 choice 可带段落标题 `t`（ORATIO、LECTIO ALTERA 等，合并日课与姿势提示靠它认段落）；两段要成对选时（短读经与短答唱）用同一个 choice 名，页面会联动。现成范例：`tools/latin/import-saturday-mary-options.ts`（底库模板渲染 `tools/latin/sqlite-html.ts`，先用 `_0` 对照语料现有行校验）。然后把 `pdf_units.units()` 推广到圣人专有、平日、各季、礼规，重复 1→2。
-3. **《每日颂祷》全书 OCR**（只在我同意占用本机 GPU 后做）：方案已定稿，见 lh `HANDOFF-2026-12-18.md` 第 5 节与 `Q:\Web-biblioteca\_ocr_work\`（conda 环境 `paddleocr`，`driver.ps1` 内存保护 15 GB 不得提高，每进程 6 页重启，约 40–45 小时，机器要空闲）。先在三册各抽 30 页人工核对得出错字率再跑全书。产物只是 OCR 文本，不直接进数据。
-4. **底库里没露出的编号选项（全面排查，放在 OCR 之后：选项的中文多半只在《每日颂祷》里）**：12-23 查明，lh 目录 SQLite 底库把印本「ex sequentibus ad libitum / Vel / alia」的各个选项存成同一锚点的编号块（`spmvsr_modlitba_0…_5` 这样），旧引擎导出只取 `_0`，lh-engine 语料从旧导出反推，所以也只有 `_0`。圣母周六纪念已做（试点，12-23：3 首赞美诗×2、4 篇诵读二、3 组短读经与短答唱、6 条赞主曲对经、6 式集祷经改成任选；中文取自站内圣母周六页面）。做法：列出所有被配方用到、底库里有 `_1` 以上兄弟块的锚点，按圣母周六的范例追加行、改 choice、配中文（阶段 3 的 OCR 文本或现有来源）；没有中文的选项照样放上（只显示拉丁）。门槛：先出清单（锚点数、按部分分类、每类有没有中文来源、例子），我确认后再改数据。改完 `verify-hours` 应仍是 0 天意外差异（它比较 choice 的默认项与旧导出）。
-5. **中文补齐**：圣人专用与通用部分按已定标准（`docs/status/lh-zh.md` 待办 1：中文本日历没有的任选纪念，中文回退到通用部分并简注“中文本无此纪念，取自通用部分（文本不对应）”）。先补普通日课剩下的 24 行（清单见 `docs/status/lh-zh.md`「普通日课全面排查」，重跑 `node tools/survey/audit-temporal-zh.ts wanyou` 核对），再按优先级给拉丁行配中文：万有真原、香港本缺的行，用《每日颂祷》OCR（阶段 3 产物，靠目录页码定位）或万有真原日课页（`scripts/liturgia-horarum/wanyou/` 的抓取页）。写进 `data/zh/*.json`（`src: 'manual'` 或 `'ocr'`/`'gap'`，`from` 写页码或网址）。对不上的不硬配，标「文本不对应」（kind `o`）或留空并记原因。阶段 2 新加的拉丁行也要配。
-6. **遗留项**（可穿插）：偏粗的圣咏逐句对齐（`docs/status/lh-zh.md` 待办 3–5）；手机宽度目视检查。
+### 数据与流程（已定，不要回到旧路）
+- 权威源是 lh-engine `data/`：`data/latin/rows.json`（RowId=下标，新行追加，不删不重排）、`core/temporal/saints.json`（配方，选项用 choice 部分；`cm`/`src` 是通用部分选项的标记）、`commons.json`（通用部分定义、声明表、`library` 补进的通用部分文本）、`library.json`（**2027-01-01 新增**：印本有、无庆典用的文本 113 项，供自选圣人用）、`vigil.json`（延长守夜，生成）、`blessings.json`（祝福式，生成）、`data/zh/{hkdlc,wanyou}.json`（中文，以 `rowKey(anchor, html)` = sha1 前 12 位寻址；**改一行拉丁 html，它的中文就失效，必须迁键**）。
+- 改完：`node tools/bundle/build-bundles.ts` → `node tools/difftest/verify-hours.ts`（与基线 `Q:\Web-biblioteca\_ocr_work\verify-hours-baseline3.txt` 比：当前是 14 天意外差异，已知差异在脚本里有编号规则；`_ocr_work\cmpverify.py` 可跑比较）→ `node tools/bundle/sync-to-site.ts ..\biblioteca-de-clemens`（**要带站点路径参数**）→ 网站 `npx vitest run features/liturgiaHorarum features/psalmTone`。`psalmTone.test` 里的圣咏篇数（现 712）和 `rubricsZh.test` 的待补中文白名单会随数据改动要更新。
+- 生成脚本都可重跑，重跑前从 git 还原 `data/latin/{rows,saints,temporal}.json`（否则会留下孤儿行）。
+- 作废不要用：网站旧导出、`tools/legacy/`（会覆盖 data/）、lh 的 office.py/export.py 管线。
 
-**规矩**
-- 只用官方中文译本，不自译礼仪文本（包括结语、答句等固定句：从同一译本已有条目里取）。中文文字与标点原样保留；香港本视图需要繁体时用 opencc `cn→tw` 并把「禰」改回「祢」（与表里现有用字一致）。
-- 以拉丁通用罗马礼历为准，不混入地方历。
-- 只做本阶段；范围变大、要逐条人工裁决超过 20 条、或检查脚本超过 150 行时，先停下来问我。脚本出错就报错，不加兜底。
-- 用 GPU、推送、部署、删除文件之前先问我（lh-engine 有公开远端 `Clemensdsh/liturgia-horarum-engine`，网站推送即上线）。提交只在本地，且只提交自己改的文件（工作区常有别人的改动）。lh 目录（私有旧引擎仓库）只做本地提交。
-- 本机没有 rg/grep，用 PowerShell `Select-String`。改文件用 Edit/Write，不要在 PowerShell 里写含中文或反引号的替换文本。WSL 后台进程用 `Start-Process wsl …`，不用 `nohup &`。
-- 汇报用具体数字和实际输出，不以测试数量代替检查；做完更新 `docs/status/lh-latin.md` 或 `lh-zh.md`（只写现状），`progress.md` 只加一条不超过 5 行的变更。
+### 本会话做完的（细节见 status 页）
+通用部分选项铺开（116 个庆典）；圣母周六、Hilarius、「O quam gloriósa」、二晚祷赞美诗等缺文本；**延长守夜**（附录 Cantica et Evangelia：78 个庆日、254 个版本、圣歌与福音与礼规行，`vigil.json`，拉丁全部完成；中文只有 15 首圣歌 + 18 行福音，来自晨祷同一圣歌和万有真原弥撒读经，其余无来源留空）；**祝福式**（24 式，晨晚祷末尾默认关闭的选项，`blessings.json`，中文无来源）；5 月 21 日专有诵读二、9/16 与 7/29 诵读二第二选项、11/2 诵读一三选一；2 月 2 日午间时辰；通用部分库 `library.json`。
 
----
+### 下一步（按顺序，一次一步）
+1. **印本校正清单**（只出清单不改数据，我确认后再改）：用 `lh` 目录的审计脚本（见下）把「语料里找不到的印本条目」分三类列出并给数字和例子：(a) 底库有块、语料没用（加进库或配方）；(b) 底库没有、印本有（必须补，如上面三项）；(c) 单词级差异（按规矩 2 保留底库，只列不改）。对经 192 条先去掉 PDF 标记噪声（`i1ii` 这类斜体标记、行末连字符）再数。
+2. **补 (b) 类**：从 PDF 文字层补文本，追加到 `rows.json`，接进配方（需要时新开 choice，标签用印本原文），记入 lh `DECISIONS.md`。第一批：圣母升天集祷经、访亲节晨祷祈求（及核对它晚祷祈求、第二晚祷等其他部分是否也与印本不同）、`vn1_modlitba6stv/pi/so`。通用部分的诗篇对经等短块（底库有、印本有、语料没有）进 `library.json`：`add-library.ts` 目前不支持对经/第一晚祷槽位，要扩展（对经两行：带「Ant. N」与不带；格式见语料里 `02FEB_cANT1`）。
+3. **结构核对**：现有审计只能发现「文字不在」，不能发现「用错了位置」（访亲节祈求、献主节午间都是这类）。对每个庆典逐时辰比较印本分段与配方（标题 `Ad I Vesperas / Ad Officium lectionis / Ad Laudes / Ad Horam mediam / Ad II Vesperas`），发现配方用 `F`（沿用平日）或别的庆典的行、而印本有专有文本的。第一卷的降生期、圣人日期在印本里按日期分卷：12/1–1/12 第一卷，2/5–5/11 第二卷，1/13–2/4 与 5/12–7/31 第三卷，8/1–11/29 第四卷。印本页眉的日期是页尾日期，不是本页内容的日期，不要用页眉直接定庆典（我在 `audit_mid_hours.py` 栽过）。
+4. **中文**：
+   - 用户定的思路（OCR 之后）：对《每日颂祷》三册合集 PDF（`Q:\文库\新礼拉丁日课进度\每日颂祷（1-3合集）.pdf`，5547 页，香港教区 1971 年译本扫描，**繁体竖排从右往左**，内置文字层不可用，要重新 OCR；已有 PaddleOCR-VL 驱动在 `Q:\Web-biblioteca\_ocr_work\`，`driver.ps1`/`run_vl.py`，内存保护 15 GB 不得提高，整本约 40 小时，**用 GPU 前必须先问我**；先抽 30 页测错字率与速度再出计划）。繁转简（OpenCC）后按拉丁行对上，补**万有真原**缺的行；纸本加万有真原都对不到、但**香港本网页**对到的拉丁行，用香港本繁转简补上并在 `from` 注明「香港教区礼仪委员会自译」；都没有的再单独看。香港本是网页爬的，不另外增补。
+   - 注意：扫描本是 1971 年第一版的译文，与 2014 拉丁本差异较多；附录（延长守夜、祝福式）扫描本里没有（附录只有目录）。对不上的不硬配，标「文本不对应」。
+   - 延长守夜还空着的中文：29 首圣歌、35 条对经、23 条礼规行、13 段福音（Lc 24,1–12、24,35–53，Io 20,1–18，Mc 16,1–20，Lc 13,22–33，Mc 8,27–38，Mt 21,33–46，周五周六的受难记与安葬福音六篇；弥撒数据里没有节号，需按节手工切分拼接，边界要我确认）。祝福式 24 式中文全空。
+5. **第 244 条自选圣人**（以后做）：罗马殉教录 4640 条圣人性别已在 `data/latin/martyrology-sex.json`，还差圣人→通用部分类型的推断（约 85% 可自动，其余给我看）、引擎临时拼装、页面入口。中文通用部分仍缺香港本与万有真原各 33 行（等 OCR）。
 
-## 给用户的说明
+### 审计与生成工具（都在 `Q:\文库\新礼拉丁日课进度\lh`，输出在 `check/`）
+- 覆盖与缺口：`coverage_scan.py`（印本对语料字符覆盖，近似文本也算覆盖，所以会漏）、`block_gap.py` + `block_gap2.py`（底库块不在语料、且印本有；缓存 `check/pdf-norm.txt`、`pdf-lines.json`）、`lib_select.py`。
+- 精确对拍：`audit_celeb_text.py`（需先 `node tools/difftest/celeb-text.ts out.json 2027 … 2036` 于 lh-engine；噪声大，看 `MINRUN` 环境变量）、`audit_collects.py`（每篇集祷经）、`audit_ants.py`（每条对经）、`audit_feast_mid.py`/`audit_mid_hours.py`、`audit_date_blocks.py`、`orphan_rows.py`（注意：commem 的 `mrchTail` 等键未扫，会有假孤儿）、`vocab_diff.py`。
+- 生成：`vigil_parse2.py`→`cant_headers.py`→`build_vigil.py`→ lh-engine `tools/latin/add-vigil.ts`；`bless_parse.py`→`build_bless.py`→`bless_plan.py`→`add-blessings.ts`；`zh_vigil_twins.py`/`zh_vigil_plan.py`→ `tools/zh/add-vigil-zh.ts`；`add-library.ts`、`add-readings.ts`、`add-mid-hours.ts`、`reading-render.ts`（读经行渲染，对语料 70 篇核对）。`commons-render.ts check` 对语料核对渲染器。
+- 印本文字层：`pdf_text.py`（`lines(first,last,with_y)`、`fix_accents`、`paragraphs`）；`pdf_units.py` 版面（卷一 A 版面、二至四 B 版面）。页面每页前后有页眉页脚与页码，不要当正文。PDF 里斜体标记会以 `i`/`.` 出现，节号后的 `.` 可能是空格，红色 ✠ 在卷三、四的文字层里缺失（按页图补）。
 
-- 阶段 1、2 只动 lh-engine 与网站，不占 GPU，可以连续开会话做。
-- 阶段 3 要整机空闲约两天，单独安排；阶段 4、5 依赖阶段 3 的 OCR 结果（阶段 5 里万有真原抓取页那部分可以先做）。
-- 每个阶段结束时检查：status 页更新了没有、lh-engine 与网站各有哪些本地提交、网站测试结果。确认后再决定是否推送。
+### 规矩
+- 只用官方中文译本（香港本、万有真原、香港教区《每日颂祷》），不自译礼仪文本；固定句从同一译本已有条目取。中文原样保留；繁体视图用 OpenCC `cn→tw` 并把「禰」改回「祢」。
+- 范围变大、要逐条人工裁决超过 20 条、脚本超过 150 行时，先停下来问我。脚本出错就报错，不加兜底。
+- 用 GPU、推送、部署、删除文件之前先问我（lh-engine 有公开远端，网站推送即上线）。提交只在本地，只提交自己改的文件（网站的 `progress.md`、`docs/status/officium1962.md` 是别人的未提交改动，别碰）；lh 目录（私有）只本地提交。
+- 本机没有 rg/grep，用 PowerShell `Select-String`；改文件用 Edit/Write，不要在 PowerShell 里写含中文、反引号、嵌套引号的替换文本（多次出错）；脚本写成文件再运行。
+- 汇报用具体数字和实际输出。做完更新 `docs/status/lh-latin.md` / `lh-zh.md`（只写现状），`progress.md` 只加一条不超过 5 行的变更。
