@@ -22,9 +22,15 @@ describe('Glossa Ordinaria（玛窦福音）', () => {
     for (const { c, d } of chapters) {
       for (const v of d.verses) {
         for (const n of v.notes) {
-          expect(n.zh, `${c}:${v.v} ${n.lemma}`).toBeTruthy()
-          for (const b of bad) expect(n.zh!.includes(b), `${c}:${v.v} 含“${b}”`).toBe(false)
-          if (!n.la) expect(n.zh).toBe('（底本此处无注释正文）')
+          // 只有起首词和 etc.（正文从略）的条目没有正文与译文；其余都要有译文
+          const onlyLemma = !n.la && /etc\.$/.test(n.lemma) && !n.zh
+          if (!onlyLemma) expect(n.zh, `${c}:${v.v} ${n.lemma}`).toBeTruthy()
+          for (const b of bad) expect((n.zh ?? '').includes(b), `${c}:${v.v} 含“${b}”`).toBe(false)
+          if (!n.la && n.zh) expect(n.zh).toBe('（底本此处无注释正文）')
+          // etc. 只出现在起首词行：拉丁写“起首词 etc.”、中文写“……云云”，正文不再以 etc. 或“等等/云云”开头
+          expect(/^\s*etc\b/i.test(n.la)).toBe(false)
+          expect(/^(等等|云云)/.test(n.zh ?? '')).toBe(false)
+          if (/ etc\.$/.test(n.lemma) || n.lemma === 'etc.') expect(n.lz ?? '').toMatch(/云云$/)
         }
       }
     }

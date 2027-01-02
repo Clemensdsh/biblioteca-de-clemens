@@ -574,7 +574,7 @@ const next = computed(() => {
           <div v-for="(n, k) in glossaByVerse.get(r.v)!.notes" :key="k" class="bb-glossa-item">
             <p class="bb-glossa-lemma"><span lang="la">{{ n.lemma || '（序言或总注）' }}</span><small v-if="n.lz">　{{ n.lz }}</small></p>
             <p v-if="n.zh" class="bb-glossa-zh" lang="zh-CN">{{ n.zh }}</p>
-            <p class="bb-glossa-la" :class="{ 'is-sub': n.zh }" lang="la">{{ n.la }}</p>
+            <p v-if="n.la" class="bb-glossa-la" :class="{ 'is-sub': n.zh }" lang="la">{{ n.la }}</p>
           </div>
           <p v-if="r.v === glossaChapter!.verses[glossaChapter!.verses.length - 1].v" class="bb-glossa-src">{{ glossaChapter!.src }}；中文为机器试译，待校。</p>
         </div>

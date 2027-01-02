@@ -48,9 +48,20 @@ const out = verses.filter((v) => v.notes.length).map((v) => ({
     n++
     const z = zh[`${v.v}.${i}`]
     // 底本此条只有起首词、没有正文：统一写占位，不采用译者把起首词填进 zh 的做法
-    const zhText = z?.zh ? (e.la ? z.zh : '（底本此处无注释正文）') : undefined
+    let zhText = z?.zh ? (e.la ? z.zh : '（底本此处无注释正文）') : undefined
+    let { lemma, la } = e
+    let lz = z?.lemma_zh
+    // 注释正文以 “etc.” 开头，是指这段经文在起首词之后还有、底本没抄：不是作者的话。把它挪到起首词那一行：
+    // 拉丁写成“起首词 etc.”，中文写成“起首词译文云云”，正文里去掉（译文开头的“等等。”“云云”一并去掉）
+    const etc = /^etc\.?[,，]?\s*/i.exec(la)
+    if (etc) {
+      la = la.slice(etc[0].length)
+      lemma = lemma ? `${lemma} etc.` : 'etc.'
+      lz = lz ? `${lz.replace(/[，。；：、,.;:\s]+$/, '')}云云` : '云云'
+      if (zhText) zhText = zhText.replace(/^(等等|云云|……|…)[。，、,.;:\s]*/, '').trim() || undefined
+    }
     if (zhText) tr++
-    return { lemma: e.lemma, la: e.la, ...(z?.lemma_zh ? { lz: z.lemma_zh } : {}), ...(zhText ? { zh: zhText } : {}) }
+    return { lemma, la, ...(lz ? { lz } : {}), ...(zhText ? { zh: zhText } : {}) }
   }),
 }))
 const dir = path.join('public/data/biblia/glossa', id)
