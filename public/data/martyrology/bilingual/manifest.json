@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-30",
+  "generated": "2027-01-02",
   "months": {
     "10": {
       "file": "10.json",
@@ -39,9 +39,9 @@
     },
     "04": {
       "file": "04.json",
-      "bytes": 91805,
+      "bytes": 280208,
       "la": 30,
-      "zh": 0
+      "zh": 30
     },
     "05": {
       "file": "05.json",
@@ -76,8 +76,8 @@
   },
   "totals": {
     "la": 366,
-    "zh": 275,
-    "both": 275
+    "zh": 305,
+    "both": 305
   },
   "warnings": [],
   "countDiffers": [],
