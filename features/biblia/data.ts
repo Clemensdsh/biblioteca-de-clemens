@@ -108,6 +108,17 @@ export async function loadBooks(): Promise<BookInfo[]> {
   return d?.books ?? []
 }
 
+/** 各功能覆盖到哪些卷（scripts/bible/build-features.mjs 生成）；没有这份文件就当全都没有 */
+export interface Features {
+  interlinearLa: string[]
+  glossa: string[]
+}
+
+export async function loadFeatures(): Promise<Features> {
+  const f = await getJson<Features>(`${BASE}/features.json`, true).catch(() => null)
+  return { interlinearLa: f?.interlinearLa ?? [], glossa: f?.glossa ?? [] }
+}
+
 export async function loadLatin(id: string): Promise<LatinBook> {
   return (await getJson<LatinBook>(`${BASE}/vulgata/${id}.json`))!
 }

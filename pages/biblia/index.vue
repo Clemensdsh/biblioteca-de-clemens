@@ -7,9 +7,10 @@
 import { useHead } from '@unhead/vue'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import {
-  chapterOf, chapterRows, DEFAULT_LEFT, DEFAULT_RIGHT, glossSegments, loadBooks, loadVersion, nameOfBook, NONE_LABEL, VERSIONS,
-  type BookInfo, type Naming, type Side, type VBook, type VersionId, type ZhNote,
+  chapterOf, chapterRows, DEFAULT_LEFT, DEFAULT_RIGHT, glossSegments, loadBooks, loadFeatures, loadVersion, nameOfBook, NONE_LABEL, VERSIONS,
+  type BookInfo, type Features, type Naming, type Side, type VBook, type VersionId, type ZhNote,
 } from '../../features/biblia/data'
+import { loadGlossaChapter, type GlossaChapter } from '../../features/biblia/glossa'
 import { isWord, loadLaChapter, loadLaDict, morphZh, type LaChapter, type LaGloss, type LaToken } from '../../features/biblia/latinMorph'
 
 useHead({
@@ -37,10 +38,18 @@ const asideReady = ref(false)
 const naming = ref<'auto' | Naming>('auto')
 const openNote = ref<string | null>(null)
 /** 拉丁逐词：开关、当前章的逐词数据、释义词典、词义卡片 */
+const features = ref<Features>({ interlinearLa: [], glossa: [] })
+/** 这一卷有没有逐词/Glossa 数据：没有就不显示开关，并当作关闭（开关的偏好另存，补上数据的卷会恢复） */
+const interAvail = computed(() => features.value.interlinearLa.includes(bookId.value))
+const glossaAvail = computed(() => features.value.glossa.includes(bookId.value))
 const interlinear = ref(false)
 const laChapter = ref<LaChapter | null>(null)
 const laDict = ref<Record<string, LaGloss> | null>(null)
 const card = ref<{ tok: LaToken, x: number, y: number, pinned: boolean } | null>(null)
+/** Glossa Ordinaria（试验）：开关、当前章数据；勾选后在拉丁经文所在行的下面以缩进的整段显示 */
+const glossa = ref(false)
+const glossaChapter = ref<GlossaChapter | null>(null)
+
 let ready = false
 let ticket = 0
 
@@ -137,7 +146,7 @@ function toggleNote(key: string, e: MouseEvent) {
 const closeNote = () => { openNote.value = null }
 const onDocClick = (e: MouseEvent) => {
   const el = e.target as HTMLElement
-  if (openNote.value != null && !el.closest('.bb-fn-wrap'))
+  if (openNote.value != null && !el.closest('.bb-fn-wrap') && !el.closest('.bb-pop'))
     openNote.value = null
   if (card.value?.pinned && !el.closest('.bb-card') && !el.closest('[data-w]'))
     card.value = null
@@ -151,11 +160,11 @@ const onKey = (e: KeyboardEvent) => {
 
 /** 拉丁逐词：只在某一栏选了拉丁本、且这一章有逐词数据时生效 */
 const latinSide = computed(() => sides.value.findIndex((s) => s === 'vulg'))
-const interOn = computed(() => interlinear.value && latinSide.value >= 0 && !!laChapter.value)
+const interOn = computed(() => interlinear.value && interAvail.value && latinSide.value >= 0 && !!laChapter.value)
 const laVerse = (v: number) => (interOn.value ? laChapter.value!.verses.find((x) => x.v === v) : undefined)
 const glossOf = (t: LaToken) => laDict.value?.[t.l]
 async function loadInter() {
-  if (!interlinear.value || latinSide.value < 0) {
+  if (!interlinear.value || !interAvail.value || latinSide.value < 0) {
     laChapter.value = null
     return
   }
@@ -209,6 +218,20 @@ function onWordClick(e: MouseEvent) {
     placeCard(h.el, h.tok, true)
 }
 
+const glossaOn = computed(() => glossa.value && glossaAvail.value && latinSide.value >= 0 && !!glossaChapter.value)
+const glossaByVerse = computed(() => new Map((glossaChapter.value?.verses ?? []).map((v) => [v.v, v])))
+async function loadGlossa() {
+  glossaChapter.value = glossa.value && glossaAvail.value && latinSide.value >= 0 ? await loadGlossaChapter(bookId.value, chapter.value) : null
+}
+watch([glossa, bookId, chapter, left, right], () => {
+  if (ready)
+    loadGlossa()
+  try {
+    localStorage.setItem(`${KEY}glossa`, glossa.value ? '1' : '0')
+  }
+  catch {}
+})
+
 const isNaming = (s: string | null): s is 'auto' | Naming => s === 'auto' || s === 'sigao' || s === 'cuv'
 const isSide = (s: string | null): s is Side => s === 'none' || VERSIONS.some((v) => v.id === s)
 
@@ -232,6 +255,7 @@ onMounted(async () => {
     }
     last = JSON.parse(localStorage.getItem(`${KEY}last`) ?? 'null')
     interlinear.value = localStorage.getItem(`${KEY}interlinear`) === '1'
+    glossa.value = localStorage.getItem(`${KEY}glossa`) === '1'
     const nm = localStorage.getItem(`${KEY}naming`)
     if (isNaming(nm))
       naming.value = nm
@@ -245,7 +269,7 @@ onMounted(async () => {
     right.value = qr
   }
   try {
-    books.value = await loadBooks()
+    ;[books.value, features.value] = await Promise.all([loadBooks(), loadFeatures()])
   }
   catch (e) {
     message.value = `无法加载书目：${(e as Error).message}`
@@ -267,6 +291,7 @@ onMounted(async () => {
   ready = true
   await load()
   loadInter()
+  loadGlossa()
   const hash = location.hash.replace('#', '')
   if (hash)
     requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView({ block: 'center' }))
@@ -382,6 +407,7 @@ const next = computed(() => {
       <p class="bb-credit">
         希腊文：<a href="https://github.com/LogosBible/SBLGNT" target="_blank" rel="noopener">SBL Greek New Testament</a> © 2010 Society of Biblical Literature and Logos Bible Software（CC BY 4.0，已略去校勘记号；约 7:53–8:11 据 Nestle 1904 补入）；
         和合本数据：<a href="https://github.com/Ezra-Zhao/bible-cuv-dataset" target="_blank" rel="noopener">bible-cuv-dataset</a>（CC BY 4.0，圣经公会电子本字形）。和合本为新教译本，列入仅供对照。
+        Glossa Ordinaria（中世纪标准注释）：Migne《拉丁教父全集》第 113–114 卷所载 1880 年版（题为 Walafrid Strabo 作，实为后世集成的晚期通行本，不是校勘本），拉丁文据 <a href="https://ebible.org/find/details.php?id=latVUC" target="_blank" rel="noopener">eBible.org 的 latVUC 数据</a>（公有领域）；中文为机器试译，待校。
       </p>
     </header>
 
@@ -443,7 +469,11 @@ const next = computed(() => {
             <option value="cuv">和合本（新教）</option>
           </select>
         </label>
-        <label v-if="latinSide >= 0" class="bb-field bb-check" title="拉丁原文每词下显示中文简义，悬停或点击看词元与词形（试验，机器生成）">
+        <label v-if="latinSide >= 0 && glossaAvail" class="bb-field bb-check" title="在有注释的节下面缩进显示中世纪标准注释 Glossa Ordinaria（中文试译＋拉丁原文）。目前只有玛窦福音（试验）">
+          <input v-model="glossa" type="checkbox">
+          <span>Glossa Ordinaria注释（试验）</span>
+        </label>
+        <label v-if="latinSide >= 0 && interAvail" class="bb-field bb-check" title="拉丁原文每词下显示中文简义，悬停或点击看词元与词形（试验，机器生成）">
           <input v-model="interlinear" type="checkbox">
           <span>拉丁逐词（试验）</span>
         </label>
@@ -509,7 +539,8 @@ const next = computed(() => {
         </p>
         <p v-if="zhIntro && anyZh" class="bb-intro" lang="zh-CN">{{ zhIntro }}</p>
         <p v-if="!loading && missing.length" class="bb-note-missing">此章尚未录入：{{ missing.join('、') }}。</p>
-        <p v-if="interlinear && latinSide >= 0 && !laChapter && !loading" class="bb-note-missing">此章暂无拉丁逐词数据（目前只有四福音）。</p>
+        <p v-if="interlinear && interAvail && latinSide >= 0 && !laChapter && !loading" class="bb-note-missing">此章暂无拉丁逐词数据（目前只有四福音）。</p>
+        <p v-if="glossa && glossaAvail && latinSide >= 0 && !glossaChapter && !loading" class="bb-note-missing">此章暂无 Glossa Ordinaria 注释数据（目前只有玛窦福音，作试验）。</p>
         <p v-if="interOn" class="bb-note-missing">逐词的词元、词形由 LatinCy 自动标注，中文简义为机器生成，均待校对。</p>
       </header>
 
@@ -538,6 +569,14 @@ const next = computed(() => {
               <button type="button" class="bb-fn" :aria-expanded="openNote === n.key" :title="refText(n)" @click.stop="toggleNote(n.key, $event)">{{ n.no }}</button>
             </span>
           </p>
+        </div>
+        <div v-if="glossaOn && glossaByVerse.get(r.v)" class="bb-glossa">
+          <div v-for="(n, k) in glossaByVerse.get(r.v)!.notes" :key="k" class="bb-glossa-item">
+            <p class="bb-glossa-lemma"><span lang="la">{{ n.lemma || '（序言或总注）' }}</span><small v-if="n.lz">　{{ n.lz }}</small></p>
+            <p v-if="n.zh" class="bb-glossa-zh" lang="zh-CN">{{ n.zh }}</p>
+            <p class="bb-glossa-la" :class="{ 'is-sub': n.zh }" lang="la">{{ n.la }}</p>
+          </div>
+          <p v-if="r.v === glossaChapter!.verses[glossaChapter!.verses.length - 1].v" class="bb-glossa-src">{{ glossaChapter!.src }}；中文为机器试译，待校。</p>
         </div>
       </template>
 
@@ -682,6 +721,15 @@ const next = computed(() => {
   text-align: left;
   white-space: pre-line;
 }
+.bb-glossa { margin: 0.15rem 0 0.7rem 1.6rem; padding-left: 0.9rem; border-left: 2px solid #4a7ebb; }
+.bb-glossa-item + .bb-glossa-item { margin-top: 0.45rem; }
+.bb-glossa p { margin: 0; }
+.bb-glossa-lemma { font-size: calc(0.92rem * var(--bb-zh-font-scale, 1)); font-weight: 700; }
+.bb-glossa-lemma small { color: var(--va-c-text-light); font-weight: 400; }
+.bb-glossa-zh { font-size: calc(0.92rem * var(--bb-zh-font-scale, 1)); line-height: 1.8; }
+.bb-glossa-la { font-size: calc(0.92rem * var(--bb-font-scale, 1)); line-height: 1.6; font-style: italic; color: var(--va-c-text); white-space: pre-line; }
+.bb-glossa-la.is-sub { margin-top: 0.1rem; color: var(--va-c-text-light); font-size: calc(0.82rem * var(--bb-font-scale, 1)); }
+.bb-glossa-src { margin-top: 0.4rem !important; color: var(--va-c-text-light); font-size: 0.75rem; }
 .bb-pop b { display: block; margin-bottom: 0.25rem; color: var(--va-c-primary); font-size: 0.85em; }
 
 .bb-notes { margin-top: 2rem; padding-top: 0.8rem; border-top: 1px solid var(--va-c-divider); font-size: calc(0.9rem * var(--bb-zh-font-scale, 1)); line-height: 1.8; color: var(--va-c-text-light); }
