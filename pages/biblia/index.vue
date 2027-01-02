@@ -71,9 +71,10 @@ const zhName = computed(() => {
   const i = active.value.find(isZh)
   return (i != null ? vbooks.value[i]?.name : null) ?? (book.value ? nameOf(book.value).zh : '')
 })
-const zhTitle = computed(() => {
-  const i = active.value.find((k) => langOf(k) !== 'la')
-  return i != null ? chapters.value[i]?.title : undefined
+/** 原书印在章标题行上的大标题：在正文里作为大标题显示（不放进顶部的“卷名 第几章”），放在印有它的那个中文栏里 */
+const majorTitle = computed(() => {
+  const i = active.value.find((k) => isZh(k) && chapters.value[k]?.title)
+  return i != null ? { i, text: chapters.value[i]!.title! } : null
 })
 const zhIntro = computed(() => {
   const i = active.value.find((k) => langOf(k) !== 'la')
@@ -499,7 +500,7 @@ const next = computed(() => {
         <h2 v-if="anyLatin" lang="la">{{ book.la }}<small>Caput {{ chapter }}</small></h2>
         <h2 v-else-if="anyGreek" lang="grc">{{ vbooks[active.find((k) => langOf(k) === 'grc')!]?.name }}<small>κεφ. {{ chapter }}</small></h2>
         <p v-if="anyZh" class="bb-title-zh" lang="zh-CN">
-          {{ zhName }}　第{{ cnNum(chapter) }}章<template v-if="zhTitle">　{{ zhTitle }}</template>
+          {{ zhName }}　第{{ cnNum(chapter) }}章
           <template v-for="i in active" :key="`t${i}`">
             <span v-for="n in notes[i].filter((x) => x.a == null)" :key="n.key" class="bb-fn-wrap">
               <button type="button" class="bb-fn" :aria-expanded="openNote === n.key" :title="refText(n)" @click.stop="toggleNote(n.key, $event)">{{ n.no }}</button>
@@ -511,6 +512,12 @@ const next = computed(() => {
         <p v-if="interlinear && latinSide >= 0 && !laChapter && !loading" class="bb-note-missing">此章暂无拉丁逐词数据（目前只有四福音）。</p>
         <p v-if="interOn" class="bb-note-missing">逐词的词元、词形由 LatinCy 自动标注，中文简义为机器生成，均待校对。</p>
       </header>
+
+      <div v-if="majorTitle" class="bb-heading-row bb-major-row" :class="{ 'bb-parallel': twoCols }">
+        <div v-for="i in active" :key="i" class="bb-cell">
+          <h3 v-if="i === majorTitle.i" class="bb-heading bb-major" lang="zh-CN">{{ majorTitle.text }}</h3>
+        </div>
+      </div>
 
       <template v-for="r in rows" :key="r.v">
         <div v-if="active.some((i) => r.cells[i]?.h)" class="bb-heading-row" :class="{ 'bb-parallel': twoCols }">
@@ -634,6 +641,8 @@ const next = computed(() => {
 .bb-num { margin-right: 0.3em; color: var(--va-c-text-light); font-size: 0.7em; font-family: var(--va-font-sans, system-ui, sans-serif); }
 .bb-gloss { color: var(--va-c-text-light); font-size: 0.82em; }
 .bb-heading-row { margin-top: 1.1rem; }
+.bb-major-row { margin-top: 0.2rem; }
+.bb-major { font-size: calc(1.2rem * var(--bb-zh-font-scale, 1)); color: #8a3b2f; }
 .bb-heading { margin: 0; color: #6d3530; font-size: calc(0.95rem * var(--bb-zh-font-scale, 1)); font-weight: 700; letter-spacing: 0; }
 @media (max-width: 40rem) {
   .bb-parallel { grid-template-columns: 1fr; }
